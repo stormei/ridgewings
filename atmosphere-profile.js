@@ -1,3 +1,5 @@
+import {moistAscent,prepareSounding} from './imported-moist-plume.js';
+
 // Original reduced-order boundary-layer model, not a numerical weather forecast.
 // Heights are metres above the airport datum; lapse rates are K/m.
 export const ATMOSPHERE_PROFILES=Object.freeze({
@@ -19,8 +21,12 @@ export function soaringCloudSettings(name='fair'){
   'high-cloud-cover':String(['fair','strong'].includes(model)?18:0),'high-cloud-base':'6500',
   'ridge-setting':'100','rain-setting':'0'};
 }
-let importedProfile=null;
-export function setImportedAtmosphere(profile){importedProfile={...profile};}
+const importedPlumeEntrainment=.001;
+let importedProfile=null, importedSounding=null;
+export function setImportedAtmosphere(profile){
+ importedProfile={...profile};
+ importedSounding=prepareSounding(importedProfile,interpolateLayer);
+}
 export function resolveProfile(name){return name==='imported'&&importedProfile?importedProfile:ATMOSPHERE_PROFILES[name]??ATMOSPHERE_PROFILES.fair;}
 export function interpolateLayer(layers,height,key){
  let lower;
@@ -71,11 +77,13 @@ export function atmosphericColumn(name,ground,heating){
  const sounding=p.sounding?.length>2?p.sounding:null;
  const temperature=(sounding?interpolateLayer(sounding,ground,'temperature'):undefined)??p.temperature-ground*p.lapse;
  const dewPoint=Math.min(temperature,(sounding?interpolateLayer(sounding,ground,'dewPoint'):undefined)??p.dewPoint-ground*.002);
- const condensation=Math.max(ground,cloudBase(p));
+ let condensation=Math.max(ground,cloudBase(p));
  const excess=p.excess*Math.max(0,heating);
  // Find the first loss of buoyancy, with a representative moist lapse rate above condensation.
  let top=Math.max(ground,Math.min(p.inversion,ground+excess/Math.max(.001,.0098-p.lapse)));
- if(sounding&&excess>0&&p.inversion>ground){
+ if(name==='imported'&&importedSounding){
+  ({condensation,top}=moistAscent(importedSounding,ground,p.inversion,temperature,dewPoint,excess,importedPlumeEntrainment));
+ }else if(sounding&&excess>0&&p.inversion>ground){
   top=p.inversion;
   let lower=ground,previous=excess;
   for(const upper of [...sounding.map(point=>point.height).filter(height=>height>ground&&height<p.inversion),p.inversion]){

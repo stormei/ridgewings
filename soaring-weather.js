@@ -143,6 +143,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
     const column=matching?cached.column:atmosphericColumn(settings.atmosphere,a.h,heat);
     if(useColumnCache&&!matching)importedColumns.set(a,{profile,heat,column});
     const depth=Math.max(0,column.top-a.h);
+    const cloudBase=column.condensation??previous?.cloud.base??a.h;
     // Convective velocity scale varies approximately with the cube root of
     // layer depth for a fixed sensible heat flux. Stored heat is the flux proxy.
     const forcing=settings.surfaceConvection;
@@ -156,27 +157,28 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
      // Keep the authored reservoir as the launch cadence and cap proxy. An
      // explicitly nonpositive measured surface flux drains the reservoir.
      const target=(measured&&velocityScale===0?0:initialHeat)*
-      (settings.terrainFlow?ownCloudShade(a,previous,column.condensation):1);
+      (settings.terrainFlow?ownCloudShade(a,previous,cloudBase):1);
      const transport=(agl,x=0,z=0)=>wind(agl,a.h+agl,a.x+x,a.z+z);
      state=advanceThermalSite(previous,time,{target,velocityScale,capacity:a.land===1?420:a.land===6?300:240,
       ground:a.h,top:column.top,base:column.condensation,wind:transport,variation:.8+.4*hash(i,j,seed+4),regime});
+     if(useColumnCache&&column.condensation!==null)state.cloud.base=column.condensation;
      thermalSites.delete(key);thermalSites.set(key,state);
      if(thermalSites.size>1024)thermalSites.delete(thermalSites.keys().next().value);
     }
     const slice=atCloudBase?(state.cloud.amount>.015?{...state.cloud,strength:state.cloud.amount*4.5}:null):parcelSlice(state,p.y,time);
     if(!slice||slice.strength<.16)continue;
     const widthScale=settings.terrainFlow?clamp(Math.sqrt(depth/1500),.72,1.22):1;
-    const radius=(58+.078*Math.max(0,(atCloudBase?column.condensation:p.y)-a.h))*widthScale;
+    const radius=(58+.078*Math.max(0,(atCloudBase?cloudBase:p.y)-a.h))*widthScale;
     const cloud=state.cloud.amount*smooth(settings.cover/.12);
     // Condensation amount is not cloud height. Most caps are shallow; only
     // sources with headroom and a sustained parcel history develop towers.
-    const headroom=clamp((slice.top-column.condensation)/900,0,1);
+    const headroom=clamp((slice.top-cloudBase)/900,0,1);
     const age=state.parcels.reduce((sum,p)=>sum+p.age,0)/Math.max(1,state.parcels.length);
     const maturity=smooth(state.cloud.amount/.45);
     const activeGrowth=smooth((state.cloud.supply??0)/.45);
     const development=clamp(((.12+.55*hash(i,j,seed+102)**2)*(.55+.45*smooth(age/500))+headroom*.18)*(.48+.32*maturity+.2*activeGrowth),0,.8);
     const width=.6+.8*hash(i,j,seed+103);
-    out.push({id:key,x:a.x+slice.x,z:a.z+slice.z,ground:a.h,base:column.condensation,top:slice.top,
+    out.push({id:key,x:a.x+slice.x,z:a.z+slice.z,ground:a.h,base:cloudBase,top:slice.top,
      radius,strength:slice.strength,sourceX:a.x,sourceZ:a.z,stage:clamp(state.heat,0,1),
      regime,cloud,cloudTop:slice.top,cloudDevelopment:development,cloudRadius:clamp(radius*(3.1+development+.3*maturity)*width,380,1150),
      cloudAspect:1+hash(i,j,seed+104)*.35,cloudAngle:Math.atan2(slice.z,slice.x),cloudLobe:hash(i,j,seed+106),storedHeat:state.heat,

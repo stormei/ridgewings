@@ -37,7 +37,7 @@ export function advanceThermalSite(state,time,{target,capacity=240,ground,top,ba
    p.y+=p.vy*10;p.age+=10;
   }
   state.parcels=state.parcels.filter(p=>p.age<900&&p.y<p.top+220).slice(-profile.limit);
-  const cap=parcelSlice(state,base),cloud=state.cloud;
+  const cap=base===null?null:parcelSlice(state,base),cloud=state.cloud;
   const supply=cap&&cap.top>=base?Math.min(.85,cap.strength/4.5):0;
   const response=1-Math.exp(-10/(supply>cloud.amount?45:150));
   const newCloud=cloud.amount<.015;
@@ -47,7 +47,7 @@ export function advanceThermalSite(state,time,{target,capacity=240,ground,top,ba
    const follow=newCloud?1:.2;
    cloud.x+=(cap.x-cloud.x)*follow;cloud.z+=(cap.z-cloud.z)*follow;cloud.top=cap.top;
   }
-  else if(cloud.amount>.001){const w=wind(Math.max(0,base-ground),cloud.x,cloud.z);cloud.x+=w.x*10;cloud.z+=w.z*10;}
+  else if(cloud.amount>.001){const w=wind(Math.max(0,(base??cloud.base??ground)-ground),cloud.x,cloud.z);cloud.x+=w.x*10;cloud.z+=w.z*10;}
  }
  return state;
 }
