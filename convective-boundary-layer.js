@@ -19,3 +19,18 @@ export function plumeFieldFactor(fraction, referenceRadius, actualRadius) {
  // horizontal variance is proportional to core area times amplitude squared.
  return Math.sqrt(convectiveVariance(fraction))/sigmaPeak*referenceRadius/actualRadius;
 }
+
+// Allen (2006), Table 1, dry Desert Rock mean pair used only as a preset
+// anchor. The temperature and heat mapping are an engineering approximation.
+const referenceDepth=1401;
+const referenceSpeed=2.56;
+const referenceTemperature=298.15;
+const referenceFlux=referenceSpeed**3*referenceTemperature/(9.80665*referenceDepth);
+export function presetConvectiveVelocity(depth, heat, temperature) {
+ return convectiveVelocity(depth,referenceFlux*heat,temperature);
+}
+
+// Dimensionless integral of the squared Gaussian-minus-return-flow kernel.
+// Use the undisplaced kernel to estimate resolved variance at one plume per
+// trigger cell, omitting correlations and the modest shoulder displacement.
+export const radialEnergyIntegral=Math.PI*(1+1/6.5-4/7.5);

@@ -5,7 +5,7 @@ import {atmosphericColumn,interpolateLayer,resolveProfile} from './atmosphere-pr
 import {slopeWind,mountainWave} from './terrain-airflow.js';
 import {advanceThermalSite,parcelSlice} from './thermal-parcels.js';
 import {thermalCore} from './thermal-core.js';
-import {convectiveVelocity,plumeFieldFactor} from './convective-boundary-layer.js';
+import {convectiveVariance,convectiveVelocity,plumeFieldFactor,presetConvectiveVelocity,radialEnergyIntegral} from './convective-boundary-layer.js';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -15,6 +15,8 @@ function noise(x,z,s){const a=Math.floor(x),b=Math.floor(z),u=smooth(x-a),v=smoo
 export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,seed=731,initialAnchors=[]}){
  let time=0,settings={atmosphere:'legacy',windFrom:260,windMps:6.17,turbulence:.25,ridge:1,cloudBase:1600,cover:.38,hourOfDay:14,sun:{x:0,y:.7,z:.7}};
  const cell=1300,anchorCache=new Map(initialAnchors),thermalSites=new Map();
+ const modes=[[1,0],[0,1],[1,1],[1,-1]].map(([x,z],index)=>
+  ({x,z,phase:2*Math.PI*hash(index,0,seed+201),frequency:Math.hypot(x,z)}));
 
  function surfaceFactor(kind){
   // 0 unknown, 1 forest, 2 scrub, 3 grass, 4 cultivated, 5 wetland, 6 urban.
@@ -211,6 +213,33 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
   return out;
  }
  function sources(p,evolve=true){return activeSources(p,3,false,evolve);}
+ function mixedLayerMotion(p,profile){
+  // The broad circulation closes the variance left unresolved by the
+  // sparse trigger lattice. It is part of the buoyancy field, independent
+  // of the pilot's small-scale gust setting.
+  if(isWater(p.x,p.z))return 0;
+  const ground=height(p.x,p.z),depth=profile.inversion-ground,agl=p.y-ground;
+  if(depth<=0||agl<=0||agl>=depth)return 0;
+  const fraction=agl/depth,forcing=settings.surfaceConvection;
+  const temperature=forcing?.virtualTemperature??profile.temperature+273.15;
+  const heating=solarHeating()*surfaceFactor(landClass(p.x,p.z));
+  const measured=Number.isFinite(forcing?.virtualTemperatureFlux);
+  const scale=measured?convectiveVelocity(depth,forcing.virtualTemperatureFlux,temperature)
+   :presetConvectiveVelocity(depth,heating,temperature);
+  if(scale<=0)return 0;
+  const variance=convectiveVariance(fraction);
+  const widthAtPeak=(58+.078*depth/(4*.8))*clamp(Math.sqrt(depth/1500),.72,1.22);
+  const plumeSpeed=measured?scale*heating:3.8*heating*Math.cbrt(depth/1500);
+  const unitVariance=plumeSpeed**2*widthAtPeak**2*1.18*.9*radialEnergyIntegral/(cell*cell);
+  const unresolved=variance*Math.max(0,scale*scale-unitVariance/convectiveVariance(1/(4*.8)));
+  const velocity=wind(agl,p.y,p.x,p.z),k=2*Math.PI/depth;
+  const east=k*(p.x-velocity.x*time),south=k*(p.z-velocity.z*time);
+  let motion=0;
+  for(const mode of modes){
+   motion+=Math.cos(mode.x*east+mode.z*south+mode.phase+mode.frequency*scale*time/depth);
+  }
+  return Math.sqrt(unresolved/2)*motion*(1-smooth((fraction-.86)/.13));
+ }
  function thermal(p,evolve=true,flow){
   let lift=0,gradientX=0,gradientZ=0;
   const gradient=flow&&settings.atmosphere!=='legacy'?{}:null;
@@ -249,6 +278,9 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
      gradientX+=a*alongX-b*alongZ;gradientZ+=a*alongZ+b*alongX;
     }
    }
+  }
+  if(settings.terrainFlow&&settings.atmosphere!=='legacy'){
+   lift+=mixedLayerMotion(p,resolveProfile(settings.atmosphere));
   }
   if(flow)flow.shear=Math.hypot(gradientX,gradientZ);
   return clamp(lift,-3.5,6.5);
