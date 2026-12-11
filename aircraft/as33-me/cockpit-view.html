@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>AS 33 Me · Cockpit inspection</title>
+ <style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#bfcbd4;color:#17232b;font:14px system-ui,sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+  header{position:relative;margin:16px;width:max-content;max-width:calc(100% - 32px);padding:12px 15px;border:1px solid #d6e0e6;border-radius:10px;background:#f8fafcf2;box-shadow:0 3px 16px #192d4822}
+  h1{font-size:16px;margin:0 0 8px}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav[hidden]{display:none}
+  button{font:inherit;color:inherit;background:#e9eff4;border:1px solid #cfdae3;border-radius:5px;padding:5px 9px;cursor:pointer}
+  button[aria-pressed="true"]{background:#21455b;color:white;border-color:#21455b}
+  p{margin:8px 0 0;font-size:12px}
+  #status:empty{display:none}
+ </style>
+</head>
+<body>
+ <canvas aria-label="Interactive AS 33 Me cockpit"></canvas>
+ <header>
+  <h1>AS 33 Me · Cockpit inspection</h1>
+  <nav aria-label="Inspection views" hidden>
+   <button data-view="cockpit">Cockpit</button>
+   <button data-view="panel">Instrument panel</button>
+   <button data-view="seat">Seat and stick</button>
+   <button data-view="pedals">Rudder pedals</button>
+   <button data-view="exterior">Exterior</button>
+  </nav>
+  <p>Drag to orbit · Scroll to zoom · Right drag to pan</p>
+  <p id="status" role="status">Loading cockpit…</p>
+ </header>
+ <script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { loadAS33MePanelRefinement, loadAS33MeRadioRefinement, loadAS33MeQualityRefinement } from './panel-refinement.js';
+  import { prepareAS33ExteriorTrim, bindAS33ExteriorLighting } from '../as33/exterior-finish.js';
+  import { applyAS33MeDiscusFinish } from './discus-finish.js';
+  import { createAS33PhotographicEnvironment } from './inspection-lighting.js';
+
+  const canvas = document.querySelector('canvas');
+  const status = document.querySelector('#status');
+
+  try {
+   const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   const scene = new THREE.Scene();
+   scene.background = new THREE.Color(0xbfcbd4);
+   const camera = new THREE.PerspectiveCamera(40, 1, .005, 80);
+   const orbit = new OrbitControls(camera, canvas);
+   orbit.minDistance = .08;
+   orbit.maxDistance = 44;
+   const key = new THREE.DirectionalLight(0xfff3e5, 1.55);
+   key.position.set(-1.8, 4.6, -.55);
+   scene.add(key, new THREE.HemisphereLight(0xe1efff, 0x9c8575, .68));
+
+   const loader = new GLTFLoader();
+   const [aircraft, environment] = await Promise.all([
+    loader.loadAsync(new URL('./AS33-Me-electric.glb', import.meta.url).href),
+    createAS33PhotographicEnvironment(renderer),
+   ]);
+   scene.environment = environment.texture;
+   addEventListener('pagehide', () => environment.dispose(), {once:true});
+   const model = aircraft.scene;
+   await loadAS33MePanelRefinement(model, loader);
+   await loadAS33MeRadioRefinement(model, loader);
+   await loadAS33MeQualityRefinement(model, loader);
+   prepareAS33ExteriorTrim(model);
+   const anisotropy = renderer.capabilities.getMaxAnisotropy();
+   bindAS33ExteriorLighting(model, scene.environment, anisotropy);
+   applyAS33MeDiscusFinish(model, {reflection:scene.environment, anisotropy});
+   scene.add(model);
+
+   const canopy = aircraft.animations.find(clip => clip.name === 'Canopy');
+   const mixer = new THREE.AnimationMixer(model);
+   const action = mixer.clipAction(canopy);
+   action.play();
+   action.paused = true;
+
+   const views = {
+    cockpit: {target:[0,.60,-1.27], eye:[-1.08,1.41,-.86], fov:45},
+    panel: {target:[0,.64,-.99], eye:[0,.78,-1.57], fov:47, closed:true},
+    seat: {target:[0,.46,-1.41], eye:[.09,1.10,-1.24], fov:45},
+    pedals: {target:[0,.405,-.80], eye:[.18,.82,-1.20], fov:49},
+    exterior: {target:[0,.53,-2.9], eye:[10,5,10], fov:46, closed:true},
+   };
+   const draw = () => renderer.render(scene, camera);
+   const buttons = [...document.querySelectorAll('[data-view]')];
+   function show(name) {
+    const view = views[name];
+    action.time = view.closed ? 0 : canopy.duration;
+    mixer.update(0);
+    camera.fov = view.fov;
+    camera.updateProjectionMatrix();
+    camera.position.set(...view.eye);
+    orbit.target.set(...view.target);
+    orbit.update();
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+    draw();
+   }
+   function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    draw();
+   }
+   for (const button of buttons) button.addEventListener('click', () => show(button.dataset.view));
+   addEventListener('resize', resize);
+   orbit.addEventListener('change', draw);
+   resize();
+   show('cockpit');
+   document.querySelector('nav').hidden = false;
+   status.textContent = '';
+  } catch (error) {
+   status.textContent = 'The cockpit inspection could not load.';
+   console.error(error);
+  }
+ </script>
+</body>
+</html>
