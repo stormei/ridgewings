@@ -15,6 +15,7 @@ function noise(x,z,s){const a=Math.floor(x),b=Math.floor(z),u=smooth(x-a),v=smoo
 export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,seed=731,initialAnchors=[]}){
  let time=0,settings={atmosphere:'legacy',windFrom:260,windMps:6.17,turbulence:.25,ridge:1,cloudBase:1600,cover:.38,hourOfDay:14,sun:{x:0,y:.7,z:.7}};
  const cell=1300,anchorCache=new Map(initialAnchors),thermalSites=new Map();
+ const importedColumns=new WeakMap();
  const modes=[[1,0],[0,1],[1,1],[1,-1]].map(([x,z],index)=>
   ({x,z,phase:2*Math.PI*hash(index,0,seed+201),frequency:Math.hypot(x,z)}));
 
@@ -122,6 +123,8 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
  }
  function activeSources(p,range,atCloudBase=false,evolve=true){
   const out=[],cx=Math.floor(p.x/cell),cz=Math.floor(p.z/cell),sun=settings.sun,heating=solarHeating();
+  const profile=resolveProfile(settings.atmosphere);
+  const useColumnCache=settings.atmosphere==='imported';
   if(heating<.015&&settings.atmosphere==='legacy')return out;
   for(let i=cx-range;i<=cx+range;i++)for(let j=cz-range;j<=cz+range;j++){
    const a=anchor(i,j);if(a.water||!Number.isFinite(a.h))continue;
@@ -133,14 +136,18 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
     const regime=cadence<.2?'isolated':cadence>.72?'sustained':'pulsed';
     // Stored heat determines release and buoyancy, including after shading.
     const initialHeat=heating*exposure*surfaceFactor(a.land)*streetAt(a.x,a.z,heating);
-    const column=atmosphericColumn(settings.atmosphere,a.h,previous?.heat??initialHeat);
     if(!evolve&&!previous)continue;
+    const heat=previous?.heat??initialHeat;
+    const cached=useColumnCache?importedColumns.get(a):undefined;
+    const matching=cached?.profile===profile&&cached.heat===heat;
+    const column=matching?cached.column:atmosphericColumn(settings.atmosphere,a.h,heat);
+    if(useColumnCache&&!matching)importedColumns.set(a,{profile,heat,column});
     const depth=Math.max(0,column.top-a.h);
     // Convective velocity scale varies approximately with the cube root of
     // layer depth for a fixed sensible heat flux. Stored heat is the flux proxy.
     const forcing=settings.surfaceConvection;
     const measured=Number.isFinite(forcing?.virtualTemperatureFlux);
-    const mixedDepth=Math.max(0,resolveProfile(settings.atmosphere).inversion-a.h);
+    const mixedDepth=Math.max(0,profile.inversion-a.h);
     const velocityScale=measured
      ?convectiveVelocity(mixedDepth,forcing.virtualTemperatureFlux,forcing.virtualTemperature)/3.8
      :settings.terrainFlow?Math.cbrt(depth/1500):1;
@@ -213,12 +220,13 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
   return out;
  }
  function sources(p,evolve=true){return activeSources(p,3,false,evolve);}
- function mixedLayerMotion(p,profile){
+ function mixedLayerMotion(p,profile,sampledGround){
   // The broad circulation closes the variance left unresolved by the
   // sparse trigger lattice. It is part of the buoyancy field, independent
   // of the pilot's small-scale gust setting.
-  if(isWater(p.x,p.z))return 0;
-  const ground=height(p.x,p.z),depth=profile.inversion-ground,agl=p.y-ground;
+  const ground=sampledGround??height(p.x,p.z);
+  if(isWater(p.x,p.z,ground))return 0;
+  const depth=profile.inversion-ground,agl=p.y-ground;
   if(depth<=0||agl<=0||agl>=depth)return 0;
   const fraction=agl/depth,forcing=settings.surfaceConvection;
   const temperature=forcing?.virtualTemperature??profile.temperature+273.15;
@@ -243,8 +251,9 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
   }
   return Math.sqrt(unresolved/2)*motion*smooth(agl/120)*(1-smooth((fraction-.86)/.13));
  }
- function thermal(p,evolve=true,flow){
+ function thermal(p,evolve=true,flow,sampledGround){
   let lift=0,gradientX=0,gradientZ=0;
+  const profile=resolveProfile(settings.atmosphere);
   const gradient=flow&&settings.atmosphere!=='legacy'?{}:null;
   // Include ground triggers upwind of the advected core. A fixed two-cell
   // neighbourhood can drop strong-wind columns while the pilot is inside.
@@ -255,7 +264,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
    const h=p.y-t.ground,depth=t.top-t.ground;
    let vertical=smooth(h/120)*(1-smooth((h-depth*.86)/(depth*.13)));
    if(settings.atmosphere!=='legacy'){
-    const mixedDepth=resolveProfile(settings.atmosphere).inversion-t.ground;
+    const mixedDepth=profile.inversion-t.ground;
     if(mixedDepth>0){
      const radiusAtPeak=(58+.078*mixedDepth/(4*.8))*
       (settings.terrainFlow?clamp(Math.sqrt(depth/1500),.72,1.22):1);
@@ -283,15 +292,15 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
    }
   }
   if(settings.terrainFlow&&settings.atmosphere!=='legacy'){
-   lift+=mixedLayerMotion(p,resolveProfile(settings.atmosphere));
+   lift+=mixedLayerMotion(p,profile,sampledGround);
   }
   if(flow)flow.shear=Math.hypot(gradientX,gradientZ);
   return clamp(lift,-3.5,6.5);
  }
  // The maximum roughness follows the updraft boundary. Both wings and the
  // centre sample the same advected eddies without evolving the parcel state twice.
- function convectiveAir(p,evolve=true){
-  const flow={shear:0},thermalUp=thermal(p,evolve,flow);
+ function convectiveAir(p,evolve=true,sampledGround){
+  const flow={shear:0},thermalUp=thermal(p,evolve,flow,sampledGround);
   const amplitude=settings.turbulence*Math.min(1.35,flow.shear*78);
   const w=amplitude?wind(Math.max(0,p.y-height(p.x,p.z)),p.y,p.x,p.z):{x:0,z:0};
   const x=(p.x-w.x*time)/42,z=(p.z-w.z*time)/42,y=p.y/75;
@@ -365,7 +374,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
    const stability=smooth((.0072-profile.lapse)/.003);
    ({wave,rotor}=mountainWave({p,height,ground,agl,wind:wind(1800,p.y+800,p.x,p.z),stability,ridge:settings.ridge,shelter}));
   }
-  const convection=convectiveAir(p,evolve),th=convection.thermal;
+  const convection=convectiveAir(p,evolve,ground),th=convection.thermal;
   const roughness=Math.min(1.8,Math.hypot(gx,gz)*speed*.22);
   const mechanical=(.1+roughness+shelter*1.35)*Math.exp(-agl/700);
   const convective=settings.atmosphere==='legacy'?Math.min(1.1,Math.abs(th)*.24):0;
