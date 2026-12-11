@@ -5,6 +5,7 @@ import {atmosphericColumn,interpolateLayer,resolveProfile} from './atmosphere-pr
 import {slopeWind,mountainWave} from './terrain-airflow.js';
 import {advanceThermalSite,parcelSlice} from './thermal-parcels.js';
 import {thermalCore} from './thermal-core.js';
+import {convectiveVelocity,plumeFieldFactor} from './convective-boundary-layer.js';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -135,10 +136,18 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
     const depth=Math.max(0,column.top-a.h);
     // Convective velocity scale varies approximately with the cube root of
     // layer depth for a fixed sensible heat flux. Stored heat is the flux proxy.
-    const velocityScale=settings.terrainFlow?clamp(Math.cbrt(depth/1500),.65,1.28):1;
+    const forcing=settings.surfaceConvection;
+    const measured=Number.isFinite(forcing?.virtualTemperatureFlux);
+    const mixedDepth=Math.max(0,resolveProfile(settings.atmosphere).inversion-a.h);
+    const velocityScale=measured
+     ?convectiveVelocity(mixedDepth,forcing.virtualTemperatureFlux,forcing.virtualTemperature)/3.8
+     :settings.terrainFlow?Math.cbrt(depth/1500):1;
     let state=previous;
     if(evolve){
-     const target=initialHeat*(settings.terrainFlow?ownCloudShade(a,previous,column.condensation):1);
+     // Keep the authored reservoir as the launch cadence and cap proxy. An
+     // explicitly nonpositive measured surface flux drains the reservoir.
+     const target=(measured&&velocityScale===0?0:initialHeat)*
+      (settings.terrainFlow?ownCloudShade(a,previous,column.condensation):1);
      const transport=(agl,x=0,z=0)=>wind(agl,a.h+agl,a.x+x,a.z+z);
      state=advanceThermalSite(previous,time,{target,velocityScale,capacity:a.land===1?420:a.land===6?300:240,
       ground:a.h,top:column.top,base:column.condensation,wind:transport,variation:.8+.4*hash(i,j,seed+4),regime});
@@ -212,7 +221,15 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
   const driftCells=Math.ceil(Math.min(480,Math.max(0,p.y)/1.1)*searchWind*.64/cell);
   for(const t of activeSources(p,Math.min(6,2+driftCells),false,evolve)){
    const h=p.y-t.ground,depth=t.top-t.ground;
-   const vertical=smooth(h/120)*(1-smooth((h-depth*.86)/(depth*.13)));
+   let vertical=smooth(h/120)*(1-smooth((h-depth*.86)/(depth*.13)));
+   if(settings.atmosphere!=='legacy'){
+    const mixedDepth=resolveProfile(settings.atmosphere).inversion-t.ground;
+    if(mixedDepth>0){
+     const radiusAtPeak=(58+.078*mixedDepth/(4*.8))*
+      (settings.terrainFlow?clamp(Math.sqrt(depth/1500),.72,1.22):1);
+     vertical*=plumeFieldFactor(h/mixedDepth,radiusAtPeak,t.radius);
+    }
+   }
    const w=wind(h,p.y,p.x,p.z),ws=Math.hypot(w.x,w.z),alongX=ws?w.x/ws:1,alongZ=ws?w.z/ws:0;
    const dx=p.x-t.x,dz=p.z-t.z,along=dx*alongX+dz*alongZ,cross=-dx*alongZ+dz*alongX;
    // Wind makes cores irregular and slightly elliptical. Low-frequency
