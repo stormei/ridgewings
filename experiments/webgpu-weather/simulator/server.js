@@ -3,11 +3,11 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
-import {ignImageryServer} from '../../../ign-imagery-server.js';
-import {validWasserkuppeTile} from '../../../wasserkuppe-imagery-server.js';
-import {waterPresetServer} from '../../../water-preset-server.js';
-import {sceneryAuthServer} from '../../../scenery-auth-server.js';
-import {flightBenchmarkServer} from '../../../flight-benchmark-server.js';
+import {ignImageryServer} from '../../../src/server/ign-imagery-server.js';
+import {validWasserkuppeTile} from '../../../src/server/wasserkuppe-imagery-server.js';
+import {waterPresetServer} from '../../../src/server/water-preset-server.js';
+import {sceneryAuthServer} from '../../../src/server/scenery-auth-server.js';
+import {flightBenchmarkServer} from '../../../src/server/flight-benchmark-server.js';
 const root=fileURLToPath(new URL('../../../',import.meta.url)),lab=fileURLToPath(new URL('../',import.meta.url)),cache=path.join(lab,'.cache');
 
 // Share existing imagery read-only. Cache newly requested tiles and preset

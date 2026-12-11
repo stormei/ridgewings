@@ -1,5 +1,5 @@
 import {fileURLToPath} from 'node:url';
-const game=fileURLToPath(new URL('../../game.js',import.meta.url)),performanceFile=fileURLToPath(new URL('../../flight-performance.js',import.meta.url));
+const game=fileURLToPath(new URL('../../src/app/game.js',import.meta.url)),performanceFile=fileURLToPath(new URL('../../src/flight/flight-performance.js',import.meta.url));
 // Instrument only the separate reference server. Gameplay/graphics remain the
 // original WebGL implementation; no root source files are modified.
 export const baselineBenchmark={name:'webgl-tow-benchmark',transform(source,id){

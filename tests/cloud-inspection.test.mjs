@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
-import {inspectWeatherMip} from '../cloud-inspection.js';
-import {varyCloudDistribution} from '../cloud-distribution.js';
+import {inspectWeatherMip} from '../src/rendering/clouds/cloud-inspection.js';
+import {varyCloudDistribution} from '../src/rendering/clouds/cloud-distribution.js';
 
 test('mip diagnostic replaces only weather lookup LOD in both distribution paths and passes',()=>{
  const effect=new CloudsEffect(new PerspectiveCamera());

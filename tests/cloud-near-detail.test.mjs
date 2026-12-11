@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
-import {improveNearbyClouds,improveCloudMacroShape,improveCloudErosion} from '../cloud-near-detail.js';
+import {improveNearbyClouds,improveCloudMacroShape,improveCloudErosion} from '../src/rendering/clouds/cloud-near-detail.js';
 import {readFileSync} from 'node:fs';
 
 test('showcase bounds cloud cost without restoring interleaved sampling',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.ok(source.includes('resolutionScale=skyShowcase&&!sceneryCloudRendering?showcaseCloudResolution:'));
  assert.ok(source.includes('temporalUpscale=!skyShowcase||sceneryCloudRendering'));
  assert.ok(source.includes('volumetricEffect.clouds.maxIterationCount=360'));
@@ -14,7 +14,7 @@ test('showcase bounds cloud cost without restoring interleaved sampling',()=>{
 });
 
 test('showcase uses native density shaping and a single active cumulus layer',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.match(source,/if\(!skyShowcase\)\{[^}]*gameplayCloudHorizon/);
  assert.ok(source.includes('volumeMaterial.fragmentShader=stabilizeCloudWeather(volumeMaterial.fragmentShader)'));
  assert.ok(!source.includes('volumeMaterial.fragmentShader=improveCloudErosion'));
@@ -26,7 +26,7 @@ test('showcase uses native density shaping and a single active cumulus layer',()
 
 test('near cloud patch matches the installed shader and production grade',()=>{
   const effect=new CloudsEffect(new PerspectiveCamera());
-  const environment=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+  const environment=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
   const grade=environment.match(/replace\('outputColor = color;',`([\s\S]*?)`\)/)[1];
   const source=effect.cloudsPass.currentMaterial.fragmentShader.replace('outputColor = color;',grade);
   const patched=improveNearbyClouds(improveCloudErosion(improveCloudMacroShape(source)));
@@ -97,7 +97,7 @@ test('coverage geometry is independent of screen derivatives in view and shadows
 });
 
 test('weather coverage is shared with shadows and Nordic lighting avoids excessive fill',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.ok(!source.includes('float distanceCoverage='));
  assert.ok(source.includes('coverageFilterWidth:.45'));
  assert.ok(source.includes('height:cloudDepth*1.2'));
@@ -110,7 +110,7 @@ test('weather coverage is shared with shadows and Nordic lighting avoids excessi
 test('primary ray steps remain bounded over a full cinematic march',()=>{
  let step=50;
  for(let i=0;i<580;i++){step=Math.min(240,step*1.004);assert.ok(step<=240)}
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.ok(source.includes('maxIterationCount=cinematic?580'));
  assert.ok(source.includes('minSecondaryStepSize=cloudQuality'));
 });

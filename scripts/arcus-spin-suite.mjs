@@ -1,6 +1,6 @@
 import {buildArcusFdm} from '../scripts/build-arcus-fdm.mjs';
 import assert from 'node:assert/strict';import fs from 'node:fs';import {fileURLToPath} from 'node:url';
-import {JSBSimSdk} from '@0x62/jsbsim-wasm';import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';import {solveArcusTrim} from '../arcus-s-trim.js';
+import {JSBSimSdk} from '@0x62/jsbsim-wasm';import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';import {solveArcusTrim} from '../src/aircraft/arcus/arcus-s-trim.js';
 async function setup({cgShiftM=0}={}){const f=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});f.writeDataFile('aircraft/arcus/arcus.xml',buildArcusFdm({cgMm:170+cgShiftM*1000}));f.configurePaths({rootDir:'/runtime',aircraftPath:'aircraft',enginePath:'engine',systemsPath:'systems'});f.setDt(1/120);assert(f.loadModel('arcus'));const set=(k,v)=>f.setPropertyValue(k,v),get=k=>f.getPropertyValue(k);for(const[k,v]of Object.entries({'ic/h-sl-ft':6000,'ic/terrain-elevation-ft':0,'ic/vc-kts':58,'ic/alpha-deg':4.5,'ic/gamma-deg':-1.6,'ic/lat-gc-deg':62,'ic/long-gc-deg':8,'gear/gear-cmd-norm':1}))set(k,v);f.runIc();const trim=solveArcusTrim({set,get,runIc:()=>f.runIc()});assert(trim.converged);const run=t=>{for(let i=0;i<t*120;i++){assert(f.run());assert(Number.isFinite(get('position/h-sl-ft')));}};return {f,set,get,run,trim};}
 
 

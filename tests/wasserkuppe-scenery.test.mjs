@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {imageryUrl} from '../swiss-scenery.js';
-import {validWasserkuppeTile,wasserkuppeImageryServer} from '../wasserkuppe-imagery-server.js';
-import {CONDITION_SITES} from '../soaring-condition-data.js';
-import {flightStartConfig} from '../flight-start.js';
+import {imageryUrl} from '../src/scenery/swiss-scenery.js';
+import {validWasserkuppeTile,wasserkuppeImageryServer} from '../src/server/wasserkuppe-imagery-server.js';
+import {CONDITION_SITES} from '../src/atmosphere/soaring-condition-data.js';
+import {flightStartConfig} from '../src/flight/flight-start.js';
 test('Wasserkuppe uses bounded public German imagery and local flight settings',()=>{
  assert.equal(imageryUrl('wasserkuppe',19,276640,176673),'/api/wasserkuppe-imagery/19/276640/176673.png');
  assert.deepEqual(CONDITION_SITES.wasserkuppe,[50.498772,9.954028,902,'Europe/Berlin']);
@@ -15,9 +15,9 @@ test('Wasserkuppe uses bounded public German imagery and local flight settings',
 test('Wasserkuppe is selectable and preserves photographic colours',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  assert.match(read('index.html'),/data-destination="wasserkuppe"/);
- assert.match(read('bootstrap.js'),/'wasserkuppe'/);
- assert.match(read('game.js'),/naturalPhotoTerrain=\['aubenasson','wasserkuppe'\]/);
- assert.match(read('game.js'),/photographicTerrain=naturalPhotoTerrain\?createPhotographicTerrain/);
+ assert.match(read('src/app/bootstrap.js'),/'wasserkuppe'/);
+ assert.match(read('src/app/game.js'),/naturalPhotoTerrain=\['aubenasson','wasserkuppe'\]/);
+ assert.match(read('src/app/game.js'),/photographicTerrain=naturalPhotoTerrain\?createPhotographicTerrain/);
 });
 test('120 km regional overview and six native detail checks download without ordering',()=>{
  const r=JSON.parse(readFileSync(new URL('../reports/wasserkuppe-imagery-tile-audit.json',import.meta.url)));

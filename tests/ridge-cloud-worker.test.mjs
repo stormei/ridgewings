@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSoaringWeather} from '../soaring-weather.js';
-import {calculateRidgeClouds,terrariumHeight} from '../ridge-cloud-worker.js';
-import {createRidgeCloudClient} from '../ridge-cloud-client.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
+import {calculateRidgeClouds,terrariumHeight} from '../src/rendering/clouds/ridge-cloud-worker.js';
+import {createRidgeCloudClient} from '../src/rendering/clouds/ridge-cloud-client.js';
 
 test('worker ridge equations reproduce synchronous sources without advancing thermal state',()=>{
  const height=(x,z)=>300+260*Math.sin(x/1100)+150*Math.cos(z/1800);

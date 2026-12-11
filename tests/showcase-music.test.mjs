@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createShowcaseMusic,LANDING_LOOP_MUSIC} from '../showcase-music.js';
+import {createShowcaseMusic,LANDING_LOOP_MUSIC} from '../src/audio/showcase-music.js';
 test('landing track loops and is released when leaving the homepage',async()=>{
  let audio;
  class FakeAudio{constructor(src){audio=this;this.src=src;}async play(){this.paused=false;}pause(){this.paused=true;}removeAttribute(){this.src='';}load(){}}

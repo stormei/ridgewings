@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {detailCameraFrame} from '../showcase-detail-camera.js';
+import {detailCameraFrame} from '../src/showcase/showcase-detail-camera.js';
 test('detail camera stays outside the canopy with continuous transitions and unchanged aircraft reference',()=>{
  const eye=new THREE.Vector3(0,.7,2),original=eye.clone();
  for(const arcus of [false,true]){

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-const [, , inputPath, outputPath = 'bjorli-vegetation-exclusions.js', landCoverPath,
+const [, , inputPath, outputPath = 'src/scenery/bjorli/bjorli-vegetation-exclusions.js', landCoverPath,
   originLatArg='62.235',originLonArg='8.245278',exportName='BJORLI_VEGETATION_EXCLUSIONS',
   northArg='62.285',westArg='8.12',southArg='62.185',eastArg='8.37',locationLabel='Bjorli'] = process.argv;
 if (!inputPath) throw new Error('Usage: node scripts/generate-bjorli-exclusions.mjs input.json [output.js]');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWaterSpectrum,WATER_WAVE_COUNT} from '../showcase-water-spectrum.js';
+import {createWaterSpectrum,WATER_WAVE_COUNT} from '../src/showcase/showcase-water-spectrum.js';
 test('showcase waves use small physical scales and deep-water dispersion',()=>{
  const waves=createWaterSpectrum();assert.equal(waves.length,WATER_WAVE_COUNT);
  for(const w of waves){const k=Math.hypot(w.x,w.z),length=2*Math.PI/k;

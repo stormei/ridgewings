@@ -5,9 +5,9 @@ import {runInNewContext} from 'node:vm';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl, wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
 import {Vector3} from 'three';
-import {createSoaringWeather} from '../../soaring-weather.js';
-import {importedFlightAtmosphere, setImportedAtmosphere} from '../../atmosphere-profile.js';
-import {createThermalWingLift, thermalRollProperty, thermalWingLiftSlopes} from '../../thermal-wing-lift.js';
+import {createSoaringWeather} from '../../src/atmosphere/soaring-weather.js';
+import {importedFlightAtmosphere, setImportedAtmosphere} from '../../src/atmosphere/atmosphere-profile.js';
+import {createThermalWingLift, thermalRollProperty, thermalWingLiftSlopes} from '../../src/flight/thermal-wing-lift.js';
 
 const root = new URL('../../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -17,9 +17,9 @@ const aircraft = {
   arcus: ['arcus.xml']
 };
 const aircraftPath = (model, file) => 'public/jsbsim-data/aircraft/' + model + '/' + file;
-export const sourceFiles = ['game.js', ...Object.entries(aircraft).flatMap(([model, files]) => files.map(file => aircraftPath(model, file)))];
+export const sourceFiles = ['src/app/game.js', ...Object.entries(aircraft).flatMap(([model, files]) => files.map(file => aircraftPath(model, file)))];
 
-const game = read('game.js');
+const game = read('src/app/game.js');
 function between(start, stop) {
   const from = game.indexOf(start);
   const to = game.indexOf(stop, from);

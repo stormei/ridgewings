@@ -3,7 +3,7 @@
 <div id="ui">Gran · furu · bjørk — foran: 3D, bak: bakt avstandsmodell<br><button id="front">Forfra</button><button id="above">Ovenfra</button><button id="side">Fra siden</button><span id="stats"></span></div>
 <script type="module">
 import * as T from 'three';
-import {createTreeAtlas,createTreeGeometry,createTreeMaterial,bakeTreeImpostor,createImpostorMaterial,TREE_SPECIES} from '../vegetation-assets.js';
+import {createTreeAtlas,createTreeGeometry,createTreeMaterial,bakeTreeImpostor,createImpostorMaterial,TREE_SPECIES} from '../src/scenery/vegetation/vegetation-assets.js';
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 renderer.toneMapping=T.AgXToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene();scene.background=new T.Color('#adc6d0');const camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.1,200);camera.position.set(9,7,23);camera.lookAt(0,2,0);

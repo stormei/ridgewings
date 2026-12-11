@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {developerInterface,displayLabels} from '../simulator-presentation.js';
+import {developerInterface,displayLabels} from '../src/ui/simulator-presentation.js';
 test('ordinary flight and setup URLs never expose diagnostic controls',()=>{
  for(const search of ['', '?setup=1','?location=bjorli&aircraft=arcus','?location=molde&aircraft=ls8&plan=1','?devtools=0','?perf=0'])assert.equal(developerInterface(search),false,search);
 });

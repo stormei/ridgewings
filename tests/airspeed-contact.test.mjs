@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAirspeedContactGeometry} from '../ls8-airspeed-finish.js';
+import {createAirspeedContactGeometry} from '../src/aircraft/ls8/ls8-airspeed-finish.js';
 test('contact shade stays outside dial with a transparent outer edge',()=>{
  const g=createAirspeedContactGeometry(),p=g.attributes.position,c=g.attributes.color;
  for(let i=0;i<p.count;i++){

@@ -5,15 +5,15 @@ import {fileURLToPath} from 'node:url';
 import * as THREE from 'three';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {ShowcaseFlightDynamics} from '../showcase-flight-dynamics.js';
+import {ShowcaseFlightDynamics} from '../src/showcase/showcase-flight-dynamics.js';
 import {electricAirframe} from '../aircraft/as33-me/drive.js';
-import {ELECTRIC_SHOWCASE_DURATION,as33RevealSurface,electricShowcaseFrame,formationShowcaseFrame,showcaseAircraft} from '../showcase-as33.js';
-import {showcaseChapter} from '../showcase-director.js';
-import {landingShotAt,landingShotStart,createLandingCameras} from '../landing-camera.js';
-import {romsdalFilmShotAt,romsdalFilmDuration} from '../romsdal-film.js';
-import {DISCOVER_SHOTS} from '../showcase-discover.js';
-import {ACTION_SHOTS} from '../showcase-action.js';
-import {TRAILER_SHOTS} from '../showcase-trailer.js';
+import {ELECTRIC_SHOWCASE_DURATION,as33RevealSurface,electricShowcaseFrame,formationShowcaseFrame,showcaseAircraft} from '../src/showcase/showcase-as33.js';
+import {showcaseChapter} from '../src/showcase/showcase-director.js';
+import {landingShotAt,landingShotStart,createLandingCameras} from '../src/ui/landing/landing-camera.js';
+import {romsdalFilmShotAt,romsdalFilmDuration} from '../src/showcase/romsdal-film.js';
+import {DISCOVER_SHOTS} from '../src/showcase/showcase-discover.js';
+import {ACTION_SHOTS} from '../src/showcase/showcase-action.js';
+import {TRAILER_SHOTS} from '../src/showcase/showcase-trailer.js';
 
 test('every showcase introduces the pair, features AS33 flying and includes a complete motor scene',()=>{
  for(const shots of [DISCOVER_SHOTS,ACTION_SHOTS,TRAILER_SHOTS]){

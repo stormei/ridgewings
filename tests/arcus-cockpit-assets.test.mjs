@@ -5,8 +5,8 @@ import crypto from 'node:crypto';
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus} from '../arcus-s-aircraft.js';
-import {createArcusCockpitAssets} from '../arcus-cockpit-assets.js';
+import {prepareArcus} from '../src/aircraft/arcus/arcus-s-aircraft.js';
+import {createArcusCockpitAssets} from '../src/aircraft/arcus/arcus-cockpit-assets.js';
 async function scene(name){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+name,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST_TEXTURE',loadTexture:async()=>new THREE.Texture()}));return (await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 test('cockpit patch stays below 100k, preserves control pivots and leaves canopy/exterior geometry intact',async()=>{
  const model=await scene('arcus-s-lod0.glb'),contact=new THREE.Texture(),patch=createArcusCockpitAssets(await scene('cockpit-refinement-v1.glb'),contact);

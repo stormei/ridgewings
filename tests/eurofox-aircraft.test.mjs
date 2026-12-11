@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {EUROFOX,loadEurofox,updateEurofox} from '../eurofox2k-aircraft.js';
+import {EUROFOX,loadEurofox,updateEurofox} from '../src/aircraft/powered/eurofox2k-aircraft.js';
 test('Eurofox GLB stays below budget, faces forward and retains live systems',async()=>{
  const data=fs.readFileSync(new URL('../public/models/eurofox-2k/eurofox-2k.glb',import.meta.url));
  const loader=new GLTFLoader();loader.register(()=>({name:'HEADLESS_TEXTURES',loadTexture:async()=>new THREE.Texture({width:512,height:512})}));

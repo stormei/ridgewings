@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {showcasePath,showcaseHeading,showcaseMotionTime,tileLatitude,tileLongitude,SHOWCASE_SITE,piperTileDistance,ridgeTileDistance} from '../showcase-terrain.js';
+import {showcasePath,showcaseHeading,showcaseMotionTime,tileLatitude,tileLongitude,SHOWCASE_SITE,piperTileDistance,ridgeTileDistance} from '../src/showcase/showcase-terrain.js';
 test('high-resolution imagery follows the active ridge route',()=>{
  const lon=SHOWCASE_SITE.lon-4600/(111320*Math.cos(SHOWCASE_SITE.lat*Math.PI/180));
  const lat=SHOWCASE_SITE.lat+4200/111320;

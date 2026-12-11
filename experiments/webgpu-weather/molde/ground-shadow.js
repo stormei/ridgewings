@@ -1,6 +1,6 @@
 import {SITE} from './geography.js';
 import * as T from 'three/webgpu';
-import {createAircraftGroundShadow,groundShadowSettings} from '../../../aircraft-ground-shadow.js';
+import {createAircraftGroundShadow,groundShadowSettings} from '../../../src/aircraft/aircraft-ground-shadow.js';
 export function createMoldeGroundShadow(scene,arcus,geo,weather,port){
  const copies=createAircraftGroundShadow(scene,arcus.model),sun=weather.worldSun;
  let group;scene.traverse(o=>{if(o.name==='AIRCRAFT_GROUND_SHADOW')group=o;});if(group)port.convert(group);

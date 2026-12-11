@@ -4,11 +4,11 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {ACTION_MUSIC,ACTION_SHOTS,actionChapter} from '../showcase-action.js';
-import {SHOWCASE_MUSIC_SRC} from '../showcase-music.js';
-import {SHOWCASE_LS8_FILES,ShowcaseFlightDynamics} from '../showcase-flight-dynamics.js';
-import {ShowcaseWinchDynamics} from '../showcase-winch.js';
-import {prepareSlopeFlyby} from '../showcase-slope-flyby.js';
+import {ACTION_MUSIC,ACTION_SHOTS,actionChapter} from '../src/showcase/showcase-action.js';
+import {SHOWCASE_MUSIC_SRC} from '../src/audio/showcase-music.js';
+import {SHOWCASE_LS8_FILES,ShowcaseFlightDynamics} from '../src/showcase/showcase-flight-dynamics.js';
+import {ShowcaseWinchDynamics} from '../src/showcase/showcase-winch.js';
+import {prepareSlopeFlyby} from '../src/showcase/showcase-slope-flyby.js';
 test('action edit is separate, continuous and lands its end card before the audio tail',()=>{
  assert.match(SHOWCASE_MUSIC_SRC,/clear-skies/);assert.match(ACTION_MUSIC.src,/alex-morgan/);
  for(let i=0;i<ACTION_SHOTS.length;i++){const s=ACTION_SHOTS[i];assert.equal(actionChapter(s.start).index,s.index);assert.equal(actionChapter(s.start).local,0);if(i)assert.equal(ACTION_SHOTS[i-1].end,s.start);}

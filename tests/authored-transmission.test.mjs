@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {MeshPhysicalMaterial,Texture,Vector2,ShaderChunk} from 'three';
-import {bindAuthoredTransmission} from '../authored-transmission.js';
+import {bindAuthoredTransmission} from '../src/aircraft/powered/authored-transmission.js';
 
 test('authored glass samples composited background without replacing its PBR properties',()=>{
  const normal=new Texture(),background=new Texture(),size=new Vector2(800,600);
@@ -21,7 +21,7 @@ test('authored glass samples composited background without replacing its PBR pro
 });
 
 test('Discus canopy behind an opaque dashboard is depth-rejected with eye-space refraction',async()=>{
- const {Mesh}=await import('three');const {bindForegroundAuthoredTransmission}=await import('../authored-transmission.js');
+ const {Mesh}=await import('three');const {bindForegroundAuthoredTransmission}=await import('../src/aircraft/powered/authored-transmission.js');
  const normal=new Texture(),background=new Texture(),depth=new Texture(),size=new Vector2(1200,900);
  const material=new MeshPhysicalMaterial({transmission:.99,roughness:.12,ior:1.47,normalMap:normal});const mesh=new Mesh(undefined,material);mesh.userData.discus2cImported=true;
  const original=material.onBeforeCompile;const restore=bindForegroundAuthoredTransmission(mesh,background,size,depth);

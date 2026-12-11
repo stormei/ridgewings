@@ -1,5 +1,5 @@
-import {NAVIGATION_DEFAULTS} from '../../instruments/lx/navigation.js';
-import {navigationAction} from '../../instruments/lx/navigation-actions.js';
+import {NAVIGATION_DEFAULTS} from '../../src/flight/instruments/lx/navigation.js';
+import {navigationAction} from '../../src/flight/instruments/lx/navigation-actions.js';
 // Independent cockpit bench model. Synthetic data and simplified motion, not a flight trainer.
 export const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number(v)||0));
 export const wrap=(v,n=360)=>((v%n)+n)%n;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createDrapedRoadGeometry,createRunwayMarkings} from '../scenery-surfaces.js';
+import {createDrapedRoadGeometry,createRunwayMarkings} from '../src/scenery/scenery-surfaces.js';
 test('road shoulders follow longitudinal slope and crossfall with upward faces',()=>{
  const height=(x,z)=>x*.1+z*.2,g=createDrapedRoadGeometry([[0,0,100,0,6,false]],height),p=g.attributes.position,n=g.attributes.normal;
  assert.equal(p.count,12);

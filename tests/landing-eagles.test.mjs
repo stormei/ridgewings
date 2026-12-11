@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {eaglePose,createLandingEagles} from '../landing-eagles.js';
+import {eaglePose,createLandingEagles} from '../src/ui/landing/landing-eagles.js';
 test('eagles move continuously, glide mostly and have bounded wingbeats',()=>{
  for(let i=0;i<3;i++)for(let t=0;t<100;t+=.02){
   const a=eaglePose(t,i),b=eaglePose(t+.016,i);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createAircraftSurfaceFactory,createAircraftDetailNormals} from '../aircraft-surface-materials.js';
+import {createAircraftSurfaceFactory,createAircraftDetailNormals} from '../src/aircraft/aircraft-surface-materials.js';
 
 function setup(){
  const renderer={capabilities:{getMaxAnisotropy:()=>16}};

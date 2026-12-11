@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {imageryUrl,moldeImageryTile,terrainTile,decodeTerrain,sampleTerrain} from '../swiss-scenery.js';
+import {imageryUrl,moldeImageryTile,terrainTile,decodeTerrain,sampleTerrain} from '../src/scenery/swiss-scenery.js';
 test('Swiss imagery uses XYZ while other locations retain Esri row/column ordering',()=>{
  assert.match(imageryUrl('schanis',20,4,5),/3857\/20\/4\/5.jpeg$/);
  assert.match(imageryUrl('bjorli',20,4,5),/tile\/20\/5\/4$/);

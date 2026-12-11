@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {solveArcusTrim} from '../arcus-s-trim.js';
+import {solveArcusTrim} from '../src/aircraft/arcus/arcus-s-trim.js';
 
 test('AS 33 Es 18 m reproduces the manual 400 kg polar and drives all eight flap detents',async()=>{
  const sim=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});

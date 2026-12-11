@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus} from '../../arcus-s-aircraft.js';
-import {loadArcusSurfaceTextures} from '../../arcus-surface-textures.js';
-import {loadAuthoredDiscus} from '../../discus2b-aircraft.js';
-import {finishDiscus2b} from '../../discus2b-finish.js';
-import {loadEurofox} from '../../eurofox2k-aircraft.js';
+import {prepareArcus} from '../../src/aircraft/arcus/arcus-s-aircraft.js';
+import {loadArcusSurfaceTextures} from '../../src/aircraft/arcus/arcus-surface-textures.js';
+import {loadAuthoredDiscus} from '../../src/aircraft/discus/discus2b-aircraft.js';
+import {finishDiscus2b} from '../../src/aircraft/discus/discus2b-finish.js';
+import {loadEurofox} from '../../src/aircraft/powered/eurofox2k-aircraft.js';
 
 const names={arcus:'Arcus S',discus2b:'Discus-2b',eurofox2k:'Eurofox 2K'};
 

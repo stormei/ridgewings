@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {addCanopyEdgeDistance} from '../canopy-edge-distance.js';
+import {addCanopyEdgeDistance} from '../src/rendering/cockpit/canopy-edge-distance.js';
 test('real boundary distances ignore duplicated UV/triangle seams',()=>{
  const g=new THREE.PlaneGeometry(1,1,2,2).toNonIndexed();
  addCanopyEdgeDistance(g);const d=g.getAttribute('canopyEdgeDistance'),p=g.attributes.position;

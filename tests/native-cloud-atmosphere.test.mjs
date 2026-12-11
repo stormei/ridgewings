@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cloudAerialBlend,blendNativeCloudAtmosphere} from '../gameplay-cloud-horizon.js';
+import {cloudAerialBlend,blendNativeCloudAtmosphere} from '../src/rendering/clouds/gameplay-cloud-horizon.js';
 test('aerial perspective preserves near clouds and follows visibility continuously',()=>{
  for(const d of [0,100,1000,2000])assert.equal(cloudAerialBlend(d,1.4/10000),0);
  const density=1.4/60000;

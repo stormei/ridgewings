@@ -5,9 +5,9 @@ import {fileURLToPath} from 'node:url';
 import * as THREE from 'three';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {TowRope,applyTowForce,modelCg,withTowHook,hookPosition} from '../aerotow-physics.js';
-import {EurofoxTowPilot,initializeTowAircraft,runwayTowPositions,towSiteForAirport} from '../aerotow.js';
-import {EUROFOX} from '../eurofox2k-aircraft.js';
+import {TowRope,applyTowForce,modelCg,withTowHook,hookPosition} from '../src/flight/aerotow-physics.js';
+import {EurofoxTowPilot,initializeTowAircraft,runwayTowPositions,towSiteForAirport} from '../src/flight/aerotow.js';
+import {EUROFOX} from '../src/aircraft/powered/eurofox2k-aircraft.js';
 const v=(x,y=10,z=0)=>new THREE.Vector3(x,y,z);
 test('slack rope cannot push; tension pulls both hooks and overload breaks rope',()=>{
  const rope=new TowRope();rope.reset(v(0),v(50));

@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
-import {createShowcaseFjord} from '../showcase-fjord.js';
+import {createShowcaseFjord} from '../src/showcase/showcase-fjord.js';
 
 test('retired water URL switches cannot select an alternative renderer',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.ok(!source.includes("waterOptions.get('water')"));
  assert.ok(source.includes("dataset.waterRenderer='standard'"));
 });

@@ -6,11 +6,11 @@ import {applySummerFjord} from './fjord-scale.js';
 import {createWaterCrests} from './water-crests.js';
 import {VIDEO_WATER_TUNING,VIDEO_WATER_CLOSEUP_TUNING,VIDEO_WATER_V1_TUNING,applyVideoWaterOptics} from './video-water.js';
 import {createWaterCaptureVisibility} from './water-capture.js';
-import {WaterSystem} from '../../../water/WaterSystem.ts';
-import {GAMEPLAY_REFLECTION_QUALITY} from '../../../water/reflection-quality.js';
+import {WaterSystem} from '../../../src/scenery/water/WaterSystem.ts';
+import {GAMEPLAY_REFLECTION_QUALITY} from '../../../src/scenery/water/reflection-quality.js';
 import * as T from 'three/webgpu';
 import {reflector} from 'three/tsl';
-import {createShowcaseFjord} from '../../../showcase-fjord.js';
+import {createShowcaseFjord} from '../../../src/showcase/showcase-fjord.js';
 import {SITE} from './geography.js';
 
 // Preserve the production Standard water shader, not a simplified analytic

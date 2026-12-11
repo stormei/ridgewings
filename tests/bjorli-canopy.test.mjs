@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Scene,Texture} from 'three';
-import {createBjorliCanopy} from '../bjorli-canopy.js';
+import {createBjorliCanopy} from '../src/scenery/bjorli/bjorli-canopy.js';
 
 test('forest tiles follow flights across Bjorli, share crown heights and release distant geometry',()=>{
  const scene=new Scene(),photo=new Texture();

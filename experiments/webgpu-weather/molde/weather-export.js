@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {createEnvironment} from '../../../environment.js';
+import {createEnvironment} from '../../../src/app/environment.js';
 import {captureCalibration} from '../calibration.js';
 import {SITE} from './geography.js';
 const state=document.querySelector('#state');

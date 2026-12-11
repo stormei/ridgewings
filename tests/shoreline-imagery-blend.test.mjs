@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createShorelineImageryBlend} from '../shoreline-imagery-blend.js';
+import {createShorelineImageryBlend} from '../src/scenery/terrain/shoreline-imagery-blend.js';
 test('regional coverage survives leaving a local tile and uses a wider imagery fallback',()=>{
  const material=new THREE.MeshPhysicalMaterial(),blend=createShorelineImageryBlend(material);
  const textures=Array.from({length:4},()=>new THREE.Texture());

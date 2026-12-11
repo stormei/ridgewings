@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {MOLDE_RUNWAY_ENDS} from '../runway-surface.js';
-import {removeUpwardCaps} from '../landmark-geometry.js';
+import {MOLDE_RUNWAY_ENDS} from '../src/scenery/runway-surface.js';
+import {removeUpwardCaps} from '../src/scenery/landmark-geometry.js';
 import data from '../public/scenery/molde/city-landmarks.json' with {type:'json'};
-import {cityFrame,buildCityLandmark} from '../molde-city-landmarks.js';
+import {cityFrame,buildCityLandmark} from '../src/scenery/molde/molde-city-landmarks.js';
 test('Glamox roof shader compiles its uniforms repeatedly without changing colours',()=>{
  const b=data.buildings.find(b=>b.id===183284347),m=buildCityLandmark(b,cityFrame(b,{lat:62.745594,lon:7.267617}));
  const roof=m.children.find(o=>o.material.customProgramCacheKey()==='single-surface-two-tone-roof-v1').material;

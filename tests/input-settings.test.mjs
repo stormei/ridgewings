@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanInputSettings,axisInput,defaultButtons,heldAircraftControls,readControllers,selectController} from '../input-settings.js';
+import {cleanInputSettings,axisInput,defaultButtons,heldAircraftControls,readControllers,selectController} from '../src/flight/input-settings.js';
 test('controller discovery tolerates blocked APIs and sparse/disconnected slots',()=>{
  assert.ok(readControllers({}).error);
  assert.ok(readControllers({getGamepads(){throw new Error('SecurityError');}}).error);

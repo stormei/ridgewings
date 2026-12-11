@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
-import * as THREE from 'three';import {GLTFLoader}from 'three/addons/loaders/GLTFLoader.js';import {prepareArcus}from '../arcus-s-aircraft.js';import {createArcusCockpitAssets}from '../arcus-cockpit-assets.js';
+import * as THREE from 'three';import {GLTFLoader}from 'three/addons/loaders/GLTFLoader.js';import {prepareArcus}from '../src/aircraft/arcus/arcus-s-aircraft.js';import {createArcusCockpitAssets}from '../src/aircraft/arcus/arcus-cockpit-assets.js';
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 async function scene(name){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+name,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST',loadTexture:async()=>new THREE.Texture()}));return(await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 async function runtime(enabled){const assets=createArcusCockpitAssets(await scene('cockpit-refinement-v1.glb'),new THREE.Texture()),api=prepareArcus(await scene('arcus-s-lod0.glb'),{cockpitAssets:assets,asiReference:enabled});return{api,dispose(){api.dispose();assets.dispose();}};}
@@ -93,7 +93,7 @@ test('ASI optics preserve mounting contacts, rear profiles and all accepted glas
  });assert.equal(r.api.triangles,99737);r.dispose();
 });
 test('all analogue dials project soft needle shadows from the real sun and fade them behind the panel',async()=>{
- const {projectArcusNeedleShadow}=await import('../arcus-asi-depth.js');
+ const {projectArcusNeedleShadow}=await import('../src/aircraft/arcus/arcus-asi-depth.js');
  const r=await runtime(true),scene=new THREE.Scene(),sun=new THREE.DirectionalLight(0xffffff,2);sun.userData.foregroundShadowLight=true;sun.position.set(3,4,-5);const fill=new THREE.DirectionalLight(0xffffff,0);scene.add(sun,sun.target,fill,r.api.model);scene.updateMatrixWorld(true);
  const bound=[];r.api.model.traverse(o=>{if(o.userData.arcusInstrumentRole!=='dial')return;const s={uniforms:{},vertexShader:THREE.ShaderLib.physical.vertexShader,fragmentShader:THREE.ShaderLib.physical.fragmentShader};o.material.onBeforeCompile(s);if(!s.uniforms.uGaugeNeedleStart)return;bound.push({o,s});});assert.equal(bound.length,8);
  for(const {o,s}of bound){o.onBeforeRender(null,scene);assert(s.uniforms.uGaugeSunValid.value>.99);const starts=s.uniforms.uGaugeNeedleStart.value,shadows=s.uniforms.uGaugeShadowStart.value;assert.equal(starts.length,/ALTIMETER/.test(o.userData.simulator_node_name)?2:1);for(let i=0;i<starts.length;i++){assert(shadows[i].distanceTo(starts[i])>.003);assert(Math.abs(shadows[i].z-o.geometry.attributes.position.getZ(0))<1e-8);assert(shadows[i].toArray().every(Number.isFinite));}}
@@ -111,7 +111,7 @@ test('all analogue dials project soft needle shadows from the real sun and fade 
 });
 
 test('left toggle pair stays inward of the rim with unchanged spacing, travel depth and mesh budget',async()=>{
- const {buildArcusPanelSwitches}=await import('../arcus-panel-hardware.js');
+ const {buildArcusPanelSwitches}=await import('../src/aircraft/arcus/arcus-panel-hardware.js');
  for(const seat of [0,1])for(const tips of [false,true]){
   const g=buildArcusPanelSwitches(seat,tips);g.computeBoundingBox();const p=g.attributes.position;
   assert(g.boundingBox.max.x<.210,'outer toggle is inset from the old .2212 m extent');

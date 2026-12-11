@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {buildBolsoyBridge,createMoldeBridge} from '../molde-bridge.js';
+import {buildBolsoyBridge,createMoldeBridge} from '../src/scenery/molde/molde-bridge.js';
 const site={lat:62.745594,lon:7.267617,elevationM:3};
 test('mapped bridge has eleven spans and bounded geometry cost',()=>{
  const b=buildBolsoyBridge(site,()=>2);

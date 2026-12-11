@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {chooseRidgeRoute,ridgePose} from '../showcase-ridge.js';
+import {chooseRidgeRoute,ridgePose} from '../src/showcase/showcase-ridge.js';
 test('ridge shot maintains clearance and smoothly opens the camera',()=>{
  const ground=(x,z)=>1100+500*Math.exp(-x*x/900000);
  const route=chooseRidgeRoute(ground);

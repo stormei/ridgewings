@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {makePath,alongPath} from '../molde-traffic-data.js';
-import {buildTrafficRoutes,createMoldeTraffic} from '../molde-traffic.js';
+import {makePath,alongPath} from '../src/scenery/molde/molde-traffic-data.js';
+import {buildTrafficRoutes,createMoldeTraffic} from '../src/scenery/molde/molde-traffic.js';
 const site={lat:62.74,lon:7.17};
 test('arc-length interpolation follows mapped road geometry',()=>{
  const path=makePath([{x:0,z:0},{x:100,z:0},{x:100,z:100}]);assert.deepEqual([alongPath(path,150).x,alongPath(path,150).z],[100,50]);

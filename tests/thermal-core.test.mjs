@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {thermalCore} from '../thermal-core.js';
+import {thermalCore} from '../src/atmosphere/thermal-core.js';
 
 test('thermal-core gradient matches finite differences at the core shoulder and in return flow',()=>{
  const step=1e-5;
@@ -12,7 +12,7 @@ test('thermal-core gradient matches finite differences at the core shoulder and 
   assert.ok(Math.abs(dz-gradient.cross)<1e-8);
  }
 });
-import {advanceThermalSite,parcelSlice} from '../thermal-parcels.js';
+import {advanceThermalSite,parcelSlice} from '../src/atmosphere/thermal-parcels.js';
 
 test('core lifts and surrounding air sinks at every lifecycle phase',()=>{
  for(const phase of [0,1,4,9,20]){

@@ -1,9 +1,9 @@
 import {webglPcfFilter} from './shadow-parity.js';
-import {aircraftWeather} from '../../../aircraft-weather.js';
+import {aircraftWeather} from '../../../src/aircraft/aircraft-weather.js';
 import * as T from 'three/webgpu';
-import {cockpitLightingProfile} from '../../../cockpit-lighting-trial.js';
-import {arcusCockpitLighting,arcusSkyDirection} from '../../../arcus-s-lighting.js';
-import {exteriorSkyDirection} from '../../../aircraft-lighting.js';
+import {cockpitLightingProfile} from '../../../src/rendering/cockpit/cockpit-lighting-trial.js';
+import {arcusCockpitLighting,arcusSkyDirection} from '../../../src/aircraft/arcus/arcus-s-lighting.js';
+import {exteriorSkyDirection} from '../../../src/aircraft/aircraft-lighting.js';
 
 export function createArcusLighting(scene,sun,sunDirection){
  sun.userData.foregroundShadowLight=true;sun.shadow.filterNode=webglPcfFilter;

@@ -1,6 +1,6 @@
 // Bake conservative woodland cells offline; no large polygon index at runtime.
 import {writeFileSync} from 'node:fs';
-import {createMoldeVegetationMap} from '../molde-vegetation.js';
+import {createMoldeVegetationMap} from '../src/scenery/molde/molde-vegetation.js';
 const site={lat:62.745594,lon:7.267617,headingDeg:70.98,runwayM:2220};
 const map=createMoldeVegetationMap(site),step=16,cells=[];
 const sx=111320*Math.cos(site.lat*Math.PI/180);

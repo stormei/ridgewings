@@ -28,5 +28,5 @@ const vaga=extract('vaga-water-full.json',4207649,61.8759,9.0432);
 const bjorli=[...extract('bjorli-water-4059980.json',4059980,62.235,8.245278),...extract('bjorli-water-3825227.json',3825227,62.235,8.245278)];
 if(vaga.length!==1)throw Error('Vågå now has multiple outer rings; update caller');
 const header='// Generated from full OpenStreetMap relation geometry (ODbL-1.0).\n// No simplification; local east/south metres. See docs/inland-water-quality.md.\n';
-writeFileSync('water-data.js',header+`export const VAGAVATNET_WATER=${JSON.stringify(vaga[0])};\n`);
-writeFileSync('bjorli-water-data.js',header+`export const LESJASKOGSVATNET_WATER=${JSON.stringify(bjorli)};\n`);
+writeFileSync('src/scenery/water/water-data.js',header+`export const VAGAVATNET_WATER=${JSON.stringify(vaga[0])};\n`);
+writeFileSync('src/scenery/bjorli/bjorli-water-data.js',header+`export const LESJASKOGSVATNET_WATER=${JSON.stringify(bjorli)};\n`);

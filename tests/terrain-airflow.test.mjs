@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSoaringWeather} from '../soaring-weather.js';
-import {slopeWind} from '../terrain-airflow.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
+import {slopeWind} from '../src/atmosphere/terrain-airflow.js';
 
 test('daylight drives upslope flow, and valley relief channels crosswind',()=>{
  const valley=(x,z)=>Math.min(1000,(x/22)**2)+z*.021;

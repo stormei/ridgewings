@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createBufferedMusicLoop} from '../buffered-music-loop.js';
+import {createBufferedMusicLoop} from '../src/audio/buffered-music-loop.js';
 
 test('one source runs across wraps and resumes at its wrapped offset',async()=>{
  const starts=[];

@@ -2,7 +2,7 @@ import {CanvasTexture, MathUtils, SRGBColorSpace, Vector3} from 'three';
 
 import {createAS33RadioCompass} from './radio-compass.js';
 import {drawAS33Vario} from '../as33-me/vario-artwork.js';
-import {LXNavigation} from '../../instruments/lx/navigation.js';
+import {LXNavigation} from '../../src/flight/instruments/lx/navigation.js';
 
 const dialAxis=new Vector3(0,-.1265,.9919).normalize();
 const airspeedScale=[[40,-157],[60,-113],[80,-57],[100,0],[120,47],[150,94],[200,169],[250,238],[300,294]];

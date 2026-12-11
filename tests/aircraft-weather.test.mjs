@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {aircraftWeather} from '../aircraft-weather.js';
+import {aircraftWeather} from '../src/aircraft/aircraft-weather.js';
 const sample=(cover,altitude=1000,sunHeight=.6,highCover=0)=>aircraftWeather({cover,altitude,sunHeight,highCover,base:1600,depth:1000});
 test('overcast suppresses direct glints and increases diffuse fill',()=>{
  const clear=sample(0),cloudy=sample(1);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TRAILER_SHOTS,trailerChapter} from '../showcase-trailer.js';
-import {SHOWCASE_MUSIC_DURATION} from '../showcase-music.js';
+import {TRAILER_SHOTS,trailerChapter} from '../src/showcase/showcase-trailer.js';
+import {SHOWCASE_MUSIC_DURATION} from '../src/audio/showcase-music.js';
 test('trailer covers original music continuously and ends on sunset',()=>{
  assert.equal(TRAILER_SHOTS[0].start,0);
  TRAILER_SHOTS.slice(1).forEach((s,i)=>assert.equal(s.start,TRAILER_SHOTS[i].end));

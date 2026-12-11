@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {P51} from '../p51-aircraft.js';
-import {captureP51Neutral,p51Command,createP51HandlingController,p51PilotDemand} from '../p51-controls.js';
+import {P51} from '../src/aircraft/powered/p51-aircraft.js';
+import {captureP51Neutral,p51Command,createP51HandlingController,p51PilotDemand} from '../src/aircraft/powered/p51-controls.js';
 
 async function flight(){
  const f=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});

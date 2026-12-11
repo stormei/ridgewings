@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cockpitLightingProfile as profile} from '../cockpit-lighting-trial.js';
+import {cockpitLightingProfile as profile} from '../src/rendering/cockpit/cockpit-lighting-trial.js';
 test('trial cannot change exterior foreground lighting',()=>assert.deepEqual(profile(false,true),profile(false,false)));
 test('cockpit has a broad diffuse sky contribution and retains directional contrast',()=>{
  const before=profile(true,false),after=profile(true,true);

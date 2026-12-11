@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
-import {indexRegionalLakes,createRegionalLakes} from '../regional-lakes.js';
+import {indexRegionalLakes,createRegionalLakes} from '../src/scenery/water/regional-lakes.js';
 test('regional lakes retain individual elevations and exclude islands',()=>{
  const p={outer:[[0,0],[100,0],[100,100],[0,100]],holes:[[[40,40],[60,40],[60,60],[40,60]]]};
  const index=indexRegionalLakes([{name:'Test',elevation:900,polygons:[p]}]);

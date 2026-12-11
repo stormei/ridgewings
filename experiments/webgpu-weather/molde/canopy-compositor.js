@@ -1,4 +1,4 @@
-import {createSunGlare} from '../../../sun-glare.js';
+import {createSunGlare} from '../../../src/rendering/clouds/sun-glare.js';
 import {portRawMaterial} from './shader-port.js';
 import * as T from 'three/webgpu';
 import {pass,texture,vec4,min,uniform,perspectiveDepthToViewZ,viewZToPerspectiveDepth} from 'three/tsl';

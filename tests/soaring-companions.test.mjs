@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {CALLSIGNS,advanceCompanion,selectThermal} from '../soaring-companions.js';
+import {CALLSIGNS,advanceCompanion,selectThermal} from '../src/flight/soaring-companions.js';
 const pilot=()=>({position:new THREE.Vector3(300,900,0),heading:Math.PI,bank:0,vario:0,circling:false});
 test('exactly five unique callsigns',()=>{assert.equal(CALLSIGNS.length,5);assert.equal(new Set(CALLSIGNS).size,5)});
 test('target selection rejects thermals inside terrain and below the aircraft',()=>{

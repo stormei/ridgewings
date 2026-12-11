@@ -2,7 +2,7 @@
 <nav><label>Camera height <input id="height" type="range" min="500" max="9000" value="3500" step="100"></label><label><input id="ground" type="checkbox" checked>Ground</label><output id="status">Loading</output></nav>
 <script type="module">
 import * as THREE from 'three';
-import {createEnvironment} from '../environment.js';
+import {createEnvironment} from '../src/app/environment.js';
 const renderer=new THREE.WebGLRenderer({antialias:true,stencil:true});renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xa9cbe2,1.7/95000);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.5,500000);

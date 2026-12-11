@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {sampleDtm1Grid} from '../bjorli-dtm1.js';
+import {sampleDtm1Grid} from '../src/scenery/bjorli/bjorli-dtm1.js';
 test('DTM1 decodes metric pixel centres and blends continuously to fallback',()=>{
  const data=new Uint8Array(2000*2000*4),encoded=6500;
  for(let i=0;i<data.length;i+=4){data[i]=encoded>>8;data[i+1]=encoded&255;}

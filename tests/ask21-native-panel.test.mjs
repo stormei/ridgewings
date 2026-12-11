@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
-import {nativeGaugeAngle,prepareAsk21Cockpit} from '../ask21-cockpit.js';
+import {nativeGaugeAngle,prepareAsk21Cockpit} from '../src/aircraft/ask21/ask21-cockpit.js';
 
 test('legacy rectangular shadow cards and alpha glazing never cast solid shadows',()=>{
  const model=new THREE.Group(),panel=new THREE.Group(),meshes=[];

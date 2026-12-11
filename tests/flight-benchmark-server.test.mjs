@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {flightBenchmarkServer} from '../flight-benchmark-server.js';
+import {flightBenchmarkServer} from '../src/server/flight-benchmark-server.js';
 test('native result endpoint rejects cross-origin writes and unexpected methods',async()=>{
  let handler;flightBenchmarkServer().configureServer({middlewares:{use(path,fn){assert.equal(path,'/__bjorli-flight-result');handler=fn;}},config:{root:'/tmp'}});
  for(const headers of [{host:'127.0.0.1:4175',origin:'https://outside.example'},{host:'evil.example',origin:'http://evil.example'}]){

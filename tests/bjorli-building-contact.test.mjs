@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createBuildingContact} from '../bjorli-building-contact.js';
-import {BJORLI_BUILDINGS} from '../bjorli-airfield.js';
+import {createBuildingContact} from '../src/scenery/bjorli/bjorli-building-contact.js';
+import {BJORLI_BUILDINGS} from '../src/scenery/bjorli/bjorli-airfield.js';
 test('building contact uses one small batch and follows terrain revisions',()=>{
  let level=0;const mesh=createBuildingContact(BJORLI_BUILDINGS,()=>level);
  assert.equal(mesh.children.length,0);assert.equal(mesh.material.map.image.width,64);assert.equal(mesh.castShadow,false);assert.equal(mesh.material.depthWrite,false);

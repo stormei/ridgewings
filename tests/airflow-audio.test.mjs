@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {airflowProfile,createAirflowAudio,createPressureNoise,createLoadRumble} from '../airflow-audio.js';
+import {airflowProfile,createAirflowAudio,createPressureNoise,createLoadRumble} from '../src/audio/airflow-audio.js';
 test('external follow view suppresses pilot wind audio without changing cockpit volume',()=>{
  for(const airspeedKts of [0,50,100,180]){
   assert.equal(airflowProfile({airspeedKts,cockpit:false,airbrake:1,alphaDeg:16,loadRumble:1}).master,0);

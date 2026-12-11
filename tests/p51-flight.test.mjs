@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {P51,p51Property,bindP51Animations} from '../p51-aircraft.js';
+import {P51,p51Property,bindP51Animations} from '../src/aircraft/powered/p51-aircraft.js';
 import * as THREE from 'three';
-import {captureP51Neutral,p51Command,p51ControlTargets} from '../p51-controls.js';
+import {captureP51Neutral,p51Command,p51ControlTargets} from '../src/aircraft/powered/p51-controls.js';
 
 test('adapted FlightGear Mustang trims, sustains powered flight, and operates controls in WASM',async()=>{
  const f=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});

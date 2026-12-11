@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {approachTiles,runwayAxis,createApproachImagery} from '../bjorli-approach-imagery.js';
+import {approachTiles,runwayAxis,createApproachImagery} from '../src/scenery/bjorli/bjorli-approach-imagery.js';
 
 test('corridor covers both thresholds and extended approaches in airfield metres',()=>{
  const tiles=approachTiles();

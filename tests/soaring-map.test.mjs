@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {airCategory,soaringLesson,smoothMapHeading,mapOffsetToWorld,bindSoaringMapFocus} from '../soaring-map.js';
+import {airCategory,soaringLesson,smoothMapHeading,mapOffsetToWorld,bindSoaringMapFocus} from '../src/ui/weather/soaring-map.js';
 test('map releases mouse focus and flight shortcuts while preserving keyboard navigation',()=>{
  const handlers={};let restored=0;
  bindSoaringMapFocus({addEventListener:(name,fn)=>handlers[name]=fn},()=>restored++);

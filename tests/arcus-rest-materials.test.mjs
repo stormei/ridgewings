@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
-import{createArcusInteriorTile}from'../arcus-interior-tile.js';import{createArcusCockpitFinish}from'../arcus-s-finish.js';import{prepareArcus}from'../arcus-s-aircraft.js';import{createArcusCockpitAssets}from'../arcus-cockpit-assets.js';
+import{createArcusInteriorTile}from'../src/aircraft/arcus/arcus-interior-tile.js';import{createArcusCockpitFinish}from'../src/aircraft/arcus/arcus-s-finish.js';import{prepareArcus}from'../src/aircraft/arcus/arcus-s-aircraft.js';import{createArcusCockpitAssets}from'../src/aircraft/arcus/arcus-cockpit-assets.js';
 const shader=()=>({uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader});
 async function scene(name){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+name,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST',loadTexture:async()=>new T.Texture()}));return(await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 test('packed interior finish is deterministic, mipmapped and shared; no runtime animation or extra atlases per part',()=>{

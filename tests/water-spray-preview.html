@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Water spray rendering check</title><style>body{margin:0;background:#15212b}p{position:absolute;color:white;font:14px sans-serif;margin:20px}</style><p>Water droplets → broken stream → mist · directional sun highlights</p><script type="module">
 import * as T from 'three';
-import {createWaterSprayMaterial} from '../water-spray-material.js';
+import {createWaterSprayMaterial} from '../src/scenery/water/water-spray-material.js';
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(1000,650);document.body.append(renderer.domElement);
 const scene=new T.Scene();scene.background=new T.Color('#435e6a');const camera=new T.PerspectiveCamera(45,1000/650,.1,100);camera.position.set(0,0,7);
 const n=2400,g=new T.BufferGeometry(),p=[],s=[],a=[],m=[],v=[];let seed=41;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);

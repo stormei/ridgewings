@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadArcus} from '../arcus-s-aircraft.js';import {fitArcusCrew} from '../arcus-crew.js';
+import {loadArcus} from '../src/aircraft/arcus/arcus-s-aircraft.js';import {fitArcusCrew} from '../src/aircraft/arcus/arcus-crew.js';
 test('front lower clothing stays within the nose below the wordmark without moving upper body, hands or rear pilot',async()=>{
  const loader={loadAsync:async url=>{const b=fs.readFileSync(new URL('../public'+url,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST_TEXTURE',loadTexture:async()=>new T.Texture()}));return l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'');}};
  const aircraft=await loadArcus(loader),source=(await loader.loadAsync('/models/sailplane/ask21-crew.glb')).scene,originals=new Map();source.traverse(o=>{if(o.isMesh)originals.set(o,{geometry:o.geometry,position:o.geometry.attributes.position.array.slice(),normal:o.geometry.attributes.normal.array.slice(),uv:o.geometry.attributes.uv.array.slice()});});

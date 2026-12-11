@@ -1,5 +1,5 @@
 import {Vector3,Matrix4} from 'three';
-import {bakeInstrumentSurround} from '../../arcus-asi-reflection.js';
+import {bakeInstrumentSurround} from '../../src/aircraft/arcus/arcus-asi-reflection.js';
 
 // Calibrated against the clear forward canopy in the supplied MSFS video.
 // Keep strong grazing reflections while avoiding a dark cockpit-shaped veil.

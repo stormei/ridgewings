@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadEurofox} from '../eurofox2k-aircraft.js';
+import {loadEurofox} from '../src/aircraft/powered/eurofox2k-aircraft.js';
 test('Eurofox finish retains geometry and livery, separates materials and preserves borrowed reflections',async()=>{
  const bytes=fs.readFileSync(new URL('../public/models/eurofox-2k/eurofox-2k.glb',import.meta.url));
  const loader=new GLTFLoader();loader.register(()=>({name:'FINISH_TEST',loadTexture:async()=>new THREE.Texture()}));

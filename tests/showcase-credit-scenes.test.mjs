@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {frameRidgeCredits} from '../showcase-credits.js';
-import {creditScrollOffset,creditFrame} from '../showcase-credits.js';
-import {creditChapterIndex,creditHeadingOffset,creditShot} from '../showcase-credits.js';
+import {frameRidgeCredits} from '../src/showcase/showcase-credits.js';
+import {creditScrollOffset,creditFrame} from '../src/showcase/showcase-credits.js';
+import {creditChapterIndex,creditHeadingOffset,creditShot} from '../src/showcase/showcase-credits.js';
 test('third credits reuse opening chapter with a modest westward camera turn',()=>{
  assert.equal(creditChapterIndex(3),0);
  assert.ok(Math.abs(creditHeadingOffset(3)-12*Math.PI/180)<1e-10);

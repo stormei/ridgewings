@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Color,Scene} from 'three';
-import {createLiftFlow} from '../lift-flow.js';
+import {createLiftFlow} from '../src/atmosphere/lift-flow.js';
 
 test('lift-flow streaks follow the signed vertical component and true north',()=>{
  const scene=new Scene(),flow=createLiftFlow(scene,{clientWidth:1000,clientHeight:700});

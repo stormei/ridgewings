@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {prepareDiscus2b} from '../aircraft/discus-2b/discus2b-aircraft.mjs';
-import {bindDiscusSystems,discusGaugeAngles} from '../discus2b-systems.js';
+import {bindDiscusSystems,discusGaugeAngles} from '../src/aircraft/discus/discus2b-systems.js';
 
 test('printed Discus scales use km/h, metres and signed m/s',()=>{
  const a=discusGaugeAngles({speedKts:100/1.852,altitudeM:1500,varioMps:3,backupVarioMps:-3});

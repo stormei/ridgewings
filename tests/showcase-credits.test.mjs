@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CREDIT_GROUPS,creditFrame,creditFlightPose,creditCloudPose,creditEnding,bjorliCreditRoute} from '../showcase-credits.js';
+import {CREDIT_GROUPS,creditFrame,creditFlightPose,creditCloudPose,creditEnding,bjorliCreditRoute} from '../src/showcase/showcase-credits.js';
 test('production credits include the game and studio websites',()=>{
  const production=CREDIT_GROUPS.find(([title])=>title==='Created by').join('\n');
  assert.ok(production.includes('ridgewings.com'));

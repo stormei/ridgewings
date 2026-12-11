@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
-import {splitTrimKnob,trimCommand,trimTravel} from '../elevator-trim.js';
+import {splitTrimKnob,trimCommand,trimTravel} from '../src/flight/elevator-trim.js';
 
 test('trim sign matches LS8 up elevator, with bounded full-stick authority',()=>{
  assert.equal(trimCommand(1),-1);assert.equal(trimCommand(-1),1);assert.equal(trimCommand(3),-1);

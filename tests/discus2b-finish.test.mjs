@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {finishDiscus2b} from '../discus2b-finish.js';
+import {finishDiscus2b} from '../src/aircraft/discus/discus2b-finish.js';
 
 test('shared glider finishes preserve revision 41 geometry, UVs, liveries and gauge artwork',async()=>{
  const bytes=await fs.readFile(new URL('../public/models/discus-2b/discus-2b-lod0.glb',import.meta.url));

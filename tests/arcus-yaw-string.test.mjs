@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{prepareArcus}from'../arcus-s-aircraft.js';import{createYawStringResponse,createArcusYawStrings}from'../arcus-yaw-string.js';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{prepareArcus}from'../src/aircraft/arcus/arcus-s-aircraft.js';import{createYawStringResponse,createArcusYawStrings}from'../src/aircraft/arcus/arcus-yaw-string.js';
 test('yaw-string follows signed sideslip, settles centrally, ignores bank/heading, and is frame-rate independent',()=>{
  const settle=(hz,beta)=>{const s=createYawStringResponse();for(let i=0;i<hz;i++)s.update({dt:1/hz,betaDeg:beta,airspeedKts:60});return s;};
  const left=settle(30,12),right=settle(144,-12);assert(left.lateral>.035);assert(right.lateral<-.035);assert(Math.abs(left.lateral+right.lateral)<1e-7);
@@ -35,8 +35,8 @@ test('showcase JSBSim airflow animates the rendered Arcus yarn during coordinate
  const {JSBSimSdk}=await import('@0x62/jsbsim-wasm');
  const {wasmModuleUrl,wasmBinaryUrl}=await import('@0x62/jsbsim-wasm/wasm');
  const {fileURLToPath}=await import('node:url');
- const {ShowcaseFlightDynamics}=await import('../showcase-flight-dynamics.js');
- const {yawStringAirflow}=await import('../yaw-string-dynamics.js');
+ const {ShowcaseFlightDynamics}=await import('../src/showcase/showcase-flight-dynamics.js');
+ const {yawStringAirflow}=await import('../src/flight/yaw-string-dynamics.js');
  const f=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});
  let model,yarn;
  try{

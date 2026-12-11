@@ -8,7 +8,7 @@ export default {
   resolve:{dedupe:['three','@takram/three-atmosphere','@takram/three-geospatial','@takram/three-clouds','postprocessing']},
   // Lab-only instrumentation; the source file and normal Vite server are unchanged.
   plugins:[baselineBenchmark,weatherReferencePlugin,{name:'weather-lab-observe-cloud-effect',transform(code,id){
-    if(id.split('?')[0]!==fileURLToPath(new URL('../../environment.js',import.meta.url)))return;
+    if(id.split('?')[0]!==fileURLToPath(new URL('../../src/app/environment.js',import.meta.url)))return;
     const marker='volumetricEffect.skipRendering=false;';
     if(!code.includes(marker))throw new Error('Weather lab instrumentation no longer matches environment.js');
     return code.replace(marker,'window.__labCloudEffect=volumetricEffect;'+marker);

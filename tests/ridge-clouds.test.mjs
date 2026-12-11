@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSoaringWeather} from '../soaring-weather.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
 const p={x:0,y:900,z:0};
 const terrain=x=>600+450*Math.tanh(x/1400);
 function field(height=terrain,extra={}){

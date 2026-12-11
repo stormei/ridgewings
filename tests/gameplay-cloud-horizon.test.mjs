@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {blendGameplayCloudHorizon} from '../gameplay-cloud-horizon.js';
+import {blendGameplayCloudHorizon} from '../src/rendering/clouds/gameplay-cloud-horizon.js';
 test('gameplay cloud haze uses depth and premultiplied colour, not screen height',()=>{
  const shader=blendGameplayCloudHorizon('precision highp float;\nvoid main(){outputColor = color;}');
  assert.ok(shader.includes('frontDepth*gameplayFogDensity'));

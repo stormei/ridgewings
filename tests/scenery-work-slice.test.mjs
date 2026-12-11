@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWorkSlice} from '../scenery-work-slice.js';
+import {createWorkSlice} from '../src/scenery/scenery-work-slice.js';
 test('streamed terrain yields at the CPU budget and resets after yielding',async()=>{
  let time=0,yields=0;
  const slice=createWorkSlice({budgetMs:2,now:()=>time,yieldWork:async()=>{yields++;time+=20;}});

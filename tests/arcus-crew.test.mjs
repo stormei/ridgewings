@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {fitArcusCrew} from '../arcus-crew.js';
+import {fitArcusCrew} from '../src/aircraft/arcus/arcus-crew.js';
 test('ASK21 crew trial fits both eyes, hides the occupied camera seat, culls at distance and disposes once',async()=>{
  const data=fs.readFileSync(new URL('../public/models/sailplane/ask21-crew.glb',import.meta.url));
  const loader=new GLTFLoader();loader.register(()=>({name:'TEST_TEXTURE',loadTexture:async()=>new THREE.Texture()}));

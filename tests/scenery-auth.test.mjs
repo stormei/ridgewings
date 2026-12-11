@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {EventEmitter} from 'node:events';
-import {sceneryAuthServer} from '../scenery-auth-server.js';
+import {sceneryAuthServer} from '../src/server/scenery-auth-server.js';
 test('login, guarded writes, logout and origin validation',async()=>{
  const previous=process.env.RIDGEWINGS_EDITOR_PASSWORD;process.env.RIDGEWINGS_EDITOR_PASSWORD='test-password';
  const plugin=sceneryAuthServer();if(previous===undefined)delete process.env.RIDGEWINGS_EDITOR_PASSWORD;else process.env.RIDGEWINGS_EDITOR_PASSWORD=previous;

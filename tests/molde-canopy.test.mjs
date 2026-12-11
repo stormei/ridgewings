@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {canopyHeight,buildCanopyGeometry} from '../molde-canopy.js';
+import {canopyHeight,buildCanopyGeometry} from '../src/scenery/molde/molde-canopy.js';
 import data from '../public/scenery/molde/canopy-cells.json' with {type:'json'};
-import {createMoldeVegetationMap} from '../molde-vegetation.js';
+import {createMoldeVegetationMap} from '../src/scenery/molde/molde-vegetation.js';
 
 test('canopy cells stay in mapped woodland away from road/building/airport masks',()=>{
  const map=createMoldeVegetationMap(data.site);

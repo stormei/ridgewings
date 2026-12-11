@@ -1,6 +1,6 @@
-import {bindDiscus2cInteraction} from '../../discus2c-aircraft.js';
-import {createLXNavigationAdapter} from '../../instruments/lx/navigation.js';
-import {createLXControlPanel} from '../../instruments/lx/control-panel.js';
+import {bindDiscus2cInteraction} from '../../src/aircraft/discus/discus2c-aircraft.js';
+import {createLXNavigationAdapter} from '../../src/flight/instruments/lx/navigation.js';
+import {createLXControlPanel} from '../../src/flight/instruments/lx/control-panel.js';
 import {discusPanelEmission} from './cockpit-optics.js';
 import * as T from 'three';
 import {controlForObject,pickControl,performControl,CONTROLS} from './cockpit-controls.js';

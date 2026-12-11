@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {buildMoldeLandmark,createMoldeLandmarks,landmarkFrame} from '../molde-landmarks.js';
+import {buildMoldeLandmark,createMoldeLandmarks,landmarkFrame} from '../src/scenery/molde/molde-landmarks.js';
 import data from '../public/scenery/molde/landmarks.json' with {type:'json'};
 test('mapped axes replace hard-coded building headings',()=>{
  const site={lat:62.745594,lon:7.267617};

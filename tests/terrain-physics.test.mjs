@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {syncPhysicsGround,physicsSceneAltitude} from '../terrain-physics.js';
-import {WaterBallast} from '../water-ballast.js';
+import {syncPhysicsGround,physicsSceneAltitude} from '../src/scenery/terrain/terrain-physics.js';
+import {WaterBallast} from '../src/flight/water-ballast.js';
 
 test('runtime terrain is MSL, while scene altitude can be below departure',()=>{
  const values=new Map([['position/h-sl-ft',200/.3048]]),fdm={setPropertyValue:(k,v)=>values.set(k,v),getPropertyValue:k=>values.get(k)};

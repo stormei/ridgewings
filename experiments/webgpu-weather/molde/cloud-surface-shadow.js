@@ -1,6 +1,6 @@
 import {worldDirectionInView} from './sun-glitter.js';
 import {Fn,vec4,uniform,positionWorld,mix,step} from 'three/tsl';
-import {TERRAIN_CLOUD_SHADOW_STRENGTH} from '../../../terrain-lighting-trial.js';
+import {TERRAIN_CLOUD_SHADOW_STRENGTH} from '../../../src/scenery/terrain/terrain-lighting-trial.js';
 
 // Consume the fork's Beer shadow map in the physical sun lobe. Ambient/hemi
 // and environment light retain their paths, as in the production terrain trial.

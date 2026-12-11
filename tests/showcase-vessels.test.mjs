@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inflateSync} from 'node:zlib';
-import {makeVesselRoute,vesselPose,createFerry,createCoastalShip,createShowcaseVessels,vesselPoint} from '../showcase-vessels.js';
+import {makeVesselRoute,vesselPose,createFerry,createCoastalShip,createShowcaseVessels,vesselPoint} from '../src/showcase/showcase-vessels.js';
 import {Box3,Scene} from 'three';
 test('coastal ship is 112m long and uses three material batches',()=>{
  const ship=createCoastalShip(),bounds=new Box3().setFromObject(ship);

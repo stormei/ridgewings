@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PerspectiveCamera,Group,Vector3} from 'three';
-import {bjorliPhotoHour,bjorliPhotoInstant,createLandingCameras,landingShotAt} from '../landing-camera.js';
+import {bjorliPhotoHour,bjorliPhotoInstant,createLandingCameras,landingShotAt} from '../src/ui/landing/landing-camera.js';
 
 const starts=new Map();
 let length=0;

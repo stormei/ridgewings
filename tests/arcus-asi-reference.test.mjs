@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
 import * as THREE from 'three';import {GLTFLoader}from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus}from '../arcus-s-aircraft.js';import{createArcusCockpitAssets}from '../arcus-cockpit-assets.js';
-import {createArcusAsiPaint}from '../arcus-asi-paint.js';
+import {prepareArcus}from '../src/aircraft/arcus/arcus-s-aircraft.js';import{createArcusCockpitAssets}from '../src/aircraft/arcus/arcus-cockpit-assets.js';
+import {createArcusAsiPaint}from '../src/aircraft/arcus/arcus-asi-paint.js';
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 async function scene(name){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+name,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST',loadTexture:async()=>new THREE.Texture()}));return(await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 async function aircraft(enabled){const assets=createArcusCockpitAssets(await scene('cockpit-refinement-v1.glb'),new THREE.Texture()),api=prepareArcus(await scene('arcus-s-lod0.glb'),{cockpitAssets:assets,asiReference:enabled,instrumentFinish:false});return{api,assets,dispose(){api.dispose();assets.dispose();}};}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TREE_SPECIES,createTreeGeometry,createImpostorMaterial} from '../vegetation-assets.js';
+import {TREE_SPECIES,createTreeGeometry,createImpostorMaterial} from '../src/scenery/vegetation/vegetation-assets.js';
 
 for(const species of TREE_SPECIES)test(`${species}: UV-mapped finite foliage volume within budget`,()=>{
  const g=createTreeGeometry(species);

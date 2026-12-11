@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {Group,Mesh,PlaneGeometry,MeshBasicMaterial,PerspectiveCamera,PropertyBinding,Vector3} from 'three';
-import {LXNavigation,createLXNavigationAdapter} from '../instruments/lx/navigation.js';
-import {bindCockpitInteraction,pickCockpitControl} from '../instruments/cockpit-interaction.js';
+import {LXNavigation,createLXNavigationAdapter} from '../src/flight/instruments/lx/navigation.js';
+import {bindCockpitInteraction,pickCockpitControl} from '../src/flight/instruments/cockpit-interaction.js';
 import {AS33_LX9070_BINDINGS,bindAS33LXInteraction,createAS33LXMotion} from '../aircraft/as33/lx9070-controls.js';
-import {lxControlResolver} from '../instruments/lx/hardware.js';
+import {lxControlResolver} from '../src/flight/instruments/lx/hardware.js';
 import {CockpitState} from '../aircraft/discus2c-rebuild/cockpit-state.js';
 import {DISCUS_LX_BINDINGS,performControl} from '../aircraft/discus2c-rebuild/cockpit-controls.js';
-import {bindDiscus2cInteraction} from '../discus2c-aircraft.js';
+import {bindDiscus2cInteraction} from '../src/aircraft/discus/discus2c-aircraft.js';
 
 function fixture(name='LX9070_softkey003'){
  const handlers={},captured=new Set(),canvas={style:{cursor:'grab'},title:'Orbit',getBoundingClientRect:()=>({left:10,top:20,width:200,height:200}),addEventListener:(name,fn)=>handlers[name]=fn,removeEventListener:name=>delete handlers[name],setPointerCapture:id=>captured.add(id),hasPointerCapture:id=>captured.has(id),releasePointerCapture:id=>captured.delete(id)};

@@ -4,5 +4,5 @@
     "strict": true, "noEmit": true, "allowImportingTsExtensions": true,
     "skipLibCheck": true, "lib": ["ES2022", "DOM"]
   },
-  "include": ["water/**/*.ts"]
+  "include": ["src/scenery/water/**/*.ts"]
 }

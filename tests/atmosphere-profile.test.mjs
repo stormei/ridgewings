@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {atmosphericColumn,atmosphericCloudLayer} from '../atmosphere-profile.js';
+import {atmosphericColumn,atmosphericCloudLayer} from '../src/atmosphere/atmosphere-profile.js';
 
 test('strong cumulus uses a higher moist convection ceiling without bypassing heating',()=>{
  const fair=atmosphericColumn('fair',0,1),strong=atmosphericColumn('strong',0,1);
@@ -17,7 +17,7 @@ test('rendered convective layer respects inversion and condensation',()=>{
  assert.equal(atmosphericCloudLayer('blue',1450).depth,0);
  assert.equal(atmosphericCloudLayer('fair',300).depth,300);
 });
-import {createSoaringWeather} from '../soaring-weather.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
 const make=atmosphere=>{const f=createSoaringWeather({height:()=>0});f.configure({atmosphere,windMps:0,turbulence:0,cover:.38,sun:{x:0,y:1,z:0}});f.setTime(230);return f;};
 test('dry profile caps lift below condensation; fair profile reaches condensation',()=>{
  const dry=atmosphericColumn('blue',0,1),fair=atmosphericColumn('fair',0,1);

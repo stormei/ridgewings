@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {EUROFOX} from '../eurofox2k-aircraft.js';
+import {EUROFOX} from '../src/aircraft/powered/eurofox2k-aircraft.js';
 
 async function trimmedFlight(speed, exercise) {
   const fdm = await JSBSimSdk.create({moduleUrl:wasmModuleUrl, wasmUrl:fileURLToPath(wasmBinaryUrl), log:{console:false}});

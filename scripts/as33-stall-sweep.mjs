@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl, wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {solveArcusTrim} from '../arcus-s-trim.js';
+import {solveArcusTrim} from '../src/aircraft/arcus/arcus-s-trim.js';
 
 const modelPath = process.argv[2] ?? new URL('../public/jsbsim-data/aircraft/as33/as33.xml', import.meta.url);
 const xml = readFileSync(modelPath, 'utf8');

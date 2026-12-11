@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
 import {ElectricDrive,electricAirframe} from '../aircraft/as33-me/drive.js';
-import {withTowHook} from '../aerotow-physics.js';
+import {withTowHook} from '../src/flight/aerotow-physics.js';
 
 test('electric variant applies thrust and mast drag in JSBSim and indexes before stowing',async()=>{
  const sim=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});

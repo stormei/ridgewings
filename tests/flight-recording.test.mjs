@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createFlightRecorder,flightStats,replaySample,replayRange,thermalCoreOffset,captureReplayTerrain} from '../flight-recording.js';
+import {createFlightRecorder,flightStats,replaySample,replayRange,thermalCoreOffset,captureReplayTerrain} from '../src/flight/flight-recording.js';
 const sample={x:0,y:100,z:0,ground:20,speed:50,vs:2,lift:3,thermal:3,ridge:0,windEast:1,windNorth:2,psi:0};
 test('sampling is bounded, simulation timed, and inactive after finishing',()=>{
  const recorder=createFlightRecorder({interval:.5,maxSamples:5});recorder.start({location:'bjorli'});let reads=0;for(let i=0;i<240;i++)recorder.step(1/120,()=>{reads++;return sample;});assert.ok(reads<=5);const flight=recorder.finish();assert.ok(flight.samples.length>=4);assert.equal(recorder.active,false);recorder.step(1,()=>{throw Error('should not read');});assert.equal(recorder.finish(),null);

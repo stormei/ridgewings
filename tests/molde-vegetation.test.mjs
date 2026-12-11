@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createMoldeVegetationMap} from '../molde-vegetation.js';
+import {createMoldeVegetationMap} from '../src/scenery/molde/molde-vegetation.js';
 import data from '../public/scenery/molde/vegetation.json' with {type:'json'};
 const site={lat:62.745594,lon:7.267617,headingDeg:70.98,runwayM:2220};
 test('multipolygon woodland preserves its clearings',()=>{

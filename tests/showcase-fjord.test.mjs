@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inflateSync} from 'node:zlib';
 import * as THREE from 'three';
-import {createShowcaseFjord,createFjordMask,featherFjordMask,FJORD_BOUNDS} from '../showcase-fjord.js';
-import {SHOWCASE_SITE} from '../showcase-terrain.js';
-import {aircraftWeather} from '../aircraft-weather.js';
-import {GAMEPLAY_REFLECTION_QUALITY} from '../water/reflection-quality.js';
+import {createShowcaseFjord,createFjordMask,featherFjordMask,FJORD_BOUNDS} from '../src/showcase/showcase-fjord.js';
+import {SHOWCASE_SITE} from '../src/showcase/showcase-terrain.js';
+import {aircraftWeather} from '../src/aircraft/aircraft-weather.js';
+import {GAMEPLAY_REFLECTION_QUALITY} from '../src/scenery/water/reflection-quality.js';
 test('higher-fidelity reflection keeps cloud cost independent and existing filter footprint',()=>{
  const quality=GAMEPLAY_REFLECTION_QUALITY;
  assert.equal(quality.terrainSize,768);

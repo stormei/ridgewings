@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildSeilet} from '../seilet-landmark.js';
+import {buildSeilet} from '../src/scenery/seilet-landmark.js';
 test('Seilet has dielectric curtain wall, finite normals and a bounded mesh budget',()=>{
  const m=buildSeilet();assert.ok(m.children.length<=7);
  const glass=m.children.find(o=>o.material.isMeshPhysicalMaterial);

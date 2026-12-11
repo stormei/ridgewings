@@ -2,7 +2,7 @@
 <style>body{margin:0}#ui{position:absolute;top:12px;left:12px;background:#fffD;padding:12px;font:14px system-ui}button{padding:8px}</style>
 <div id="ui">Synthetic terrain · production forest renderer<br><button id="low">Low flight</button><button id="high">Soaring altitude</button><button id="compare">Compare submissions</button><span id="stats"></span><pre id="comparison"></pre></div>
 <script type="module">
-import * as T from 'three';import {createVegetation} from '../vegetation.js';
+import * as T from 'three';import {createVegetation} from '../src/scenery/vegetation/vegetation.js';
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);renderer.toneMapping=T.AgXToneMapping;
 const scene=new T.Scene();scene.background=new T.Color(0xb0c9d5);scene.fog=new T.Fog(0xb0c9d5,800,2800);const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,1,4000);scene.add(new T.HemisphereLight(0xf3f7ff,0x6d7252,2.3));const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(-3,7,5);scene.add(sun);
 const ground=new T.Mesh(new T.PlaneGeometry(6000,6000),new T.MeshStandardMaterial({color:0x747f5b}));ground.rotation.x=-Math.PI/2;scene.add(ground);

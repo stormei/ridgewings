@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {skyPalette,horizonColour} from '../sky-colour.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {skyPalette,horizonColour} from '../src/rendering/clouds/sky-colour.js';
 test('low sun warms only the sun-facing horizon',()=>{
  const p=skyPalette(.08),sun={x:1,z:0},toward=horizonColour(p.horizon,p.warm,p.golden,sun,sun),away=horizonColour(p.horizon,p.warm,p.golden,{x:-1,z:0},sun);
  assert.ok(toward.r>away.r);assert.ok(toward.b<away.b);assert.ok(away.equals(p.horizon));

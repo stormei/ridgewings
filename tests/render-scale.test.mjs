@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRenderScaleController} from '../render-scale.js';
+import {createRenderScaleController} from '../src/rendering/render-scale.js';
 function run(controller,fps,scale,from,to){for(let now=from;now<=to;now+=1000)scale=controller.update({fps,scale,min:.85,max:1.5,now});return scale}
 test('short frame dips do not resize, sustained overload does',()=>{
  const c=createRenderScaleController();assert.equal(run(c,40,1,0,2000),1);assert.equal(run(c,40,1,3000,4000),.9);

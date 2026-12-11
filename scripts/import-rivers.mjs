@@ -1,7 +1,7 @@
 // node scripts/import-rivers.mjs schanis /path/to/overpass.json
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {importRiverWays} from '../river-water.js';
+import {importRiverWays} from '../src/scenery/water/river-water.js';
 const origins={schanis:{lat:47.1717,lon:9.03944},bjorli:{lat:62.235,lon:8.245278}};
 const [site,input]=process.argv.slice(2);if(!origins[site]||!input)throw Error('Usage: node scripts/import-rivers.mjs schanis|bjorli input.json');
 const raw=JSON.parse(readFileSync(input,'utf8'));

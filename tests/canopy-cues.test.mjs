@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createCanopyCues} from '../canopy-cues.js';
-import {acrylicFresnel} from '../canopy-wear.js';
+import {createCanopyCues} from '../src/rendering/cockpit/canopy-cues.js';
+import {acrylicFresnel} from '../src/rendering/cockpit/canopy-wear.js';
 test('ASK21 wear uses cylindrical surface coordinates without changing LS8 defaults',()=>{
  const native=createCanopyCues({nativeCanopyUv:true}),ls8=createCanopyCues({});
  assert.equal(native.uniforms.uNativeCanopyUv.value,1);assert.equal(ls8.uniforms.uNativeCanopyUv.value,0);

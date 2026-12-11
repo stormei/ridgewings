@@ -1,5 +1,5 @@
 import {Vector2} from 'three/webgpu';
-import {createFjordSpectrum} from '../../../water/LabWaveField.js';
+import {createFjordSpectrum} from '../../../src/scenery/water/LabWaveField.js';
 import {spectrumVariance,SHORT_SPECTRUM} from './spectral-glitter.js';
 import {VIDEO_WATER_TUNING} from './video-water.js';
 

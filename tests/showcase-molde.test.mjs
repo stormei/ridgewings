@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,PerspectiveCamera,Object3D} from 'three';
-import {moldeFlybyFrame,moldeShotFade,moldeFlightOrigin,MOLDE_FLIGHT_START,applyMoldeWaterPanorama,applyMoldeFlyby} from '../showcase-molde.js';
+import {moldeFlybyFrame,moldeShotFade,moldeFlightOrigin,MOLDE_FLIGHT_START,applyMoldeWaterPanorama,applyMoldeFlyby} from '../src/showcase/showcase-molde.js';
 test('Molde starts at 2550 ft west of airport and cranes smoothly above glider',()=>{
  assert.equal(MOLDE_FLIGHT_START.altitude,2550*.3048);
  assert.ok(MOLDE_FLIGHT_START.lon<7.267617);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {stabilizeCloudCoordinates} from '../showcase-cloud-coordinates.js';
+import {stabilizeCloudCoordinates} from '../src/showcase/showcase-cloud-coordinates.js';
 test('precision patch matches installed Takram mapping and fails loudly on drift',()=>{
  const source=readFileSync(new URL('../node_modules/@takram/three-clouds/src/shaders/clouds.glsl',import.meta.url),'utf8');
  assert.match(stabilizeCloudCoordinates(source),/m.x \* sqrt\(6.0/);

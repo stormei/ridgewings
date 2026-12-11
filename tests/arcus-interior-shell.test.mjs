@@ -1,5 +1,5 @@
 import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import*as T from'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
-import{buildArcusLiningShell,refineArcusInteriorShell}from'../arcus-interior-shell.js';
+import{buildArcusLiningShell,refineArcusInteriorShell}from'../src/aircraft/arcus/arcus-interior-shell.js';
 async function scene(file){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+file,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST',loadTexture:async()=>new T.Texture()}));return(await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 function triangles(g){const p=g.attributes.position,ix=g.index,rows=[];for(let i=0;i<(ix?.count??p.count);i+=3)rows.push(new T.Triangle(...[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(p,ix?ix.getX(i+j):i+j))));return rows;}
 function deviation(source,target){const rows=triangles(source),q=new T.Vector3();let max=0;for(const t of triangles(target)){const p=t.getMidpoint(new T.Vector3());let closest=Infinity;for(const old of rows){old.closestPointToPoint(p,q);closest=Math.min(closest,p.distanceToSquared(q));}max=Math.max(max,Math.sqrt(closest));}return max;}

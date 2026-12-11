@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl, wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {solveArcusTrim} from '../arcus-s-trim.js';
+import {solveArcusTrim} from '../src/aircraft/arcus/arcus-s-trim.js';
 
 const modelPath = 'public/jsbsim-data/aircraft/as33/as33.xml';
 const model = readFileSync(new URL(`../${modelPath}`, import.meta.url));
@@ -168,7 +168,7 @@ console.log(JSON.stringify({
   model: {path: modelPath, sha256: sha256(model), wingSpanM, wingAreaM2, massKg},
   runtime: {
     node: process.version, sdkVersion, wasmSha256: sha256(readFileSync(wasmPath)),
-    trimSolverSha256: sha256(readFileSync(new URL('../arcus-s-trim.js', import.meta.url))),
+    trimSolverSha256: sha256(readFileSync(new URL('../src/aircraft/arcus/arcus-s-trim.js', import.meta.url))),
   },
   test: {hz, altitudeFt, settleSeconds, measureSeconds, firstKmh, lastKmh, stepKmh: 1, flapSchedule},
   reference, minimumSink, bestGlide, comparisons, polar,

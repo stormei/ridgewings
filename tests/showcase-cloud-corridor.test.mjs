@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {addShowcaseCloudCorridor} from '../showcase-cloud-corridor.js';
+import {addShowcaseCloudCorridor} from '../src/showcase/showcase-cloud-corridor.js';
 test('corridor patches the installed Takram density and is disabled by default',()=>{
  const source=readFileSync(new URL('../node_modules/@takram/three-clouds/build/shared.js',import.meta.url),'utf8');
  const result=addShowcaseCloudCorridor(source);

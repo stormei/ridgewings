@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import * as THREE from 'three';
-import {buildMoldeLandmark,landmarkFrame} from '../../../molde-landmarks.js';
-import {buildCityLandmark,cityFrame} from '../../../molde-city-landmarks.js';
+import {buildMoldeLandmark,landmarkFrame} from '../../../src/scenery/molde/molde-landmarks.js';
+import {buildCityLandmark,cityFrame} from '../../../src/scenery/molde/molde-city-landmarks.js';
 
 const origin={lat:62.745594,lon:7.267617,elevationM:3};
 const round=value=>Number(value.toFixed(3));

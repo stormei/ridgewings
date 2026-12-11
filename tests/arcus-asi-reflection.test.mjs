@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
 import * as T from 'three';import {GLTFLoader}from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus}from '../arcus-s-aircraft.js';import {createArcusCockpitAssets}from '../arcus-cockpit-assets.js';import {bakeArcusAsiReflection,isArcusAsiSurround,projectArcusAsiRay}from '../arcus-asi-reflection.js';
+import {prepareArcus}from '../src/aircraft/arcus/arcus-s-aircraft.js';import {createArcusCockpitAssets}from '../src/aircraft/arcus/arcus-cockpit-assets.js';import {bakeArcusAsiReflection,isArcusAsiSurround,projectArcusAsiRay}from '../src/aircraft/arcus/arcus-asi-reflection.js';
 async function scene(n){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+n,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'TEST',loadTexture:async()=>new T.Texture()}));return(await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 async function runtime(reflection=null){const assets=createArcusCockpitAssets(await scene('cockpit-refinement-v1.glb'),new T.Texture()),api=prepareArcus(await scene('arcus-s-lod0.glb'),{cockpitAssets:assets,reflection});return{api,dispose(){api.dispose();assets.dispose();}};}
@@ -56,7 +56,7 @@ test('sunlight changes refresh at most one face per update, crossfade, then stop
 });
 
 test('relative sunlight responds to aircraft rotation but hemisphere direction ignores world translation',async()=>{
- const {asiLightingSnapshot,asiLightingChanged}=await import('../arcus-asi-reflection.js');
+ const {asiLightingSnapshot,asiLightingChanged}=await import('../src/aircraft/arcus/arcus-asi-reflection.js');
  const lens=new T.Object3D(),sun=new T.DirectionalLight(0xffffff,2),hemi=new T.HemisphereLight(0xffffff,0x333333,.2);sun.position.set(0,5,-5);hemi.position.set(0,1,0);
  const first=asiLightingSnapshot(lens,[sun,hemi]);lens.position.set(10000,2000,-5000);
  const translated=asiLightingSnapshot(lens,[sun,hemi]);assert(first[1].direction.distanceTo(translated[1].direction)<1e-12);
@@ -72,7 +72,7 @@ test('failed lighting refresh retains the completed cube and restores the render
 });
 
 test('shared capture reprojection resolves a cockpit plane from every front instrument position',async()=>{
- const {arcusInstrumentLayout,ARCUS_INSTRUMENT_RECESS}=await import('../arcus-instrument-finish.js');
+ const {arcusInstrumentLayout,ARCUS_INSTRUMENT_RECESS}=await import('../src/aircraft/arcus/arcus-instrument-finish.js');
  const layout=arcusInstrumentLayout(0),probe=new T.Vector3(layout[0].x,layout[0].y,layout[0].z-.0142+ARCUS_INSTRUMENT_RECESS),planeZ=probe.z-.7;
  for(const g of layout){
   const origin=new T.Vector3(g.x,g.y,g.z-.0142+ARCUS_INSTRUMENT_RECESS),ray=new T.Vector3(.15,.18,-1).normalize();let direction=ray.clone();

@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {applyLs8LaunchTrim} from '../ls8-launch-trim.js';
+import {applyLs8LaunchTrim} from '../src/aircraft/ls8/ls8-launch-trim.js';
 test('LS8 initialization uses calibrated airspeed and sets controls before runIc',()=>{
  const props={};applyLs8LaunchTrim((k,v)=>props[k]=v);
  assert.equal(props['ic/vc-kts'],46.8);assert.equal(props['fcs/elevator-cmd-norm'],-.42);

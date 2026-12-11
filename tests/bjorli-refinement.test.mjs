@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createTreeGeometry} from '../vegetation-assets.js';
-import {bjorliFieldPoint,isBjorliFieldVerge} from '../bjorli-field-edges.js';
+import {createTreeGeometry} from '../src/scenery/vegetation/vegetation-assets.js';
+import {bjorliFieldPoint,isBjorliFieldVerge} from '../src/scenery/bjorli/bjorli-field-edges.js';
 
 for(let pose=0;pose<3;pose++)test(`textured club member ${pose} is standing at human scale`,async()=>{
  const bytes=await fs.readFile(new URL(`../public/models/bjorli/club-member-${pose}.glb`,import.meta.url)),length=bytes.readUInt32LE(12),json=JSON.parse(bytes.subarray(20,20+length));
@@ -21,16 +21,16 @@ test('field verges exclude the runway and club pavement',()=>{
 test('detailed Bjorli foliage remains finite and bounded',()=>{
  for(const species of ['spruce','pine','birch']){const g=createTreeGeometry(species,{detail:2.8});assert.ok(g.attributes.position.count<5000);assert.ok(g.boundingBox.max.y<5);assert.ok(g.boundingBox.min.y>-.1);g.dispose();}
 });
-import {BJORLI_RUNWAY} from '../bjorli-airfield-layout.js';
-import {flightStartConfig} from '../flight-start.js';
+import {BJORLI_RUNWAY} from '../src/scenery/bjorli/bjorli-airfield-layout.js';
+import {flightStartConfig} from '../src/flight/flight-start.js';
 test('runway alignment follows mapped endpoints, not rounded runway numbering',()=>{
  assert.ok(BJORLI_RUNWAY.headingDeg>122&&BJORLI_RUNWAY.headingDeg<123);
  assert.equal(flightStartConfig('bjorli').headingDeg,BJORLI_RUNWAY.headingDeg);
  const angle=BJORLI_RUNWAY.headingDeg*Math.PI/180;
  for(const [x,z] of [[342.9,217.3],[-350.8,-219.8]])assert.ok(Math.abs((x-BJORLI_RUNWAY.centerX)*Math.cos(angle)+(z-BJORLI_RUNWAY.centerZ)*Math.sin(angle))<1e-8);
 });
-import {BJORLI_BUILDINGS} from '../bjorli-airfield.js';
-import {BJORLI_VEGETATION_EXCLUSIONS} from '../bjorli-vegetation-exclusions.js';
+import {BJORLI_BUILDINGS} from '../src/scenery/bjorli/bjorli-airfield.js';
+import {BJORLI_VEGETATION_EXCLUSIONS} from '../src/scenery/bjorli/bjorli-vegetation-exclusions.js';
 test('photo-aligned buildings still replace their original mapped footprints',()=>{
  for(const b of BJORLI_BUILDINGS)assert.ok(BJORLI_VEGETATION_EXCLUSIONS.structures.some(s=>s[0]===b.mapX&&s[1]===b.mapZ));
 });

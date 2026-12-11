@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFrameBenchmark} from '../frame-benchmark.js';
+import {createFrameBenchmark} from '../src/rendering/frame-benchmark.js';
 const context={signature:'1280x720/field/trees',ready:true,hidden:false};
 const frame=now=>({now,gap:20,cpu:3,render:2});
 test('benchmark excludes warm-up and measures a timed frame window',()=>{

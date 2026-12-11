@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {analogInstrumentFinish,cockpitFinishKind,createCockpitFinishPass} from '../cockpit-finish-pass.js';
+import {analogInstrumentFinish,cockpitFinishKind,createCockpitFinishPass} from '../src/rendering/cockpit/cockpit-finish-pass.js';
 test('ASK21 uses LS8-quality printed gauge finishes while preserving original textures',()=>{
  const map=new THREE.Texture(),model=new THREE.Group();
  const dial=new THREE.Mesh(new THREE.CircleGeometry(),new THREE.MeshStandardMaterial({map}));

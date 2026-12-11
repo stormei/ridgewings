@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {normalizeVegetation,vegetationCandidates,VEGETATION_AIRPORTS,vegetationKey} from '../vegetation-studio-data.js';
+import {normalizeVegetation,vegetationCandidates,VEGETATION_AIRPORTS,vegetationKey} from '../src/scenery/vegetation/vegetation-studio-data.js';
 test('all seven Norwegian locations have distinct saves',()=>{assert.equal(Object.keys(VEGETATION_AIRPORTS).length,7);assert.notEqual(vegetationKey('molde'),vegetationKey('bjorli'));});
 test('placements are deterministic and bounded',()=>{const d=normalizeVegetation({areas:[{radius:1000,density:250,seed:3}]});const a=vegetationCandidates(d);assert.equal(a.length,2500);assert.deepEqual(a,vegetationCandidates(d));assert.ok(a.every(t=>Math.hypot(t.x,t.z)<=1000));});
 test('exclusions remove all overlapping candidates and settings sanitize',()=>{const d=normalizeVegetation({areas:[{radius:100},{type:'exclude',radius:150}]});assert.equal(vegetationCandidates(d).length,0);assert.equal(normalizeVegetation({areas:[{height:999}]}).areas[0].height,30);assert.equal(normalizeVegetation().enabled,false);});

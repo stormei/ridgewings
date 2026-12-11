@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createCloudBudget} from '../showcase-cloud-budget.js';
+import {createCloudBudget} from '../src/showcase/showcase-cloud-budget.js';
 test('cloud budget degrades gradually and stays bounded',()=>{
  const budget=createCloudBudget(),changes=[];
  for(let i=0;i<900;i++){const value=budget.sample(55);if(value!==null)changes.push(value);}

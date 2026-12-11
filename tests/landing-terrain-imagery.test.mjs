@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {landingImageryLayout,summitImageryLayout} from '../landing-terrain-imagery.js';
-import {SHOWCASE_SITE} from '../showcase-terrain.js';
-import {ACTION_AIRFIELD} from '../showcase-action.js';
+import {landingImageryLayout,summitImageryLayout} from '../src/scenery/terrain/landing-terrain-imagery.js';
+import {SHOWCASE_SITE} from '../src/showcase/showcase-terrain.js';
+import {ACTION_AIRFIELD} from '../src/showcase/showcase-action.js';
 
 test('landing imagery covers the entire runway and a separate foreground slope at zoom 18',()=>{
  const [overview,airfield,slope]=landingImageryLayout(SHOWCASE_SITE,4096);

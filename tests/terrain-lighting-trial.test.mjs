@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {readFileSync} from 'node:fs';
-import {applyTerrainLightingTrial,TERRAIN_CLOUD_SHADOW_STRENGTH} from '../terrain-lighting-trial.js';
+import {applyTerrainLightingTrial,TERRAIN_CLOUD_SHADOW_STRENGTH} from '../src/scenery/terrain/terrain-lighting-trial.js';
 
 test('terrain cloud shadow receiver is not limited to Bjorli',()=>{
- const game=readFileSync(new URL('../game.js',import.meta.url),'utf8');
+ const game=readFileSync(new URL('../src/app/game.js',import.meta.url),'utf8');
  assert.match(game,/if\(!waterEditorMode&&!vegetationEditorMode\)\{terrainLightingTrial=createTerrainLightingTrial/);
 });
 

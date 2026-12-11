@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3} from 'three';
-import {createChaseCamera} from '../chase-camera.js';
+import {createChaseCamera} from '../src/flight/chase-camera.js';
 
 const options={position:new Vector3(),heading:0,orbitYaw:0,orbitPitch:.3,distance:5,dt:1/60};
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);

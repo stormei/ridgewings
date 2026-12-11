@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createElevationNormals,applyElevationNormals} from '../terrain-elevation-normals.js';
+import {createElevationNormals,applyElevationNormals} from '../src/scenery/terrain/terrain-elevation-normals.js';
 
 test('elevation normals preserve world-space slope and north/south orientation',async()=>{
  let yields=0;

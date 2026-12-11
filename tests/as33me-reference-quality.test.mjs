@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Group,Mesh,BoxGeometry,MeshStandardMaterial,Texture} from 'three';
 import {applyAS33MeQualityUpholstery,applyAS33MeQualitySurfaceResponse} from '../aircraft/as33-me/quality-finish.js';
-import {navigationTerrainColor} from '../instruments/lx/navigation-renderer.js';
-import {LXNavigation} from '../instruments/lx/navigation.js';
+import {navigationTerrainColor} from '../src/flight/instruments/lx/navigation-renderer.js';
+import {LXNavigation} from '../src/flight/instruments/lx/navigation.js';
 const root=new URL('../aircraft/as33-me/',import.meta.url);
 function glb(name){const b=readFileSync(new URL(name,root));return JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));}
 test('quality patch targets existing single-material parts and exports its physical finishes',()=>{

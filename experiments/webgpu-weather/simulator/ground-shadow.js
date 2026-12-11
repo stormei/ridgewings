@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import {createAircraftGroundShadow,groundShadowSettings} from '../../../aircraft-ground-shadow.js';
+import {createAircraftGroundShadow,groundShadowSettings} from '../../../src/aircraft/aircraft-ground-shadow.js';
 import {createAircraftBatches} from './aircraft-batches.js';
 // Original aircraft/city/apron shadow-frustum policy, on the native light.
 export function createGroundShadow(scene,foregroundObject,sunlight,sunDirection,location,camera,{batch=false}={}){

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 test('terrain procedural detail fades below pixel resolution and preserves shadow colour',()=>{
- const source=readFileSync(new URL('../game.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/game.js',import.meta.url),'utf8');
  assert.match(source,/dFdx\(vTerrainWorldPosition\)/);
  assert.match(source,/fineNoise\*=groundFineFilter/);
  assert.match(source,/vegetationGreenMask\*groundFineFilter/);
@@ -11,7 +11,7 @@ test('terrain procedural detail fades below pixel resolution and preserves shado
  assert.doesNotMatch(source,/gl_FragColor.rgb-vec3\(\.18\)/);
 });
 test('both terrain haze ramps follow effective fog density rather than fixed distances',()=>{
- const source=readFileSync(new URL('../game.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/game.js',import.meta.url),'utf8');
  assert.match(source,/terrainHazeDistance=vFogDepth\*max\(fogDensity,0\.0\)\*\(35000\.0\/1\.4\)/);
  assert.match(source,/smoothstep\(3200\.0,32000\.0,terrainHazeDistance\)/);
  assert.match(source,/\(terrainHazeDistance-4200\.0\)\/22000\.0/);

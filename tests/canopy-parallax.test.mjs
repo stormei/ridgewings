@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cockpitLookup,canopyParallaxGLSL} from '../canopy-parallax.js';
+import {cockpitLookup,canopyParallaxGLSL} from '../src/rendering/cockpit/canopy-parallax.js';
 import fs from 'node:fs';
 test('runtime uses measured depth with confidence rejection, not a box surface',()=>{
- const shader=fs.readFileSync(new URL('../canopy-cues.js',import.meta.url),'utf8');
+ const shader=fs.readFileSync(new URL('../src/rendering/cockpit/canopy-cues.js',import.meta.url),'utf8');
  assert.ok(shader.includes('cockpitDepthLookup(uCockpitDepth,localPosition'));
  assert.ok(!shader.includes('local=cockpitLookup('));
  assert.ok(shader.includes('occupied*projected.w'));

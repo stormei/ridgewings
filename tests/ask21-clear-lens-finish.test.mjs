@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createCockpitFinishPass} from '../cockpit-finish-pass.js';
+import {createCockpitFinishPass} from '../src/rendering/cockpit/cockpit-finish-pass.js';
 test('clear ASK21 lens retains physical reflection independently of its transmission alpha',()=>{
  const glass=new THREE.MeshPhysicalMaterial({transparent:true,opacity:.1,color:0x050708});
  glass.userData.clearInstrumentLens=true;

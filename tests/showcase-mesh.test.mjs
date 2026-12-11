@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createShowcaseMesh,sampleTerrarium} from '../showcase-mesh.js';
+import {createShowcaseMesh,sampleTerrarium} from '../src/showcase/showcase-mesh.js';
 
 const raster=h=>{const a=new Uint8ClampedArray(256*256*4);for(let i=0;i<a.length;i+=4){const v=h+32768;a[i]=Math.floor(v/256);a[i+1]=v%256;a[i+3]=255;}return a;};
 test('height sampling crosses raster borders and corners continuously',()=>{

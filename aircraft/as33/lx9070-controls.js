@@ -1,5 +1,5 @@
 import {PropertyBinding,Quaternion,Vector3} from 'three';
-import {createLXHardwareBindings,bindLXInteraction} from '../../instruments/lx/hardware.js';
+import {createLXHardwareBindings,bindLXInteraction} from '../../src/flight/instruments/lx/hardware.js';
 const aliases=(base,count)=>Array.from({length:count},(_,i)=>{const name=base+(i?'.'+String(i).padStart(3,'0'):'');return [name,PropertyBinding.sanitizeNodeName(name)];});
 export const AS33_LX9070_BINDINGS=createLXHardwareBindings({
  knobs:aliases('LX9070 corner encoder',4),buttons:aliases('LX9070 softkey',8),screens:['LX9070_colour_display','LX9070 colour display','LX9070_bonded_cover_glass','LX9070 bonded cover glass']

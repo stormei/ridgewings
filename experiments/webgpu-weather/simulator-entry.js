@@ -18,4 +18,4 @@ document.addEventListener('click',event=>{
   event.preventDefault();url.pathname='/simulator.html';location.assign(url.href);
  }
 },true);
-await import('../../bootstrap.js');
+await import('../../src/app/bootstrap.js');

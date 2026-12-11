@@ -1,15 +1,15 @@
-import {bakeArcusAsiReflection} from '../../../arcus-asi-reflection.js';
-import {bakePanelReflection,bindPanelReflection} from '../../../cockpit-panel-reflection.js';
-import {arcusPanelReflectionOptions} from '../../../arcus-panel-reflection.js';
+import {bakeArcusAsiReflection} from '../../../src/aircraft/arcus/arcus-asi-reflection.js';
+import {bakePanelReflection,bindPanelReflection} from '../../../src/rendering/cockpit/cockpit-panel-reflection.js';
+import {arcusPanelReflectionOptions} from '../../../src/aircraft/arcus/arcus-panel-reflection.js';
 import {reflectionRenderer} from './reflection-adapter.js';
-import {bindArcusCanopy} from '../../../arcus-s-canopy.js';
-import {loadArcusCrewFace} from '../../../arcus-crew-face.js';
+import {bindArcusCanopy} from '../../../src/aircraft/arcus/arcus-s-canopy.js';
+import {loadArcusCrewFace} from '../../../src/aircraft/arcus/arcus-crew-face.js';
 import * as T from 'three/webgpu';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadArcus} from '../../../arcus-s-aircraft.js';
-import {loadArcusCockpitAssets} from '../../../arcus-cockpit-assets.js';
-import {loadArcusSurfaceTextures} from '../../../arcus-surface-textures.js';
-import {fitArcusCrew} from '../../../arcus-crew.js';
+import {loadArcus} from '../../../src/aircraft/arcus/arcus-s-aircraft.js';
+import {loadArcusCockpitAssets} from '../../../src/aircraft/arcus/arcus-cockpit-assets.js';
+import {loadArcusSurfaceTextures} from '../../../src/aircraft/arcus/arcus-surface-textures.js';
+import {fitArcusCrew} from '../../../src/aircraft/arcus/arcus-crew.js';
 export async function createArcusGpu(scene,port,weather){
  const loader=new GLTFLoader(),[cockpitAssets,exteriorSurface]=await Promise.all([loadArcusCockpitAssets(),loadArcusSurfaceTextures()]);
  const mask=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);mask.needsUpdate=true;const worldToAircraft=new T.Matrix3();let canopy;

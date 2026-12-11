@@ -1,5 +1,5 @@
 import * as T from 'three/webgpu';
-export {TERRAIN_CLOUD_SHADOW_STRENGTH} from '../../../terrain-lighting-trial.js';
+export {TERRAIN_CLOUD_SHADOW_STRENGTH} from '../../../src/scenery/terrain/terrain-lighting-trial.js';
 // Native Beer shadows are installed in each physical light model by
 // cloud-surface-shadow.js. Keep the original terrain balance controls here;
 // expanding WebGL's entire light loop would count that lighting twice.

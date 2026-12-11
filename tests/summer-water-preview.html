@@ -6,7 +6,7 @@
 <button id="pause">Pause waves</button><output id="status">Loading…</output></nav>
 <script type="module">
 import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createEnvironment} from '../environment.js';import {VIDEO_WATER_TUNING} from '../water/summer/profile.js';
+import {createEnvironment} from '../src/app/environment.js';import {VIDEO_WATER_TUNING} from '../src/scenery/water/summer/profile.js';
 let shaderError=null;
 const renderer=new T.WebGLRenderer({antialias:true});renderer.debug.onShaderError=(gl,program,vertex,fragment)=>{shaderError=gl.getShaderInfoLog(fragment)||gl.getProgramInfoLog(program);};renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 renderer.toneMapping=T.AgXToneMapping;renderer.outputColorSpace=T.SRGBColorSpace;

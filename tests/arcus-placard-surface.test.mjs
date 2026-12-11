@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
-import {prepareArcusPlacards,applyArcusPlacardSurface}from '../arcus-placard-surface.js';
+import {prepareArcusPlacards,applyArcusPlacardSurface}from '../src/aircraft/arcus/arcus-placard-surface.js';
 test('separate atlas cards get separate metric edges without changing geometry or artwork',()=>{
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,0,.04,0,0,.04,.02,0,0,.02,0,.1,0,0,.12,0,0,.12,.01,0,.1,.01,0],3));g.setAttribute('normal',new T.Float32BufferAttribute(Array.from({length:8},()=>[0,0,1]).flat(),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,.5,0,.5,.5,0,.5,.5,.5,1,.5,1,1,.5,1],2));g.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);
  const m=new T.MeshPhysicalMaterial();m.name='PBR19 | cockpit operating signs';const mesh=new T.Mesh(g,m);assert(prepareArcusPlacards(mesh));

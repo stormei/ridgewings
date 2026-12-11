@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanBallastLoading,loadBallastLoading,saveBallastLoading} from '../ballast-settings.js';
+import {cleanBallastLoading,loadBallastLoading,saveBallastLoading} from '../src/flight/ballast-settings.js';
 test('loading stays inside tank and simulated gross mass limits',()=>{
  assert.deepEqual(cleanBallastLoading({wing:190,tail:12}),{wing:160,tail:12});
  assert.deepEqual(cleanBallastLoading({wing:-5,tail:Infinity}),{wing:0,tail:0});

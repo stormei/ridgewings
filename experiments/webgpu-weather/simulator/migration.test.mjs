@@ -5,8 +5,8 @@ import {vec2,uniform} from 'three/tsl';
 import {compilePortProgram,portRawMaterial,portSurfaceHooks} from './shader-port.js';
 import {expandParticles} from './particles.js';
 import {createMaterialPort} from './materials.js';
-import {coastMaskGLSL} from '../../../gameplay-coast-mask.js';
-import {createWaterSprayMaterial} from '../../../water-spray-material.js';
+import {coastMaskGLSL} from '../../../src/scenery/water/gameplay-coast-mask.js';
+import {createWaterSprayMaterial} from '../../../src/scenery/water/water-spray-material.js';
 
 function graph(root){const builder=new T.NodeBuilder(new T.Mesh(new T.BoxGeometry(),new T.MeshPhysicalNodeMaterial()),null,null);builder.addStack();const seen=new Set();function visit(node){if(seen.has(node))return;seen.add(node);if(node.isShaderCallNodeInternal&&node.shaderNode.jsFunc.name==='wrapped'){const layout=node.shaderNode.layout;node.shaderNode.layout=null;try{visit(node.getOutputNode(builder));}finally{node.shaderNode.layout=layout;}}for(const child of node.getChildren())visit(child);}visit(root);builder.removeStack();return seen;}
 
@@ -34,7 +34,18 @@ test('negative numeric fractions retain float types in pavement UVs',()=>{assert
 
 test('lake bounds and UVs register raw metre geometry with the shoreline texture',async()=>{const {createLakeSurface}=await import('./lake-geometry.js');const {bounds,geometry}=createLakeSurface([{outer:[[-70,-10],[30,-10],[30,50],[-70,50]],holes:[]}],new T.Vector4(-80,-20,40,60));assert.deepEqual(bounds,{minX:-80,minZ:-20,maxX:40,maxZ:60});const p=geometry.attributes.position,uv=geometry.attributes.uv;for(let i=0;i<p.count;i++){assert.ok(uv.getX(i)>=0&&uv.getX(i)<=1);assert.ok(uv.getY(i)>=0&&uv.getY(i)<=1);assert.ok(Math.abs(uv.getX(i)-(p.getX(i)+80)/120)<1e-6);assert.ok(Math.abs(uv.getY(i)-(-p.getY(i)+20)/80)<1e-6);}});
 test('pending panel depth uniforms establish a single-sample depth layout before capture',()=>{const slot={value:null},program=compilePortProgram('uniform sampler2D uPanelDepth;float sampleDepth(){return texture2D(uPanelDepth,vec2(.5)).r;}',{uPanelDepth:slot});assert.ok(program.uPanelDepth.value.isDepthTexture);assert.equal(program.uPanelDepth.value.renderTarget.samples,0);const depth=new T.DepthTexture();slot.value=depth;assert.equal(program.uPanelDepth.value,depth);});
-test('locked weather and water sources stay byte-for-byte unchanged during simulator migration',async()=>{const {readFile}=await import('node:fs/promises'),{createHash}=await import('node:crypto');const snapshot=JSON.parse(await readFile(new URL('../results/locked-weather-water-baseline.json',import.meta.url),'utf8'));for(const [file,expected] of Object.entries(snapshot.files)){const data=await readFile(new URL('../'+file,import.meta.url));assert.equal(createHash('sha256').update(data).digest('hex'),expected.sha256,file);}});
+test('locked weather and water sources match the baseline after path relocation', async () => {
+ const {readFile}=await import('node:fs/promises');
+ const {createHash}=await import('node:crypto');
+ const snapshot=JSON.parse(await readFile(new URL('../results/locked-weather-water-baseline.json',import.meta.url),'utf8'));
+ for(const [file,expected] of Object.entries(snapshot.files)){
+  const source=await readFile(new URL('../'+file,import.meta.url),'utf8');
+  const historicalPaths=source
+   .replace(/((?:\.\.\/)+)src\/scenery\/water\//g,'$1water/')
+   .replace(/((?:\.\.\/)+)src\/(?:rendering\/clouds|showcase)\//g,'$1');
+  assert.equal(createHash('sha256').update(historicalPaths).digest('hex'),expected.sha256,file);
+ }
+});
 
 test('electrical source material handles and native materials share live optical controls',()=>{const source=new T.MeshPhysicalMaterial({emissive:0xffffff,emissiveIntensity:0,opacity:.5});const renderer={library:{fromMaterial:()=>new T.MeshPhysicalNodeMaterial().copy(source)}};const node=createMaterialPort(renderer,null).material(source);source.emissiveIntensity=.8;assert.equal(node.emissiveIntensity,.8);node.opacity=.3;assert.equal(source.opacity,.3);source.color.setHex(0x335577);assert.equal(node.color.getHex(),0x335577);});
 
@@ -42,7 +53,7 @@ test('inland water reverses north-first shoreline rows without changing the terr
 
 test('nine regional shoreline slots share one texture-array binding and distinct layers',async()=>{const {coastArrayBindings,disposeCoastArray}=await import('./coast-array.js');const uniforms={};for(let i=0;i<9;i++){uniforms['coastDetail'+i]={value:new T.Texture()};uniforms['coastDetailReady'+i]={value:0};}const bindings=coastArrayBindings(uniforms),nodes=Object.values(bindings);assert.equal(nodes.length,9);assert.equal(new Set(nodes.map(node=>node.value.uuid)).size,1);assert.ok(nodes[0].value.isDataArrayTexture);assert.equal(nodes[0].value.image.depth,9);assert.equal(nodes[0].value.flipY,true);for(let i=0;i<9;i++)assert.equal(nodes[i].depthNode.node.value,i);disposeCoastArray(uniforms.coastDetail0);});
 
-test('full-game transform retains original gameplay and replaces every renderer boundary',async()=>{const {readFile}=await import('node:fs/promises'),{fileURLToPath}=await import('node:url'),{simulatorSourcePlugin}=await import('./source-plugin.js');const file=new URL('../../../game.js',import.meta.url),source=await readFile(file,'utf8'),code=simulatorSourcePlugin.transform(source,fileURLToPath(file));assert.ok(code.includes('new FullSimulatorRenderer('));assert.ok(code.includes('await environment.ready;'));assert.ok(code.includes('coast:gameplayCoast'));assert.ok(code.includes('environment.update(worldPosition,now*.001,weatherTime)'));assert.ok(code.includes('renderer.render(environment.foregroundScene,camera)'));assert.ok(code.includes('function launchFlight(withTask)'));assert.ok(code.includes('function operateTow()'));assert.ok(code.includes('createFlightRecorder'));assert.ok(!code.includes("canvas.getContext('webgl2'"));assert.ok(!code.includes("from './environment.js'"));});
+test('full-game transform retains original gameplay and replaces every renderer boundary',async()=>{const {readFile}=await import('node:fs/promises'),{fileURLToPath}=await import('node:url'),{simulatorSourcePlugin}=await import('./source-plugin.js');const file=new URL('../../../src/app/game.js',import.meta.url),source=await readFile(file,'utf8'),code=simulatorSourcePlugin.transform(source,fileURLToPath(file));assert.ok(code.includes('new FullSimulatorRenderer('));assert.ok(code.includes('await environment.ready;'));assert.ok(code.includes('coast:gameplayCoast'));assert.ok(code.includes('environment.update(worldPosition,now*.001,weatherTime)'));assert.ok(code.includes('renderer.render(environment.foregroundScene,camera)'));assert.ok(code.includes('function launchFlight(withTask)'));assert.ok(code.includes('function operateTow()'));assert.ok(code.includes('createFlightRecorder'));assert.ok(!code.includes("canvas.getContext('webgl2'"));assert.ok(!code.includes("from './environment.js'"));});
 
 test('cloud wind advection uses simulator time and resets with the flight',async()=>{const {createCloudMotion}=await import('./cloud-motion.js'),advance=createCloudMotion(),cloud={localWeatherOffset:new T.Vector2(),shapeOffset:new T.Vector3(),shapeDetailOffset:new T.Vector3()};advance(cloud,0,10,270);advance(cloud,10,10,270);assert.ok(Math.abs(cloud.shapeOffset.x-10*10*.514444*.00018)<1e-10);assert.ok(Math.abs(cloud.shapeOffset.z)<1e-10);const paused=cloud.shapeOffset.clone();advance(cloud,10,30,90);assert.ok(cloud.shapeOffset.equals(paused));advance(cloud,0,10,270);assert.equal(cloud.shapeOffset.length(),0);assert.equal(cloud.localWeatherOffset.length(),0);assert.equal(cloud.shapeDetailOffset.length(),0);});
 

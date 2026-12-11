@@ -1,7 +1,7 @@
 // Molde specialization of game.js:addTerrainAerialPerspective. Source arithmetic
 // is retained; coast coverage and Beer shadows are supplied by native TSL.
 import * as THREE from 'three';
-import {addTerrainSurfaceDetail} from '../../../terrain-surface-detail.js';
+import {addTerrainSurfaceDetail} from '../../../src/scenery/terrain/terrain-surface-detail.js';
 import {SITE} from './geography.js';
 const naturalPhotoTerrain=false,selectedLocation='molde',AIRPORT={...SITE,widthM:SITE.widthM};
 const terrainNeutralGrade={value:0},terrainSourcePreview={value:0},bjorliAlignmentPhoto={value:0};

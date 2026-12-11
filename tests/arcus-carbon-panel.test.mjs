@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
-import {createArcusCarbonPanel} from '../arcus-carbon-panel.js';import {createArcusCockpitFinish} from '../arcus-s-finish.js';import {arcusInstrumentLayout} from '../arcus-instrument-finish.js';
+import {createArcusCarbonPanel} from '../src/aircraft/arcus/arcus-carbon-panel.js';import {createArcusCockpitFinish} from '../src/aircraft/arcus/arcus-s-finish.js';import {arcusInstrumentLayout} from '../src/aircraft/arcus/arcus-instrument-finish.js';
 test('satin carbon uses one deterministic filtered non-colour 256px twill tile',()=>{
  const a=createArcusCarbonPanel(),b=createArcusCarbonPanel();assert.deepEqual(a.image.data,b.image.data);assert.equal(a.image.width,256);assert.equal(a.colorSpace,T.NoColorSpace);assert.equal(a.wrapS,T.RepeatWrapping);assert.equal(a.minFilter,T.LinearMipmapLinearFilter);assert(a.generateMipmaps);assert(a.userData.arcusCarbon);
  const d=a.image.data,orientations=new Set(),reflectance=new Set();for(let i=0;i<d.length;i+=4){orientations.add(d[i+1]);reflectance.add(d[i+3]);assert(d[i]>=50&&d[i]<=190);assert(d[i+2]>90&&d[i+2]<160);}assert.equal(orientations.size,2);assert(reflectance.size>30);a.dispose();b.dispose();

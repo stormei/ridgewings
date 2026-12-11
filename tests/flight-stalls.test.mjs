@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFlightStallMonitor} from '../flight-stalls.js';
+import {createFlightStallMonitor} from '../src/flight/flight-stalls.js';
 test('stall attribution uses previous RAF work and intervening asynchronous work',()=>{
  const canvas={dataset:{}};let clock=10,programs=3;
  const monitor=createFlightStallMonitor(canvas,{enabled:true,now:()=>clock,resources:()=>({programs})});

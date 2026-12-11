@@ -2,7 +2,7 @@
 import {decodeRgbPng} from './decode-rgb-png.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {createSoaringWeather} from '../soaring-weather.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
 import {runScenario} from './ls8-flight-suite.mjs';
 const cache='/private/tmp/ridgewings-weather-dem';
 await mkdir(cache,{recursive:true});

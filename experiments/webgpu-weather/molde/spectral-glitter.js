@@ -1,5 +1,5 @@
 import * as T from 'three/webgpu';
-import {createFjordSpectrum} from '../../../water/LabWaveField.js';
+import {createFjordSpectrum} from '../../../src/scenery/water/LabWaveField.js';
 import {NativeFftMaterial} from './fft-kernel.js';
 import {nativeFft2D} from './fft-compute.js';
 

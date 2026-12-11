@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {readFileSync} from 'node:fs';
-import {createAsk21AoPass} from '../ask21-ao.js';
+import {createAsk21AoPass} from '../src/aircraft/ask21/ask21-ao.js';
 
 test('ASK21 AO uses dedicated UVs and separate maps without altering colour textures',()=>{
  const model=new THREE.Group(),shell=new THREE.Texture(),panel=new THREE.Texture(),colour=new THREE.Texture();

@@ -11,7 +11,7 @@ test('PA-18 static variant includes bush wheels and analog cockpit, not J3 alter
  assert(manifest.meshes.find(m=>m.name==='screen').glass);
 });
 test('PA-18 preview uses shared glider glass, capture and shadow paths',()=>{
- const source=readFileSync(new URL('pa18-preview.js',root),'utf8');
+ const source=readFileSync(new URL('src/aircraft/powered/pa18-preview.js',root),'utf8');
  for(const text of ['createExteriorCanopyMaterial','createCanopyCues','bakeCockpitCube','o.castShadow=true;o.receiveShadow=true','sun.castShadow=true'])assert(source.includes(text));
  const html=readFileSync(new URL('index.html',root),'utf8');
  assert(html.includes('data-aircraft="pa18"'),'Cub is available in aircraft selection');

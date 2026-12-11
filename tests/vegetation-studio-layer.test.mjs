@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createStudioVegetation} from '../vegetation-studio-layer.js';
-import {normalizeVegetation} from '../vegetation-studio-data.js';
+import {createStudioVegetation} from '../src/scenery/vegetation/vegetation-studio-layer.js';
+import {normalizeVegetation} from '../src/scenery/vegetation/vegetation-studio-data.js';
 test('thousands of instances settle without repeated grounding or duplicate species draws',()=>{
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera();let revision=0,samples=0;
  const layer=createStudioVegetation({scene,camera,sampleHeight:()=>{samples++;return 20;},isExcluded:()=>false,terrainRevision:()=>revision});

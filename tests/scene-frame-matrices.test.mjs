@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Scene,Object3D} from 'three';
-import {withFrameMatrices} from '../scene-frame-matrices.js';
+import {withFrameMatrices} from '../src/rendering/scene-frame-matrices.js';
 
 test('scene passes share current world matrices and the next frame still updates moving objects',()=>{
  const scene=new Scene(),child=new Object3D();scene.add(child);child.position.x=7;

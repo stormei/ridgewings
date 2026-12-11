@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {isOriginalLs8Interior,createOriginalLs8Interior,applyLs8BakedAo,isAircraftCanopyGlass} from '../flightgear-interior.js';
+import {isOriginalLs8Interior,createOriginalLs8Interior,applyLs8BakedAo,isAircraftCanopyGlass} from '../src/aircraft/flightgear-interior.js';
 
 test('hatch panes remain glass after GLTFLoader sanitizes their names',()=>{
  for(const name of ['canopy.glass','canopy.glass.int','canopy.window','canopy.window.int','canopy.window.small_window','canopy.window.small_window.int']){

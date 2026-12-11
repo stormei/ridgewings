@@ -2,13 +2,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three/webgpu';
 import {compilePortProgram,portSurfaceHooks,portRawMaterial} from './shader-port.js';
-import {applyArcusPanelSurface} from '../../../arcus-panel-surface.js';
-import {applyArcusSidewallSurface} from '../../../arcus-sidewall-surface.js';
-import {applyArcusHardwareSurface} from '../../../arcus-hardware-surface.js';
-import {createArcusSurfacePass} from '../../../arcus-surface-textures.js';
-import {finishArcusExterior,refineArcusExteriorCanopy} from '../../../arcus-exterior-finish.js';
-import {createCanopyCues} from '../../../canopy-cues.js';
-import {createExteriorCanopyMaterial} from '../../../aircraft-exterior.js';
+import {applyArcusPanelSurface} from '../../../src/aircraft/arcus/arcus-panel-surface.js';
+import {applyArcusSidewallSurface} from '../../../src/aircraft/arcus/arcus-sidewall-surface.js';
+import {applyArcusHardwareSurface} from '../../../src/aircraft/arcus/arcus-hardware-surface.js';
+import {createArcusSurfacePass} from '../../../src/aircraft/arcus/arcus-surface-textures.js';
+import {finishArcusExterior,refineArcusExteriorCanopy} from '../../../src/aircraft/arcus/arcus-exterior-finish.js';
+import {createCanopyCues} from '../../../src/rendering/cockpit/canopy-cues.js';
+import {createExteriorCanopyMaterial} from '../../../src/aircraft/aircraft-exterior.js';
 
 // Execute the generated TSL callbacks, including sampler helper calls. This
 // catches runtime translator failures which a Vite build cannot exercise.
@@ -58,7 +58,7 @@ test('constant arithmetic preserves GLSL parentheses in dielectric Fresnel calcu
 test('sampler clones follow live FFT and reflection texture uniforms',()=>{const first=new T.Texture(),second=new T.Texture(),slot={value:first};const p=compilePortProgram('uniform sampler2D image;vec4 shade(){return texture2D(image,vec2(.5));}',{image:slot});const clone=p.image.sample([.5,.5]);assert.equal(clone.value,first);slot.value=second;assert.equal(clone.value,second);});
 
 test('the production FFT evolution, butterfly and moment kernels translate',async()=>{
- const {WaveSimulation}=await import('../../../water/WaveSimulation.ts');const simulation=new WaveSimulation();
+ const {WaveSimulation}=await import('../../../src/scenery/water/WaveSimulation.ts');const simulation=new WaveSimulation();
  try{for(const key of ['evolve','butterfly','moments']){const node=portRawMaterial(simulation[key]);assert.ok(graph(node.fragmentNode).seen.size>10,key);}}finally{simulation.dispose();}
 });
 
@@ -68,7 +68,7 @@ test('full-screen kernels preserve early output returns',()=>{const source=new T
 
 
 test('the original HDR sun glare and metering shader translates before final tone mapping',async()=>{
- const {createSunGlare}=await import('../../../sun-glare.js');const glare=createSunGlare();
+ const {createSunGlare}=await import('../../../src/rendering/clouds/sun-glare.js');const glare=createSunGlare();
  const fragmentShader=glare.fragmentShader.replace(/#include <(?:tonemapping_fragment|colorspace_fragment)>/g,'');
  const node=portRawMaterial(new T.ShaderMaterial({uniforms:glare.outputUniforms,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader}));
  assert.ok(graph(node.fragmentNode).seen.size>100);glare.dispose();
@@ -76,7 +76,7 @@ test('the original HDR sun glare and metering shader translates before final ton
 
 test('GPU source adapters leave the original WebGL water and optics available to the baseline',async()=>{
  const {readFile}=await import('node:fs/promises'),{fileURLToPath}=await import('node:url'),{portWaterSource}=await import('../water-port-transform.js');
- for(const name of ['sun-glare.js','water/WaveSimulation.ts','water/LabWaveField.js']){
+ for(const name of ['src/rendering/clouds/sun-glare.js','src/scenery/water/WaveSimulation.ts','src/scenery/water/LabWaveField.js']){
   const url=new URL('../../../'+name,import.meta.url),source=await readFile(url,'utf8'),ported=portWaterSource(source,fileURLToPath(url)).code;
   assert.ok(source.includes('WebGLRenderTarget'));assert.doesNotMatch(ported,/new\s+THREE\.WebGLRenderTarget/);assert.ok(ported.includes('NativeFftMaterial'));
  }

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createVariometer,createVarioTone} from '../variometer.js';
+import {createVariometer,createVarioTone} from '../src/flight/variometer.js';
 const near=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 test('steady glide retains sink, not netto zero',()=>{
  const v=createVariometer();v.reset({altitudeM:2000,tasMps:35,verticalMps:-.7});let r;

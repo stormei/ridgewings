@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
-import {createCanopyCues} from '../canopy-cues.js';
+import {createCanopyCues} from '../src/rendering/cockpit/canopy-cues.js';
 test('rain samples the existing opaque capture and shared resizing viewport',()=>{
  const transmission={color:new T.Texture(),depth:new T.DepthTexture(2,2),size:new T.Vector2(2,2)};
  const m=createCanopyCues({transmission});

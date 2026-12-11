@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createSceneryRefreshGate} from '../scenery-refresh.js';
+import {createSceneryRefreshGate} from '../src/scenery/scenery-refresh.js';
 test('settled scenery never regrounds merely because time passes',()=>{
  const next=createSceneryRefreshGate();assert.ok(next('terrain-a',11,0));
  for(const t of [.75,12,24,1000])assert.equal(next('terrain-a',11,t),null);

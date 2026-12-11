@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {WaterBallast} from '../water-ballast.js';
+import {WaterBallast} from '../src/flight/water-ballast.js';
 
 test('ballast loads symmetrically and writes the five real tank masses',()=>{
  const b=new WaterBallast(),values=new Map();b.load(190,12);b.step(0,(k,v)=>values.set(k,v));

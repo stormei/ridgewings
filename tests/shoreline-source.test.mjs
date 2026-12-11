@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createShorelineSource} from '../shoreline-source.js';
+import {createShorelineSource} from '../src/scenery/water/shoreline-source.js';
 test('texture handover retains independent handles, bounds and smooth weights',()=>{
  const a=new THREE.Texture(),b=new THREE.Texture(),bounds=new THREE.Vector4(1,2,3,4);
  const source=createShorelineSource(100),first={texture:a,bounds},second={texture:b,bounds:new THREE.Vector4(5,6,7,8)};

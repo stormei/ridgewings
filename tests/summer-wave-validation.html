@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>WebGL summer wave validation</title><output id="result">Checking spectral wave fields…</output>
 <script type="module">
-import * as T from 'three';import {createSpectralGlitterField} from '../water/summer/short-spectrum.js';import {createSpectralFjordField} from '../water/LabWaveField.js';
+import * as T from 'three';import {createSpectralGlitterField} from '../src/scenery/water/summer/short-spectrum.js';import {createSpectralFjordField} from '../src/scenery/water/LabWaveField.js';
 const output=document.querySelector('#result');
 try{
  const renderer=new T.WebGLRenderer(),short=createSpectralGlitterField(),long=createSpectralFjordField(128,{anisotropicMoments:true,fusedFft:true});

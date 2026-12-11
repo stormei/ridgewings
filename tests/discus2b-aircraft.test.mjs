@@ -3,7 +3,7 @@ import path from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import {alignDiscusFlightFrame,discusControlState,DISCUS2B} from '../discus2b-aircraft.js';
+import {alignDiscusFlightFrame,discusControlState,DISCUS2B} from '../src/aircraft/discus/discus2b-aircraft.js';
 import {prepareDiscus2b} from '../public/models/discus-2b/discus2b-aircraft.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const threeDir=path.resolve(process.argv[2]??'node_modules/three');

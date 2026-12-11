@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRadioChatter} from '../radio-chatter.js';
+import {createRadioChatter} from '../src/audio/radio-chatter.js';
 function setup(fetchAudio=async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)})){
  const played=[],nodes=[],statuses=[];
  const param=()=>({value:0,setTargetAtTime(){},setValueAtTime(){},linearRampToValueAtTime(){},cancelScheduledValues(){}});

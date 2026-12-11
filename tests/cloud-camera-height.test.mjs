@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
 import {AtmosphereParameters} from '@takram/three-atmosphere';
-import {alignCloudCameraHeight} from '../showcase-cloud-coordinates.js';
+import {alignCloudCameraHeight} from '../src/showcase/showcase-cloud-coordinates.js';
 import {readFileSync} from 'node:fs';
 
 test('production cloud view uses ray-origin height, not ellipsoid camera height',()=>{
@@ -26,6 +26,6 @@ test('local spherical camera heights classify below, inside and above consistent
  assert.ok(radius+elevation+3500-6378137<0);
 });
 test('environment installs correction before derived cloud views clone it',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.ok(source.includes('alignCloudCameraHeight(stabilizeCloudCoordinates(volumeMaterial.fragmentShader))'));
 });

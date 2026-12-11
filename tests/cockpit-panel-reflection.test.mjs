@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {bakePanelReflection,isPanelReflectionMesh,panelReflectionGLSL} from '../cockpit-panel-reflection.js';
+import {bakePanelReflection,isPanelReflectionMesh,panelReflectionGLSL} from '../src/rendering/cockpit/cockpit-panel-reflection.js';
 test('panel capture excludes glass and shadow duplicates, retaining gauge artwork',()=>{
  for(const [name,wanted]of [['FGI_ASI_asiface',true],['FGI_ALT_altneedle100m',true],['FGI_ASI_asiglass',false],['FGI_VARIO_varioface2',false],['wing',false]]){
   const mesh=new THREE.Mesh();mesh.name=name;assert.equal(isPanelReflectionMesh(mesh),wanted);

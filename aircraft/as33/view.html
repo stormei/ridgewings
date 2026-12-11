@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AS 33 Es · Model viewer</title>
-<link rel="stylesheet" href="/menu-theme.css"><link rel="stylesheet" href="/aircraft-preview-menu.css"><script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('embedded-aircraft-view');</script><style>
+<link rel="stylesheet" href="/src/ui/menu-theme.css"><link rel="stylesheet" href="/src/ui/planner/aircraft-preview-menu.css"><script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('embedded-aircraft-view');</script><style>
 *{box-sizing:border-box}body{margin:0;background:#9daeb8;color:#152634;font:15px system-ui,sans-serif}canvas{display:block;width:100vw;height:100dvh;touch-action:none}header,footer{position:fixed;left:24px}header{top:20px}h1{font-size:22px;margin:0}footer{bottom:20px;display:flex;gap:8px}button{background:#fff;color:#162b39;border:1px solid #8496a1;border-radius:5px;padding:9px 15px;cursor:pointer}#status{position:fixed;top:48%;width:100%;text-align:center}
 details{position:fixed;top:16px;right:16px;width:min(230px,46vw);background:#f6f8f9ec;border:1px solid #8496a1;border-radius:6px;padding:8px 12px}summary{cursor:pointer;font-weight:600}details label{display:grid;grid-template-columns:68px 1fr;align-items:center;margin:9px 0}details input[type=range]{min-width:0;width:100%}footer{max-width:96vw;flex-wrap:wrap;left:2vw}details input[type=checkbox]{justify-self:start}
 [hidden]{display:none!important}details{max-height:76dvh;overflow:auto;z-index:2}@media(max-width:650px){header{left:8px;top:10px}h1{font-size:17px}details{right:8px;top:8px}footer{gap:3px;bottom:6px}footer button{font-size:12px;padding:4px 6px}}
@@ -25,7 +25,7 @@ import {applyAS33MeDiscusFinish} from '../as33-me/discus-finish.js';
 import {createInstrumentOptics} from './instrument-optics.js';
 import {ElectricDrive} from '../as33-me/drive.js';
 import {bindAS33LXInteraction} from './lx9070-controls.js';
-import {createLXControlPanel} from '../../instruments/lx/control-panel.js';
+import {createLXControlPanel} from '../../src/flight/instruments/lx/control-panel.js';
 import {createAS33Avionics,sampleInspectionFlight} from './avionics.js';
 import {bindAS33YawString} from './cockpit-motion.js';
 import {AS33Mechanisms} from './mechanisms.js';

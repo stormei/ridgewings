@@ -4,9 +4,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import os from 'node:os';
 import {performance} from 'node:perf_hooks';
-import {createSoaringWeather} from '../../soaring-weather.js';
-import {advanceThermalSite} from '../../thermal-parcels.js';
-import {setImportedAtmosphere} from '../../atmosphere-profile.js';
+import {createSoaringWeather} from '../../src/atmosphere/soaring-weather.js';
+import {advanceThermalSite} from '../../src/atmosphere/thermal-parcels.js';
+import {setImportedAtmosphere} from '../../src/atmosphere/atmosphere-profile.js';
 import {measureCoupling, sourceFiles} from './coupling.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -259,12 +259,12 @@ function timings() {
   });
 }
 
-const files = [...new Set([...sourceFiles, 'soaring-weather.js', 'thermal-core.js', 'thermal-parcels.js', 'terrain-airflow.js',
-  'atmosphere-profile.js', 'weather-import.js', 'thermal-wing-lift.js', 'thermal-cloud-field.js', 'ridge-cloud-worker.js',
-  'ridge-cloud-client.js', 'bootstrap.js', 'environment.js', 'index.html', 'terrain-physics.js',
-  'showcase-flight-dynamics.js', 'showcase-flight-runtime.js', 'first-thermal.js', 'advanced-thermalling.js',
+const files = [...new Set([...sourceFiles, 'src/atmosphere/soaring-weather.js', 'src/atmosphere/thermal-core.js', 'src/atmosphere/thermal-parcels.js', 'src/atmosphere/terrain-airflow.js',
+  'src/atmosphere/atmosphere-profile.js', 'src/atmosphere/weather-import.js', 'src/flight/thermal-wing-lift.js', 'src/rendering/clouds/thermal-cloud-field.js', 'src/rendering/clouds/ridge-cloud-worker.js',
+  'src/rendering/clouds/ridge-cloud-client.js', 'src/app/bootstrap.js', 'src/app/environment.js', 'index.html', 'src/scenery/terrain/terrain-physics.js',
+  'src/showcase/showcase-flight-dynamics.js', 'src/showcase/showcase-flight-runtime.js', 'src/flight/first-thermal.js', 'src/flight/advanced-thermalling.js',
   'package-lock.json', 'node_modules/@0x62/jsbsim-wasm/package.json',
-  'node_modules/@0x62/jsbsim-wasm/dist/wasm/jsbsim_wasm.wasm', 'arcus-s-config.js',
+  'node_modules/@0x62/jsbsim-wasm/dist/wasm/jsbsim_wasm.wasm', 'src/aircraft/arcus/arcus-s-config.js',
   'experiments/atmospheric-physics-challenge/lab.mjs', 'experiments/atmospheric-physics-challenge/coupling.mjs'])];
 const replay = seed => {
   const f = field({turbulence: .25}, {height: gaussian, isWater: () => false, seed});

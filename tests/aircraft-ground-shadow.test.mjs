@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {groundShadowSettings,createAircraftGroundShadow} from '../aircraft-ground-shadow.js';
+import {groundShadowSettings,createAircraftGroundShadow} from '../src/aircraft/aircraft-ground-shadow.js';
 test('ground shadow fades at altitude, missing terrain and night',()=>{
  const sun=new THREE.Vector3(.4,.8,.3).normalize();
  assert.ok(groundShadowSettings(new THREE.Vector3(0,10,0),sun,()=>0).strength>.6);

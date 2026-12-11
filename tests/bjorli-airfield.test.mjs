@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {BJORLI_BUILDINGS} from '../bjorli-airfield.js';
+import {BJORLI_BUILDINGS} from '../src/scenery/bjorli/bjorli-airfield.js';
 // Geometry validation does not need to decode embedded material images in Node.
 function geometryGlb(bytes){
  const length=bytes.readUInt32LE(12),json=JSON.parse(bytes.subarray(20,20+length));
@@ -31,7 +31,7 @@ test('replacement footprints are outside the runway strip',()=>{
  for(const {x,z} of BJORLI_BUILDINGS)assert.ok(Math.abs(x*Math.cos(heading)+z*Math.sin(heading))>40);
 });
 
-import {airfieldPoint,bjorliApronTerrainHeight,isBjorliApronArea} from '../bjorli-airfield-surfaces.js';
+import {airfieldPoint,bjorliApronTerrainHeight,isBjorliApronArea} from '../src/scenery/bjorli/bjorli-airfield-surfaces.js';
 test('graded apron meets the runway level and preserves distant terrain',()=>{
  const apron=airfieldPoint(0,35),outside=airfieldPoint(200,35),feather=airfieldPoint(47,35);
  assert.equal(bjorliApronTerrainHeight(apron.x,apron.z,3),0);
@@ -46,7 +46,7 @@ test('ground crew exports at human scale with feet on the origin plane',async()=
  const box=new THREE.Box3().setFromObject(gltf.scene);
  assert.ok(box.max.y>1.7&&box.max.y<1.9);assert.ok(Math.abs(box.min.y)<.01);
 });
-import {isBjorliRunwayRoute} from '../bjorli-airfield-surfaces.js';
+import {isBjorliRunwayRoute} from '../src/scenery/bjorli/bjorli-airfield-surfaces.js';
 test('mapped runway ways cannot become road overlays or car routes',()=>{
  assert.equal(isBjorliRunwayRoute([342.9,217.3,181.9,115.9,18,0]),true);
  assert.equal(isBjorliRunwayRoute([181.9,115.9,-350.8,-219.8,18,0]),true);

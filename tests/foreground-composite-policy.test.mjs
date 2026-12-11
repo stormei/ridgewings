@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {hasVisibleForeground} from '../foreground-composite-policy.js';
+import {hasVisibleForeground} from '../src/rendering/foreground-composite-policy.js';
 test('hidden aircraft and its glass do not require foreground buffers',()=>{
  const aircraft={visible:false},glass={visible:true,parent:aircraft};assert.equal(hasVisibleForeground(aircraft,[glass]),false);
 });
@@ -11,7 +11,7 @@ test('hidden ancestor and empty scenes are handled without a false positive',()=
 });
 
 import {PerspectiveCamera,Vector3} from 'three';
-import {renderSceneryPass} from '../foreground-composite-policy.js';
+import {renderSceneryPass} from '../src/rendering/foreground-composite-policy.js';
 test('cockpit water uses exterior depth precision and restores lens and inverse for glass',()=>{
  for(const near of [.035,.055]){
   const camera=new PerspectiveCamera(68,1.8,near,500000);
@@ -26,7 +26,7 @@ test('cockpit water uses exterior depth precision and restores lens and inverse 
 });
 
 import {DirectionalLight,Matrix4,Mesh,MeshStandardMaterial,Vector4} from 'three';
-import {createAircraftShadowReceivers} from '../aircraft-shadow-receiver.js';
+import {createAircraftShadowReceivers} from '../src/aircraft/aircraft-shadow-receiver.js';
 
 test('cockpit shadow coordinates stay sub-texel accurate while moving over Molde',()=>{
  const view=new PerspectiveCamera(),sun=new DirectionalLight();

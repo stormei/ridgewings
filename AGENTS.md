@@ -2,9 +2,11 @@
 
 ## Architecture
 
-- Flightline is a browser simulator using JavaScript ES modules, Vite, and Three.js. `index.html` loads `bootstrap.js`, which routes to the landing page, flight planner, or `game.js`. The game coordinates input, flight state, rendering, and instruments. `environment.js` and the terrain, weather, and water modules own scenery and atmospheric rendering. `water/` includes TypeScript modules with a separate type check.
-- `game.js` loads `@0x62/jsbsim-wasm`, fetches flight-model XML from `public/jsbsim-data/`, writes it into the WASM filesystem, and advances the flight model at 120 Hz. Cinematic flights have a separate integration in `showcase-flight-runtime.js` and `showcase-flight-dynamics.js`.
-- Both AS 33 variants use `public/jsbsim-data/aircraft/as33/as33.xml` as their base flight model. `game.js` holds the aircraft presets. `aircraft/as33-me/drive.js` supplies the Me variant's XML adjustments and electric drive. Viewer and model code lives in `aircraft/as33/` and `aircraft/as33-me/`.
+See [the repository map](README.md#where-to-find-the-code) for the current module layout.
+
+- Flightline is a browser simulator using JavaScript ES modules, Vite, and Three.js. `index.html` loads `src/app/bootstrap.js`, which routes to the landing page, flight planner, or `src/app/game.js`. The game coordinates input, flight state, rendering, and instruments. `src/app/environment.js` and the terrain, weather, and water modules own scenery and atmospheric rendering. `src/scenery/water/` includes TypeScript modules with a separate type check.
+- `src/app/game.js` loads `@0x62/jsbsim-wasm`, fetches flight-model XML from `public/jsbsim-data/`, writes it into the WASM filesystem, and advances the flight model at 120 Hz. Cinematic flights have a separate integration in `src/showcase/showcase-flight-runtime.js` and `src/showcase/showcase-flight-dynamics.js`.
+- Both AS 33 variants use `public/jsbsim-data/aircraft/as33/as33.xml` as their base flight model. `src/app/game.js` holds the aircraft presets. `aircraft/as33-me/drive.js` supplies the Me variant's XML adjustments and electric drive. Viewer and model code lives in `aircraft/as33/` and `aircraft/as33-me/`.
 
 ## Coding and documentation
 

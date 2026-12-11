@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3} from 'three';
-import {ShowcaseCameraTrack} from '../showcase-camera-track.js';
+import {ShowcaseCameraTrack} from '../src/showcase/showcase-camera-track.js';
 
 test('camera follows steady flight without accumulating tracking lag',()=>{
  const track=new ShowcaseCameraTrack(),velocity=new Vector3(25,0,0);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWaterReflectionComposite} from '../showcase-water-reflection.js';
+import {createWaterReflectionComposite} from '../src/showcase/showcase-water-reflection.js';
 test('physical composite separates premultiplied terrain and restores targets on failure',()=>{
  const composite=createWaterReflectionComposite(32,{physical:true});
  assert.ok(composite.terrainTexture);

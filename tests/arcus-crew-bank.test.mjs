@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {bindArcusCrewHead} from '../arcus-crew-motion.js';
+import {bindArcusCrewHead} from '../src/aircraft/arcus/arcus-crew-motion.js';
 test('pilot looks into either bank and returns forward, ignoring small roll corrections',()=>{
  for(const bank of [-.65,.65]){
   const head=bindArcusCrewHead(new THREE.Group(),0);

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
-import {createWaterBoundaryIndex} from '../water-boundary-index.js';
-import {LESJASKOGSVATNET_WATER as polygons} from '../bjorli-water-data.js';
+import {createWaterBoundaryIndex} from '../src/scenery/water/water-boundary-index.js';
+import {LESJASKOGSVATNET_WATER as polygons} from '../src/scenery/bjorli/bjorli-water-data.js';
 function ring(x,z,r){let hit=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,zi]=r[i],[xj,zj]=r[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)hit=!hit;}return hit;}
 const reference=(x,z)=>polygons.some(p=>ring(x,z,p.outer)&&!p.holes.some(h=>ring(x,z,h)));
 test('indexed full Bjorli mask matches original crossings, including island edges',()=>{

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';import{reshapeArcusPaddedRim}from'../arcus-rim-geometry.js';
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';import{reshapeArcusPaddedRim}from'../src/aircraft/arcus/arcus-rim-geometry.js';
 test('rim shaping flattens crown and mounting returns, preserves topology/UVs and keeps symmetric finite normals',()=>{
  const positions=[],normals=[],uv=[];for(const[x,y]of[[0,.245],[.173,.194],[-.173,.194],[.25,-.03],[-.25,-.03],[.23,.08]])for(const z of[-.006,.006]){positions.push(x,y,1.49+z);normals.push(0,0,Math.sign(z));uv.push(x,y);}
  const source=new T.BufferGeometry();source.setAttribute('position',new T.Float32BufferAttribute(positions,3));source.setAttribute('normal',new T.Float32BufferAttribute(normals,3));source.setAttribute('uv',new T.Float32BufferAttribute(uv,2));source.setIndex([0,1,2,3,4,5]);const before=[...source.attributes.position.array],g=reshapeArcusPaddedRim(source),p=g.attributes.position,n=g.attributes.normal;

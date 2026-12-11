@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadArcus} from '../arcus-s-aircraft.js';import {createArcusSurfacePass} from '../arcus-surface-textures.js';
+import {loadArcus} from '../src/aircraft/arcus/arcus-s-aircraft.js';import {createArcusSurfacePass} from '../src/aircraft/arcus/arcus-surface-textures.js';
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 test('surface atlas shares three maps across LODs, keeps authored buffers and disposes once',async()=>{
  const atlas=new THREE.Texture(),tile=new THREE.Texture(),fittings=new THREE.Texture(),pass=createArcusSurfacePass(atlas,tile,fittings);let released=0;atlas.addEventListener('dispose',()=>released++);tile.addEventListener('dispose',()=>released++);fittings.addEventListener('dispose',()=>released++);const originals=[];

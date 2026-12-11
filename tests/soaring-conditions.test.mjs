@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeConditions,loadConditionProfiles,saveConditionProfile,conditionInstant} from '../soaring-condition-data.js';
-import {createSoaringWeather} from '../soaring-weather.js';
-import {injectConditionCoverage,applyConditionCloudLayers} from '../condition-clouds.js';
+import {normalizeConditions,loadConditionProfiles,saveConditionProfile,conditionInstant} from '../src/atmosphere/soaring-condition-data.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
+import {injectConditionCoverage,applyConditionCloudLayers} from '../src/rendering/clouds/condition-clouds.js';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};};

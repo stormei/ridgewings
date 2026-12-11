@@ -1,5 +1,5 @@
-import {thermalCore} from '../thermal-core.js';
-import {createVariometer} from '../variometer.js';
+import {thermalCore} from '../src/atmosphere/thermal-core.js';
+import {createVariometer} from '../src/flight/variometer.js';
 
 const rad=Math.PI/180, feet=.3048;
 const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));

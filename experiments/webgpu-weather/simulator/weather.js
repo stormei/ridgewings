@@ -2,7 +2,7 @@ import {installLateBackground} from './late-background.js';
 import {settleCloudView} from './stationary-clouds.js';
 import {measureSolarCalibration,luminance} from '../molde/solar-calibration.js';
 import {flightSky,lookDaylight,selectedDaylightLook} from './sky-parity.js';
-import {nativeCumulusCoverage} from '../../../cloud-coverage.js';
+import {nativeCumulusCoverage} from '../../../src/rendering/clouds/cloud-coverage.js';
 import {loadReferenceWeather,matchWeatherParameters,calibration} from '../molde/weather-reference.js';
 import {createCanopyCompositor} from '../molde/canopy-compositor.js';
 import {createArcusLighting} from '../molde/lighting.js';

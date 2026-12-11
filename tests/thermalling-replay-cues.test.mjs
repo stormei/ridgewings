@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compareGhostCoreDistance,ghostPathSeconds,thermallingReplayCues} from '../thermalling-replay-cues.js';
+import {compareGhostCoreDistance,ghostPathSeconds,thermallingReplayCues} from '../src/flight/thermalling-replay-cues.js';
 
 function circle({offset=0,direction=1,drift=1}={}){
  return Array.from({length:81},(_,i)=>{

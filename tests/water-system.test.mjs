@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createShowcaseFjord} from '../showcase-fjord.js';
-import {WaterSystem} from '../water/WaterSystem.ts';
-import {FJORD_ENVIRONMENT,waterWindEnergy,whitecapStrength} from '../water/WaterEnvironment.ts';
-import {createShorelineImageryBlend} from '../shoreline-imagery-blend.js';
-import {installReflectionDiagnostic} from '../water/reflection-diagnostic.js';
-import {createWaterReflectionComposite} from '../showcase-water-reflection.js';
-import {ADVANCED_UNIFORMS} from '../water/AdvancedWater.ts';
-import {REFERENCE_UNIFORMS,REFERENCE_ROUGHNESS} from '../water/ReferenceWater.ts';
-import {normalizeWaterTuning,WATER_CONTROLS,loadWaterDefault,WATER_DEFAULT_KEY,resolveWaterSelection,syncSharedWaterPresets,loadWaterPresets} from '../water/WaterTuning.ts';
+import {createShowcaseFjord} from '../src/showcase/showcase-fjord.js';
+import {WaterSystem} from '../src/scenery/water/WaterSystem.ts';
+import {FJORD_ENVIRONMENT,waterWindEnergy,whitecapStrength} from '../src/scenery/water/WaterEnvironment.ts';
+import {createShorelineImageryBlend} from '../src/scenery/terrain/shoreline-imagery-blend.js';
+import {installReflectionDiagnostic} from '../src/scenery/water/reflection-diagnostic.js';
+import {createWaterReflectionComposite} from '../src/showcase/showcase-water-reflection.js';
+import {ADVANCED_UNIFORMS} from '../src/scenery/water/AdvancedWater.ts';
+import {REFERENCE_UNIFORMS,REFERENCE_ROUGHNESS} from '../src/scenery/water/ReferenceWater.ts';
+import {normalizeWaterTuning,WATER_CONTROLS,loadWaterDefault,WATER_DEFAULT_KEY,resolveWaterSelection,syncSharedWaterPresets,loadWaterPresets} from '../src/scenery/water/WaterTuning.ts';
 
 test('a browser with empty storage loads named presets from the shared project',async()=>{
  const oldStorage=globalThis.localStorage,oldFetch=globalThis.fetch,store=new Map();

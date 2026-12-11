@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {urbanGeometry} from '../molde-urban.js';
-import {cityFrame,buildCityLandmark} from '../molde-city-landmarks.js';
-import {buildMoldeLandmark} from '../molde-landmarks.js';
+import {urbanGeometry} from '../src/scenery/molde/molde-urban.js';
+import {cityFrame,buildCityLandmark} from '../src/scenery/molde/molde-city-landmarks.js';
+import {buildMoldeLandmark} from '../src/scenery/molde/molde-landmarks.js';
 const read=p=>JSON.parse(fs.readFileSync(p));
 const candidates=read('reports/molde-next-50.json').buildings,notes=read('reports/molde-streetview-observations.json');
 const urban=read('public/scenery/molde/urban-buildings.json').buildings;

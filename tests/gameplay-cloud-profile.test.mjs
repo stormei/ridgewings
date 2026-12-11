@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
 import {readFileSync} from 'node:fs';
-import {applyGameplayCloudProfile} from '../gameplay-cloud-profile.js';
-import {improveNearbyClouds,stabilizeCloudWeather} from '../cloud-near-detail.js';
+import {applyGameplayCloudProfile} from '../src/rendering/clouds/gameplay-cloud-profile.js';
+import {improveNearbyClouds,stabilizeCloudWeather} from '../src/rendering/clouds/cloud-near-detail.js';
 const settings={elevation:3,base:1600,depth:1450,activity:1,highActivity:1,highBase:6500,highCoverage:.2};
 test('middle-only sky renders independently and sparse high clouds retain optical density',()=>{
  const effect=new CloudsEffect(new PerspectiveCamera());
@@ -20,7 +20,7 @@ test('middle-only sky renders independently and sparse high clouds retain optica
  effect.dispose();
 });
 test('zero and shallow convective layers are not inflated by the renderer',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.match(source,/cloudDepth=THREE.MathUtils.clamp\(depth,0,/);
  assert.match(source,/thermalCloudField.update\(sources,focus,cloudDepth\)/);
  const effect=new CloudsEffect(new PerspectiveCamera());
@@ -33,7 +33,7 @@ test('zero and shallow convective layers are not inflated by the renderer',()=>{
  effect.dispose();
 });
 test('cover slider refreshes layer density as well as visibility',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  const setter=source.match(/function setCloudCover\(amount\)\{([^}]+)\}/)[1];
  assert.ok(setter.indexOf('cloudCoverage=amount')<setter.indexOf('applyVolumetricSettings()'));
  assert.ok(setter.includes('applyVolumetricSettings();applyCloudVisibility()'));
@@ -45,7 +45,7 @@ test('cover slider refreshes layer density as well as visibility',()=>{
  effect.dispose();
 });
 test('native gameplay profile retains economical temporal upscaling at all qualities',()=>{
- const source=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
  assert.match(source,/volumetricEffect\.temporalUpscale=!skyShowcase\|\|sceneryCloudRendering;/);
  assert.ok(!source.includes('showcaseCloudSculpted'));
  assert.match(source,/if\(skyShowcase&&!sceneryCloudRendering\)/);

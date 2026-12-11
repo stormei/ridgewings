@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
 import fs from 'node:fs';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadArcusCrewFace,ARCUS_FACE_SIZE,ARCUS_FACE_UV,ARCUS_FACE_MASK_U} from '../arcus-crew-face.js';
+import {loadArcusCrewFace,ARCUS_FACE_SIZE,ARCUS_FACE_UV,ARCUS_FACE_MASK_U} from '../src/aircraft/arcus/arcus-crew-face.js';
 test('face patch uploads only the shared UV island with correct colour space and orientation',async()=>{
  const source=new THREE.Texture({width:1254,height:1254});let releases=0;source.addEventListener('dispose',()=>releases++);
  const draws=[],canvas={getContext:()=>({drawImage:(...args)=>draws.push(args)})};

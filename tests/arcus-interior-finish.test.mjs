@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createArcusCockpitFinish} from '../arcus-s-finish.js';
-import {arcusCockpitLighting} from '../arcus-s-lighting.js';
-import {createCanopyCues} from '../canopy-cues.js';
+import {createArcusCockpitFinish} from '../src/aircraft/arcus/arcus-s-finish.js';
+import {arcusCockpitLighting} from '../src/aircraft/arcus/arcus-s-lighting.js';
+import {createCanopyCues} from '../src/rendering/cockpit/canopy-cues.js';
 const shader=()=>({uniforms:{},vertexShader:THREE.ShaderLib.physical.vertexShader,fragmentShader:THREE.ShaderLib.physical.fragmentShader});
 test('Arcus powder coat and padding preserve source normal/roughness/AO and share a filtered static detail tile',()=>{
  const finish=createArcusCockpitFinish(),normal=new THREE.Texture(),rough=new THREE.Texture(),ao=new THREE.Texture(),tiles=new Set(),keys=new Set();

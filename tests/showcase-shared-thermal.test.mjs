@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {SHOWCASE_LS8_FILES,ShowcaseFlightDynamics} from '../showcase-flight-dynamics.js';
+import {SHOWCASE_LS8_FILES,ShowcaseFlightDynamics} from '../src/showcase/showcase-flight-dynamics.js';
 import {electricAirframe} from '../aircraft/as33-me/drive.js';
-import {thermalBank,sharedThermalLift} from '../showcase-thermal.js';
-import {thermalCore} from '../thermal-core.js';
+import {thermalBank,sharedThermalLift} from '../src/showcase/showcase-thermal.js';
+import {thermalCore} from '../src/atmosphere/thermal-core.js';
 test('Arcus, AS33 and Discus physics circle and gain altitude in the same coherent thermal',async()=>{
  for(const model of ['arcus','ls8','as33']){
  const f=await JSBSimSdk.create({moduleUrl:wasmModuleUrl,wasmUrl:fileURLToPath(wasmBinaryUrl),log:{console:false}});

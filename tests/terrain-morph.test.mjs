@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {sampleLodSurfaceHeight} from '../terrain-clipmap.js';
-import {createTerrainMorpher} from '../terrain-morph.js';
+import {sampleLodSurfaceHeight} from '../src/scenery/terrain/terrain-clipmap.js';
+import {createTerrainMorpher} from '../src/scenery/terrain/terrain-morph.js';
 function ring(span,key){const segments=12,positions=[],indices=[];
  for(let j=0;j<=segments;j++)for(let i=0;i<=segments;i++){const x=-span/2+span*i/segments,z=-span/2+span*j/segments;positions.push(x,Math.sin(x*.003)*35+Math.cos(z*.004)*20,z);}
  for(let j=0;j<segments;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+1,c=a+segments+1;indices.push(a,c,b,b,c,c+1);}
@@ -34,7 +34,7 @@ test('prepared replacement matches synchronous terrain byte for byte and commits
  assert.equal(update(a),0);fullReference(b);compare(a,b);update.dispose();
 });
 test('parent changed during preparation retries before publishing',async()=>{
- const {prepareTerrainChain}=await import('../terrain-morph-kernel.js');let sent=0;
+ const {prepareTerrainChain}=await import('../src/scenery/terrain/terrain-morph-kernel.js');let sent=0;
  const a=[ring(1000,'near'),ring(3000,'middle'),ring(9000,'far')];
  const worker={postMessage({id,input}){sent++;setTimeout(()=>{if(sent===1){a[1]=ring(3500,'middle-new');update(a);}worker.onmessage({data:{id,result:prepareTerrainChain(input)}});},0);},terminate(){}};
  const update=createTerrainMorpher({workerFactory:()=>worker});update(a);const replacement=ring(1100,'near-new');await update.prepare(replacement,a);a[0]=replacement;

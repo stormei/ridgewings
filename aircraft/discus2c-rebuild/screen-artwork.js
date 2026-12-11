@@ -47,4 +47,4 @@ export function drawVarioLCD(c,w,h,s,readings){
  text(c,Math.round(s.altitude)+' m',cx,526,23,'#c1cacc','center');
  text(c,'VOL '+Math.round(s.varioVolume*100)+'  '+(s.negativeTone?'±':'+')+'  '+(s.varioLinear?'LIN':'EXP'),cx,555,18,'#aeb9bd','center');
 }
-export {drawNavigationLCD,navWaypoint} from '../../instruments/lx/navigation-renderer.js';
+export {drawNavigationLCD,navWaypoint} from '../../src/flight/instruments/lx/navigation-renderer.js';

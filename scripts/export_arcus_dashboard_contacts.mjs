@@ -1,5 +1,5 @@
 import fs from 'node:fs';import * as T from 'three';import {GLTFLoader}from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus}from '../arcus-s-aircraft.js';import {createArcusCockpitAssets}from '../arcus-cockpit-assets.js';import {arcusInstrumentLayout}from '../arcus-instrument-finish.js';
+import {prepareArcus}from '../src/aircraft/arcus/arcus-s-aircraft.js';import {createArcusCockpitAssets}from '../src/aircraft/arcus/arcus-cockpit-assets.js';import {arcusInstrumentLayout}from '../src/aircraft/arcus/arcus-instrument-finish.js';
 async function scene(n){const b=fs.readFileSync(new URL('../public/models/arcus-s/'+n,import.meta.url)),l=new GLTFLoader();l.register(()=>({name:'AO_GEOMETRY',loadTexture:async()=>new T.Texture()}));return(await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 const assets=createArcusCockpitAssets(await scene('cockpit-refinement-v1.glb'),new T.Texture()),api=prepareArcus(await scene('arcus-s-lod0.glb'),{cockpitAssets:assets}),result={panels:[],coamings:[],gauges:[arcusInstrumentLayout(0),arcusInstrumentLayout(1)]};
 api.model.updateMatrixWorld(true);const inverse=api.model.matrixWorld.clone().invert();

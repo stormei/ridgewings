@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {SHOWCASE_SUBTITLE,SHOWCASE_STORY,SHOWCASE_CARDS,showcaseLocation,showcaseCardOpacity} from '../showcase-text.js';
+import {SHOWCASE_SUBTITLE,SHOWCASE_STORY,SHOWCASE_CARDS,showcaseLocation,showcaseCardOpacity} from '../src/showcase/showcase-text.js';
 test('scene credits are explicitly assigned and balloon credit is not on screen',()=>{
  assert.equal(SHOWCASE_SUBTITLE,'Eivind Stormyr · AI-assisted development portfolio');
  assert.deepEqual(SHOWCASE_CARDS[3],['RidgeWings']);

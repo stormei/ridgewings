@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
 import data from '../public/scenery/molde/city-landmarks.json' with {type:'json'};
-import {cityFrame,buildCityLandmark} from '../molde-city-landmarks.js';
+import {cityFrame,buildCityLandmark} from '../src/scenery/molde/molde-city-landmarks.js';
 test('mapped city geometry is finite, bounded and batched',()=>{
  for(const b of data.buildings){const f=cityFrame(b,{lat:62.745594,lon:7.267617}),m=buildCityLandmark(b,f);let vertices=0,meshes=0;
   m.traverse(o=>{if(!o.isMesh)return;meshes++;vertices+=o.geometry.attributes.position.count;assert.ok([...o.geometry.attributes.position.array].every(Number.isFinite));});

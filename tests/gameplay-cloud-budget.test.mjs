@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createGameplayCloudBudget,gameplayCloudResolution} from '../gameplay-cloud-budget.js';
+import {createGameplayCloudBudget,gameplayCloudResolution} from '../src/rendering/clouds/gameplay-cloud-budget.js';
 test('short dips preserve clouds; sustained load reduces clouds first',()=>{
  const c=createGameplayCloudBudget();let r;
  for(let now=0;now<=2000;now+=1000)r=c.update({fps:40,now,quality:'medium',enabled:true});

@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadArcus} from '../arcus-s-aircraft.js';import {createArcusExteriorAo} from '../arcus-exterior-ao.js';import {createArcusSurfacePass} from '../arcus-surface-textures.js';
+import {loadArcus} from '../src/aircraft/arcus/arcus-s-aircraft.js';import {createArcusExteriorAo} from '../src/aircraft/arcus/arcus-exterior-ao.js';import {createArcusSurfacePass} from '../src/aircraft/arcus/arcus-surface-textures.js';
 const path='../public/textures/aircraft/arcus-s/';
 const manifest=JSON.parse(fs.readFileSync(new URL(path+'exterior-ao-v1.json',import.meta.url)));
 const bytes=fs.readFileSync(new URL(path+'exterior-ao-bindings-v1.bin',import.meta.url));

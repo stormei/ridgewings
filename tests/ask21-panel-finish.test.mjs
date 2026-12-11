@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {readFileSync} from 'node:fs';
-import {createCockpitFinishPass} from '../cockpit-finish-pass.js';
+import {createCockpitFinishPass} from '../src/rendering/cockpit/cockpit-finish-pass.js';
 
 test('ASK21 painted panel and padded rim have distinct physical finishes',()=>{
  const model=new THREE.Group(),map=new THREE.Texture(),originals=[];

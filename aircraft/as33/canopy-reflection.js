@@ -1,5 +1,5 @@
 import {Matrix4, Vector3, Vector4} from 'three';
-import {bakePanelReflection, panelReflectionGLSL} from '../../cockpit-panel-reflection.js';
+import {bakePanelReflection, panelReflectionGLSL} from '../../src/rendering/cockpit/cockpit-panel-reflection.js';
 
 export function createAS33CanopyReflection(visual, aircraft, renderer, lights){
  const panel=visual.model.getObjectByName('Instrument_panel_and_coaming');

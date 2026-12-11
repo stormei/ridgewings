@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createOriginalLs8Interior} from '../flightgear-interior.js';
+import {createOriginalLs8Interior} from '../src/aircraft/flightgear-interior.js';
 test('structural cockpit finishes reuse atlas and supplied normal texture',()=>{
  const map=new THREE.Texture(),normal=new THREE.Texture();
  const source=new THREE.MeshStandardMaterial({name:'LS8_interior_test',map});

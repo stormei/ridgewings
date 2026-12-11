@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
-import {varyCloudDistribution,varyCloudClusters} from '../cloud-distribution.js';
-import {injectConditionCoverage} from '../condition-clouds.js';
-import {createThermalCloudField} from '../thermal-cloud-field.js';
+import {varyCloudDistribution,varyCloudClusters} from '../src/rendering/clouds/cloud-distribution.js';
+import {injectConditionCoverage} from '../src/rendering/clouds/condition-clouds.js';
+import {createThermalCloudField} from '../src/rendering/clouds/thermal-cloud-field.js';
 
 test('distribution changes only weather lookup, consistently in visible and shadow passes',()=>{
  const effect=new CloudsEffect(new PerspectiveCamera()),field=createThermalCloudField();

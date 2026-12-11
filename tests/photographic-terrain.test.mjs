@@ -1,7 +1,7 @@
 import test from 'node:test';
 import * as THREE from 'three';
 import assert from 'node:assert/strict';
-import {inversePhotoAgx,forwardPhotoAgx,srgbToLinear,linearToSrgb,createPhotographicTerrain} from '../photographic-terrain.js';
+import {inversePhotoAgx,forwardPhotoAgx,srgbToLinear,linearToSrgb,createPhotographicTerrain} from '../src/scenery/terrain/photographic-terrain.js';
 test('photo display compensation preserves neutral, field, forest and rock colours through AgX',()=>{
  for(const srgb of [[.1,.1,.1],[.5,.5,.5],[.8,.8,.8],[.24,.29,.19],[.4,.46,.31],[.48,.43,.35],[.72,.69,.61]]){
   const recovered=forwardPhotoAgx(inversePhotoAgx(srgb.map(srgbToLinear))).map(linearToSrgb);

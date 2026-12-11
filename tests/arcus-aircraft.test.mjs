@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus,loadArcus} from '../arcus-s-aircraft.js';
-import {bindArcusCanopy} from '../arcus-s-canopy.js';
-import {arcusPanelReflectionOptions} from '../arcus-panel-reflection.js';
-import {bakePanelReflection} from '../cockpit-panel-reflection.js';
+import {prepareArcus,loadArcus} from '../src/aircraft/arcus/arcus-s-aircraft.js';
+import {bindArcusCanopy} from '../src/aircraft/arcus/arcus-s-canopy.js';
+import {arcusPanelReflectionOptions} from '../src/aircraft/arcus/arcus-panel-reflection.js';
+import {bakePanelReflection} from '../src/rendering/cockpit/cockpit-panel-reflection.js';
 const bytes=lod=>fs.readFileSync(new URL(`../public/models/arcus-s/arcus-s-lod${lod}.glb`,import.meta.url));
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 test('Arcus reflection captures real seat-specific panels and live needles in pilot-facing coordinates',async()=>{

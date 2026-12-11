@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isInformationShortcut} from '../chase-information.js';
+import {isInformationShortcut} from '../src/ui/chase-information.js';
 
 test('I toggles information, including uppercase',()=>{
   assert.equal(isInformationShortcut({key:'i'}),true);

@@ -3,8 +3,8 @@
 <output id="result">Loading production WebGL clouds…</output>
 <script type="module">
 import * as T from 'three';
-import {createEnvironment} from '../environment.js';
-import {skipUnusedClearSkyShadowLength,skipUnusedShadowLengthResolve} from '../cloud-unused-shadow-length.js';
+import {createEnvironment} from '../src/app/environment.js';
+import {skipUnusedClearSkyShadowLength,skipUnusedShadowLengthResolve} from '../src/rendering/clouds/cloud-unused-shadow-length.js';
 const output=document.querySelector('#result');
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(1);renderer.setSize(1920,1080);renderer.domElement.style.cssText='width:100vw;height:100vh;object-fit:contain';document.body.append(renderer.domElement);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1920/1080,1,200000);scene.fog=new T.FogExp2(0xa9cbe2,.00001);

@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Molde ordinary buildings review</title><style>body{margin:0}header{position:absolute;color:white;padding:16px;font:15px sans-serif}</style><header>Molde ordinary buildings · estimated architecture · drag to orbit</header><script type="module">
 import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {urbanGeometry,finishUrbanRoofs} from '../molde-urban.js';import data from '../public/scenery/molde/urban-buildings.json';
+import {urbanGeometry,finishUrbanRoofs} from '../src/scenery/molde/molde-urban.js';import data from '../public/scenery/molde/urban-buildings.json';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9cbbd1);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(renderer.domElement);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,1,8000);camera.position.set(50,95,170);const control=new OrbitControls(camera,renderer.domElement);control.target.set(0,4,0);control.update();
 scene.add(new THREE.HemisphereLight(0xe2efff,0x677055,2));const sun=new THREE.DirectionalLight(0xffeedb,2.5);sun.position.set(-100,200,100);scene.add(sun);

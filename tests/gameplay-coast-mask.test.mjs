@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {coastWorldBounds,withinCoastBounds,attachCoastUniforms,coastMaskGLSL,coastalRenderHeight,regionalTileAt,REGIONAL_COAST_BOUNDS} from '../gameplay-coast-mask.js';
+import {coastWorldBounds,withinCoastBounds,attachCoastUniforms,coastMaskGLSL,coastalRenderHeight,regionalTileAt,REGIONAL_COAST_BOUNDS} from '../src/scenery/water/gameplay-coast-mask.js';
 test('long-flight coverage includes surrounding fjords and matches generated assets',()=>{
  const root=new URL('../public/scenery/molde-longflight/',import.meta.url);
  const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));

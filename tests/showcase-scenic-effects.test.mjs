@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {applyShowcaseCloudShadows} from '../showcase-cloud-shadows.js';
-import {createVesselWake,makeVesselRoute,vesselPose} from '../showcase-vessels.js';
+import {applyShowcaseCloudShadows} from '../src/showcase/showcase-cloud-shadows.js';
+import {createVesselWake,makeVesselRoute,vesselPose} from '../src/showcase/showcase-vessels.js';
 test('cloud shade patches standard lighting without replacing terrain hooks',()=>{
  const shader={uniforms:{},vertexShader:THREE.ShaderLib.standard.vertexShader,fragmentShader:THREE.ShaderLib.standard.fragmentShader},time={value:0};
  applyShowcaseCloudShadows(shader,time);

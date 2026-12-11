@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {addTerrainSurfaceDetail} from '../terrain-surface-detail.js';
+import {addTerrainSurfaceDetail} from '../src/scenery/terrain/terrain-surface-detail.js';
 function shader(){return {uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <map_fragment>\n#include <normal_fragment_maps>\n#include <roughnessmap_fragment>'};}
 test('Bjorli scanned detail binds all maps and preserves photo and pavement exclusions',()=>{
  const s=shader(),maps={mask:{value:{}},gravel:{value:{}},color:{value:{}},normal:{value:{}},arm:{value:{}}};addTerrainSurfaceDetail(s,{scannedGround:maps,aerialVegetation:true});

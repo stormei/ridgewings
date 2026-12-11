@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {disposeSceneResources} from '../showcase-dispose.js';
+import {disposeSceneResources} from '../src/showcase/showcase-dispose.js';
 test('cleanup ignores settings objects and disposes shared resources once',()=>{
  const scene=new THREE.Scene(),geometry=new THREE.BoxGeometry(),texture=new THREE.Texture();
  const material=new THREE.ShaderMaterial({uniforms:{map:{value:texture}}});

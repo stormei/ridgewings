@@ -1,6 +1,6 @@
 import {createReflectionCache} from './reflection-cache.js';
 import {matchWeatherParameters} from './weather-reference.js';
-import {GAMEPLAY_REFLECTION_QUALITY} from '../../../water/reflection-quality.js';
+import {GAMEPLAY_REFLECTION_QUALITY} from '../../../src/scenery/water/reflection-quality.js';
 import * as T from 'three/webgpu';
 import {context,texture,vec4} from 'three/tsl';
 import {AtmosphereContext} from '@takram/three-atmosphere/webgpu';

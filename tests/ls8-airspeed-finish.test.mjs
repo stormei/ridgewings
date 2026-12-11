@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {refineLs8Airspeed} from '../ls8-airspeed-finish.js';
+import {refineLs8Airspeed} from '../src/aircraft/ls8/ls8-airspeed-finish.js';
 test('ASI refinement leaves needle, calibration artwork and source resources intact',()=>{
  const model=new THREE.Group(),geometry=new THREE.CircleGeometry(.04,36),map=new THREE.Texture();
  const material=new THREE.MeshStandardMaterial({map}),base=new THREE.Mesh(geometry,material);

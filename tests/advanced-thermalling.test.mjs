@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAdvancedThermal,compareThermalTurns} from '../advanced-thermalling.js';
+import {createAdvancedThermal,compareThermalTurns} from '../src/flight/advanced-thermalling.js';
 
 test('the lesson starts on the shoulder and the core drifts with the wind',()=>{
  const start={x:120,y:950,z:300,headingDeg:67};

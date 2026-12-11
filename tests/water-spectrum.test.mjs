@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FJORD_SPECTRUM,ADVANCED_SPECTRA,validateSpectrum,jonswap,fftIndices} from '../water/OceanSpectrum.ts';
-import {WaveSimulation} from '../water/WaveSimulation.ts';
-import {createFjordSpectrum,SPECTRAL_DOMAINS} from '../water/LabWaveField.js';
+import {FJORD_SPECTRUM,ADVANCED_SPECTRA,validateSpectrum,jonswap,fftIndices} from '../src/scenery/water/OceanSpectrum.ts';
+import {WaveSimulation} from '../src/scenery/water/WaveSimulation.ts';
+import {createFjordSpectrum,SPECTRAL_DOMAINS} from '../src/scenery/water/LabWaveField.js';
 test('wave variation changes the spectrum without changing RMS slope strength',()=>{
  const size=32,domain=16,baseline=createFjordSpectrum(size,domain);
  assert.deepEqual(baseline,createFjordSpectrum(size,domain,7139,{directionSpread:0,scaleVariation:0}));

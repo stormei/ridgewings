@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {finishArcusExterior,refineArcusExteriorCanopy} from '../arcus-exterior-finish.js';
-import {createExteriorCanopyMaterial} from '../aircraft-exterior.js';
+import {finishArcusExterior,refineArcusExteriorCanopy} from '../src/aircraft/arcus/arcus-exterior-finish.js';
+import {createExteriorCanopyMaterial} from '../src/aircraft/aircraft-exterior.js';
 test('gelcoat retains authored maps, normals and livery alpha with bounded physical polish',()=>{
  const map=new THREE.Texture(),normal=new THREE.Texture(),rough=new THREE.Texture();
  for(const name of ['Arcus | polished white gelcoat.001','Arcus | safety red.001','LIVERY | HB2526 vermilion orange.001','LOD0 decal | LIVERY_FUSELAGE_REG_L']){

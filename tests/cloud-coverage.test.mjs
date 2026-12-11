@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nativeCumulusCoverage as response} from '../cloud-coverage.js';
-import {soaringCloudSettings} from '../atmosphere-profile.js';
+import {nativeCumulusCoverage as response} from '../src/rendering/clouds/cloud-coverage.js';
+import {soaringCloudSettings} from '../src/atmosphere/atmosphere-profile.js';
 test('fair and strong have distinct renderer responses without changing physical profiles',()=>{
  assert.equal(response(+soaringCloudSettings('fair')['cloud-cover']/100),.28);
  assert.equal(response(+soaringCloudSettings('strong')['cloud-cover']/100),.32);

@@ -1,6 +1,6 @@
 import {captureCalibration} from './calibration.js';
 import * as T from 'three';
-import {createEnvironment} from '../../environment.js';
+import {createEnvironment} from '../../src/app/environment.js';
 import {fixture,harness,reportError} from './shared.js';
 try{
  const renderer=new T.WebGLRenderer({antialias:true,stencil:true});renderer.setPixelRatio(1);renderer.setSize(960,540,false);document.body.append(renderer.domElement);

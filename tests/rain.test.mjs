@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
-import {createRain,rainVisibility} from '../rain.js';
+import {createRain,rainVisibility} from '../src/rendering/clouds/rain.js';
 test('rain is off by default, bounded, follows wind and leaves no scene resources',()=>{
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(),rain=createRain({scene,camera,count:100});
  rain.update({});assert.equal(rain.mesh.visible,false);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {createYawStringVisual} from '../yaw-string-visual.js';
+import {createYawStringVisual} from '../src/flight/yaw-string-visual.js';
 
 for (const [file, propellerDisc] of [
   ['as33/AS33-18m.glb', 0],

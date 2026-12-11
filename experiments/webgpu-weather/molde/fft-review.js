@@ -3,8 +3,8 @@ import {screenCoordinate,vec4} from 'three/tsl';
 import {fftTimer,timingStats} from './fft-timing.js';
 import * as T from 'three/webgpu';
 import {WebGLRenderer} from 'three';
-import {WaveSimulation} from '../../../water/WaveSimulation.ts';
-import {createSpectralFjordField} from '../../../water/LabWaveField.js';
+import {WaveSimulation} from '../../../src/scenery/water/WaveSimulation.ts';
+import {createSpectralFjordField} from '../../../src/scenery/water/LabWaveField.js';
 const gpu=location.port==='4185',backend=gpu?(new URLSearchParams(location.search).has('fftRaster')?'webgpu-raster':'webgpu'):'webgl',state=document.querySelector('#state');
 try{
  window.addEventListener('shader-port-error',event=>{state.textContent=event.detail.stack;document.documentElement.dataset.state='error';});

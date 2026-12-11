@@ -4,7 +4,7 @@ import {mkdtemp,readFile,stat,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {EventEmitter} from 'node:events';
-import {waterPresetServer} from '../water-preset-server.js';
+import {waterPresetServer} from '../src/server/water-preset-server.js';
 
 test('startup migration does not rewrite presets or cause a reload loop',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'water-store-test-')),file=join(dir,'water-presets.json');

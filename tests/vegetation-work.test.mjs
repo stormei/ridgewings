@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceVegetationWork} from '../vegetation-work.js';
-import {VegetationBatches} from '../vegetation-batches.js';
+import {advanceVegetationWork} from '../src/scenery/vegetation/vegetation-work.js';
+import {VegetationBatches} from '../src/scenery/vegetation/vegetation-batches.js';
 import * as T from 'three';
 test('rebuild pauses at its time budget and resumes without losing candidates',()=>{
  let clock=0,count=0;

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DISCOVER_SHOTS,discoverChapter,discoverCaptionOpacity,frameDiscover} from '../showcase-discover.js';
-import {SHOWCASE_MUSIC_DURATION} from '../showcase-music.js';
+import {DISCOVER_SHOTS,discoverChapter,discoverCaptionOpacity,frameDiscover} from '../src/showcase/showcase-discover.js';
+import {SHOWCASE_MUSIC_DURATION} from '../src/audio/showcase-music.js';
 test('product reel covers full original soundtrack with nine continuous shots',()=>{
  assert.equal(DISCOVER_SHOTS.length,9);assert.equal(DISCOVER_SHOTS[0].start,0);
  DISCOVER_SHOTS.slice(1).forEach((s,i)=>assert.equal(s.start,DISCOVER_SHOTS[i].end));

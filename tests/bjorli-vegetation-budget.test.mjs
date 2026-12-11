@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BJORLI_VEGETATION_BUDGET as budget} from '../bjorli-vegetation-budget.js';
-import {TREE_SPECIES,createTreeGeometry,createTreeGroveGeometry,createImpostorMaterial} from '../vegetation-assets.js';
+import {BJORLI_VEGETATION_BUDGET as budget} from '../src/scenery/bjorli/bjorli-vegetation-budget.js';
+import {TREE_SPECIES,createTreeGeometry,createTreeGroveGeometry,createImpostorMaterial} from '../src/scenery/vegetation/vegetation-assets.js';
 import {ShaderLib} from 'three';
 
 test('Bjorli tree and grass geometry stays within a small fixed render budget',()=>{

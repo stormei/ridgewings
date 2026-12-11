@@ -1,5 +1,5 @@
 import {Vector3} from 'three';
-import {bakeInstrumentSurround} from '../../arcus-asi-reflection.js';
+import {bakeInstrumentSurround} from '../../src/aircraft/arcus/arcus-asi-reflection.js';
 
 // All seven optical covers share model coordinates and the same material.
 // The cube stores local cockpit radiance and radial distance; transparent

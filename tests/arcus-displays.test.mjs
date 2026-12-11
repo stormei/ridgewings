@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
 import {bindCockpitSystems} from '../aircraft/arcus-s/cockpit-systems.mjs';
-import {arcusDisplayKey,paintArcusDisplay} from '../arcus-display-finish.js';
+import {arcusDisplayKey,paintArcusDisplay} from '../src/aircraft/arcus/arcus-display-finish.js';
 function context(){const labels=[];return {labels,font:'',fillText:s=>labels.push(String(s)),measureText:s=>({width:String(s).length*20}),createLinearGradient:()=>({addColorStop(){}}),clearRect(){},drawImage(){},fillRect(){},save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},rect(){},clip(){}};}
 test('per-display signatures isolate radios/QNH and keep displayed precision, including heading wrap',()=>{
  const d={iasKph:107,altitudeM:1400,varioMps:1.23,headingDeg:359.9,qnhHpa:1013.25,activeMHz:123.5,standbyMHz:122.475,latitude:62.6,longitude:9.8};

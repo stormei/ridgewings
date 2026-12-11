@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceThermalSite,parcelSlice} from '../thermal-parcels.js';
+import {advanceThermalSite,parcelSlice} from '../src/atmosphere/thermal-parcels.js';
 const options={target:1,capacity:240,ground:0,top:1800,wind:()=>({x:5,z:0})};
 test('overlapping samples of one plume do not multiply its velocity',()=>{
  const p={x:0,z:0,y:600,age:200,strength:3,top:1800};

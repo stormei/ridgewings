@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
 import data from '../public/scenery/molde/urban-buildings.json' with {type:'json'};
 import detailed from '../public/scenery/molde/city-landmarks.json' with {type:'json'};
-import {urbanGeometry,createMoldeUrban,urbanRoofColour} from '../molde-urban.js';
-import {urbanAppearance} from '../urban-appearance.js';
+import {urbanGeometry,createMoldeUrban,urbanRoofColour} from '../src/scenery/molde/molde-urban.js';
+import {urbanAppearance} from '../src/scenery/urban-appearance.js';
 const site={lat:62.745594,lon:7.267617};
 test('mapped wall colours override inference and building families differ',()=>{
  assert.equal(urbanAppearance({id:1,kind:'house',h:6,colour:'#123456'}).wall.getHexString(),'123456');

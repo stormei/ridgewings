@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {imageryUrl,ignImageryUrl} from '../swiss-scenery.js';
-import {flightStartConfig,flightStartPreview} from '../flight-start.js';
-import {CONDITION_SITES} from '../soaring-condition-data.js';
+import {imageryUrl,ignImageryUrl} from '../src/scenery/swiss-scenery.js';
+import {flightStartConfig,flightStartPreview} from '../src/flight/flight-start.js';
+import {CONDITION_SITES} from '../src/atmosphere/soaring-condition-data.js';
 test('Aubenasson requests public IGN RGB tiles with correct Web Mercator addressing',()=>{
  assert.equal(imageryUrl('aubenasson',19,269651,189229),'/api/ign-imagery/19/269651/189229.jpg');
  const u=new URL(ignImageryUrl(19,269651,189229));
@@ -24,7 +24,7 @@ test('Aubenasson has local flight conditions and an eastbound launch above terra
 test('Aubenasson is selectable and uses a photographic grass runway',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/data-destination="aubenasson"/);
- const runtime=readFileSync(new URL('../game.js',import.meta.url),'utf8');
+ const runtime=readFileSync(new URL('../src/app/game.js',import.meta.url),'utf8');
  assert.match(runtime,/aubenasson:\{icao:'LFJF'/);assert.match(runtime,/if\(AIRPORT.surface==='grass'\)runway.visible=false/);
 });
 test('the complete 120 km circle has public 20 cm RGB department archives',()=>{
@@ -43,7 +43,7 @@ test('downloaded overview covers the region and all 25 detail checks succeeded',
  }
 });
 test('the local imagery cache serves downloaded tiles and rejects out-of-region requests',async()=>{
- const {ignImageryServer}=await import('../ign-imagery-server.js');
+ const {ignImageryServer}=await import('../src/server/ign-imagery-server.js');
  const plugin=ignImageryServer();plugin.configResolved({root:new URL('..',import.meta.url).pathname});let handler;
  plugin.configureServer({middlewares:{use(fn){handler=fn;}}});
  const call=url=>new Promise((resolve,reject)=>{const headers={};const res={statusCode:200,setHeader(k,v){headers[k]=v;},end(data){resolve({status:this.statusCode,headers,data});}};Promise.resolve(handler({url,method:'GET'},res,()=>resolve({next:true}))).catch(reject);});

@@ -1,5 +1,5 @@
 import {Vector2,Vector3} from 'three';
-import {createPropellerVisual} from '../../propeller-visual.js';
+import {createPropellerVisual} from '../../src/aircraft/powered/propeller-visual.js';
 
 export function bindElectricPropeller(shaft){
  const blades=shaft.children.filter(child=>child.isMesh && /fixed_blade/.test(child.name));

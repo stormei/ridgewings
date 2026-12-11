@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {sampleMoldeGrid,moldeTileDistance,MOLDE_DTM_BOUNDS as b} from '../molde-terrain-detail.js';
+import {sampleMoldeGrid,moldeTileDistance,MOLDE_DTM_BOUNDS as b} from '../src/scenery/molde/molde-terrain-detail.js';
 test('Molde DTM uses pixel centres, north-up and nodata fallback',()=>{
  const data=new Uint8Array(16);
  [1100,1200,1300,1400].forEach((n,i)=>{data[i*4]=n>>8;data[i*4+1]=n&255;});

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {propellerState,createPropellerVisual} from '../propeller-visual.js';
-import {engineSoundState,makeEngineLoop,createPistonAudio} from '../piston-audio.js';
+import {propellerState,createPropellerVisual} from '../src/aircraft/powered/propeller-visual.js';
+import {engineSoundState,makeEngineLoop,createPistonAudio} from '../src/audio/piston-audio.js';
 
 test('propeller blur transitions continuously with measured RPM',()=>{
  assert.equal(propellerState(0).blend,0);

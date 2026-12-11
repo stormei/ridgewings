@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {blendShowcaseCloudHorizon,SHOWCASE_CLOUD_RANGE} from '../showcase-cloud-horizon.js';
+import {blendShowcaseCloudHorizon,SHOWCASE_CLOUD_RANGE} from '../src/showcase/showcase-cloud-horizon.js';
 test('horizon patch supports installed cloud shader and preserves premultiplied alpha',()=>{
  const source=readFileSync(new URL('../node_modules/@takram/three-clouds/src/shaders/clouds.frag',import.meta.url),'utf8');
  const result=blendShowcaseCloudHorizon(source);

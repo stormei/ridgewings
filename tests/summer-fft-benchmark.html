@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Summer FFT cost comparison</title><pre id="result">Measuring original and combined FFT passes…</pre>
 <script type="module">
-import * as T from 'three';import {createSpectralFjordField} from '../water/LabWaveField.js';import {createSpectralGlitterField} from '../water/summer/short-spectrum.js';
+import * as T from 'three';import {createSpectralFjordField} from '../src/scenery/water/LabWaveField.js';import {createSpectralGlitterField} from '../src/scenery/water/summer/short-spectrum.js';
 const out=document.querySelector('#result'),renderer=new T.WebGLRenderer(),gl=renderer.getContext(),ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');renderer.info.autoReset=false;
 const fields=[false,true].map(fused=>({long:createSpectralFjordField(128,{anisotropicMoments:true,fusedFft:fused}),short:createSpectralGlitterField({fused})}));
 const samples=[{cpu:[],gpu:[],calls:[]},{cpu:[],gpu:[],calls:[]}],queries=[];

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
-import {PA18,bindPa18Animations} from '../pa18-aircraft.js';
+import {PA18,bindPa18Animations} from '../src/aircraft/powered/pa18-aircraft.js';
 import * as THREE from 'three';
 
 test('PA18: trim, sustained flight, throttle, fuel, flaps and controls run in WASM',async()=>{

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {auditCanopyShell,createCanopyLowerSeal} from '../canopy-enclosure.js';
+import {auditCanopyShell,createCanopyLowerSeal} from '../src/rendering/cockpit/canopy-enclosure.js';
 
 test('eye and normals audit is invariant under aircraft world transform',()=>{
  const aircraft=new THREE.Group(),g=new THREE.SphereGeometry(.5,16,8);

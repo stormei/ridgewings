@@ -1,4 +1,4 @@
-import {createThermalCloudField} from '../../../thermal-cloud-field.js';
+import {createThermalCloudField} from '../../../src/rendering/clouds/thermal-cloud-field.js';
 import * as T from 'three/webgpu';
 import {Fn,uniform,texture,uv,vec2,vec4,float} from 'three/tsl';
 export function createNativeSoaringClouds(){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFullFlightBenchmark} from '../full-flight-benchmark.js';
+import {createFullFlightBenchmark} from '../src/rendering/full-flight-benchmark.js';
 
 test('full flight timing rejects stopped flights and focus loss, and measures a full minute',()=>{
  const old={document:globalThis.document,navigator:globalThis.navigator};

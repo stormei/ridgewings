@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera} from 'three';
-import {skipUnusedClearSkyShadowLength,skipUnusedShadowLengthResolve} from '../cloud-unused-shadow-length.js';
+import {skipUnusedClearSkyShadowLength,skipUnusedShadowLengthResolve} from '../src/rendering/clouds/cloud-unused-shadow-length.js';
 
 test('unused export optimization preserves all cloud lighting and keeps clear-sky haze support',()=>{
  const effect=new CloudsEffect(new PerspectiveCamera());

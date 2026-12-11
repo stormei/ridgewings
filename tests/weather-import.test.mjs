@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {weatherURL,decodeWeather,fetchWeather} from '../weather-import.js';
-import {setImportedAtmosphere,atmosphericCloudLayer} from '../atmosphere-profile.js';
+import {weatherURL,decodeWeather,fetchWeather} from '../src/atmosphere/weather-import.js';
+import {setImportedAtmosphere,atmosphericCloudLayer} from '../src/atmosphere/atmosphere-profile.js';
 const airport={lat:47.17,lon:9.04,elevationM:416};
 const timestamp=Date.parse('2026-06-19T12:00:00Z')/1000;
 const data={utc_offset_seconds:7200,timezone:'Europe/Zurich',hourly:{time:[timestamp],temperature_2m:[22],dew_point_2m:[11],wind_speed_10m:[12],wind_direction_10m:[270],cloud_cover_low:[35],cloud_cover_high:[10],visibility:[50000],temperature_850hPa:[15],geopotential_height_850hPa:[1500]}};
@@ -52,7 +52,7 @@ test('wind layers use geopotential height, ignore buried levels and interpolate 
   boundary_layer_height:[1150,1450],shortwave_radiation:[420,520]
  });
  const snapshot=decodeWeather(response,options);
- const {weatherProfileAt}=await import('../weather-import.js');
+ const {weatherProfileAt}=await import('../src/atmosphere/weather-import.js');
  const layer=weatherProfileAt(snapshot,1800);
  assert.equal(snapshot.profile.windLayers.length,3);
  assert.equal(layer.windLayers[1].height,384);

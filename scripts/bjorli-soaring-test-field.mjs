@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {decodeRgbPng} from './decode-rgb-png.mjs';
-import {sampleDtm10Grid} from '../bjorli-dtm10.js';
-import {sampleDtm1Grid} from '../bjorli-dtm1.js';
-import {createSoaringWeather} from '../soaring-weather.js';
+import {sampleDtm10Grid} from '../src/scenery/bjorli/bjorli-dtm10.js';
+import {sampleDtm1Grid} from '../src/scenery/bjorli/bjorli-dtm1.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
 
 function readDtm(name){
  const {out,channels,width,height}=decodeRgbPng(readFileSync(new URL(`../public/terrain/bjorli-${name}.png`,import.meta.url)));

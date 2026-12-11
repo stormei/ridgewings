@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {urbanSlateRoof,urbanGeometry,finishUrbanRoofs} from '../molde-urban.js';
+import {urbanSlateRoof,urbanGeometry,finishUrbanRoofs} from '../src/scenery/molde/molde-urban.js';
 test('slate variation preserves explicit colours and avoids walls and commercial roofs',()=>{
  const site={lat:62.74,lon:7.2};let selected=0;
  for(let id=1;id<150;id++){

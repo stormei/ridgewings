@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {showcaseChapter,piperScenicPosition,piperCameraOffset,showcaseOpeningTitle,showcaseClosingTitle,finaleCameraOffset,showcaseCloudStreetPose} from '../showcase-director.js';
+import {showcaseChapter,piperScenicPosition,piperCameraOffset,showcaseOpeningTitle,showcaseClosingTitle,finaleCameraOffset,showcaseCloudStreetPose} from '../src/showcase/showcase-director.js';
 test('closing title waits for dark scenery and fades away during the silent hold',()=>{
  assert.equal(showcaseClosingTitle(180,195).opacity,0);
  assert.equal(showcaseClosingTitle(180,195).darkness,0);

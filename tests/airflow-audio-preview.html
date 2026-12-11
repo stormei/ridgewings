@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>Airflow audio verification</title>
 <h1>Airflow audio verification</h1><p>Offline rendering—no sound is played.</p><button id="run">Run audio checks</button><pre id="results">Ready</pre>
 <script type="module">
-import {createAirflowAudio} from '../airflow-audio.js';
+import {createAirflowAudio} from '../src/audio/airflow-audio.js';
 document.querySelector('#run').onclick=async()=>{
  const results={};
  for(const [name,input] of Object.entries({stopped:{airspeedKts:0},outside:{airspeedKts:100,cockpit:false,airbrake:1,alphaDeg:16},previous:{airspeedKts:50,rumbleMix:0},cruise:{airspeedKts:50},fast:{airspeedKts:100},brakes:{airspeedKts:50,airbrake:1},buffet:{airspeedKts:40,alphaDeg:16},muted:{airspeedKts:100,volume:0}})){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createGableRoof,buildingProfile,finishBuildingWalls} from '../building-finish.js';
+import {createGableRoof,buildingProfile,finishBuildingWalls} from '../src/scenery/building-finish.js';
 import {MeshStandardMaterial,ShaderLib} from 'three';
 
 test('shared gable has finite outward normals and fewer triangles than a box',()=>{

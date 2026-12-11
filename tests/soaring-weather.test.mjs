@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createSoaringWeather} from '../soaring-weather.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
 const calm=f=>f.configure({windMps:0,turbulence:0,sun:{x:0,y:1,z:0},cover:0});
 test('thermal field is deterministic and independent of observer/camera movement',()=>{
  const f=createSoaringWeather({height:()=>0});calm(f);f.setTime(230);

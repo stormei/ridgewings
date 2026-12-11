@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {balloonAnchor,balloonPose,burnerPulse,burnerEffect,showcaseCameraTime,BALLOON_PALETTES,landingBalloonRespawn} from '../showcase-balloons.js';
+import {balloonAnchor,balloonPose,burnerPulse,burnerEffect,showcaseCameraTime,BALLOON_PALETTES,landingBalloonRespawn} from '../src/showcase/showcase-balloons.js';
 test('landing stream respawns well ahead and below the camera with varied positions',()=>{
  const camera={x:100,y:2400,z:-200},heading=2.3;
  for(let i=0;i<21;i++)for(let cycle=1;cycle<=10;cycle++){

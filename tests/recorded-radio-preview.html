@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>Recorded radio verification</title>
 <h1>Recorded radio verification</h1><button id="run">Run offline audio checks</button><pre id="result">Ready · no speaker playback</pre>
 <script type="module">
-import {createRadioChatter} from '../radio-chatter.js';
+import {createRadioChatter} from '../src/audio/radio-chatter.js';
 document.querySelector('#run').onclick=async()=>{
  const ctx=new OfflineAudioContext(1,48000*65,48000),status=[];
  // Permit scheduling before offline rendering starts; production uses a

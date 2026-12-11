@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Terrain land-cover worker validation</title><pre id="result">Comparing thumbnail pixels…</pre>
 <script type="module">
-import {createTerrainCoverReader} from '../terrain-cover.js';
+import {createTerrainCoverReader} from '../src/scenery/terrain/terrain-cover.js';
 const out=document.querySelector('#result'),reader=createTerrainCoverReader(),original=createTerrainCoverReader({enabled:false});
 try{
  let different=0,maxDifference=0,components=0;

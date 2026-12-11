@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {bakeCockpitCube,isCockpitCaptureMesh} from '../cockpit-static-cube.js';
+import {bakeCockpitCube,isCockpitCaptureMesh} from '../src/rendering/cockpit/cockpit-static-cube.js';
 
 test('capture includes actual controls and instruments but not glazing or exterior',()=>{
  for(const name of ['panel1','canopyframeint','gearlever','FGI_ALT_altface','STICK_stick_MESH','interior'])assert.ok(isCockpitCaptureMesh({name,isMesh:true}));

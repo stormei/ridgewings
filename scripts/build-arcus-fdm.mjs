@@ -1,9 +1,9 @@
-import {ARCUS_POLAR_COEFFICIENTS} from '../arcus-flight-data.js';
+import {ARCUS_POLAR_COEFFICIENTS} from '../src/aircraft/arcus/arcus-flight-data.js';
 // Original experimental model; coefficients live in the explicitly estimated
 // configuration. This is not a port of a certified Arcus flight-dynamics model.
 import {writeFileSync,mkdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {ARCUS_S as a,ARCUS_ESTIMATES as e,ARCUS_AERO_ESTIMATES as c,ARCUS_CONTACTS as contacts,ARCUS_CG_CALIBRATION as cg} from '../arcus-s-config.js';
+import {ARCUS_S as a,ARCUS_ESTIMATES as e,ARCUS_AERO_ESTIMATES as c,ARCUS_CONTACTS as contacts,ARCUS_CG_CALIBRATION as cg} from '../src/aircraft/arcus/arcus-s-config.js';
 const p=n=>`<property>${n}</property>`,v=n=>`<value>${n}</value>`,prod=(...x)=>`<product>${x.join('')}</product>`,sum=(...x)=>`<sum>${x.join('')}</sum>`;
 const qs=[p('aero/qbar-psf'),p('metrics/Sw-sqft')],qsb=[...qs,p('metrics/bw-ft')],qsc=[...qs,p('metrics/cbarw-ft')];
 const term=(factor,k,property,rate)=>prod(...factor,v(k),...(property?[p(property)]:[]),...(rate?[p(rate)]:[]));

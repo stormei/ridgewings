@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createYawStringVisual} from '../yaw-string-visual.js';
+import {createYawStringVisual} from '../src/flight/yaw-string-visual.js';
 test('yarn and fibers follow the airflow curve with finite, reusable geometry',()=>{
  const visual=createYawStringVisual(),mesh=visual.group.children[0],fiber=visual.group.children[1],geometry=mesh.geometry;
  visual.update((t,p)=>p.set(.025*t*t,.05*t,-.18*t));

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {chooseArcusLod,arcusFlexUpdateHz} from '../arcus-motion-policy.js';
+import {chooseArcusLod,arcusFlexUpdateHz} from '../src/aircraft/arcus/arcus-motion-policy.js';
 test('LOD dead bands prevent threshold flicker while cockpit always selects highest detail',()=>{
  for(const d of [55,59,60,64,65])assert.equal(chooseArcusLod(d,0),0);
  for(const d of [55,59,60,64,65])assert.equal(chooseArcusLod(d,1),1);

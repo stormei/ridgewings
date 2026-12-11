@@ -1,5 +1,5 @@
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../../water/',import.meta.url));
+const root=fileURLToPath(new URL('../../src/scenery/water/',import.meta.url));
 const kernel=fileURLToPath(new URL('./molde/fft-kernel.js',import.meta.url));
 const compute=fileURLToPath(new URL('./molde/fft-compute.js',import.meta.url));
 const direct=fileURLToPath(new URL('./molde/water-direct.js',import.meta.url));
@@ -7,7 +7,7 @@ const direct=fileURLToPath(new URL('./molde/water-direct.js',import.meta.url));
 // and the production sources retain their WebGL implementations.
 export function portWaterSource(source,id){
  const path=id.split('?')[0];
- if(path===fileURLToPath(new URL('../../sun-glare.js',import.meta.url))){
+ if(path===fileURLToPath(new URL('../../src/rendering/clouds/sun-glare.js',import.meta.url))){
   let code=`import {NativeFftMaterial} from ${JSON.stringify(kernel)};\n`+source;
   code=code.replace("from 'three'","from 'three/webgpu'").replaceAll('new THREE.WebGLRenderTarget','new THREE.RenderTarget').replaceAll('new THREE.ShaderMaterial','new NativeFftMaterial').replaceAll('new THREE.Camera()','new THREE.OrthographicCamera(-1,1,1,-1,-1,1)');
   code=code.replace('vUv=uv;','vUv=vec2(uv.x,1.-uv.y);').replace('texture2D(tScene,sunUv+vec2(float(x),float(y))*sunRadiusUv*.45)','texture2D(tScene,vec2(sunUv.x,1.-sunUv.y)+vec2(float(x),-float(y))*sunRadiusUv*.45)').replace('texture2D(tScene,vUv)','texture2D(tScene,vec2(vUv.x,1.-vUv.y))');

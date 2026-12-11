@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {arcusAcceptanceCases,applyArcusAcceptanceCase} from '../arcus-acceptance-cases.js';
+import {arcusAcceptanceCases,applyArcusAcceptanceCase} from '../src/aircraft/arcus/arcus-acceptance-cases.js';
 test('render fixtures configure only public environment rendering, leaving weather storage and physics untouched',()=>{
  for(const name of Object.keys(arcusAcceptanceCases)){
   const calls=[],environment=Object.fromEntries(['setCloudComparisonMode','setTimeOfDay','setCloudCover','setCloudLayer','setHighCloudLayer'].map(k=>[k,(...a)=>calls.push([k,...a])]));

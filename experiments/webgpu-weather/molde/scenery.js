@@ -3,11 +3,11 @@ import {createMoldeTerrainSource} from './terrain-source.js';
 import * as T from 'three/webgpu';
 import {texture,positionWorld,vec2,float,mix,uv,smoothstep,min,exp} from 'three/tsl';
 import {SITE,BOUNDS,local,geodetic,metresLon,tileXY,tileLon,tileLat,runwayElevation} from './geography.js';
-import {buildCityLandmark,cityFrame} from '../../../molde-city-landmarks.js';
-import {MOLDE_AIRPORT_IDS} from '../../../molde-airport-buildings.js';
+import {buildCityLandmark,cityFrame} from '../../../src/scenery/molde/molde-city-landmarks.js';
+import {MOLDE_AIRPORT_IDS} from '../../../src/scenery/molde/molde-airport-buildings.js';
 import city from '../../../public/scenery/molde/city-landmarks.json';
 import additions from '../../../public/scenery/molde/airport-additions.json';
-import {createMoldeRunwayMaterial} from '../../../runway-surface.js';
+import {createMoldeRunwayMaterial} from '../../../src/scenery/runway-surface.js';
 
 async function pixels(url,size){const response=await fetch(url);if(!response.ok)throw Error(`Required Molde asset ${response.status}: ${url}`);const image=await createImageBitmap(await response.blob(),size?{resizeWidth:size,resizeHeight:size,resizeQuality:'high'}:{});const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);const data=ctx.getImageData(0,0,canvas.width,canvas.height);image.close();canvas.width=canvas.height=1;return data;}
 export async function loadMoldeGeography(){

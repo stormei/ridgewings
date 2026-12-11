@@ -1,5 +1,5 @@
 import {MathUtils,Quaternion,Vector3} from 'three';
-import {bindCockpitInteraction} from '../../instruments/cockpit-interaction.js';
+import {bindCockpitInteraction} from '../../src/flight/instruments/cockpit-interaction.js';
 
 const inward=new Vector3(0,-.1265,.9919).normalize();
 const alongPanel=new Vector3(0,.9919,.1265).normalize();

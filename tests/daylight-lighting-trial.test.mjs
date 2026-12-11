@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {skyPalette} from '../sky-colour.js';
-import {daylightLightingTrial} from '../daylight-lighting-trial.js';
+import {skyPalette} from '../src/rendering/clouds/sky-colour.js';
+import {daylightLightingTrial} from '../src/rendering/daylight-lighting-trial.js';
 
 test('disabled trial exactly preserves the palette and lighting',()=>{
  const palette=skyPalette(.6),before=skyPalette(.6);

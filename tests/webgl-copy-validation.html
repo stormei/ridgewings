@@ -2,7 +2,7 @@
 <output id="result">Checking HDR colour copies…</output>
 <script type="module">
 import * as THREE from 'three';
-import {copyHdrColor} from '../hdr-color-copy.js';
+import {copyHdrColor} from '../src/rendering/hdr-color-copy.js';
 const result=document.querySelector('#result');
 try{
  const renderer=new THREE.WebGLRenderer(),scene=new THREE.Scene(),camera=new THREE.Camera();

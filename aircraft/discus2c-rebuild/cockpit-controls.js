@@ -1,4 +1,4 @@
-import {createLXHardwareBindings} from '../../instruments/lx/hardware.js';
+import {createLXHardwareBindings} from '../../src/flight/instruments/lx/hardware.js';
 // Explicit physical control bindings. Click presses an encoder; wheel rotates it.
 // Screen actions are an independent local implementation, not MSFS instrument software.
 const bindings=[];

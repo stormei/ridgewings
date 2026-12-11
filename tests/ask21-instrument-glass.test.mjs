@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {addAsk21InstrumentGlass,ensureAsk21CanopyUv} from '../ask21-instrument-glass.js';
+import {addAsk21InstrumentGlass,ensureAsk21CanopyUv} from '../src/aircraft/ask21/ask21-instrument-glass.js';
 
 test('collapsed canopy UVs are repaired once and remain attached to the geometry',()=>{
  const geometry=new THREE.SphereGeometry(1,16,8);

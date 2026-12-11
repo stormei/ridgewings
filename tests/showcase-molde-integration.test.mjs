@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
-import {createMoldeLandmarks} from '../molde-landmarks.js';
-import {SHOWCASE_SITE} from '../showcase-terrain.js';
+import {createMoldeLandmarks} from '../src/scenery/molde/molde-landmarks.js';
+import {SHOWCASE_SITE} from '../src/showcase/showcase-terrain.js';
 
 test('gameplay landmarks accept the showcase origin and parent visibility',()=>{
  const parent=new THREE.Group();parent.visible=false;
@@ -20,9 +20,9 @@ test('gameplay landmarks accept the showcase origin and parent visibility',()=>{
 });
 
 test('Molde uses the shared cloud profile and weather-aware water in both reels',()=>{
- const demo=readFileSync(new URL('../about-demo.js',import.meta.url),'utf8');
- const environment=readFileSync(new URL('../environment.js',import.meta.url),'utf8');
- const fjord=readFileSync(new URL('../showcase-fjord.js',import.meta.url),'utf8');
+ const demo=readFileSync(new URL('../src/ui/landing/about-demo.js',import.meta.url),'utf8');
+ const environment=readFileSync(new URL('../src/app/environment.js',import.meta.url),'utf8');
+ const fjord=readFileSync(new URL('../src/showcase/showcase-fjord.js',import.meta.url),'utf8');
  assert.match(demo,/setSceneryCloudProfile\(landing\|\|chapter.index===2\|\|chapter.index===7,\{rendering:chapter.index===7\}\)/);
  assert.match(demo,/gameplayShading:true,getWeather:environment.getAircraftWeather/);
  assert.match(demo,/const inMolde=chapter.index===2\|\|landingFjord/);

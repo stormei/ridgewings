@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {prepareArcus} from '../arcus-s-aircraft.js';import {fitArcusCrew} from '../arcus-crew.js';
+import {prepareArcus} from '../src/aircraft/arcus/arcus-s-aircraft.js';import {fitArcusCrew} from '../src/aircraft/arcus/arcus-crew.js';
 async function load(path){const b=fs.readFileSync(new URL(path,import.meta.url)),loader=new GLTFLoader();loader.register(()=>({name:'TEST_TEXTURE',loadTexture:async()=>new THREE.Texture()}));return(await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')).scene;}
 test('front hand follows the stick while the rear arm retains its original pose',async()=>{
  const aircraft=prepareArcus(await load('../public/models/arcus-s/arcus-s-lod0.glb'));

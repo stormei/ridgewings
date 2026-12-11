@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {WingFlexState,bendAt,createWingFlex} from '../wing-flex.js';
+import {WingFlexState,bendAt,createWingFlex} from '../src/aircraft/wing-flex.js';
 test('FlightGear and Discus wing meshes receive spanwise flex',()=>{
  const root=new THREE.Group();
  for(const name of ['wings','wings.15','wings.18','WING_L_CONTINUOUS','WING_R_CONTINUOUS']){

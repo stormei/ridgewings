@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3} from 'three';
-import {exteriorSkyDirection} from '../aircraft-lighting.js';
+import {exteriorSkyDirection} from '../src/aircraft/aircraft-lighting.js';
 
 test('exterior skylight is normalized, sky-dominant and follows the world sun',()=>{
  const up=new Vector3(0,1,0),sun=new Vector3(1,.4,0).normalize(),out=new Vector3();

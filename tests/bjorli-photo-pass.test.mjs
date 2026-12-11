@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {createApronWearPixels} from '../bjorli-apron-wear.js';
+import {createApronWearPixels} from '../src/scenery/bjorli/bjorli-apron-wear.js';
 
 test('photo refinements reduce scenery material submissions within a small triangle budget',async()=>{
  let primitives=0,triangles=0;

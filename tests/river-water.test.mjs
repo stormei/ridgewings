@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {importRiverWays,riverGeometry,createRiverMaterial} from '../river-water.js';
+import {importRiverWays,riverGeometry,createRiverMaterial} from '../src/scenery/water/river-water.js';
 test('OSM river positions and widths preserve mapped direction',()=>{
  const data={elements:[{id:1,type:'way',tags:{waterway:'river',width:'12'},geometry:[{lat:47,lon:9},{lat:46.999,lon:9.001}]}]};
  const [r]=importRiverWays(data,{lat:47,lon:9});assert.equal(r.width,12);assert.equal(r.estimatedWidth,false);assert.ok(r.points[1][0]>0&&r.points[1][1]>0);

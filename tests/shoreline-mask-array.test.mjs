@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createShorelineMaskArray} from '../shoreline-mask-array.js';
+import {createShorelineMaskArray} from '../src/scenery/water/shoreline-mask-array.js';
 test('neighbouring masks remain available without aircraft selection or reupload',()=>{
  const masks=createShorelineMaskArray();
  const slot=(red,x)=>({loaded:{value:1},texture:{value:new THREE.DataTexture(new Uint8Array(16).fill(red),4,4,THREE.RedFormat)},bounds:{value:new THREE.Vector4(x,0,100,100)}});

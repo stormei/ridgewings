@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createAircraftCloudProbe,cubeStorageDirection,cubeHistoryFragment} from '../aircraft-cloud-probe.js';
+import {createAircraftCloudProbe,cubeStorageDirection,cubeHistoryFragment} from '../src/aircraft/aircraft-cloud-probe.js';
 function renderer(){
  return {coordinateSystem:THREE.WebGLCoordinateSystem,autoClear:false,toneMapping:THREE.AgXToneMapping,shadowMap:{autoUpdate:true},xr:{enabled:true},target:null,
  getRenderTarget(){return this.target;},getActiveCubeFace(){return 0;},getActiveMipmapLevel(){return 0;},

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createCockpitHeadMotion} from '../cockpit-head-motion.js';
+import {createCockpitHeadMotion} from '../src/rendering/cockpit/cockpit-head-motion.js';
 test('steady 1G flight has no repetitive motion, regardless of time',()=>{
  const h=createCockpitHeadMotion();for(let i=0;i<12000;i++)h.update(1/120);assert.ok(Object.values(h.state).every(v=>v===0));
 });

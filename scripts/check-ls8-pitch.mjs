@@ -3,10 +3,10 @@ import {wasmModuleUrl,wasmBinaryUrl} from '@0x62/jsbsim-wasm/wasm';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createThermalPilot} from './ls8-thermal-pilot.mjs';
-import {applyLs8LaunchTrim,solveLs8LaunchTrim} from '../ls8-launch-trim.js';
-import {createThermalWingLift,thermalRollProperty,thermalWingLiftSlopes} from '../thermal-wing-lift.js';
-import {solveArcusTrim} from '../arcus-s-trim.js';
-import {createVariometer} from '../variometer.js';
+import {applyLs8LaunchTrim,solveLs8LaunchTrim} from '../src/aircraft/ls8/ls8-launch-trim.js';
+import {createThermalWingLift,thermalRollProperty,thermalWingLiftSlopes} from '../src/flight/thermal-wing-lift.js';
+import {solveArcusTrim} from '../src/aircraft/arcus/arcus-s-trim.js';
+import {createVariometer} from '../src/flight/variometer.js';
 import {bjorliElevation,createBjorliTestField,weatherStartTime} from './bjorli-soaring-test-field.mjs';
 
 const scenario=JSON.parse(process.env.FDM_SCENARIO||'{}');

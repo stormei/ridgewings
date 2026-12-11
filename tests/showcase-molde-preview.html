@@ -3,7 +3,7 @@
 <style>html,body{margin:0;height:100%;background:#111}#demo{position:fixed;inset:0}</style>
 <div id="demo"></div>
 <script type="module">
-import {createAboutDemo} from '../about-demo.js';
+import {createAboutDemo} from '../src/ui/landing/about-demo.js';
 // Keeps the existing chapter controls available for visual regression checks.
 // Click Next scene to leave credits, then advance four times to Molde.
 createAboutDemo(document.querySelector('#demo'),()=>location.reload(),{creditsOnly:true});

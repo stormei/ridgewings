@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {summarizeFrames} from '../../frame-statistics.js';
+import {summarizeFrames} from '../../src/rendering/frame-statistics.js';
 
 const [input, output] = process.argv.slice(2);
 const data = JSON.parse(fs.readFileSync(input,'utf8'));

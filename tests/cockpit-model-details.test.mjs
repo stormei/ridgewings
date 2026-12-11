@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createInstrumentLens,roundedCockpitHousing,createCockpitModelDetails,smoothDashboardRim} from '../cockpit-model-details.js';
+import {createInstrumentLens,roundedCockpitHousing,createCockpitModelDetails,smoothDashboardRim} from '../src/rendering/cockpit/cockpit-model-details.js';
 
 test('rim smoothing preserves millimetre bevels, UVs and source geometry',()=>{
  const source=new THREE.CylinderGeometry(.15,.15,.0012,32,1,true).toNonIndexed();

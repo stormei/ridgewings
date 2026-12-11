@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {as33RevealSurface} from '../showcase-as33.js';
-import {createArcusModelReveal} from '../arcus-model-reveal.js';
+import {as33RevealSurface} from '../src/showcase/showcase-as33.js';
+import {createArcusModelReveal} from '../src/aircraft/arcus/arcus-model-reveal.js';
 
 test('the reveal follows the live wing and restores the aircraft and glass layers on replay or exit',()=>{
  const aircraft=new THREE.Group(),model=new THREE.Group();

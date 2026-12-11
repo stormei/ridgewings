@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Group,Mesh,PlaneGeometry,MeshStandardMaterial,MeshBasicMaterial,Texture,Vector2,ShaderLib} from 'three';
 import {prepareImportedDiscusMaterials} from '../aircraft/discus2c-rebuild/cockpit-materials.js';
 import {createDiscusCanopyGlass} from '../aircraft/discus2c-rebuild/cockpit-optics.js';
-import {bindAuthoredTransmission} from '../authored-transmission.js';
+import {bindAuthoredTransmission} from '../src/aircraft/powered/authored-transmission.js';
 
 test('only the clear canopy variant is visible and both exterior registrations are restored',async()=>{
  const scene=new Group(),associations=new Map(),names=['GF_CANOPY_WINDSHIELD_BLUE_200','GF_CANOPY_WINDSHIELD_CLEAR_200','$REG_RIGHT','$REG_LEFT','DISCUS2C_DECALS'];

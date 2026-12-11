@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sampleHeightGrid,regionalTileIds,createNorwayTerrain} from '../norway-terrain.js';
+import {sampleHeightGrid,regionalTileIds,createNorwayTerrain} from '../src/scenery/terrain/norway-terrain.js';
 const grid=(east=0,south=0)=>({east,south,size:2,span:10,step:10,data:new Uint16Array([1100,1200,1300,1400])});
 test('height decoding uses shared edge nodes and bilinear MSL interpolation',()=>{
  assert.equal(sampleHeightGrid(grid(),5,5),25);

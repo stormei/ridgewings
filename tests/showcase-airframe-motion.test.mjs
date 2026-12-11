@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {showcaseAirframeMotion} from '../showcase-airframe-motion.js';
+import {showcaseAirframeMotion} from '../src/showcase/showcase-airframe-motion.js';
 test('showcase gusts are deterministic, continuous and restrained',()=>{
  let last=showcaseAirframeMotion(0);
  for(let t=.01;t<240;t+=.01){

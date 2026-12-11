@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createLiftCue} from '../radio-guide.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {createLiftCue} from '../src/ui/radio-guide.js';
 test('left-turn cue requires sustained actual lift and plays only once per flight',()=>{
  const cue=createLiftCue(),state={eligible:true,climb:1,thermal:2,bank:-.3,dt:.1};
  for(let i=0;i<60;i++)assert.equal(cue.update({...state,bank:.3}),false);

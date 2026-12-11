@@ -1,5 +1,5 @@
-import {BJORLI_VEGETATION_EXCLUSIONS as data} from '../bjorli-vegetation-exclusions.js';
-import {isMappedVegetationExclusion} from '../vegetation.js';
+import {BJORLI_VEGETATION_EXCLUSIONS as data} from '../src/scenery/bjorli/bjorli-vegetation-exclusions.js';
+import {isMappedVegetationExclusion} from '../src/scenery/vegetation/vegetation.js';
 
 const failures=[];
 for(const [x,z] of data.buildings)if(!isMappedVegetationExclusion(x,z))failures.push(`building ${x},${z}`);

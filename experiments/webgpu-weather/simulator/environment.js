@@ -8,8 +8,8 @@ import {createPerformanceClouds} from './performance-clouds.js';
 import {disposeCoastArray,updateCoastArray} from './coast-array.js';
 import {createAircraftWeatherProbe} from './aircraft-probe.js';
 import {createLakeSurface,waterShorelineTexture} from './lake-geometry.js';
-import {createGameplayCloudBudget} from '../../../gameplay-cloud-budget.js';
-import {daylightLightingTrial} from '../../../daylight-lighting-trial.js';
+import {createGameplayCloudBudget} from '../../../src/rendering/clouds/gameplay-cloud-budget.js';
+import {daylightLightingTrial} from '../../../src/rendering/daylight-lighting-trial.js';
 import {createNativeSoaringClouds} from './soaring-clouds.js';
 import * as T from 'three/webgpu';
 import {float} from 'three/tsl';
@@ -21,7 +21,7 @@ import {shorelineDistanceTexture} from './shoreline.js';
 import {loadMoldeGeography} from '../molde/scenery.js';
 import {attachCloudReflections} from './reflection-clouds.js';
 import {applyCloudSurfaceShadows} from './cloud-surface-shadow.js';
-import {aircraftWeather} from '../../../aircraft-weather.js';
+import {aircraftWeather} from '../../../src/aircraft/aircraft-weather.js';
 import {calibration} from '../molde/weather-reference.js';
 
 // Native rendering boundary for the original simulator. Gameplay/physics/UI

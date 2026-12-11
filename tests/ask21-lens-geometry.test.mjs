@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createInstrumentLensGeometry} from '../ask21-instrument-glass.js';
+import {createInstrumentLensGeometry} from '../src/aircraft/ask21/ask21-instrument-glass.js';
 test('lens dome has intermediate rings and continuous front-facing normals',()=>{
  const g=createInstrumentLensGeometry(.04),p=g.attributes.position,n=g.attributes.normal;
  assert.equal(p.count,257);assert.equal(g.index.count/3,448);

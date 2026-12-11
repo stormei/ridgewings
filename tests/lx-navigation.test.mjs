@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LXNavigation,NAVIGATION_CONTROLS,syncNavigationFlight} from '../instruments/lx/navigation.js';
+import {LXNavigation,NAVIGATION_CONTROLS,syncNavigationFlight} from '../src/flight/instruments/lx/navigation.js';
 import {CockpitState} from '../aircraft/discus2c-rebuild/cockpit-state.js';
 import {createAS33Avionics} from '../aircraft/as33/avionics.js';
 import {Group,Mesh,PlaneGeometry,MeshStandardMaterial,Texture} from 'three';

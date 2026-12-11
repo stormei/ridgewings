@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {flightStartConfig,flightStartPreview,normalizeDropoff} from '../flight-start.js';
-import {normalizeConditions,saveConditionProfile,loadConditionProfiles} from '../soaring-condition-data.js';
-import {makeHomeCourse} from '../home-challenge.js';
+import {flightStartConfig,flightStartPreview,normalizeDropoff} from '../src/flight/flight-start.js';
+import {normalizeConditions,saveConditionProfile,loadConditionProfiles} from '../src/atmosphere/soaring-condition-data.js';
+import {makeHomeCourse} from '../src/ui/landing/home-challenge.js';
 test('normal airborne marker uses runtime heading and altitude',()=>{
  for(const id of ['schanis','bjorli','molde','oppdal']){
   const p=flightStartPreview(id,'free','ls8'),config=flightStartConfig(id);

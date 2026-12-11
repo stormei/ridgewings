@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {WaterSystem} from '../water/WaterSystem.ts';
-import {createShowcaseFjord} from '../showcase-fjord.js';
-import {createSummerFjordController} from '../water/summer/controller.js';
-import {createShortSpectrumSeed,SHORT_SPECTRUM} from '../water/summer/short-spectrum.js';
-import {gravityWave,CREST_BANDS} from '../water/summer/scale.js';
-import {VIDEO_WATER_TUNING} from '../water/summer/profile.js';
-import {partitionVariance,sunSlopeVariance,SOLAR_SLOPE_VARIANCE} from '../water/summer/sun-physics.js';
-import {longSpectrumVariance} from '../water/summer/optics.js';
-import {resolveWaterSelection} from '../water/WaterTuning.ts';
+import {WaterSystem} from '../src/scenery/water/WaterSystem.ts';
+import {createShowcaseFjord} from '../src/showcase/showcase-fjord.js';
+import {createSummerFjordController} from '../src/scenery/water/summer/controller.js';
+import {createShortSpectrumSeed,SHORT_SPECTRUM} from '../src/scenery/water/summer/short-spectrum.js';
+import {gravityWave,CREST_BANDS} from '../src/scenery/water/summer/scale.js';
+import {VIDEO_WATER_TUNING} from '../src/scenery/water/summer/profile.js';
+import {partitionVariance,sunSlopeVariance,SOLAR_SLOPE_VARIANCE} from '../src/scenery/water/summer/sun-physics.js';
+import {longSpectrumVariance} from '../src/scenery/water/summer/optics.js';
+import {resolveWaterSelection} from '../src/scenery/water/WaterTuning.ts';
 
 test('summer profile uses physical metre/second wave phase and bounded centimetre crests',()=>{
  assert.equal(VIDEO_WATER_TUNING.waveSize,1);assert.equal(VIDEO_WATER_TUNING.waveSpeed,1);

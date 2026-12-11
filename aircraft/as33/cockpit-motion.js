@@ -1,7 +1,7 @@
 import {DoubleSide,MathUtils,Mesh,MeshBasicMaterial,Raycaster,Vector3} from 'three';
-import {createYawStringResponse} from '../../yaw-string-dynamics.js';
+import {createYawStringResponse} from '../../src/flight/yaw-string-dynamics.js';
 
-import {createYawStringVisual} from '../../yaw-string-visual.js';
+import {createYawStringVisual} from '../../src/flight/yaw-string-visual.js';
 
 // Mount the simulated wool in the original strand's frame. The height field is
 // sampled once from the acrylic. Its slope varies along and across the crown.

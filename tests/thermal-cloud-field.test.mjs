@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createThermalCloudField,sourceCloudDepthFraction} from '../thermal-cloud-field.js';
+import {createThermalCloudField,sourceCloudDepthFraction} from '../src/rendering/clouds/thermal-cloud-field.js';
 import {CloudsEffect} from '@takram/three-clouds';
 import {PerspectiveCamera,DataUtils} from 'three';
 

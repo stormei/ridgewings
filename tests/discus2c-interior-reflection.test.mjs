@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {createDiscusCanopyReflection,isDiscusInteriorReflectionMesh,projectDiscusInteriorRay} from '../aircraft/discus2c-rebuild/canopy-reflection.js';
 import {createDiscusCanopyGlass,createDiscusInstrumentGlass} from '../aircraft/discus2c-rebuild/cockpit-optics.js';
-import {bindAuthoredTransmission} from '../authored-transmission.js';
+import {bindAuthoredTransmission} from '../src/aircraft/powered/authored-transmission.js';
 
 function renderer(){
  let target=null,alpha=.7,color=new T.Color(.1,.2,.3);const renders=[];

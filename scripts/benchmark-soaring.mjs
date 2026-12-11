@@ -1,6 +1,6 @@
 // Synthetic CPU baseline: excludes rendering, network and real terrain lookup.
 import {performance} from 'node:perf_hooks';
-import {createSoaringWeather} from '../soaring-weather.js';
+import {createSoaringWeather} from '../src/atmosphere/soaring-weather.js';
 const scenarios={flat:()=>0,ridge:x=>400*Math.exp(-((x/550)**2)),valley:(x,z)=>300+250*Math.sin(x/1200)+100*Math.cos(z/900)};
 for(const [scenario,height] of Object.entries(scenarios))for(const atmosphere of ['legacy','fair','blue','stable']){
  const f=createSoaringWeather({height});f.configure({atmosphere,windFrom:270,windMps:8,sun:{x:.6,y:.8,z:0}});f.setTime(230);

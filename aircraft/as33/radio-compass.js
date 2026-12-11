@@ -1,6 +1,6 @@
 import {CanvasTexture, MathUtils, SRGBColorSpace, Vector3} from 'three';
-import {bindCockpitInteraction} from '../../instruments/cockpit-interaction.js';
-import {lxControlResolver} from '../../instruments/lx/hardware.js';
+import {bindCockpitInteraction} from '../../src/flight/instruments/cockpit-interaction.js';
+import {lxControlResolver} from '../../src/flight/instruments/lx/hardware.js';
 
 const channels=[];
 for(let base=118000;base<137000;base+=25){

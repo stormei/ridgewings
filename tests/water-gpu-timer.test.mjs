@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWaterGpuTimer} from '../water-gpu-timer.js';
+import {createWaterGpuTimer} from '../src/scenery/water/water-gpu-timer.js';
 test('unsupported GPU timing is explicit, with no invented measurement',()=>{
  const dataset={};const timer=createWaterGpuTimer({domElement:{dataset},getContext:()=>({getExtension:()=>null})});
  timer.begin();timer.end();timer.dispose();

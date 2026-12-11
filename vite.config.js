@@ -1,11 +1,11 @@
-import {discus2cBuildAssets} from './discus2c-build-assets.js';
-import {vossComparisonServer} from './voss-comparison-server.js';
-import {flightBenchmarkServer} from './flight-benchmark-server.js';
+import {discus2cBuildAssets} from './src/server/discus2c-build-assets.js';
+import {vossComparisonServer} from './src/server/voss-comparison-server.js';
+import {flightBenchmarkServer} from './src/server/flight-benchmark-server.js';
 import {defineConfig} from 'vite';
-import {waterPresetServer} from './water-preset-server.js';
-import {sceneryAuthServer} from './scenery-auth-server.js';
-import {wasserkuppeImageryServer} from './wasserkuppe-imagery-server.js';
-import {ignImageryServer} from './ign-imagery-server.js';
+import {waterPresetServer} from './src/server/water-preset-server.js';
+import {sceneryAuthServer} from './src/server/scenery-auth-server.js';
+import {wasserkuppeImageryServer} from './src/server/wasserkuppe-imagery-server.js';
+import {ignImageryServer} from './src/server/ign-imagery-server.js';
 export default defineConfig({
  // Prepare the lazy gameplay dependencies before the planner navigates into a flight.
  optimizeDeps:{include:['three','postprocessing','@takram/three-atmosphere','@takram/three-clouds','@0x62/jsbsim-wasm']},

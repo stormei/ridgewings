@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Shape,Path,Vector2,ShapeGeometry} from 'three';
-import {VAGAVATNET_WATER} from '../water-data.js';
-import {LESJASKOGSVATNET_WATER} from '../bjorli-water-data.js';
+import {VAGAVATNET_WATER} from '../src/scenery/water/water-data.js';
+import {LESJASKOGSVATNET_WATER} from '../src/scenery/bjorli/bjorli-water-data.js';
 for(const [name,polygons,vertices,islands] of [['Vågå',[VAGAVATNET_WATER],870,4],['Bjorli',LESJASKOGSVATNET_WATER,6928,38]]){
  test(`${name}: full boundaries, islands and valid triangulation`,()=>{
   assert.equal(polygons.reduce((n,p)=>n+p.outer.length,0),vertices);

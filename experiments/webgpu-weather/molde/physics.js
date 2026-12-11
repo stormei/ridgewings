@@ -1,7 +1,7 @@
 import {JSBSimSdk} from '@0x62/jsbsim-wasm';
 import wasmBinaryUrl from '@0x62/jsbsim-wasm/wasm/binary?url';
 import wasmModuleUrl from '@0x62/jsbsim-wasm/wasm/module?url';
-import {solveArcusTrim} from '../../../arcus-s-trim.js';
+import {solveArcusTrim} from '../../../src/aircraft/arcus/arcus-s-trim.js';
 import {SITE,local,geodetic} from './geography.js';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export async function createArcusPhysics(heightAt){

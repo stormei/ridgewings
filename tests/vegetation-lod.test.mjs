@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ShaderLib,Texture} from 'three';
-import {addDitheredDistanceFade} from '../vegetation.js';
-import {createTreeMaterial,createImpostorMaterial} from '../vegetation-assets.js';
+import {addDitheredDistanceFade} from '../src/scenery/vegetation/vegetation.js';
+import {createTreeMaterial,createImpostorMaterial} from '../src/scenery/vegetation/vegetation-assets.js';
 
 for(const mid of [false,true])test(`${mid?'impostor':'near tree'} shader shares projected-size fade without extra texture samples`,()=>{
  const material=mid?createImpostorMaterial(new Texture()):createTreeMaterial(new Texture());

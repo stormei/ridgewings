@@ -2,8 +2,8 @@ import {Fn,If,vec2,vec3,vec4,uniform} from 'three/tsl';
 import {getSplitIlluminance,getIndirectLuminanceToPoint} from '@takram/three-atmosphere/webgpu';
 import * as T from 'three/webgpu';
 import {compilePortProgram} from '../molde/shader-port.js';
-import {directionalHorizonGLSL,skyPalette} from '../../../sky-colour.js';
-import {solarRadianceGLSL} from '../../../sun-glare.js';
+import {directionalHorizonGLSL,skyPalette} from '../../../src/rendering/clouds/sky-colour.js';
+import {solarRadianceGLSL} from '../../../src/rendering/clouds/sun-glare.js';
 
 // Match installScatteringSky, the active WebGL sky after weather initialization.
 // Cloud and sky use the same Bruneton atmosphere; only camera skies add a sun.

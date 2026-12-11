@@ -4,7 +4,7 @@
 <script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createMappedScenery} from '../bjorli-scenery.js';
+import {createMappedScenery} from '../src/scenery/bjorli/bjorli-scenery.js';
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.AgXToneMapping;document.body.append(renderer.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0x8fa8b8);
 scene.add(new T.HemisphereLight(0xddecff,0x5b5647,1));const sun=new T.DirectionalLight(0xfff6e8,2.5);sun.position.set(-10,20,15);scene.add(sun);

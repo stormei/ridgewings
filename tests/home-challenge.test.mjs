@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {makeHomeCourse,arrivalEstimate,createHomeChallenge} from '../home-challenge.js';
+import {makeHomeCourse,arrivalEstimate,createHomeChallenge} from '../src/ui/landing/home-challenge.js';
 test('authored route starts short and offers two different lift choices',()=>{const c=makeHomeCourse(0,()=>0);assert.ok(arrivalEstimate(c.start,c.home)<0);assert.ok(c.start.y>120);assert.ok(c.sources[1].strength>c.sources[0].strength);assert.ok(c.sources[1].side>c.sources[0].side);assert.deepEqual(c,makeHomeCourse(0,()=>0));});
 test('arrival responds to height, headwind and intervening terrain',()=>{const c=makeHomeCourse(0,()=>0),p=c.start;assert.ok(arrivalEstimate({...p,y:p.y+100},c.home)>0);assert.ok(arrivalEstimate(p,c.home,{windNorth:-6})<arrivalEstimate(p,c.home));assert.ok(arrivalEstimate(p,c.home,{height:()=>300})<arrivalEstimate(p,c.home));});
 test('commit is immediate, diversion stays available, pause freezes and retry resets',()=>{const m=createHomeChallenge(),c=makeHomeCourse(0,()=>0);m.start(c);m.commit();assert.equal(m.stage,'glide');assert.equal(m.takeCue(),'finish');m.choose('strong');assert.equal(m.core.id,'strong');assert.equal(m.stage,'choose');m.update({active:false});assert.equal(m.time,0);m.start(c);assert.equal(m.core.id,'near');assert.equal(m.time,0);});

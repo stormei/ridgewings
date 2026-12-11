@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {fjordRevealOffset,cloudEmergenceOffset,crossingGliderPose,sunsetFrame} from '../showcase-feature-shots.js';
+import {fjordRevealOffset,cloudEmergenceOffset,crossingGliderPose,sunsetFrame} from '../src/showcase/showcase-feature-shots.js';
 test('sunset camera keeps aircraft and real sun in frame with safe clearance',()=>{
  const position=new THREE.Vector3(100,2600,-300),sun=new THREE.Vector3(.8,.12,.4).normalize();
  for(let u=0;u<=1;u+=.02){
