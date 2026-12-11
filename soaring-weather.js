@@ -232,13 +232,16 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
   const plumeSpeed=measured?scale*heating:3.8*heating*Math.cbrt(depth/1500);
   const unitVariance=plumeSpeed**2*widthAtPeak**2*1.18*.9*radialEnergyIntegral/(cell*cell);
   const unresolved=variance*Math.max(0,scale*scale-unitVariance/convectiveVariance(1/(4*.8)));
-  const velocity=wind(agl,p.y,p.x,p.z),k=2*Math.PI/depth;
+  // Large mixed-layer overturning structures share a representative
+  // mid-layer transport velocity. Individual plumes use parcel-height winds.
+  const middle=.5*depth;
+  const velocity=wind(middle,ground+middle,p.x,p.z),k=2*Math.PI/depth;
   const east=k*(p.x-velocity.x*time),south=k*(p.z-velocity.z*time);
   let motion=0;
   for(const mode of modes){
    motion+=Math.cos(mode.x*east+mode.z*south+mode.phase+mode.frequency*scale*time/depth);
   }
-  return Math.sqrt(unresolved/2)*motion*(1-smooth((fraction-.86)/.13));
+  return Math.sqrt(unresolved/2)*motion*smooth(agl/120)*(1-smooth((fraction-.86)/.13));
  }
  function thermal(p,evolve=true,flow){
   let lift=0,gradientX=0,gradientZ=0;
