@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {createTreeGeometry} from '../vegetation-assets.js';
+import {bjorliFieldPoint,isBjorliFieldVerge} from '../bjorli-field-edges.js';
+
+for(let pose=0;pose<3;pose++)test(`textured club member ${pose} is standing at human scale`,async()=>{
+ const bytes=await fs.readFile(new URL(`../public/models/bjorli/club-member-${pose}.glb`,import.meta.url)),length=bytes.readUInt32LE(12),json=JSON.parse(bytes.subarray(20,20+length));
+ assert.ok(bytes.length<1500000);assert.ok(json.images.length>=4);assert.ok(json.meshes.every(m=>m.primitives.every(p=>p.attributes.TEXCOORD_0!==undefined)));assert.equal(json.skins?.length??0,0,'static pose needs no runtime skeleton');
+ // Validate placement without decoding embedded images in the Node environment.
+ json.materials=[];json.images=[];json.textures=[];for(const m of json.meshes)for(const p of m.primitives)delete p.material;
+ const raw=Buffer.from(JSON.stringify(json)),text=Buffer.concat([raw,Buffer.alloc((4-raw.length%4)%4,32)]),bin=bytes.subarray(20+length),header=Buffer.alloc(20);header.writeUInt32LE(0x46546c67);header.writeUInt32LE(2,4);header.writeUInt32LE(20+text.length+bin.length,8);header.writeUInt32LE(text.length,12);header.writeUInt32LE(0x4e4f534a,16);
+ const data=Buffer.concat([header,text,bin]);const gltf=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
+ const box=new THREE.Box3().setFromObject(gltf.scene),size=box.getSize(new THREE.Vector3());assert.ok(Math.abs(box.min.y)<.01);assert.ok(Math.abs(size.y-1.78)<.01);assert.ok(size.x<1,'arms are posed, not in a T pose');
+});
+test('field verges exclude the runway and club pavement',()=>{
+ const runway=bjorliFieldPoint(0,0),shoulder=bjorliFieldPoint(0,30);assert.equal(isBjorliFieldVerge(runway.x,runway.z),false);assert.equal(isBjorliFieldVerge(shoulder.x,shoulder.z),true);assert.equal(isBjorliFieldVerge(230.8,233.1),false);
+});
+test('detailed Bjorli foliage remains finite and bounded',()=>{
+ for(const species of ['spruce','pine','birch']){const g=createTreeGeometry(species,{detail:2.8});assert.ok(g.attributes.position.count<5000);assert.ok(g.boundingBox.max.y<5);assert.ok(g.boundingBox.min.y>-.1);g.dispose();}
+});
+import {BJORLI_RUNWAY} from '../bjorli-airfield-layout.js';
+import {flightStartConfig} from '../flight-start.js';
+test('runway alignment follows mapped endpoints, not rounded runway numbering',()=>{
+ assert.ok(BJORLI_RUNWAY.headingDeg>122&&BJORLI_RUNWAY.headingDeg<123);
+ assert.equal(flightStartConfig('bjorli').headingDeg,BJORLI_RUNWAY.headingDeg);
+ const angle=BJORLI_RUNWAY.headingDeg*Math.PI/180;
+ for(const [x,z] of [[342.9,217.3],[-350.8,-219.8]])assert.ok(Math.abs((x-BJORLI_RUNWAY.centerX)*Math.cos(angle)+(z-BJORLI_RUNWAY.centerZ)*Math.sin(angle))<1e-8);
+});
+import {BJORLI_BUILDINGS} from '../bjorli-airfield.js';
+import {BJORLI_VEGETATION_EXCLUSIONS} from '../bjorli-vegetation-exclusions.js';
+test('photo-aligned buildings still replace their original mapped footprints',()=>{
+ for(const b of BJORLI_BUILDINGS)assert.ok(BJORLI_VEGETATION_EXCLUSIONS.structures.some(s=>s[0]===b.mapX&&s[1]===b.mapZ));
+});
+test('packing mat stays above the concrete foundation',async()=>{
+ const bytes=await fs.readFile(new URL('../public/models/bjorli/hangar.glb',import.meta.url)),j=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+ const matIndex=j.materials.findIndex(m=>m.name.includes('packing mat')),foundationIndex=j.materials.findIndex(m=>m.name.includes('Concrete foundation'));
+ const mat=j.meshes[0].primitives.find(p=>p.material===matIndex),floor=j.meshes[0].primitives.find(p=>p.material===foundationIndex);
+ assert.ok(j.accessors[mat.attributes.POSITION].min[1]>j.accessors[floor.attributes.POSITION].max[1]);
+});
