@@ -1,0 +1,50 @@
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 572 modules transformed.
+✗ Build failed in 647ms
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Build failed with 2 errors:
+
+[31m[UNRESOLVED_IMPORT] [0mCould not resolve './ATTRIBUTION.md?raw' in about-demo.js
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m about-demo.js:25:21 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m25 │[0m [38;5;249mi[0m[38;5;249mm[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mr[0m[38;5;249me[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249ms[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mm[0m[38;5;249m [0m'./ATTRIBUTION.md?raw'[38;5;249m;[0m
+ [38;5;240m   │[0m                     ───────────┬──────────  
+ [38;5;240m   │[0m                                ╰──────────── Module not found.
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: 'about-demo.js' is imported by the following path:
+ [38;5;240m   │[0m         - about-demo.js
+ [38;5;240m   │[0m         - bootstrap.js
+ [38;5;240m   │[0m         - index.html
+[38;5;246m────╯[0m
+
+[31m[UNRESOLVED_IMPORT] [0mCould not resolve './aro-observed-roof.mjs' in aro-building-preview.js
+   [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m aro-building-preview.js:2:36 [38;5;246m][0m
+   [38;5;246m│[0m
+ [38;5;246m2 │[0m [38;5;249me[0m[38;5;249mx[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mb[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249md[0m[38;5;249mR[0m[38;5;249mo[0m[38;5;249mo[0m[38;5;249mf[0m[38;5;249mG[0m[38;5;249me[0m[38;5;249mo[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249my[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mm[0m[38;5;249m [0m'./aro-observed-roof.mjs'[38;5;249m;[0m
+ [38;5;240m  │[0m                                    ────────────┬────────────  
+ [38;5;240m  │[0m                                                ╰────────────── Module not found.
+ [38;5;240m  │[0m 
+ [38;5;240m  │[0m [38;5;115mHelp[0m: 'aro-building-preview.js' is imported by the following path:
+ [38;5;240m  │[0m         - aro-building-preview.js
+ [38;5;240m  │[0m         - game.js
+ [38;5;240m  │[0m         - bootstrap.js
+ [38;5;240m  │[0m         - index.html
+[38;5;246m───╯[0m
+
+    at aggregateBindingErrorsIntoJsError (file:///Users/eivindstormyr/Documents/ChatGPT/flightsim/node_modules/rolldown/dist/shared/error-BP8lJHle.mjs:48:18)
+    at unwrapBindingResult (file:///Users/eivindstormyr/Documents/ChatGPT/flightsim/node_modules/rolldown/dist/shared/error-BP8lJHle.mjs:18:128)
+    at #build (file:///Users/eivindstormyr/Documents/ChatGPT/flightsim/node_modules/rolldown/dist/shared/rolldown-DfXO5K1m.mjs:133:34)
+    at async buildEnvironment (file:///Users/eivindstormyr/Documents/ChatGPT/flightsim/node_modules/vite/dist/node/chunks/node.js:33821:66)
+    at async Object.build (file:///Users/eivindstormyr/Documents/ChatGPT/flightsim/node_modules/vite/dist/node/chunks/node.js:34242:19)
+    at async file:///private/tmp/flightline-thermal-release.14GBVh/optimization-build/[eval1]:1:29 {
+  errors: [Getter/Setter]
+}
+
+Node.js v22.23.5
+real 0.86
+user 2.01
+sys 0.35

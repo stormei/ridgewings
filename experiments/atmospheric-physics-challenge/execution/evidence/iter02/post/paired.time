@@ -1,0 +1,18 @@
+file:///private/tmp/flightline-atmosphere.fUKpAo/model/thermal-parcels.js:18
+  state.heat+=(target-state.heat)*(midpoint?response(stepSeconds):1-Math.exp(-stepSeconds/capacity));
+                                            ^
+
+ReferenceError: Cannot access 'response' before initialization
+    at advanceThermalSite (file:///private/tmp/flightline-atmosphere.fUKpAo/model/thermal-parcels.js:18:45)
+    at activeSources (file:///private/tmp/flightline-atmosphere.fUKpAo/model/soaring-weather.js:155:13)
+    at Object.advanceThermals (file:///private/tmp/flightline-atmosphere.fUKpAo/model/soaring-weather.js:360:4)
+    at run (file:///private/tmp/flightline-atmosphere.fUKpAo/model/experiments/atmospheric-physics-challenge/verification/paired.mjs:19:30)
+    at file:///private/tmp/flightline-atmosphere.fUKpAo/model/experiments/atmospheric-physics-challenge/verification/paired.mjs:31:26
+    at Array.map (<anonymous>)
+    at measure (file:///private/tmp/flightline-atmosphere.fUKpAo/model/experiments/atmospheric-physics-challenge/verification/paired.mjs:30:35)
+    at file:///private/tmp/flightline-atmosphere.fUKpAo/model/experiments/atmospheric-physics-challenge/verification/paired.mjs:43:63
+
+Node.js v22.23.5
+real 0.68
+user 0.77
+sys 0.01

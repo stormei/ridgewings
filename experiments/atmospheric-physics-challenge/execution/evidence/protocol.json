@@ -1,0 +1,85 @@
+{
+  "upstreamFrozenHead": "1bfcac454e06b6aef47368d6d1f5c2b7b74f123e",
+  "limits": {
+    "iterations": 10,
+    "variants": 3,
+    "evaluations": 12,
+    "wallMinutes": 90,
+    "cpuMinutes": 30
+  },
+  "heldIn": {
+    "ridge": {
+      "periodM": 4000,
+      "amplitudeM": 25,
+      "speedMps": 8,
+      "planeM": [
+        120,
+        300,
+        600
+      ],
+      "sampleM": 25,
+      "norm": "analytic amplitude"
+    },
+    "thermal": {
+      "allenDocument": "NASA 20060004052 Appendix A/B",
+      "wStar": 2.56,
+      "zi": 1401,
+      "checkHeightM": 280,
+      "outerRadiusM": 79.4,
+      "outerRadiusHalfDigitM": 0.05,
+      "sourceCount": 5
+    },
+    "shear": {
+      "u0": 4,
+      "slope": 0.003,
+      "pulse": 0.1,
+      "duration": 500,
+      "depth": 1750,
+      "seed": 731
+    },
+    "seeds": [
+      731,
+      732,
+      733,
+      734,
+      735
+    ]
+  },
+  "acceptance": {
+    "windMps": 1e-08,
+    "alongMps": 1e-06,
+    "calmMps": 1e-08,
+    "reversalMps": 1e-06,
+    "boundaryMps": 1e-06,
+    "ridgeNormalizedRmse": 0.05,
+    "ridgePhaseM": 25,
+    "packetTransportM": 1e-08,
+    "refinementRelative": 0.01,
+    "sectionFluxRatio": 0.01,
+    "stillSpeedMps": 1e-06,
+    "stillAltitudeM": 1e-05,
+    "rollZero": 1e-08,
+    "rollSymmetryRelative": 0.01,
+    "performanceRatio": 1.1,
+    "pairedRepeats": 5
+  },
+  "filter": {
+    "dt": 0.008333333333333333,
+    "tau": 0.25,
+    "inputUpMps": 2
+  },
+  "holdout": {
+    "sha256": "82b58ca030c782af5ae7d60524592cabb41a2323ff4ea49c8af48ad0e8b4af16",
+    "roles": [
+      "rotated shorter neutral ridge",
+      "fresh shear/forcing history"
+    ],
+    "path": "outside model checkout",
+    "access": "once, after eligible candidate commit is frozen; no observational files allocated"
+  },
+  "method": {
+    "performance": "ratio of medians of five paired warmed per-operation p95 values; alternating baseline/candidate order, report individual pairs. Include scheduled advance in centre benchmark with nominal 120 Hz sim clock and 10 Hz centre calls.",
+    "evaluation": "one scoped experiment execution per proposal, failed attempts and retries count. Five paired benchmark repeats form one mandated R1 protocol per candidate; no new parameter changes between repeats.",
+    "rank": "eligibility A1\u2013A3 and R1, then signed RMSE reduction vs baseline, with A4\u2013A6 reported."
+  }
+}

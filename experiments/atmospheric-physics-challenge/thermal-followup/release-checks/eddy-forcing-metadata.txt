@@ -1,0 +1,15 @@
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00', 'standard_name': 'time', 'long_name': 'time in seconds since 1970-01-01 00:00:00 referring to the end of acquisition interval', 'calender': 'proleptic gregorian'}
+time_bnds ('time', 'bnds') {'units': 'seconds since 1970-01-01 00:00:00', 'long_name': 'time bounds'}
+hfss ('time',) {'_FillValue': np.float32(-9999.0), 'units': 'W m-2', 'standard_name': 'surface_upward_sensible_heat_flux', 'long_name': 'surface upward sensible heat flux', 'instrument': 'USA-1 (Metek)', 'sampling_rate': '20 Hz', 'corrections': 'Cross wind correction (Schotanus et al., 1983), tilt correction by applying double rotation, spectral correction (Moncrieff et al., 1997; Moncrieff et al., 2004)', 'data_cleansing': 'Raw data screening after Vickers and Mahrt (1997) but excluding two tests (angle of attack and steadiness of horizontal wind)'}
+hfss_flag ('time',) {'long_name': 'quality flag of surface upward sensible heat flux', 'flag_values': array([0, 1, 2, 3], dtype=int8), 'flag_meanings': 'missing bad dubious good', 'comments': 'missing = no measurement, bad dubious good = classification according to various tests explained in the documentation'}
+hfls ('time',) {'_FillValue': np.float32(-9999.0), 'units': 'W m-2', 'standard_name': 'surface_upward_latent_heat_flux', 'long_name': 'surface upward latent heat flux', 'instrument': 'USA-1 (Metek), LI7500 RS (LiCor)', 'sampling_rate': '20 Hz', 'corrections': 'Tilt correction by applying double rotation, WPL correction (Webb et al., 1980), spectral correction (Moncrieff et al., 1997; Moncrieff et al., 2004)', 'data_cleansing': 'Raw data screening after Vickers and Mahrt (1997) but excluding two tests (angle of attack and steadiness of horizontal wind)'}
+hfls_flag ('time',) {'long_name': 'quality flag of surface upward latent heat flux', 'flag_values': array([0, 1, 2, 3], dtype=int8), 'flag_meanings': 'missing bad dubious good', 'comments': 'missing = no measurement, bad dubious good = classification according to various tests explained in the documentation'}
+interval count 48
+11.0 times ['2021-06-27 11:30:00'] sensible [3] latent [3]
+11.5 times ['2021-06-27 12:00:00'] sensible [3] latent [3]
+12.0 times ['2021-06-27 12:30:00'] sensible [3] latent [3]
+12.5 times ['2021-06-27 13:00:00'] sensible [1] latent [1]
+13.0 times ['2021-06-27 13:30:00'] sensible [3] latent [3]
+13.5 times ['2021-06-27 14:00:00'] sensible [3] latent [3]
+14.0 times ['2021-06-27 14:30:00'] sensible [3] latent [3]
+14.5 times ['2021-06-27 15:00:00'] sensible [2] latent [3]

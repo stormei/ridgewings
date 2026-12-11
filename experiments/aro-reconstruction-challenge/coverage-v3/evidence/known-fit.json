@@ -1,0 +1,53 @@
+{
+  "name": "Opened fit sites and unchanged prior geometry",
+  "passed": true,
+  "value": {
+    "unchanged": true,
+    "baseline": {
+      "matched": 0,
+      "ambiguous": 0,
+      "unmatched": 16
+    },
+    "candidate": {
+      "matched": 3,
+      "ambiguous": 0,
+      "unmatched": 13
+    },
+    "resolved": 3,
+    "geometry": {
+      "D06": {
+        "triangles": 404,
+        "watertight": true,
+        "footprintIoU": 0.9999772948118353,
+        "placementM": 8.786866540135995e-05,
+        "outlineAreaM2": 214.0,
+        "thresholdAgreementIoU": 0.9831,
+        "heightP10M": 4.36,
+        "heightMedianM": 6.41,
+        "heightP90M": 7.47
+      },
+      "D07": {
+        "triangles": 428,
+        "watertight": true,
+        "footprintIoU": 0.9999731326264282,
+        "placementM": 8.625594858542132e-05,
+        "outlineAreaM2": 212.88,
+        "thresholdAgreementIoU": 0.9817,
+        "heightP10M": 4.74,
+        "heightMedianM": 6.13,
+        "heightP90M": 7.2
+      },
+      "D15": {
+        "triangles": 1244,
+        "watertight": true,
+        "footprintIoU": 0.9999871279197015,
+        "placementM": 3.763931936993739e-05,
+        "outlineAreaM2": 863.25,
+        "thresholdAgreementIoU": 0.9957,
+        "heightP10M": 4.12,
+        "heightMedianM": 5.96,
+        "heightP90M": 7.06
+      }
+    }
+  }
+}

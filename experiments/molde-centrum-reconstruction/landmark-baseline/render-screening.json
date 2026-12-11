@@ -1,0 +1,110 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "repeats": 1,
+  "warmupMs": 3500,
+  "sampleWindowMs": 2000,
+  "views": [
+    {
+      "id": "W00",
+      "frames": 119,
+      "valid": false,
+      "preSampleErrors": [
+        1282
+      ],
+      "glErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 4.3,
+      "drawsP95": 406,
+      "trianglesP95": 3203572
+    },
+    {
+      "id": "S01",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 4.9,
+      "drawsP95": 406,
+      "trianglesP95": 3203572
+    },
+    {
+      "id": "S02",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.7,
+      "cpuP95Ms": 6.6,
+      "drawsP95": 1141,
+      "trianglesP95": 4671093
+    },
+    {
+      "id": "A01",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 7.3,
+      "drawsP95": 320,
+      "trianglesP95": 3291824
+    },
+    {
+      "id": "A02",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.7,
+      "cpuP95Ms": 5.5,
+      "drawsP95": 359,
+      "trianglesP95": 3216960
+    },
+    {
+      "id": "D01",
+      "frames": 120,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.7,
+      "cpuP95Ms": 6.4,
+      "drawsP95": 1050,
+      "trianglesP95": 4490737
+    },
+    {
+      "id": "D02",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 11.5,
+      "drawsP95": 459,
+      "trianglesP95": 3597849
+    },
+    {
+      "id": "H01",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 4.6,
+      "drawsP95": 243,
+      "trianglesP95": 2661723
+    },
+    {
+      "id": "H02",
+      "frames": 119,
+      "valid": true,
+      "preSampleErrors": [],
+      "glErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 3.8,
+      "drawsP95": 438,
+      "trianglesP95": 3636397
+    }
+  ]
+}

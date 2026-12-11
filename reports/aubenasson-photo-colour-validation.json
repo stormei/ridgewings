@@ -1,0 +1,15 @@
+{
+  "method": "Matched source-colour projection and current rendered terrain; inner image crops exclude captions and edges. Includes JPEG compression, filtering and any scene changes.",
+  "comparisons": [
+    {
+      "view": "airfield",
+      "meanAbsoluteRgbDifference255": 1.2770978602679792,
+      "medianAbsoluteRgbDifference255": 1.0
+    },
+    {
+      "view": "hillside",
+      "meanAbsoluteRgbDifference255": 1.3496487899917966,
+      "medianAbsoluteRgbDifference255": 1.0
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read* (subpath "/Users/eivindstormyr/Documents/ChatGPT/flightsim/public/jsbsim-data/aircraft/as33") (subpath "/Users/eivindstormyr/Documents/ChatGPT/flightsim/docs") (subpath "/Users/eivindstormyr/Documents/ChatGPT/flightsim/.git") (subpath "/Users/eivindstormyr/Documents/ChatGPT/flightsim/experiments/as33-calibration-challenge/ground-truth") (subpath "/private/tmp/flightline-as33-calibration.s8ABRZ") (subpath "/private/tmp/flightline-as33-stall.ebFPQ3") (subpath "/private/tmp/flightline-as33-stall-retest.fTvU9j") (subpath "/private/tmp/flightline-as33-build.R9Cire"))

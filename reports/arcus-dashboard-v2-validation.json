@@ -1,0 +1,40 @@
+{
+  "pass": "Arcus dashboard/instrument presentation v2",
+  "validation": {
+    "targeted_tests": 95,
+    "passed": 95,
+    "build": "passed; existing chunk-size warning",
+    "browser": [
+      "Front instrument close-up",
+      "Rear cockpit",
+      "Illumination off/on",
+      "Running-flight LCD updates",
+      "Committed radio step to123.505 and restore123.500"
+    ],
+    "console": "No observed shader errors"
+  },
+  "budget": {
+    "lod0_triangles": 99819,
+    "additional_triangles": 0,
+    "additional_draw_calls": 0,
+    "additional_display_textures": 0,
+    "shared_live_display_textures": 5,
+    "lcd_maximum_redraw_hz": 10,
+    "needle_updates": "Every flight packet; independent of LCD redraw limit"
+  },
+  "appearance": [
+    "Clearer flight-data, radio and variometer LCD layouts; real values/units retained",
+    "Satin micro-roughness on bezels, knobs, screw heads, brushed alloys and grips using the existing static tile",
+    "Extra bezel clearcoat removed; original normals, slots, knurling, UVs and AO retained"
+  ],
+  "performance_limits": [
+    "Counters measure canvas redraw requests, not GPU timing",
+    "Hardware refinement adds a conditional close-up texture sample",
+    "No whole-game FPS gain or universal photorealism score claimed"
+  ],
+  "evidence": [
+    "arcus-dashboard-instruments-v2.png",
+    "arcus-dashboard-rear-v2.png",
+    "arcus-dashboard-live-validation.json"
+  ]
+}

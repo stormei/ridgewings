@@ -1,0 +1,123 @@
+{
+  "source": [
+    {
+      "id": "32-05-485-199-23-11.copc",
+      "bytes": 55721326,
+      "points": 7153703,
+      "surveySamples": 194609,
+      "sha256": "3e4cdeed3f9188d3773ef02c2f34bd4b11546c1228ebf64094282933aa3576e1"
+    },
+    {
+      "id": "32-05-485-199-24-10.copc",
+      "bytes": 48511593,
+      "points": 7153702,
+      "surveySamples": 1775488,
+      "sha256": "accbf1490fd7e3af4bd2d2fb0e313612770f4fdd4b5b61d380a30d69ff526d27"
+    },
+    {
+      "id": "32-05-485-199-24-11.copc",
+      "bytes": 49183819,
+      "points": 7153701,
+      "surveySamples": 1788474,
+      "sha256": "069e6fe025ead278eccb50ba5fdc01143f6d299b98a17f59f5d03356f8678316"
+    },
+    {
+      "id": "32-05-485-199-25-10.copc",
+      "bytes": 51801072,
+      "points": 7153700,
+      "surveySamples": 1192354,
+      "sha256": "2ad0c7fa9a4122653c87d65248e2a15f618a0a471a3839785966920c2f4dda1a"
+    },
+    {
+      "id": "32-05-485-199-33-01.copc",
+      "bytes": 53740334,
+      "points": 7153691,
+      "surveySamples": 712603,
+      "sha256": "2714b1151b328c19275e2f3316c1a35b8f31763f2b7100504f949e330c29f781"
+    },
+    {
+      "id": "32-05-485-199-33-11.copc",
+      "bytes": 49035128,
+      "points": 6989498,
+      "surveySamples": 2875553,
+      "sha256": "10bc2bc02590ba6b29367c65d9eb42179f9d8aaf4ffe15c789d561db58880057"
+    },
+    {
+      "id": "32-05-485-199-34-00.copc",
+      "bytes": 49741597,
+      "points": 7153688,
+      "surveySamples": 7141266,
+      "sha256": "04f193cfadee8d156efef6d4b406254f27f5d45642fcdc50ef1148d6f027f4f4"
+    },
+    {
+      "id": "32-05-485-199-34-01.copc",
+      "bytes": 49217392,
+      "points": 7153690,
+      "surveySamples": 7153690,
+      "sha256": "d9d16d6e59c3df0f7e35372846d3c750e05d3497e73231df4cfcef46df974090"
+    },
+    {
+      "id": "32-05-485-199-34-10.copc",
+      "bytes": 46933829,
+      "points": 7153693,
+      "surveySamples": 7153693,
+      "sha256": "6288dd25b0d09a5749387023c72bc6287fdaadcf3e5f4698cde765d7cfe83e8b"
+    },
+    {
+      "id": "32-05-485-199-34-11.copc",
+      "bytes": 51213904,
+      "points": 7153688,
+      "surveySamples": 7153688,
+      "sha256": "c591baafa9e65274f85a7a9744ad6d505f6d0a97a0ad2d9609b5983ad6189a23"
+    },
+    {
+      "id": "32-05-485-199-35-00.copc",
+      "bytes": 49880666,
+      "points": 7153692,
+      "surveySamples": 4769288,
+      "sha256": "b2fcd0757bb344398b8de99a79273cbd5e7a2fc87e3f343aa3f9387080255361"
+    },
+    {
+      "id": "32-05-485-199-35-10.copc",
+      "bytes": 48445918,
+      "points": 7153688,
+      "surveySamples": 4769282,
+      "sha256": "2222c15271ba5764c12eca3b9aed871c301ba9a93cbb593d18a6e16fa3d13396"
+    },
+    {
+      "id": "32-05-485-199-43-01.copc",
+      "bytes": 38556494,
+      "points": 5517732,
+      "surveySamples": 1760442,
+      "sha256": "54011ee78367c1518032ec62b745949dfd9f3cbfffdd895c596f261cfc4cb701"
+    },
+    {
+      "id": "32-05-485-199-44-00.copc",
+      "bytes": 43935548,
+      "points": 7153693,
+      "surveySamples": 5365082,
+      "sha256": "9322483c6965bf3d7b76dda0245d13cb679fb1953ebf111718a56590ff65d1f5"
+    },
+    {
+      "id": "32-05-485-199-44-01.copc",
+      "bytes": 50504003,
+      "points": 7153696,
+      "surveySamples": 5365221,
+      "sha256": "d6559e0619459718dec3ba5676807fa8810dbffe5f2aae92d720b307de174e69"
+    },
+    {
+      "id": "32-05-485-199-45-00.copc",
+      "bytes": 47648798,
+      "points": 7153698,
+      "surveySamples": 3576934,
+      "sha256": "eed51b6d7d25e09bce3a4345179b5e07955cbbfcbecc00951284b50878267d10"
+    }
+  ],
+  "sourceBytes": 784071421,
+  "directLandTexels": 16566571,
+  "mappedLandTexels": 16566617,
+  "directLandCoveragePct": 99.99972233317158,
+  "unresolvedLandTexels": 0,
+  "runtimeTiles": 51,
+  "runtimeBytes": 10960822
+}

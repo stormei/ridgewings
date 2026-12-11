@@ -1,0 +1,18 @@
+{
+  "status": "passed-fit",
+  "fitGatesSha256": "37ab059b76d07688a92e4c217f0c57d7dbe7ed08bbf61b65386dffc38d4c0671",
+  "baselineGeometrySha256": "822a86ba2b6ad660fc1427a6224748604232b46b6eb5dfbe8d7a1a791c94e5da",
+  "candidateGeometrySha256": "bc15e0be7d5221e0506474a32a9564a891adaa6748f214c53db99dc0f42c6154",
+  "scorerSha256": "953e3a91e580f2a72dbb7358d088518e4fade7207ffad37d87d99c0201419325",
+  "runtimeSha256": {
+    "aro-airport-envelopes.json": "44778980f30048ef4f4aefd10b27ffc9473327ce8a719ac91d04c9262a4dc2a4",
+    "aro-shadow-reuse.mjs": "5bad3a965215a6a1435a452d3fc5fbf410fe9001a39ab6e5f83208586efa78ec",
+    "aro-shelter.mjs": "fd73e4002d989e48f29282c9f1c93c739b3048cbc4001de6602bd798e7d41bf0",
+    "environment.js": "353023672b45982efb6ada227623da12b7066464be22ba1aae5cabd4ca1dcbfa",
+    "game.js": "fadbff5681f1d3cceac13c351722102035d52694393ec7797079e176f4e0d61e",
+    "molde-airport-buildings.js": "c88e8af2b0437063e2aa4d049ffa2834c0f4d0c7054b9b703f53dda4dbacf919",
+    "molde-urban.js": "7d0ead1554df63598b0edb58343972ddb2e640b5563b3d8027d0f43d13443098",
+    "showcase-vessels.js": "0d19bf98a945feb92f5a0562d00f6599f07ca268913e5d9290b898463097061c",
+    "urban-buildings.json": "5655352d62efa29555dd0f6b9b0e14354d41ff0ab0ced04a4f21f672571fbeb3"
+  }
+}

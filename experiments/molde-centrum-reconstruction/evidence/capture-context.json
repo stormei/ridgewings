@@ -1,0 +1,554 @@
+{
+  "route": "http://127.0.0.1:4195/?location=molde&aircraft=as33&aroBaseline=1&shoreblend=0",
+  "browser": {
+    "browserVersion": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "warmupMs": 6000,
+  "sampleWindowMs": 6000,
+  "repeats": 2,
+  "columns": [
+    "worldX",
+    "worldZ",
+    "physicsMSL",
+    "renderedMSL"
+  ],
+  "terrainFitPoints": 10,
+  "terrainObservations": 60,
+  "physicsVsRenderedP95AbsM": 0.263,
+  "physicsVsRenderedMaxAbsM": 0.263,
+  "viewTerrainSamples": {
+    "F01": [
+      [
+        -5631.911,
+        993.42,
+        4.065390445442689,
+        4.02538441109125
+      ],
+      [
+        -5596.227,
+        926.628,
+        4.445589981704636,
+        4.406572851121075
+      ],
+      [
+        -5560.287,
+        907.258,
+        4.375514075984947,
+        4.335826846439099
+      ],
+      [
+        -5496.31,
+        889.892,
+        4.426200706316588,
+        4.392154978292274
+      ],
+      [
+        -5458.586,
+        880.986,
+        4.748997858904742,
+        4.690147772086333
+      ],
+      [
+        -5371.566,
+        869.409,
+        6.274613089012838,
+        6.216618522397464
+      ],
+      [
+        -5626.508,
+        996.425,
+        3.904476231038133,
+        3.8642197482266765
+      ],
+      [
+        -5284.037,
+        934.086,
+        2.4734643318072527,
+        2.5895019818267824
+      ],
+      [
+        -5284.393,
+        952.009,
+        2.310106523902716,
+        2.573588987937307
+      ],
+      [
+        -5624.632,
+        1130.21,
+        2.1919702744172733,
+        2.3254455760863038
+      ]
+    ],
+    "F02": [
+      [
+        -5631.911,
+        993.42,
+        4.070146912554387,
+        4.02538441109125
+      ],
+      [
+        -5596.227,
+        926.628,
+        4.456996461299415,
+        4.406572851121075
+      ],
+      [
+        -5560.287,
+        907.258,
+        4.389114489285246,
+        4.335826846439099
+      ],
+      [
+        -5496.31,
+        889.892,
+        4.428015853018964,
+        4.392154978292274
+      ],
+      [
+        -5458.586,
+        880.986,
+        4.730487100366026,
+        4.690147772086333
+      ],
+      [
+        -5371.566,
+        869.409,
+        6.25678441390987,
+        6.216618522397464
+      ],
+      [
+        -5626.508,
+        996.425,
+        3.92881154957239,
+        3.8642197482266765
+      ],
+      [
+        -5284.037,
+        934.086,
+        2.5102218317709624,
+        2.5895019818267824
+      ],
+      [
+        -5284.393,
+        952.009,
+        2.383005369010636,
+        2.573588987937307
+      ],
+      [
+        -5624.632,
+        1130.21,
+        2.1919702744172733,
+        2.3254455760863038
+      ]
+    ],
+    "F03": [
+      [
+        -5631.911,
+        993.42,
+        4.069360328788106,
+        4.02538441109125
+      ],
+      [
+        -5596.227,
+        926.628,
+        4.445588913198517,
+        4.406572851121075
+      ],
+      [
+        -5560.287,
+        907.258,
+        4.375513616384363,
+        4.335826846439099
+      ],
+      [
+        -5496.31,
+        889.892,
+        4.430937863763598,
+        4.392154978292274
+      ],
+      [
+        -5458.586,
+        880.986,
+        4.733759261067757,
+        4.690147772086333
+      ],
+      [
+        -5371.566,
+        869.409,
+        6.274613089012838,
+        6.216618522397464
+      ],
+      [
+        -5626.508,
+        996.425,
+        3.9258945643202177,
+        3.8642197482266765
+      ],
+      [
+        -5284.037,
+        934.086,
+        2.4734643318072527,
+        2.5895019818267824
+      ],
+      [
+        -5284.393,
+        952.009,
+        2.310106523902716,
+        2.573588987937307
+      ],
+      [
+        -5624.632,
+        1130.21,
+        2.1919702744172733,
+        2.3254455760863038
+      ]
+    ],
+    "F04": [
+      [
+        -5631.911,
+        993.42,
+        4.067154669209182,
+        4.02538441109125
+      ],
+      [
+        -5596.227,
+        926.628,
+        4.4569816437802485,
+        4.406572851121075
+      ],
+      [
+        -5560.287,
+        907.258,
+        4.389093325132219,
+        4.335826846439099
+      ],
+      [
+        -5496.31,
+        889.892,
+        4.424401667026506,
+        4.392154978292274
+      ],
+      [
+        -5458.586,
+        880.986,
+        4.748884051367847,
+        4.690147772086333
+      ],
+      [
+        -5371.566,
+        869.409,
+        6.274573112839835,
+        6.216618522397464
+      ],
+      [
+        -5626.508,
+        996.425,
+        3.911204348662358,
+        3.8642197482266765
+      ],
+      [
+        -5284.037,
+        934.086,
+        2.473502462775387,
+        2.5895019818267824
+      ],
+      [
+        -5284.393,
+        952.009,
+        2.3100905473267557,
+        2.573588987937307
+      ],
+      [
+        -5624.632,
+        1130.21,
+        2.3216158852836473,
+        2.3254455760863038
+      ]
+    ],
+    "F05": [
+      [
+        -5631.911,
+        993.42,
+        4.070146912554387,
+        4.02538441109125
+      ],
+      [
+        -5596.227,
+        926.628,
+        4.456996461299415,
+        4.406572851121075
+      ],
+      [
+        -5560.287,
+        907.258,
+        4.389114489285246,
+        4.335826846439099
+      ],
+      [
+        -5496.31,
+        889.892,
+        4.424444136020467,
+        4.392154978292274
+      ],
+      [
+        -5458.586,
+        880.986,
+        4.750408958595009,
+        4.690147772086333
+      ],
+      [
+        -5371.566,
+        869.409,
+        6.274613089012838,
+        6.216618522397464
+      ],
+      [
+        -5626.508,
+        996.425,
+        3.92881154957239,
+        3.8642197482266765
+      ],
+      [
+        -5284.037,
+        934.086,
+        2.6060600629401853,
+        2.5895019818267824
+      ],
+      [
+        -5284.393,
+        952.009,
+        2.612335001600109,
+        2.573588987937307
+      ],
+      [
+        -5624.632,
+        1130.21,
+        2.1919702744172733,
+        2.3254455760863038
+      ]
+    ],
+    "F06": [
+      [
+        -5631.911,
+        993.42,
+        4.070168581445129,
+        4.02538441109125
+      ],
+      [
+        -5596.227,
+        926.628,
+        4.456981643780249,
+        4.406572851121075
+      ],
+      [
+        -5560.287,
+        907.258,
+        4.389093325132219,
+        4.335826846439099
+      ],
+      [
+        -5496.31,
+        889.892,
+        4.424401667026506,
+        4.392154978292274
+      ],
+      [
+        -5458.586,
+        880.986,
+        4.748884051367845,
+        4.690147772086333
+      ],
+      [
+        -5371.566,
+        869.409,
+        6.274573112839835,
+        6.216618522397464
+      ],
+      [
+        -5626.508,
+        996.425,
+        3.9289148468059447,
+        3.8642197482266765
+      ],
+      [
+        -5284.037,
+        934.086,
+        2.473502462775377,
+        2.5895019818267824
+      ],
+      [
+        -5284.393,
+        952.009,
+        2.3100905473267557,
+        2.573588987937307
+      ],
+      [
+        -5624.632,
+        1130.21,
+        2.1917149912150444,
+        2.3254455760863038
+      ]
+    ]
+  },
+  "captureEvents": [
+    {
+      "method": "Network.loadingFailed",
+      "url": "https://fonts.googleapis.com/css2",
+      "errorText": ""
+    },
+    {
+      "method": "Network.responseReceived",
+      "url": "http://127.0.0.1:4195/favicon.ico",
+      "status": 404
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "[.WebGL-0x11400b2ae00] GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow)."
+    },
+    {
+      "method": "Network.responseReceived",
+      "url": "https://hoydedata.no/arcgis/rest/services/NHM_DTM_25833/ImageServer/exportImage",
+      "status": 404
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "method": "Network.responseReceived",
+      "url": "https://hoydedata.no/arcgis/rest/services/NHM_DTM_25833/ImageServer/exportImage",
+      "status": 404
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    }
+  ]
+}

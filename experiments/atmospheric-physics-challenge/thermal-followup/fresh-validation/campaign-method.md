@@ -1,0 +1,9 @@
+# Campaign archive qualification and held-out replay
+
+June 17 and June 9 yielded no qualifying liquid bases with matched levels. Use the independent regime labels in [Hohenegger et al., Figure 2](https://elib.dlr.de/197162/1/hohenegger_23.pdf#page=12) to identify distinct candidate days, then use published archive availability and good paired eddy flux flags. The selected candidate stays fixed. None of those days informed candidate development.
+
+Screen the remaining June cloud-topped dates in chronological order: 1, 2, 5, 6, 7, 8, 10, 11 and 13. Published cloud-topped days with a cold-pool flag are ineligible. June 20 and 28 do not meet the four-window forcing floor. Screen the remaining clear dates in chronological order: June 3, then June 16. The preceding research-trial date of June 14 and the short-coverage June 18 are excluded, along with dates already examined in this follow-up. Archive presence and forcing flags were the only measured information used to define these shortlists.
+
+The cloud cases use identical rules, sources, tolerance and lidar sampling as [the June 17 method](field-method.md). For clear cases, exclude windows containing any qualifying low-liquid base. Use the same height coverage and profile RMSE limits. Stop at the first qualifying case per independently labelled regime. Output coverage counts and exclusions before model replay. Score the cloudy case first if eligible. Stop scoring after a failed holdout. The publisher's cloud-topped label establishes that cloud was observed on a day without rain. The wind comparison describes below-cloud variability and cannot by itself identify thermal type or validate individual clouds.
+
+Do not switch among qualifying dates based on error. If no cloud-topped case qualifies, retain that outcome and allow the independent clear-air check to proceed. The same frozen five seeds, code, temporal windows, fixed heights and numerical gates apply.

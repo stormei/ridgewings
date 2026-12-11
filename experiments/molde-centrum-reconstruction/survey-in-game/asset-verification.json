@@ -1,0 +1,38 @@
+{
+  "storgataRoofTrianglesPreservedAt0p1Mm": 896,
+  "models": {
+    "storgata-33-frontage.glb": {
+      "bytes": 5551092,
+      "triangles": 1428,
+      "materials": 12
+    },
+    "mace-frontage.glb": {
+      "bytes": 90588,
+      "triangles": 1513,
+      "materials": 6
+    }
+  },
+  "raster": {
+    "source": "Geovekst project 6648, CC BY 4.0",
+    "epoch": "2026-08-26",
+    "worldBounds": [
+      -5700.222058673252,
+      820.8736799998508,
+      459.0,
+      389.75
+    ],
+    "worldOrigin": [
+      62.745594,
+      7.267617,
+      3
+    ],
+    "sizePixels": [
+      1836,
+      1559
+    ],
+    "textureSamplingM": 0.25,
+    "validTexelCount": 1099541,
+    "maskedFootprints": 104,
+    "heightOverride": false
+  }
+}

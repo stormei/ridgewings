@@ -1,0 +1,39 @@
+{
+  "maxIterations": 10,
+  "startUTC": "2026-12-10T07:07:04.267Z",
+  "stopUTC": "2026-12-10T07:07:55.856Z",
+  "seconds": 51.587849334,
+  "selectedIteration": 6,
+  "selectionSha256": "2bded57631fa649e41e0f26ff2a79d7286e0719e346d2f577e720d684f201cdf",
+  "fitPass": false,
+  "stopReason": "Bounded least-squares update converged without passing all gates",
+  "fitExcludedKmh": [
+    90,
+    120,
+    160,
+    200
+  ],
+  "commands": {
+    "polar": [
+      "scripts/as33-glide-polar.mjs"
+    ],
+    "es": [
+      "--test",
+      "tests/as33-flight.test.mjs"
+    ],
+    "me": [
+      "--test",
+      "tests/as33me-flight.test.mjs"
+    ]
+  },
+  "frozenInputs": {
+    "scripts/as33-glide-polar.mjs": "534dac69a48c18c81a270fdda69f2164f95e5294f6d54824e0ad0e367f7ec6f7",
+    "tests/as33-flight.test.mjs": "e98420edec5282b98a2aecaa1f791d7853dbcd01508e9630490194a7d0fc4c34",
+    "tests/as33me-flight.test.mjs": "2ceeda5b50010bfaba8d465aa5e94f658f524e8e4067c480210300f1b5a97701",
+    "initial.xml": "e1d0e68c82b1860fa90a6e73337e2486a564ad487227566fcbafe7ec1b716bce",
+    "package-lock.json": "547b274843ceeb193d3a533514d8e83b049ffbf853c2f96afdd387e3e7a172f4",
+    "arcus-s-trim.js": "e5d67517199afac366ad89d9a15e1ef0ec034387d1619629da3b68649eec66ae",
+    "aircraft/as33-me/drive.js": "e5c550470968ca4fb354d19dd74e3bdd28ec3b0297f8d03fae147533189959a8",
+    "aerotow-physics.js": "4f287f0beab487a94aef4709c6658653d33bd680580160cb94e67c614dbaa140"
+  }
+}

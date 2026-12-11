@@ -1,0 +1,27 @@
+{
+  "task": "Arcus pilot material pass and gripping-hand correction",
+  "checks": {
+    "targeted_node_tests": 37,
+    "failures": 0,
+    "production_build": "passed; existing chunk-size warning",
+    "browser": "Oppdal daylight and overcast close inspection; live flight; no observed console shader errors",
+    "hand": "All 236 gripping-hand vertices rigidly follow hand at 9 full-travel stick combinations; 238 resting-hand vertices fixed; seam weights identical; source position buffers unchanged",
+    "head": "Existing motion code unchanged; independent scans, bank response and pause behavior regressions pass"
+  },
+  "performance": {
+    "new_triangles": 0,
+    "new_draw_calls": 0,
+    "detail_texture": "One shared static 128x128 RGBA texture, 87380 bytes including full mip chain",
+    "added_gpu_work": "Conditional close-range texture sample, surface gradient and cloth sheen; no measured cross-device FPS guarantee",
+    "load_time": "Topology/seam weight selection only during binding"
+  },
+  "screenshots": [
+    "arcus-pilots-daylight.png",
+    "arcus-pilots-overcast.png"
+  ],
+  "limitations": [
+    "Original 512x512 atlases and low-detail face/hand mesh remain; not photorealistic close-up character replacements",
+    "Cloth relief and skin shading are visual estimates, not measured data",
+    "No flight-model, aircraft-exterior or head-motion tuning changes"
+  ]
+}

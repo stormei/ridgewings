@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storgata 33 · Texture comparison</title>
+<style>
+:root{color-scheme:dark;background:#10171c;color:#edf3f6;font:16px system-ui,sans-serif}*{box-sizing:border-box}
+body{margin:0}main{max-width:1420px;margin:auto;padding:clamp(16px,3vw,40px)}
+h1{font-size:clamp(26px,4vw,40px);margin:0}p{color:#bac8d1;margin:8px 0}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 12px}
+button{font:inherit;padding:8px 13px;color:#dbe7f0;background:#1d2932;border:1px solid #405462;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{color:#0e1e2a;background:#c7e5f3}
+:focus-visible{outline:2px solid #d8b77a;outline-offset:2px}
+.viewport{position:relative;width:100%;height:clamp(330px,57vw,690px);overflow:hidden;border:1px solid #405462;border-radius:8px}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.pane{position:absolute;top:14px;white-space:nowrap;border-radius:4px;padding:5px 8px;background:#15212c;color:white;font-size:13px;pointer-events:none}
+.left{left:14px}.right{left:calc(50% + 14px)}.divider{position:absolute;inset:0 auto 0 50%;width:1px;background:#526675;pointer-events:none}
+a{color:#c7e5f3}.actions{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+</style>
+<main>
+<h1>Storgata 33</h1>
+<p>Photo-guided paint and copper textures on the fitted Molde model</p>
+<nav aria-label="Inspection views"><button data-view="square" aria-pressed="true">Square view</button><button data-view="roof" aria-pressed="false">Roof view</button></nav>
+<div class="viewport" aria-label="Synchronized original and textured models">
+<span class="pane left">Original materials</span><span class="pane right">AI texture maps</span><i class="divider" aria-hidden="true"></i>
+</div>
+<p id="status" role="status">Loading both model variants…</p>
+<div class="actions"><a href="/?location=molde&amp;aircraft=as33&amp;facadeTextures=1&amp;centrum=1">Open in Flightline</a>
+<a href="red-render-albedo.png">Paint texture</a><a href="patinated-copper-albedo.png">Copper texture</a></div>
+</main>
+<script type="module" src="./review.mjs"></script>

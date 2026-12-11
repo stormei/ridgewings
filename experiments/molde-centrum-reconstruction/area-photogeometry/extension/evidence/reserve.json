@@ -1,0 +1,38 @@
+{
+  "mode": "reserve",
+  "browser": "Chrome/158.0.8127.108",
+  "routes": {
+    "control": "http://127.0.0.1:4192/moldegard-survey/",
+    "pilot": "http://127.0.0.1:4192/molde-waterfront-survey/?bench=1"
+  },
+  "pilot": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "errors": [],
+    "measurements": [
+      {
+        "id": "centreWest",
+        "gl": [],
+        "viewer": {
+          "ready": true,
+          "loaded": 86,
+          "detail": 12,
+          "pending": 0,
+          "triangles": 905002,
+          "draws": 86
+        }
+      },
+      {
+        "id": "continuousCoast",
+        "gl": [],
+        "viewer": {
+          "ready": true,
+          "loaded": 86,
+          "detail": 8,
+          "pending": 0,
+          "triangles": 530002,
+          "draws": 83
+        }
+      }
+    ]
+  }
+}

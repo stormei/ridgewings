@@ -1,0 +1,15 @@
+{
+  "baseline": "8e87adfa0e40ea8f19263be15b5144ededce44d5",
+  "candidate": "22a8f3ca81f0144fae04e1440dc250e98a347f28",
+  "location": "Bjorli",
+  "aircraft": "AS 33 Es",
+  "urlQuery": "location=bjorli&aircraft=as33&flighttest=1&autotest=1&test1080=1",
+  "browser": "same browser, same focused foreground environment for all runs",
+  "controls": "native benchmark auto-launch and neutral controls, default chase view, Fair air mass, fixed date 2026-06-21 and 14:00 site time",
+  "diagnostics": {"off":"lift guide off","on":"lift guide flow, enabling both map and 3D airflow"},
+  "samples": {"prepareS":15,"warmS":5,"measureS":60,"minimumAirborneFraction":0.95,"plannedPairsPerMode":5},
+  "order": "off then on, alternating revision within each paired repetition",
+  "gate": {"statistic":"ratio of median per-run frame p95, candidate over baseline","maximum":1.10,"applySeparatelyPerDiagnosticMode":true},
+  "validity": "native benchmark completed, fixed 1920x1080, no visibility or focus loss, comparable rendering signature, same scene/forcing/control schedule, maximum start position delta 1 m; pair fixed camera or deterministic chase camera following neutral flight, report flight paths and simulation progress. Missing or drifting inputs remain inconclusive.",
+  "secondary": "FPS, p50, p99, stalls above 50 ms, raw frame series and sampled flight track"
+}

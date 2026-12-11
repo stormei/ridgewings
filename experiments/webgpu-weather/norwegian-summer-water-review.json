@@ -1,0 +1,108 @@
+{
+  "scope": "All edits under experiments/webgpu-weather; production WebGL sources unchanged",
+  "profile": {
+    "name": "Norwegian summer \u00b7 FFT",
+    "mode": "video",
+    "windKnots": 7,
+    "conditions": "Estimated moderate summer breeze, not measured Molde weather or climatology",
+    "solarSetting": "Existing Molde solar model: 15 July 2026, 14:00 CEST",
+    "defaultCameraAboveSeaM": 650
+  },
+  "references": [
+    {
+      "url": "https://www.youtube.com/watch?v=TM8mD6aZIpE",
+      "inspected": [
+        "around 5:12 near-surface float flying",
+        "around 9:02 elevated flight over the lake"
+      ],
+      "observations": "Near-surface ripples visible; elevated sequence shows coherent terrain reflections and much less visible small-wave motion. Canadian simulated lake is an appearance reference, not Norwegian fjord ground truth."
+    },
+    {
+      "url": "https://www.meetings.no/destinasjoner/molde",
+      "image": "https://d2xt08gwm3whka.cloudfront.net/sorlcache/ff/65/ff65da63bbd56219c09f45046fbea88b.jpg",
+      "credit": "Einar Engdal / visitnorthwest.no, Varden panorama",
+      "observations": "Broad blue water, slowly varying wind/shelter regions; individual crests largely unresolved from the elevated viewpoint.",
+      "limit": "Exact capture date, camera settings and wind are unknown; not established as a July photograph."
+    },
+    {
+      "url": "https://austria-forum.org/af/Geography/Europe/Norway/Special_Information/Norway_Norwegian_Fjords",
+      "image": "https://austria-forum.org/attach/Geography/Europe/Norway/Special_Information/Norway_Norwegian_Fjords/scaled-900x621-05_More%20og%20Romsdal%20town.jpg",
+      "credit": "Dmitry Moiseenko / AirPano",
+      "observations": "M\u00f8re og Romsdal aerial: predominantly dark blue water, broad texture changes and wakes rather than high-contrast moving ripples everywhere.",
+      "limit": "Regional aerial, not claimed to be Molde; exact shooting date and altitude unknown."
+    },
+    {
+      "url": "https://www.borks.de/de/bildergalerie/15/gaestebilder_sommer_2021",
+      "image": "https://www.borks.de/cache/view1200/gallery/3641_gaestebilder_sommer_2021_14.jpg",
+      "observations": "Summer gallery aerial: dark deeper channels, green shallow areas, local wind texture and broad light reflections.",
+      "limit": "Gallery indicates the 2021 season; exact midsummer day, locality, wind and camera altitude unverified."
+    },
+    {
+      "url": "https://web.mit.edu/fluids-modules/waves/www/material/chap-3.pdf",
+      "purpose": "Linear gravity-wave dispersion, wavelength-dependent phase speed"
+    },
+    {
+      "url": "https://www.kartverket.no/dnl/Den-norske-los-4.pdf",
+      "purpose": "Romsdalsfjord description distinguishes the broader gently formed outer Molde area from narrower inner fjords; does not prescribe a single water colour or sea state."
+    }
+  ],
+  "findings": [
+    "The old HUD showed glider altitude (~653 m) while the Water level camera was only ~2 m above the water. Camera height is now independently visible.",
+    "Laboratory FFT slopes were independent of wind magnitude; wind now scales both slope means and second moments.",
+    "Spatial phase warping and the animation speed multiplier were artistic. New profile samples metre-scale fields directly with normal-time gravity dispersion.",
+    "Resolved moving slope contrast and sparkle clusters lasted too far into flight views. New conservative pixel-footprint filtering transfers lost wave slope energy into roughness."
+  ],
+  "changes": {
+    "FFT": "Native 16 m and 60 m fields, waveSize=waveSpeed=1, no spatial phase warp/advection in the summer profile",
+    "filtering": "Representative 2 m / 8 m bands resolve between 2 and 8 pixels per wavelength, in addition to texture mip filtering; conservative band approximation rather than exact frequency integration",
+    "crests": [
+      {
+        "wavelengthM": 7,
+        "amplitudeM": 0.024,
+        "periodS": 2.1174,
+        "phaseSpeedMps": 3.3059
+      },
+      {
+        "wavelengthM": 11.3,
+        "amplitudeM": 0.014,
+        "periodS": 2.6903,
+        "phaseSpeedMps": 4.2003
+      },
+      {
+        "wavelengthM": 5.1,
+        "amplitudeM": 0.007,
+        "periodS": 1.8073,
+        "phaseSpeedMps": 2.8218
+      }
+    ],
+    "maxCrestExcursionMAt7Knots": 0.045,
+    "amplitudeLimit": "Plausible art-directed amplitudes; not a fetch-duration calibrated sea-state simulation",
+    "sunGlitter": "Reduced procedural facet/cluster contrast; fades clusters sooner while retaining the averaged solar BRDF; aligned sun comparison view added",
+    "windPatches": "Broader world-space roughness patches, slower drift and weak evolution",
+    "comparison": "Earlier close-up retains former sampling/tuning for A/B; geometric crest amplitude reduction is shared with that comparison"
+  },
+  "validation": {
+    "testsPassed": 32,
+    "build": "passed",
+    "webgpuErrors": 0,
+    "webglAttempts": 0,
+    "viewsInspected": [
+      "2 m",
+      "150 m",
+      "650 m",
+      "sun glitter at 150 m"
+    ],
+    "FPS": {
+      "earlierAt650m": 59.988,
+      "summerAt150m": 60.0039,
+      "summerAt650mFinal": 59.9509
+    },
+    "performanceLimit": "Short settled live presentation samples near the display cap; not a controlled GPU-duration benchmark. No added simulation dispatches or render passes. Direct FFT field sampling replaces the previous multiple blended taps.",
+    "calmCheck": "Zero wind visibly reduces waves toward a calm surface through the existing wind smoothing."
+  },
+  "remainingLimits": [
+    "Photos provide qualitative checks, not exact matching camera/weather/exposure or measured sea state.",
+    "Current scene uses a finite Molde terrain extent; distant Romsdal mountain coverage and photographic shoreline/bathymetry differences cannot be fixed by water shading alone.",
+    "Reflection uses a single planar depth layer; no wave self-reflections, wakes, measured current fronts, bathymetry-driven colour or fluid simulation were added."
+  ]
+}

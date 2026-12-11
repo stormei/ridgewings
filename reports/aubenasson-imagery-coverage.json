@@ -1,0 +1,619 @@
+{
+  "date": "2026-11-12",
+  "airfield": "Aubenasson LFJF",
+  "centre": {
+    "lat": 44.69531,
+    "lon": 5.15479
+  },
+  "radiusKm": 120,
+  "areaKm2": 45238.91646976132,
+  "outsideFranceKm2": 0.0,
+  "nearestFrenchBoundaryKm": 124.76075673302186,
+  "departmentCount": 15,
+  "departments": [
+    {
+      "code": "01",
+      "name": "Ain",
+      "circleIntersectionKm2": 107.8112983777384,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D001&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D001_2024-01-01.7z.007",
+          "bytes": 1617548144
+        }
+      ],
+      "totalBytes": 27387351920,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "04",
+      "name": "Alpes-de-Haute-Provence",
+      "circleIntersectionKm2": 4170.6862371339375,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D004&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.007",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D004_2024-01-01.7z.008",
+          "bytes": 3077413592
+        }
+      ],
+      "totalBytes": 33142184664,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "05",
+      "name": "Hautes-Alpes",
+      "circleIntersectionKm2": 4653.317843894005,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D005&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.007",
+          "bytes": 2142801029
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D005_2025-01-01.7z.006",
+          "bytes": 4294967296
+        }
+      ],
+      "totalBytes": 27912604805,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "07",
+      "name": "Ard\u00e8che",
+      "circleIntersectionKm2": 5565.893879481265,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D007&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.007",
+          "bytes": 372790880
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D007_2026-01-01.7z.006",
+          "bytes": 4294967296
+        }
+      ],
+      "totalBytes": 26142594656,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "13",
+      "name": "Bouches-du-Rh\u00f4ne",
+      "circleIntersectionKm2": 1346.2800680111393,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D013&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01.7z.006",
+          "bytes": 3729670963
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D013_2026-01-01.7z.004",
+          "bytes": 4294967296
+        }
+      ],
+      "totalBytes": 25204507443,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "26",
+      "name": "Dr\u00f4me",
+      "circleIntersectionKm2": 6559.3803554726355,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D026&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.007",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D026_2023-01-01.7z.008",
+          "bytes": 1250304827
+        }
+      ],
+      "totalBytes": 31315075899,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "30",
+      "name": "Gard",
+      "circleIntersectionKm2": 3520.1655866813658,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D030&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D030_2024-01-01.7z.007",
+          "bytes": 2908236373
+        }
+      ],
+      "totalBytes": 28678040149,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "38",
+      "name": "Is\u00e8re",
+      "circleIntersectionKm2": 7717.305359940201,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D038&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.007",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.008",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D038_2024-01-01.7z.009",
+          "bytes": 2008992936
+        }
+      ],
+      "totalBytes": 36368731304,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "42",
+      "name": "Loire",
+      "circleIntersectionKm2": 1450.4689499131648,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D042&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01.7z.006",
+          "bytes": 2164063574
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D042_2025-01-01.7z.004",
+          "bytes": 4294967296
+        }
+      ],
+      "totalBytes": 23638900054,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "43",
+      "name": "Haute-Loire",
+      "circleIntersectionKm2": 2721.6019712770776,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D043&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01.7z.006",
+          "bytes": 2250702000
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D043_2025-01-01.7z.002",
+          "bytes": 4294967296
+        }
+      ],
+      "totalBytes": 23725538480,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "48",
+      "name": "Loz\u00e8re",
+      "circleIntersectionKm2": 1319.1761990520727,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D048&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D048_2023-01-01.7z.006",
+          "bytes": 2425555806
+        }
+      ],
+      "totalBytes": 23900392286,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "69",
+      "name": "Rh\u00f4ne",
+      "circleIntersectionKm2": 943.5931860024391,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D069&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D069_2023-01-01.7z.004",
+          "bytes": 3527026279
+        }
+      ],
+      "totalBytes": 16411928167,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "73",
+      "name": "Savoie",
+      "circleIntersectionKm2": 1568.9666130499165,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D073&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.005",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D073_2024-01-01.7z.007",
+          "bytes": 3292742368
+        }
+      ],
+      "totalBytes": 29062546144,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "83",
+      "name": "Var",
+      "circleIntersectionKm2": 17.92011566228298,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D083&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.007",
+          "bytes": 3691504257
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.006",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D083_2026-01-01.7z.005",
+          "bytes": 4294967296
+        }
+      ],
+      "totalBytes": 29461308033,
+      "directArchiveHeadStatus": 200
+    },
+    {
+      "code": "84",
+      "name": "Vaucluse",
+      "circleIntersectionKm2": 3576.348805812053,
+      "edition": "BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01",
+      "pixelM": 0.2,
+      "catalog": "https://data.geopf.fr/telechargement/resource/BDORTHO?zone=D084&format=JP2-E080&page=1",
+      "feed": "https://data.geopf.fr/telechargement/resource/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01",
+      "files": [
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01.7z.001",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01.7z.002",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01.7z.003",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01.7z.004",
+          "bytes": 4294967296
+        },
+        {
+          "url": "https://data.geopf.fr/telechargement/download/BDORTHO/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01/BDORTHO_2-0_RVB-0M20_JP2-E080_LAMB93_D084_2024-01-01.7z.005",
+          "bytes": 722023683
+        }
+      ],
+      "totalBytes": 17901892867,
+      "directArchiveHeadStatus": 200
+    }
+  ],
+  "totalDepartmentArchiveBytes": 400253596871,
+  "access": "Anonymous public GET/HEAD. No order, account or approval. Archives cover entire departments, not clipped to the circle.",
+  "license": "Licence Ouverte / Open Licence 2.0, credit IGN and acquisition date",
+  "limitations": [
+    "Boundary audit uses simplified france-geojson department geometry; not a survey boundary.",
+    "Archive presence proves published department coverage, not a pixel-by-pixel audit. Official security masks can reduce detail locally.",
+    "No claim that all native-resolution archives have been downloaded. Runtime uses the public IGN tile service and browser caching."
+  ],
+  "runtime": "Downloaded regional overview; finer public IGN imagery downloaded on demand through a bounded local disk cache and browser cache."
+}

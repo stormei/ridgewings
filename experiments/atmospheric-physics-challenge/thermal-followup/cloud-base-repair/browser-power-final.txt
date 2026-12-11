@@ -1,0 +1,8 @@
+   PreventUserIdleDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   pid 710(sharingd): [0x000fa7d500019edb] 00:06:53 PreventUserIdleSystemSleep named: "Handoff"  
+   pid 349(powerd): [0x000f9c4500019974] 00:56:13 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 34024(caffeinate): [0x000fa0b000019d70] 00:37:22 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of 'node' (pid 34022)
+   pid 34024(caffeinate): [0x000fa0b000059d71] 00:37:22 PreventUserIdleDisplaySleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of 'node' (pid 34022)

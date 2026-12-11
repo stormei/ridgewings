@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: electric variant applies thrust and mast drag in JSBSim and indexes before stowing
+ok 1 - electric variant applies thrust and mast drag in JSBSim and indexes before stowing
+  ---
+  duration_ms: 52.974667
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.952458

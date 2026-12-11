@@ -1,0 +1,30 @@
+sups_rao_turb00_l2_any_v00_20210617.nc
+Good paired flag intervals ending ['2021-06-17 11:30:00', '2021-06-17 12:00:00', '2021-06-17 12:30:00', '2021-06-17 13:00:00', '2021-06-17 13:30:00', '2021-06-17 14:00:00']
+sups_rao_turb00_l2_any_v00_20210618.nc
+Good paired flag intervals ending []
+sups_rao_oms_l2_turb_v00_20210617.nc
+11.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+11.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+12.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+12.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+13.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+13.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+14.0 [b'3', b'1', b'3'] [b'3', b'1', b'3']
+14.5 [b'1', b'3', b'1'] [b'1', b'3', b'1']
+The file does not enumerate the byte-code meanings. No accept/reject decision was made.
+sups_rao_oms_l2_turb_v00_20210618.nc
+11.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+11.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+12.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+12.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+13.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+13.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+14.0 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+14.5 [b'1', b'1', b'1'] [b'1', b'1', b'1']
+The file does not enumerate the byte-code meanings. No accept/reject decision was made.
+
+Archived forcing availability: 10:45 and 16:45 UTC soundings
+06/sups_rao_sonde00_l1_any_v00_20210617104500.nc
+06/sups_rao_sonde00_l1_any_v00_20210617164500.nc
+06/sups_rao_sonde00_l1_any_v00_20210618104500.nc
+06/sups_rao_sonde00_l1_any_v00_20210618164500.nc

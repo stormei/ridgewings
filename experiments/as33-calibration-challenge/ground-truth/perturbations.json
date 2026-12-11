@@ -1,0 +1,113 @@
+{
+  "seed": 20261210,
+  "prng": "32-bit LCG, multiplier 1664525, increment 1013904223",
+  "groundTruth": "Preparation only. Excluded from the calibration process.",
+  "originalSha256": "deba857fdfed861245e288b2873dbb3883fb704f0715eb825edd59161f3980cc",
+  "perturbedSha256": "e1d0e68c82b1860fa90a6e73337e2486a564ad487227566fcbafe7ec1b716bce",
+  "level": 0.15585900110425427,
+  "tilt": -0.07613662202260457,
+  "entries": [
+    {
+      "cl": 0,
+      "originalCd": 0.009,
+      "perturbedCd": 0.0108823917,
+      "factor": 1.2091546365200774
+    },
+    {
+      "cl": 0.1882093,
+      "originalCd": 0.006840062,
+      "perturbedCd": 0.0081726772,
+      "factor": 1.1948250161848384
+    },
+    {
+      "cl": 0.2075007,
+      "originalCd": 0.006872423,
+      "perturbedCd": 0.0082012488,
+      "factor": 1.1933562341547514
+    },
+    {
+      "cl": 0.2299177,
+      "originalCd": 0.007057263,
+      "perturbedCd": 0.0084097838,
+      "factor": 1.1916494794988708
+    },
+    {
+      "cl": 0.2561737,
+      "originalCd": 0.007275333,
+      "perturbedCd": 0.0086551031,
+      "factor": 1.1896504363510454
+    },
+    {
+      "cl": 0.2871982,
+      "originalCd": 0.007541487,
+      "perturbedCd": 0.0089539195,
+      "factor": 1.187288335721105
+    },
+    {
+      "cl": 0.3242199,
+      "originalCd": 0.008024441,
+      "perturbedCd": 0.0095047067,
+      "factor": 1.1844696285415708
+    },
+    {
+      "cl": 0.3688901,
+      "originalCd": 0.008410695,
+      "perturbedCd": 0.0099336077,
+      "factor": 1.1810685904084965
+    },
+    {
+      "cl": 0.4234708,
+      "originalCd": 0.008820293,
+      "perturbedCd": 0.0103807175,
+      "factor": 1.1769130002828674
+    },
+    {
+      "cl": 0.4911259,
+      "originalCd": 0.009656292,
+      "perturbedCd": 0.0113148757,
+      "factor": 1.171761969506266
+    },
+    {
+      "cl": 0.5763909,
+      "originalCd": 0.01072087,
+      "perturbedCd": 0.0124927101,
+      "factor": 1.1652701804295085
+    },
+    {
+      "cl": 0.6859528,
+      "originalCd": 0.01234715,
+      "perturbedCd": 0.0142847698,
+      "factor": 1.1569285074611302
+    },
+    {
+      "cl": 0.8300028,
+      "originalCd": 0.01494005,
+      "perturbedCd": 0.017120715,
+      "factor": 1.145961027058774
+    },
+    {
+      "cl": 1.024695,
+      "originalCd": 0.01926426,
+      "perturbedCd": 0.0217905331,
+      "factor": 1.1311378206166247
+    },
+    {
+      "cl": 1.176308,
+      "originalCd": 0.0236942,
+      "perturbedCd": 0.0265278965,
+      "factor": 1.1195945189419114
+    },
+    {
+      "cl": 1.436986,
+      "originalCd": 0.03267251,
+      "perturbedCd": 0.0359315072,
+      "factor": 1.0997473765863028
+    },
+    {
+      "cl": 2,
+      "originalCd": 0.08,
+      "perturbedCd": 0.0863777903,
+      "factor": 1.0797223790816497
+    }
+  ]
+}

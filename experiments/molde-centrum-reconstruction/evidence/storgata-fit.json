@@ -1,0 +1,153 @@
+{
+  "id": 172573646,
+  "modelPolygon": [
+    [
+      7.1595279,
+      62.7378684
+    ],
+    [
+      7.1592781,
+      62.7378365
+    ],
+    [
+      7.1593901,
+      62.7376521
+    ],
+    [
+      7.1596399,
+      62.737684
+    ]
+  ],
+  "project": "Geovekst 6648, 2026-08-26, EPSG:25832 and EPSG:5941",
+  "cropPoints": 49468,
+  "roofSamples": 13516,
+  "surroundingSamples": 10636,
+  "roofP10P50P90M": [
+    14.01,
+    15.66,
+    16.92
+  ],
+  "nearbySurfaceP10M": 4.44,
+  "profileAcrossFirstEdge": [
+    {
+      "fraction": 0.1,
+      "n": 1318,
+      "medianM": 14.13
+    },
+    {
+      "fraction": 0.2,
+      "n": 1527,
+      "medianM": 15.07
+    },
+    {
+      "fraction": 0.3,
+      "n": 1523,
+      "medianM": 15.83
+    },
+    {
+      "fraction": 0.4,
+      "n": 1518,
+      "medianM": 16.56
+    },
+    {
+      "fraction": 0.5,
+      "n": 1524,
+      "medianM": 17.03
+    },
+    {
+      "fraction": 0.6,
+      "n": 1525,
+      "medianM": 16.52
+    },
+    {
+      "fraction": 0.7,
+      "n": 1520,
+      "medianM": 15.89
+    },
+    {
+      "fraction": 0.8,
+      "n": 1515,
+      "medianM": 15.03
+    },
+    {
+      "fraction": 0.9,
+      "n": 1313,
+      "medianM": 14.12
+    }
+  ],
+  "profilePerpendicularToFirstEdge": [
+    {
+      "fraction": 0.1,
+      "n": 894,
+      "medianM": 15.47
+    },
+    {
+      "fraction": 0.2,
+      "n": 898,
+      "medianM": 15.795
+    },
+    {
+      "fraction": 0.3,
+      "n": 892,
+      "medianM": 15.745
+    },
+    {
+      "fraction": 0.4,
+      "n": 899,
+      "medianM": 15.73
+    },
+    {
+      "fraction": 0.5,
+      "n": 894,
+      "medianM": 15.74
+    },
+    {
+      "fraction": 0.6,
+      "n": 898,
+      "medianM": 15.725
+    },
+    {
+      "fraction": 0.7,
+      "n": 894,
+      "medianM": 15.76
+    },
+    {
+      "fraction": 0.8,
+      "n": 897,
+      "medianM": 16.14
+    },
+    {
+      "fraction": 0.9,
+      "n": 892,
+      "medianM": 15.45
+    }
+  ],
+  "componentEdgeLengthsM": [
+    13.253,
+    21.329,
+    13.253,
+    21.329
+  ],
+  "sources": [
+    {
+      "name": "32-05-485-199-23-01.copc.laz",
+      "sha256": "f24e7de049a4c8fc607f549d222a3c4ee1b3ae3f1787c91765337adb37cb72c9",
+      "bytes": 51507407
+    },
+    {
+      "name": "32-05-485-199-23-11.copc.laz",
+      "sha256": "3e4cdeed3f9188d3773ef02c2f34bd4b11546c1228ebf64094282933aa3576e1",
+      "bytes": 55721326
+    },
+    {
+      "name": "32-05-485-199-24-00.copc.laz",
+      "sha256": "eccdcca64c7e6975c4b06d2123af8d5a91932c6c4fde78ba143e443947aa8d76",
+      "bytes": 49431509
+    },
+    {
+      "name": "32-05-485-199-24-10.copc.laz",
+      "sha256": "accbf1490fd7e3af4bd2d2fb0e313612770f4fdd4b5b61d380a30d69ff526d27",
+      "bytes": 48511593
+    }
+  ]
+}

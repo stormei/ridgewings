@@ -1,0 +1,93 @@
+{
+  "windKnots": 7,
+  "windFromDeg": 260,
+  "assumptions": "Flat mean water, linear radiance before tone mapping; no shoreline or cloud shadow. Screen appearance depends on camera and exposure.",
+  "low": {
+    "sections": [
+      {
+        "depressionDeg": 13.120194147400886,
+        "centreRadiance": 4.0365799452332825,
+        "azimuthWidthDeg": 6.449999999999985,
+        "widthM": 72.52444926649085
+      },
+      {
+        "depressionDeg": 5,
+        "centreRadiance": 9.369130517230943,
+        "azimuthWidthDeg": 4.399999999999993,
+        "widthM": 131.72972139518853
+      },
+      {
+        "depressionDeg": 25,
+        "centreRadiance": 0.7719055543183885,
+        "azimuthWidthDeg": 9.55,
+        "widthM": 53.742129171683004
+      },
+      {
+        "depressionDeg": 45,
+        "centreRadiance": 0.007565547920856503,
+        "azimuthWidthDeg": 15.72500000000009,
+        "widthM": 41.44087149996134
+      }
+    ],
+    "hour": 20.5,
+    "elevationDeg": 13.120194147400886,
+    "heightM": 150,
+    "flatMirrorRangeM": 643.5590062220801,
+    "peakDepressionDeg": 0.8500000000000004,
+    "peakRadiance": 13.656919092847083,
+    "halfMaximumDepressionDeg": [
+      0.1,
+      8.200000000000049
+    ],
+    "halfMaximumAzimuthDeg": [
+      -1.599999999996888,
+      1.7750000000031085
+    ],
+    "crossWidthAtPeakM": 595.7181922680369,
+    "edgeToCentreAt30Deg": 5.5705582263670586e-96
+  },
+  "summer": {
+    "sections": [
+      {
+        "depressionDeg": 48.537564076136746,
+        "centreRadiance": 0.10572798322451384,
+        "azimuthWidthDeg": 33.02500000000026,
+        "widthM": 78.57970162878053
+      },
+      {
+        "depressionDeg": 5,
+        "centreRadiance": 0.0009689727530775523,
+        "azimuthWidthDeg": 15.450000000000085,
+        "widthM": 465.38869289101694
+      },
+      {
+        "depressionDeg": 25,
+        "centreRadiance": 0.03306196002633986,
+        "azimuthWidthDeg": 22.350000000000183,
+        "widthM": 127.12803464502129
+      },
+      {
+        "depressionDeg": 45,
+        "centreRadiance": 0.10931288901184323,
+        "azimuthWidthDeg": 31.150000000000308,
+        "widthM": 83.62057258638139
+      }
+    ],
+    "hour": 14,
+    "elevationDeg": 48.537564076136746,
+    "heightM": 150,
+    "flatMirrorRangeM": 132.53357226363104,
+    "peakDepressionDeg": 45.2249999999985,
+    "peakRadiance": 0.10933066167715105,
+    "halfMaximumDepressionDeg": [
+      29.87499999999937,
+      59.99999999999766
+    ],
+    "halfMaximumAzimuthDeg": [
+      -15.699999999997045,
+      15.575000000003264
+    ],
+    "crossWidthAtPeakM": 83.31635918975832,
+    "edgeToCentreAt30Deg": 0.08283430054259634
+  }
+}

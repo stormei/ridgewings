@@ -1,0 +1,143 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "projection": "perspective",
+  "fovAxis": "vertical",
+  "near": 1,
+  "far": 80000,
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "worldOrigin": {
+    "lat": 62.745594,
+    "lon": 7.267617,
+    "elevationM": 3
+  },
+  "views": [
+    {
+      "id": "S01",
+      "label": "Scandic Seilet from the waterfront",
+      "eye": [
+        -6214,
+        20,
+        1463
+      ],
+      "target": [
+        -6306,
+        25,
+        1391
+      ],
+      "fov": 48
+    },
+    {
+      "id": "S02",
+      "label": "Scandic Seilet west and roof",
+      "eye": [
+        -6430,
+        75,
+        1452
+      ],
+      "target": [
+        -6306,
+        26,
+        1391
+      ],
+      "fov": 44
+    },
+    {
+      "id": "A01",
+      "label": "Aker Stadion entrance side",
+      "eye": [
+        -5990,
+        16,
+        1255
+      ],
+      "target": [
+        -6093,
+        9,
+        1357
+      ],
+      "fov": 51
+    },
+    {
+      "id": "A02",
+      "label": "Aker Stadion roof and bowl from the fjord",
+      "eye": [
+        -6040,
+        110,
+        1525
+      ],
+      "target": [
+        -6093,
+        8,
+        1357
+      ],
+      "fov": 49
+    },
+    {
+      "id": "D01",
+      "label": "Molde domkirke from the town square",
+      "eye": [
+        -5558,
+        23,
+        893
+      ],
+      "target": [
+        -5470,
+        35,
+        808
+      ],
+      "fov": 49
+    },
+    {
+      "id": "D02",
+      "label": "Molde domkirke nave from Kirkebakken",
+      "eye": [
+        -5387,
+        37,
+        798
+      ],
+      "target": [
+        -5470,
+        33,
+        808
+      ],
+      "fov": 49
+    },
+    {
+      "id": "H01",
+      "label": "Hatleliblokka toward the fjord-facing balconies",
+      "eye": [
+        -5460,
+        159,
+        137
+      ],
+      "target": [
+        -5470,
+        152,
+        -9
+      ],
+      "fov": 50
+    },
+    {
+      "id": "H02",
+      "label": "Hatleliblokka upslope and roof",
+      "eye": [
+        -5330,
+        198,
+        -109
+      ],
+      "target": [
+        -5470,
+        151,
+        -9
+      ],
+      "fov": 47
+    }
+  ]
+}

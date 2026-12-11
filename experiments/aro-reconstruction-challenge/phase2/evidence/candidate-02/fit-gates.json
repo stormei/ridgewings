@@ -1,0 +1,320 @@
+[
+  {
+    "name": "Footprint and placement",
+    "value": {
+      "baseline": [
+        0.9998635011183579,
+        0.00033989823863370003
+      ],
+      "candidate": [
+        0.9998635011183579,
+        0.00033989823863370003
+      ]
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Eligible inventory",
+    "value": 0.991869918699187,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Mesh finite and nondegenerate",
+    "value": {
+      "triangles": 37982,
+      "degenerate": 0,
+      "nonFinite": 0,
+      "validSections": 244
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Unchanged terrain p95",
+    "value": {
+      "baseline": {
+        "n": 435,
+        "bias": 0.4040244127538566,
+        "rmse": 0.7536437524897426,
+        "median": 0.3817919679988435,
+        "medianAbs": 0.4185786061848291,
+        "p95Abs": 1.5215179366802694,
+        "maxAbs": 3.5231046726323356
+      },
+      "candidate": {
+        "n": 435,
+        "bias": 0.4040244127538566,
+        "rmse": 0.7536437524897426,
+        "median": 0.3817919679988435,
+        "medianAbs": 0.4185786061848291,
+        "p95Abs": 1.5215179366802694,
+        "maxAbs": 3.5231046726323356
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Priority roof height p90",
+    "value": {
+      "75059232": {
+        "baseline": -3.48387847520387,
+        "candidate": -0.1133939434285054
+      },
+      "393295964": {
+        "baseline": -4.441434909110624,
+        "candidate": 0.11872603525903358
+      },
+      "393295969": {
+        "baseline": 1.2894599202073458,
+        "candidate": 0.12135182706503223
+      },
+      "695652396": {
+        "baseline": 2.189034717255545,
+        "candidate": -0.5698928208007956
+      },
+      "183316787": {
+        "baseline": -1.0958517999040271,
+        "candidate": -0.05825645597725604
+      },
+      "183316786": {
+        "baseline": -2.7352794956666457,
+        "candidate": -0.03905850780751585
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Centred roof profile residual",
+    "value": {
+      "baseline": 1.2362557752844268,
+      "candidate": 0.47567088983320893
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Perimeter terrain-contact gap",
+    "value": {
+      "75059232": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "393295964": {
+        "baseline": 0.06072199931158284,
+        "candidate": 0.06072199931158284
+      },
+      "393295969": {
+        "baseline": 0.815980500741869,
+        "candidate": 0.1200000000000001
+      },
+      "695652396": {
+        "baseline": 0.2377332041932143,
+        "candidate": 0.2377332041932143
+      },
+      "183316787": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "183316786": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Unchanged footprint IoU loss",
+    "value": 0.0,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C01",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.2,
+        "drawsP95": 812,
+        "trianglesP95": 2976915,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 33.4,
+        "gapP99Ms": 66.7,
+        "cpuP95Ms": 23.1,
+        "drawsP95": 806,
+        "trianglesP95": 3008749,
+        "onePercentLowFps": 14.993
+      }
+    },
+    "passed": false,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C02",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 467,
+        "trianglesP95": 3190353,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 33.4,
+        "gapP99Ms": 33.4,
+        "cpuP95Ms": 14.4,
+        "drawsP95": 465,
+        "trianglesP95": 3210675,
+        "onePercentLowFps": 27.637
+      }
+    },
+    "passed": false,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C03",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5,
+        "drawsP95": 521,
+        "trianglesP95": 3854452,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 33.4,
+        "gapP99Ms": 33.5,
+        "cpuP95Ms": 22.56,
+        "drawsP95": 519,
+        "trianglesP95": 3884814,
+        "onePercentLowFps": 17.138
+      }
+    },
+    "passed": false,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C04",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.7,
+        "drawsP95": 443,
+        "trianglesP95": 3178566,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 6.2,
+        "drawsP95": 441,
+        "trianglesP95": 3208928,
+        "onePercentLowFps": 19.955
+      }
+    },
+    "passed": false,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C05",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 894,
+        "trianglesP95": 3582280,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 888,
+        "trianglesP95": 3614114,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": false,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C06",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.3,
+        "drawsP95": 678,
+        "trianglesP95": 4509298,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.795,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.5,
+        "drawsP95": 676,
+        "trianglesP95": 4539660,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C07",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 8.2,
+        "drawsP95": 872,
+        "trianglesP95": 3568264,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 9.81,
+        "drawsP95": 866,
+        "trianglesP95": 3600098,
+        "onePercentLowFps": 29.94
+      }
+    },
+    "passed": false,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C08",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 33.4,
+        "gapP99Ms": 46.205,
+        "cpuP95Ms": 24.47,
+        "drawsP95": 1092,
+        "trianglesP95": 4715581,
+        "onePercentLowFps": 14.993
+      },
+      "candidate": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 6.6,
+        "drawsP95": 1086,
+        "trianglesP95": 4747415,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  }
+]

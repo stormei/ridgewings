@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flightline diagnostics-on browser replay</title>
+<style>
+body{max-width:54rem;margin:3rem auto;padding:0 1.25rem;color:#1a2931;background:#f8fafb;font:1rem/1.55 system-ui,sans-serif}
+h1,h2{line-height:1.15} h1{font-size:2rem} h2{font-size:1.3rem} table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.65rem;border-bottom:1px solid #cbd6dc} a{color:#154d71}
+</style>
+<h1>Diagnostics-on browser replay</h1>
+<p><strong>Pass.</strong> The frozen gate requires five eligible pairs and a ratio of median frame-time p95 at or below 1.10. This replay produced 5 eligible pairs. The baseline median p95 was 33.50 ms and the candidate median was 33.50 ms. The ratio was 1.0000 (+0.00%).</p>
+<p>Starmoen, AS 33 Es, native full-flight benchmark at 1920 × 1080, with both the lift map and 3D airflow enabled. The baseline was <code>8e87adfa</code> and the candidate was <code>22a8f3c</code>. The archived raw captures contain the flight tracks, frame times, browser signatures and focus checks. Preparation through the final capture took 19 min 23 s. macOS reported the <code>caffeinate -di</code> assertions for idle system and display sleep at both endpoints.</p>
+<h2>Measured pairs</h2>
+<table><thead><tr><th scope="col">Pair</th><th scope="col">Baseline p95 (ms)</th><th scope="col">Candidate p95 (ms)</th><th scope="col">Start separation (m)</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>33.40</td><td>17.60</td><td>0.00</td><td>Eligible</td></tr><tr><th scope="row">2</th><td>33.40</td><td>33.50</td><td>0.00</td><td>Eligible</td></tr><tr><th scope="row">3</th><td>35.10</td><td>33.40</td><td>0.00</td><td>Eligible</td></tr><tr><th scope="row">4</th><td>33.50</td><td>33.70</td><td>0.00</td><td>Eligible</td></tr><tr><th scope="row">5</th><td>34.00</td><td>34.10</td><td>0.00</td><td>Eligible</td></tr>
+</tbody></table>
+<p>The diagnostics-on gate was scored separately. This run repeated no diagnostics-off or observational cases. The simulator source and aircraft settings were preserved.</p>
+<p><a href="browser-results.json">Scored JSON</a> · <a href="browser-raw.tar.gz">Raw captures</a> · <a href="../browser-protocol.json">Frozen criteria</a> · <a href="../index.html">Original validation report</a></p>
+</html>

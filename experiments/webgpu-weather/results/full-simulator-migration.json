@@ -1,0 +1,88 @@
+{
+  "status": "core flight migration testable; performance acceptance incomplete",
+  "entry": "http://127.0.0.1:4185/simulator.html?setup=1",
+  "scope": "experiments/webgpu-weather only",
+  "aircraftSmokeChecks": [
+    "Arcus S",
+    "AS 33 Es",
+    "AS 33 Me",
+    "Discus-2b",
+    "Discus 2c imported",
+    "Eurofox 2K"
+  ],
+  "airfieldStartupSmokeChecks": [
+    "Oppdal",
+    "Voss",
+    "Frya",
+    "Bjorli",
+    "Molde",
+    "V\u00e5g\u00e5",
+    "Sisteron",
+    "Aubenasson",
+    "Wasserkuppe",
+    "Omarama",
+    "Starmoen",
+    "Sch\u00e4nis"
+  ],
+  "browserChecks": [
+    "Native WebGPU with zero WebGL attempts in tested flight views",
+    "Six aircraft cockpit starts",
+    "Twelve airfield starts; not every aircraft/location combination",
+    "V\u00e5g\u00e5 lake alignment and dark-blue water after north-first raster correction",
+    "Molde regional shoreline and terrain alignment after texture-array packing",
+    "Five AI soaring companions",
+    "Training task start",
+    "End flight, save real Arcus flight, open native flight analysis and play replay",
+    "Flight setup return, all departure options, drop-off keyboard move and reset",
+    "Native aircraft inspection and weather preview",
+    "Native lightweight cloud-card diagnostic",
+    "Molde Eurofox towplane/Arcus staged scene; moving browser tow not yet accepted"
+  ],
+  "tests": {
+    "experiment": {
+      "passed": 72,
+      "failed": 0
+    },
+    "existingTowPhysics": {
+      "passed": 8,
+      "failed": 0
+    },
+    "includesActualArcusEurofoxFiveSecondPhysicsCheck": true,
+    "build": "passed; large-chunk warning",
+    "lockedWeatherWaterFiles": 17
+  },
+  "performanceObservations": {
+    "method": "Live DOM diagnostics; not a controlled comparative benchmark; CPU submission timings are not GPU timings",
+    "bjorliArcusRecent": {
+      "fps": 48,
+      "renderScale": 1,
+      "nativeMainPipelineCpuSubmitMs": 12.8,
+      "webglAttempts": 0
+    },
+    "moldeBeforeReflectionBudgetReduction": {
+      "fpsObserved": "approximately 9\u201318 in demanding visible tests",
+      "reflectionStageCpuSubmitSpikesMs": "approximately 318\u2013401",
+      "nativeGpuTiming": "unavailable"
+    },
+    "latestReflectionCloudBudget": {
+      "outputPixels": [
+        256,
+        256
+      ],
+      "raymarchPixels": [
+        128,
+        128
+      ],
+      "terrainReflectionResolutionUnchanged": true,
+      "broadSunPathAndWaveGlitterUnchanged": true,
+      "fullPerformanceAcceptancePending": true
+    },
+    "runwayFollowup": "See results/molde-runway-performance.json: moving tow verified through 9.77 simulation seconds; all-effects samples 7.6\u20138.7 FPS; 60 FPS unmet."
+  },
+  "openItems": [
+    "Continue Molde runway optimization: capture/cache fixes and Eurofox batching applied, moving tow works, full-effects performance remains below 60 FPS",
+    "Validate sustained full-scene performance and exact visual parity",
+    "Promotional films and authoring studios remain original WebGL workflows",
+    "Standalone deployment of aircraft inspection HTML relies on development middleware"
+  ]
+}

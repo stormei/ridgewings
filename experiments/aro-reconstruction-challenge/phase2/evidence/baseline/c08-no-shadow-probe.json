@@ -1,0 +1,64 @@
+{
+  "browser": {
+    "browserVersion": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "profile": "Geometry-first neutral-tile inspection at 1280x720, no active flight",
+  "sampleWindowMs": 12000,
+  "repeats": 3,
+  "results": [
+    {
+      "id": "C08",
+      "medians": {
+        "gapP95Ms": 33.3,
+        "gapP99Ms": 33.4,
+        "cpuP95Ms": 24.3,
+        "drawsP95": 927,
+        "trianglesP95": 4561272,
+        "onePercentLowFps": 29.94
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 7.2,
+          "drawsP95": 927,
+          "trianglesP95": 4561272,
+          "geometries": 413,
+          "textures": 115,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 628,
+          "gapP95Ms": 33.3,
+          "gapP99Ms": 33.4,
+          "onePercentLowFps": 26.207,
+          "stalledFrames": 1,
+          "cpuP95Ms": 24.365,
+          "drawsP95": 927,
+          "trianglesP95": 4561272,
+          "geometries": 413,
+          "textures": 115,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 495,
+          "gapP95Ms": 33.4,
+          "gapP99Ms": 33.4,
+          "onePercentLowFps": 29.94,
+          "stalledFrames": 0,
+          "cpuP95Ms": 24.3,
+          "drawsP95": 927,
+          "trianglesP95": 4561272,
+          "geometries": 413,
+          "textures": 115,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    }
+  ]
+}

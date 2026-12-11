@@ -1,0 +1,60 @@
+{
+  "unheated": {
+    "temperature": 23,
+    "dewPoint": 20,
+    "condensation": null,
+    "top": 0,
+    "strengthScale": 0,
+    "upperWind": 1.25,
+    "veer": 12
+  },
+  "cloudy": {
+    "temperature": 23,
+    "dewPoint": 20,
+    "condensation": 550,
+    "top": 1600,
+    "strengthScale": 1.0327955589886444,
+    "upperWind": 1.25,
+    "veer": 12
+  },
+  "capped": {
+    "temperature": 23,
+    "dewPoint": -5,
+    "condensation": null,
+    "top": 1264.9057130886194,
+    "strengthScale": 0.9182975963120087,
+    "upperWind": 1.25,
+    "veer": 12
+  },
+  "terrainTrigger": {
+    "temperature": 23,
+    "dewPoint": 20,
+    "condensation": 1050,
+    "top": 2100,
+    "strengthScale": 1.0327955589886444,
+    "upperWind": 1.25,
+    "veer": 12
+  },
+  "controls": [
+    {
+      "condensation": 525,
+      "top": 1600,
+      "boltonMetres": 504.9938957194989
+    },
+    {
+      "condensation": 650,
+      "top": 1600,
+      "boltonMetres": 630.9189594575997
+    }
+  ],
+  "nonzeroSupply": 26353,
+  "deterministicTimeSteps": 73,
+  "readOnlyProbeCount": 292,
+  "fairExactSamples": 156,
+  "fairRidgeRangeMps": [
+    0.00014237466382565006,
+    0.6623293371731169
+  ],
+  "importedPressureAndTemperatureParity": true,
+  "presetDispatchParity": true
+}

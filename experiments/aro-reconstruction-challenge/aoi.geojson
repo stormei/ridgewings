@@ -1,0 +1,16 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Årø reconstruction area",
+    "designCrs": "EPSG:25832",
+    "designBboxM": [410395, 6957434, 412595, 6959434],
+    "areaKm2": 4.4,
+    "sizeM": [2200, 2000],
+    "targetEpoch": "late summer 2026",
+    "contextBufferM": 150
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[7.246621145,62.736354172],[7.289647276,62.736884655],[7.288608317,62.754827872],[7.245556083,62.754296984],[7.246621145,62.736354172]]]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "startUtc": "2026-12-11T05:46:57+00:00",
+  "endUtc": "2026-12-11T05:56:32+00:00",
+  "wallSeconds": 575.0,
+  "timedCommandWallSeconds": 66.8,
+  "cpuSeconds": 111.15,
+  "modelVariants": 3,
+  "engineeringIterations": 3,
+  "candidateEvaluations": 3,
+  "preparationScoringRetries": 1,
+  "reservedEvaluations": 1,
+  "humanInterventionsAfterApproval": 0,
+  "disposition": "Retain candidate 3 in isolation. The stable simulator and all aircraft dynamics remain unchanged.",
+  "iterations": [
+    {
+      "id": "iter01",
+      "commit": "657b1e58e52384e2f33c6ab5d8d9278d11a64fff",
+      "result": "Rejected",
+      "basis": "R1 aircraft-centre p95 exceeded +10% (measured +38.2%).",
+      "commandsSeconds": 24.99,
+      "cpuSeconds": 37.48
+    },
+    {
+      "id": "iter02",
+      "commit": "3f067087c97f8140cf4767fdd103d6115b65db10",
+      "result": "Rejected",
+      "basis": "Clocked thermal warm start threw ReferenceError. Existing suites passed; lab, score and paired run failed.",
+      "commandsSeconds": 5.69,
+      "cpuSeconds": 15.76
+    },
+    {
+      "id": "iter03",
+      "commit": "22a8f3ca81f0144fae04e1440dc250e98a347f28",
+      "result": "Accepted for isolated verification",
+      "basis": "Passed held-in criteria and five paired CPU gates. Frozen before both reserved cases passed.",
+      "commandsSeconds": 25.96,
+      "cpuSeconds": 37.67
+    }
+  ],
+  "replay": "Node 22.23.5 \u00b7 JSBSim WASM SDK 1.2.4-beta.4\nUpstream baseline 1bfcac454e06b6aef47368d6d1f5c2b7b74f123e\nIsolated baseline 8e87adfa0e40ea8f19263be15b5144ededce44d5\nFrozen candidate 22a8f3ca81f0144fae04e1440dc250e98a347f28\nReserved input 82b58ca030c782af5ae7d60524592cabb41a2323ff4ea49c8af48ad0e8b4af16"
+}

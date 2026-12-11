@@ -1,0 +1,30 @@
+[
+  {
+    "speedKmh": 90,
+    "chartSinkMps": 0.48,
+    "altitudeLossM": 9.65507877548039,
+    "sinkMps": 0.4827539387740195,
+    "errorMps": 0.0027539387740195265
+  },
+  {
+    "speedKmh": 120,
+    "chartSinkMps": 0.62,
+    "altitudeLossM": 12.444928362634778,
+    "sinkMps": 0.6222464181317389,
+    "errorMps": 0.00224641813173887
+  },
+  {
+    "speedKmh": 160,
+    "chartSinkMps": 1.08,
+    "altitudeLossM": 21.6569504131794,
+    "sinkMps": 1.0828475206589698,
+    "errorMps": 0.00284752065896976
+  },
+  {
+    "speedKmh": 200,
+    "chartSinkMps": 1.85,
+    "altitudeLossM": 36.251045141476396,
+    "sinkMps": 1.8125522570738197,
+    "errorMps": -0.03744774292618036
+  }
+]

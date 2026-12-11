@@ -1,0 +1,320 @@
+{
+  "passed": true,
+  "warmup": "W00",
+  "control": "http://127.0.0.1:4192/?location=molde&aircraft=as33&aroBaseline=1&shoreblend=0&centrum=1",
+  "candidate": "http://127.0.0.1:4205/?location=molde&aircraft=as33&aroBaseline=1&shoreblend=0&centrum=1&survey=1",
+  "views": {
+    "W00": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.705,
+          "frameP99": 16.8,
+          "cpuP95": 7.2,
+          "drawsP95": 1121.0,
+          "trianglesP95": 4590849.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [
+          1282
+        ],
+        "valid": false
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.8,
+          "frameP99": 16.8,
+          "cpuP95": 7.1,
+          "drawsP95": 1151.0,
+          "trianglesP95": 4594449.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [
+          1282
+        ],
+        "valid": false
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 8.64,
+        "drawsP95": 1345.2,
+        "trianglesP95": 5509018.8
+      },
+      "failures": [
+        "capture validity"
+      ]
+    },
+    "F01": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.8,
+          "frameP99": 16.8,
+          "cpuP95": 6.2,
+          "drawsP95": 1121.0,
+          "trianglesP95": 4590849.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.705,
+          "frameP99": 16.8,
+          "cpuP95": 6.8,
+          "drawsP95": 1151.0,
+          "trianglesP95": 4594449.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 7.4399999999999995,
+        "drawsP95": 1345.2,
+        "trianglesP95": 5509018.8
+      },
+      "failures": []
+    },
+    "F02": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 4.6,
+          "drawsP95": 470.0,
+          "trianglesP95": 3654306.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 4.5,
+          "drawsP95": 500.0,
+          "trianglesP95": 3657906.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 5.52,
+        "drawsP95": 564.0,
+        "trianglesP95": 4385167.2
+      },
+      "failures": []
+    },
+    "F03": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 4.9,
+          "drawsP95": 280.0,
+          "trianglesP95": 3432815.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.8,
+          "frameP99": 16.8,
+          "cpuP95": 5.2,
+          "drawsP95": 290.0,
+          "trianglesP95": 3434283.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 5.88,
+        "drawsP95": 336.0,
+        "trianglesP95": 4119378.0
+      },
+      "failures": []
+    },
+    "F04": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 5.2,
+          "drawsP95": 372.0,
+          "trianglesP95": 3277297.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.71,
+          "frameP99": 16.8,
+          "cpuP95": 5.7,
+          "drawsP95": 402.0,
+          "trianglesP95": 3280897.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 6.24,
+        "drawsP95": 446.4,
+        "trianglesP95": 3932756.4
+      },
+      "failures": []
+    },
+    "F05": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 5.1,
+          "drawsP95": 370.0,
+          "trianglesP95": 3309250.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.71,
+          "frameP99": 16.8,
+          "cpuP95": 5.6,
+          "drawsP95": 383.0,
+          "trianglesP95": 3310261.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 6.119999999999999,
+        "drawsP95": 444.0,
+        "trianglesP95": 3971100.0
+      },
+      "failures": []
+    },
+    "F06": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 4.805,
+          "drawsP95": 372.0,
+          "trianglesP95": 3278851.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.8,
+          "frameP99": 16.8,
+          "cpuP95": 5.6,
+          "drawsP95": 402.0,
+          "trianglesP95": 3282451.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 5.765999999999999,
+        "drawsP95": 446.4,
+        "trianglesP95": 3934621.1999999997
+      },
+      "failures": []
+    },
+    "T01": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 4.7,
+          "drawsP95": 812.0,
+          "trianglesP95": 4320799.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 5.0,
+          "drawsP95": 832.0,
+          "trianglesP95": 4322438.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 5.64,
+        "drawsP95": 974.4,
+        "trianglesP95": 5184958.8
+      },
+      "failures": []
+    },
+    "T02": {
+      "baseline": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 4.8,
+          "drawsP95": 808.0,
+          "trianglesP95": 4307736.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "candidate": {
+        "medians": {
+          "frameP95": 16.7,
+          "frameP99": 16.8,
+          "cpuP95": 5.0,
+          "drawsP95": 833.0,
+          "trianglesP95": 4309686.0
+        },
+        "maxStalls": 0,
+        "startsWithGlErrors": [],
+        "valid": true
+      },
+      "limits": {
+        "frameP95": 18.5,
+        "frameP99": 25,
+        "cpuP95": 5.76,
+        "drawsP95": 969.5999999999999,
+        "trianglesP95": 5169283.2
+      },
+      "failures": []
+    }
+  }
+}

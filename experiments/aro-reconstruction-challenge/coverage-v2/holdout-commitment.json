@@ -1,0 +1,14 @@
+{
+  "dataset": "Kartverket – Matrikkelen, Bygningspunkt",
+  "licence": "CC BY 4.0",
+  "catalogue": "https://data.norge.no/nb/datasets/1709665c-99c0-30bf-8d16-bb821ebdc0bc/matrikkelen-bygningspunkt",
+  "request": "https://wfs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt?service=WFS&version=2.0.0&request=GetFeature&typeNames=app:Bygning&srsName=urn:ogc:def:crs:EPSG::25832&bbox=410395,6957434,412595,6959434,urn:ogc:def:crs:EPSG::25832&count=2000",
+  "responseUtc": "2026-12-10T13:27:13Z",
+  "crs": "EPSG:25832",
+  "parsedWfsMembers": 914,
+  "pointMembersWithinAoiBeforeEligibilityFilters": 868,
+  "bytes": 1756534,
+  "sha256": "be6954f5384c7f6352de10b4b5828234160cbda4d6fc00f7c91d70feab494aef",
+  "rawFile": "reference-only/aro-coverage-v2/registry.gml",
+  "disclosure": "Collection shape, CRS, count and aggregate bounds only. Individual reference records and geometry matches were withheld."
+}

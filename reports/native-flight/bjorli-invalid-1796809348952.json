@@ -1,0 +1,229 @@
+{
+  "invalid": true,
+  "reason": "Flight stopped or paused",
+  "flightTrack": [
+    {
+      "atMs": 5034.8,
+      "phase": "preparing",
+      "position": {
+        "x": -620,
+        "y": 204.96000000000004,
+        "z": -265
+      },
+      "speedKts": 46.55368747081655,
+      "aglM": 213.36,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 6052.7,
+      "phase": "preparing",
+      "position": {
+        "x": -598.9994975518454,
+        "y": 203.24623704261785,
+        "z": -252.25885818318
+      },
+      "speedKts": 39.206376651603286,
+      "aglM": 211.5462370426178,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 7052.7,
+      "phase": "preparing",
+      "position": {
+        "x": -577.106951508438,
+        "y": 200.2406542572976,
+        "z": -239.72759332973894
+      },
+      "speedKts": 41.15070598448653,
+      "aglM": 208.54065425729755,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 8067.4,
+      "phase": "preparing",
+      "position": {
+        "x": -553.5174189965588,
+        "y": 195.86270897309782,
+        "z": -226.19489485684596
+      },
+      "speedKts": 43.96820512657664,
+      "aglM": 204.06445087275802,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 9069.4,
+      "phase": "preparing",
+      "position": {
+        "x": -529.2885618052019,
+        "y": 190.83705084788505,
+        "z": -211.81650047962458
+      },
+      "speedKts": 47.14031515730357,
+      "aglM": 200.93705084788508,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 10069.4,
+      "phase": "preparing",
+      "position": {
+        "x": -503.81656550596887,
+        "y": 185.73972695263035,
+        "z": -196.36777061142203
+      },
+      "speedKts": 50.00651448859491,
+      "aglM": 194.8713835032296,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 11086,
+      "phase": "preparing",
+      "position": {
+        "x": -476.62935555050905,
+        "y": 181.23918593455858,
+        "z": -179.78115785364434
+      },
+      "speedKts": 52.203489109460534,
+      "aglM": 189.44848455671251,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 12086,
+      "phase": "preparing",
+      "position": {
+        "x": -448.90541881367733,
+        "y": 178.0987669561148,
+        "z": -162.8607783558099
+      },
+      "speedKts": 53.55443156149588,
+      "aglM": 186.3728517080459,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 13102.7,
+      "phase": "preparing",
+      "position": {
+        "x": -420.2531013006811,
+        "y": 176.6268600586593,
+        "z": -145.3982924456653
+      },
+      "speedKts": 53.68167681276734,
+      "aglM": 185.1268600586593,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 14119.4,
+      "phase": "preparing",
+      "position": {
+        "x": -391.7118623755063,
+        "y": 176.96724539451895,
+        "z": -128.1206520389267
+      },
+      "speedKts": 52.63741277014359,
+      "aglM": 185.2096178696279,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 15134.9,
+      "phase": "preparing",
+      "position": {
+        "x": -363.78965183425794,
+        "y": 178.80106031824653,
+        "z": -111.46094855543352
+      },
+      "speedKts": 50.713776125739464,
+      "aglM": 181.80106031824653,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 16136,
+      "phase": "preparing",
+      "position": {
+        "x": -337.2820172477514,
+        "y": 181.5297537466348,
+        "z": -95.97533800476418
+      },
+      "speedKts": 48.1573605315279,
+      "aglM": 182.62975374663483,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 17136,
+      "phase": "preparing",
+      "position": {
+        "x": -311.880234975286,
+        "y": 184.50319562157097,
+        "z": -81.50565592758753
+      },
+      "speedKts": 45.355603946297755,
+      "aglM": 184.50319562157097,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 18150.7,
+      "phase": "preparing",
+      "position": {
+        "x": -287.1605035418894,
+        "y": 187.10110217248803,
+        "z": -67.77392434207688
+      },
+      "speedKts": 42.65944385949528,
+      "aglM": 187.001102172488,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 19152.7,
+      "phase": "preparing",
+      "position": {
+        "x": -263.7106666377743,
+        "y": 188.69895775367922,
+        "z": -55.03615426983973
+      },
+      "speedKts": 40.8133708828212,
+      "aglM": 188.5989577536792,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 20152.7,
+      "phase": "preparing",
+      "position": {
+        "x": -240.7603504794556,
+        "y": 189.00750326338414,
+        "z": -42.778063981717416
+      },
+      "speedKts": 39.988364469014535,
+      "aglM": 188.70750326338418,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 21167.3,
+      "phase": "preparing",
+      "position": {
+        "x": -217.5015755795351,
+        "y": 187.8592001600266,
+        "z": -30.462781928205573
+      },
+      "speedKts": 40.384505475532414,
+      "aglM": 187.25920016002658,
+      "running": true,
+      "cloudResolution": "0.500"
+    }
+  ],
+  "capturedBy": "same-origin local Vite server",
+  "receivedAt": "2026-12-09T09:42:28.952Z"
+}

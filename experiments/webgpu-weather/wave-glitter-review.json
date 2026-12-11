@@ -1,0 +1,10 @@
+{
+  "scope": "experiments/webgpu-weather only",
+  "motion": "travelling gravity/capillary slopes plus actual FFT and 3D crest normals; sun/view half-vector reflection; no independent flash timers",
+  "gpuProbe": {"status":"passed","times":[0,0.3,0],"means":[13.323348926917244,13.28950833702033],"rmsChange":18.525018552451908,"frozenTimeMaxDifference":0},
+  "sunDirectionProbe": {"status":"passed","azimuths":[0,90,225],"radiances":[7.6650519371032715,7.665018081665039,7.669731616973877]},
+  "validation": {"tests":41,"build":"passed","liveFps":60.00393468424125,"webglAttempts":0,"errors":[]},
+  "performanceLimit": "Short display-capped live check; no GPU-duration measurement. Eight analytic waves replace nine hashed flash contributions. No extra passes, texture lookups or FFT dispatches.",
+  "shapeAnalysis":"sun-streak-shape-review.json",
+  "supersedes":"animated-glitter-review.json"
+}

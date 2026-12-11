@@ -1,0 +1,68 @@
+{
+  "diagnosticOnly": true,
+  "results": {
+    "20210601": {
+      "reported": 420,
+      "belowInversion": 0,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 34,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210602": {
+      "reported": 181,
+      "belowInversion": 0,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 6,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210605": {
+      "reported": 60,
+      "belowInversion": 0,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 11,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210606": {
+      "reported": 257,
+      "belowInversion": 11,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 30,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210607": {
+      "reported": 0,
+      "belowInversion": 0,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 0,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210608": {
+      "reported": 258,
+      "belowInversion": 92,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 116,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210610": {
+      "reported": 133,
+      "belowInversion": 63,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 27,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210611": {
+      "reported": 118,
+      "belowInversion": 19,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 55,
+      "allBinsBelowInversionWithPureLidar": 0
+    },
+    "20210613": {
+      "reported": 359,
+      "belowInversion": 42,
+      "nearestPureWithLidar": 0,
+      "nearestPureAnyStatus": 205,
+      "allBinsBelowInversionWithPureLidar": 0
+    }
+  }
+}

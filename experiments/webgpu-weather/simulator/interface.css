@@ -1,0 +1,3 @@
+/* Keep all flight actions reachable in the test scene's minimal cockpit UI. */
+html body.simulator-ui.minimal-flight #sim-menu-toggle{display:block!important;left:98px;top:18px;bottom:auto}
+html body.simulator-ui.minimal-flight #sim-flight-menu:not([hidden]){display:block!important;left:98px;top:64px;bottom:auto}

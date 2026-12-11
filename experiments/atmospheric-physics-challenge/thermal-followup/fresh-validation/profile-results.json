@@ -1,0 +1,412 @@
+[
+  {
+    "step": 0,
+    "mode": "off",
+    "variant": "baseline",
+    "elapsedMs": 60015.299999999996,
+    "stages": {
+      "learning map": {
+        "frames": 3148,
+        "meanMs": 0.018932655283274764,
+        "p95Ms": 0.10000002384185791
+      },
+      "lift flow": {
+        "frames": 3148,
+        "meanMs": 0.0022554002617032587,
+        "p95Ms": 0
+      },
+      "terrain elevation lookup": {
+        "frames": 3148,
+        "meanMs": 0.14409148730952978,
+        "p95Ms": 0.10000002384185791
+      },
+      "aircraft": {
+        "frames": 3148,
+        "meanMs": 2.793043202033037,
+        "p95Ms": 5
+      },
+      "scenery": {
+        "frames": 3148,
+        "meanMs": 0.31270648048672317,
+        "p95Ms": 2
+      },
+      "environment": {
+        "frames": 3148,
+        "meanMs": 0.11635959417271645,
+        "p95Ms": 0.20000004768371582
+      },
+      "aircraft lighting": {
+        "frames": 3148,
+        "meanMs": 0.04704574329880323,
+        "p95Ms": 0.10000002384185791
+      },
+      "renderSubmission": {
+        "frames": 3148,
+        "meanMs": 6.329129605046373,
+        "p95Ms": 10.600000023841858
+      },
+      "physics + weather": {
+        "frames": 3147,
+        "meanMs": 0.47146488671686143,
+        "p95Ms": 0.7000000476837158
+      }
+    },
+    "weather": {
+      "map total": {
+        "calls": 1593,
+        "meanMs": 0.013,
+        "p95Ms": 0.1,
+        "maxMs": 0.2,
+        "elapsedMsPerSecond": 0.71
+      },
+      "ridge worker dispatch": {
+        "calls": 56,
+        "meanMs": 0.0,
+        "p95Ms": 0.0,
+        "maxMs": 0.0,
+        "elapsedMsPerSecond": 0.0
+      },
+      "cloud sources": {
+        "calls": 56,
+        "meanMs": 6.055,
+        "p95Ms": 54.6,
+        "maxMs": 79.0,
+        "elapsedMsPerSecond": 11.3
+      },
+      "cloud field upload": {
+        "calls": 56,
+        "meanMs": 0.75,
+        "p95Ms": 1.0,
+        "maxMs": 2.8,
+        "elapsedMsPerSecond": 1.4
+      },
+      "aircraft air sample": {
+        "calls": 280,
+        "meanMs": 0.311,
+        "p95Ms": 0.4,
+        "maxMs": 2.1,
+        "elapsedMsPerSecond": 2.9
+      },
+      "weather total": {
+        "calls": 3585,
+        "meanMs": 0.143,
+        "p95Ms": 0.4,
+        "maxMs": 83.6,
+        "elapsedMsPerSecond": 17.07
+      }
+    },
+    "invalid": null,
+    "filename": "bjorli-complete-1797004360830.json"
+  },
+  {
+    "step": 1,
+    "mode": "off",
+    "variant": "candidate",
+    "elapsedMs": 60000.5,
+    "stages": {
+      "learning map": {
+        "frames": 3102,
+        "meanMs": 0.02846550657086646,
+        "p95Ms": 0.10000002384185791
+      },
+      "lift flow": {
+        "frames": 3102,
+        "meanMs": 0.0024500323218118753,
+        "p95Ms": 0
+      },
+      "terrain elevation lookup": {
+        "frames": 3102,
+        "meanMs": 0.2128626693455655,
+        "p95Ms": 0.10000002384185791
+      },
+      "aircraft": {
+        "frames": 3102,
+        "meanMs": 3.709800128587825,
+        "p95Ms": 5.600000023841858
+      },
+      "scenery": {
+        "frames": 3102,
+        "meanMs": 0.3447130889296147,
+        "p95Ms": 2
+      },
+      "environment": {
+        "frames": 3102,
+        "meanMs": 0.1983558994812169,
+        "p95Ms": 0.30000007152557373
+      },
+      "aircraft lighting": {
+        "frames": 3102,
+        "meanMs": 0.08226950344618177,
+        "p95Ms": 0.10000002384185791
+      },
+      "renderSubmission": {
+        "frames": 3102,
+        "meanMs": 10.649097356736315,
+        "p95Ms": 13.5
+      },
+      "physics + weather": {
+        "frames": 3101,
+        "meanMs": 0.6615285400189496,
+        "p95Ms": 0.8999999761581421
+      }
+    },
+    "weather": {
+      "map total": {
+        "calls": 1537,
+        "meanMs": 0.021,
+        "p95Ms": 0.1,
+        "maxMs": 0.5,
+        "elapsedMsPerSecond": 1.07
+      },
+      "ridge worker dispatch": {
+        "calls": 56,
+        "meanMs": 0.0,
+        "p95Ms": 0.0,
+        "maxMs": 0.0,
+        "elapsedMsPerSecond": 0.0
+      },
+      "cloud sources": {
+        "calls": 56,
+        "meanMs": 8.132,
+        "p95Ms": 62.6,
+        "maxMs": 120.8,
+        "elapsedMsPerSecond": 15.18
+      },
+      "cloud field upload": {
+        "calls": 56,
+        "meanMs": 0.971,
+        "p95Ms": 1.4,
+        "maxMs": 5.6,
+        "elapsedMsPerSecond": 1.81
+      },
+      "aircraft air sample": {
+        "calls": 279,
+        "meanMs": 0.402,
+        "p95Ms": 0.6,
+        "maxMs": 7.5,
+        "elapsedMsPerSecond": 3.74
+      },
+      "weather total": {
+        "calls": 3572,
+        "meanMs": 0.189,
+        "p95Ms": 0.4,
+        "maxMs": 129.9,
+        "elapsedMsPerSecond": 22.45
+      }
+    },
+    "invalid": null,
+    "filename": "bjorli-complete-1797004454815.json"
+  },
+  {
+    "step": 2,
+    "mode": "on",
+    "variant": "candidate",
+    "elapsedMs": 60000.6,
+    "stages": {
+      "learning map": {
+        "frames": 3036,
+        "meanMs": 1.257476943283684,
+        "p95Ms": 3.3000000715255737
+      },
+      "lift flow": {
+        "frames": 3036,
+        "meanMs": 2.4470355784390443,
+        "p95Ms": 2.700000047683716
+      },
+      "terrain elevation lookup": {
+        "frames": 3036,
+        "meanMs": 0.7404479608234209,
+        "p95Ms": 1.0999999046325684
+      },
+      "aircraft": {
+        "frames": 3036,
+        "meanMs": 3.638899869598419,
+        "p95Ms": 5.699999928474426
+      },
+      "scenery": {
+        "frames": 3036,
+        "meanMs": 0.38646245014526154,
+        "p95Ms": 2
+      },
+      "environment": {
+        "frames": 3036,
+        "meanMs": 0.1417325418614273,
+        "p95Ms": 0.2999999523162842
+      },
+      "aircraft lighting": {
+        "frames": 3036,
+        "meanMs": 0.065974966967687,
+        "p95Ms": 0.10000002384185791
+      },
+      "renderSubmission": {
+        "frames": 3036,
+        "meanMs": 8.541798419278601,
+        "p95Ms": 11.600000023841858
+      },
+      "physics + weather": {
+        "frames": 3035,
+        "meanMs": 0.5764085650640421,
+        "p95Ms": 0.8000000715255737
+      }
+    },
+    "weather": {
+      "map total": {
+        "calls": 1524,
+        "meanMs": 1.175,
+        "p95Ms": 3.4,
+        "maxMs": 12.0,
+        "elapsedMsPerSecond": 59.71
+      },
+      "ridge worker dispatch": {
+        "calls": 56,
+        "meanMs": 0.0,
+        "p95Ms": 0.0,
+        "maxMs": 0.0,
+        "elapsedMsPerSecond": 0.0
+      },
+      "cloud sources": {
+        "calls": 56,
+        "meanMs": 7.252,
+        "p95Ms": 58.7,
+        "maxMs": 93.5,
+        "elapsedMsPerSecond": 13.54
+      },
+      "cloud field upload": {
+        "calls": 56,
+        "meanMs": 0.877,
+        "p95Ms": 1.0,
+        "maxMs": 4.1,
+        "elapsedMsPerSecond": 1.64
+      },
+      "aircraft air sample": {
+        "calls": 279,
+        "meanMs": 0.266,
+        "p95Ms": 0.4,
+        "maxMs": 0.6,
+        "elapsedMsPerSecond": 2.47
+      },
+      "weather total": {
+        "calls": 3575,
+        "meanMs": 0.16,
+        "p95Ms": 0.3,
+        "maxMs": 96.3,
+        "elapsedMsPerSecond": 19.02
+      },
+      "map air sample": {
+        "calls": 4232,
+        "meanMs": 0.219,
+        "p95Ms": 0.4,
+        "maxMs": 1.9,
+        "elapsedMsPerSecond": 30.86
+      }
+    },
+    "invalid": null,
+    "filename": "bjorli-complete-1797004547839.json"
+  },
+  {
+    "step": 3,
+    "mode": "on",
+    "variant": "baseline",
+    "elapsedMs": 60015.399999999994,
+    "stages": {
+      "learning map": {
+        "frames": 3008,
+        "meanMs": 1.0336103712783216,
+        "p95Ms": 2.799999952316284
+      },
+      "lift flow": {
+        "frames": 3008,
+        "meanMs": 2.362333777023757,
+        "p95Ms": 2.600000023841858
+      },
+      "terrain elevation lookup": {
+        "frames": 3008,
+        "meanMs": 0.7324135686330339,
+        "p95Ms": 1.0000001192092896
+      },
+      "aircraft": {
+        "frames": 3008,
+        "meanMs": 3.5192154255953243,
+        "p95Ms": 5.600000023841858
+      },
+      "scenery": {
+        "frames": 3008,
+        "meanMs": 0.35139627675426766,
+        "p95Ms": 2
+      },
+      "environment": {
+        "frames": 3008,
+        "meanMs": 0.133311169578674,
+        "p95Ms": 0.20000004768371582
+      },
+      "aircraft lighting": {
+        "frames": 3008,
+        "meanMs": 0.0574800533420862,
+        "p95Ms": 0.10000002384185791
+      },
+      "renderSubmission": {
+        "frames": 3008,
+        "meanMs": 7.973204787741316,
+        "p95Ms": 11
+      },
+      "physics + weather": {
+        "frames": 3007,
+        "meanMs": 0.552876617371699,
+        "p95Ms": 0.7000000476837158
+      }
+    },
+    "weather": {
+      "map total": {
+        "calls": 1494,
+        "meanMs": 0.999,
+        "p95Ms": 2.8,
+        "maxMs": 10.3,
+        "elapsedMsPerSecond": 49.76
+      },
+      "ridge worker dispatch": {
+        "calls": 56,
+        "meanMs": 0.002,
+        "p95Ms": 0.0,
+        "maxMs": 0.1,
+        "elapsedMsPerSecond": 0.0
+      },
+      "cloud sources": {
+        "calls": 56,
+        "meanMs": 7.221,
+        "p95Ms": 57.9,
+        "maxMs": 75.9,
+        "elapsedMsPerSecond": 13.48
+      },
+      "cloud field upload": {
+        "calls": 56,
+        "meanMs": 0.88,
+        "p95Ms": 1.0,
+        "maxMs": 3.2,
+        "elapsedMsPerSecond": 1.64
+      },
+      "aircraft air sample": {
+        "calls": 279,
+        "meanMs": 0.25,
+        "p95Ms": 0.4,
+        "maxMs": 0.8,
+        "elapsedMsPerSecond": 2.32
+      },
+      "weather total": {
+        "calls": 3578,
+        "meanMs": 0.159,
+        "p95Ms": 0.3,
+        "maxMs": 80.0,
+        "elapsedMsPerSecond": 18.96
+      },
+      "map air sample": {
+        "calls": 4232,
+        "meanMs": 0.203,
+        "p95Ms": 0.3,
+        "maxMs": 9.9,
+        "elapsedMsPerSecond": 28.62
+      }
+    },
+    "invalid": null,
+    "filename": "bjorli-complete-1797004638390.json"
+  }
+]

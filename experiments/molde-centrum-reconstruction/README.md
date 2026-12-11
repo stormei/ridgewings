@@ -1,0 +1,64 @@
+# Molde centrum · Storgata and Sjøfronten
+
+[Street-level addendum covering façades, signs, trees and parking](street-level-scope.md) · [Isolated reconstruction fit](candidate-report.md)
+
+## Proposed reconstruction
+
+Recreate the late-summer 2026 town centre at close approach and pedestrian scale. The proposed 0.157 km² study polygon includes about 516 m of mapped Storgata, Rådhusplassen, Torget, the Storkaia connection and the promenade to Elvemoloen. It includes the street-facing buildings and a narrow fjord buffer for quay joins. Bounds in ETRS89 / UTM32 are E 405749–406221 and N 6957375–6957772. The polygon is authoritative for scope. The simulator keeps its Årø origin and existing coordinate conversion. Molde kommune documents the completed 2023 waterfront stages, including the stepped quay, public spaces and pedestrian bridge. [Study polygon](aoi.geojson) · [Municipal Sjøfronten account](https://www.molde.kommune.no/horinger-planer-og-samfunnsutvikling/vare-satsingsomrader/flere-satsingsomrader-og-prosjekter/prosjekter/sjofronten.37433.aspx)
+
+## Reference readiness
+
+| Source | Verified coverage or status | Intended role and uncertainty |
+| --- | --- | --- |
+| Geovekst Bilde Molde Åndalsnes 2026, 26 August 2026, CC BY 4.0 | Four published COPC tile envelopes cover 99.99% of the polygon. Project metadata reports roughly 51 points/m² and a 0.25 m project grid. ETRS89 UTM32 / NN2000. | Roofs, massing and candidate quay relief. Actual usable returns, occlusion, tile edges, and local measurement accuracy still need checks. The 0.25 m grid is a sampling resolution. [Project report](https://hoydedata.no/LaserServices/REST/DownloadPDF.ashx?projectId=6648) · [Coverage intersection](evidence/point-cloud-coverage.json) |
+| Kartverket NHM DTM1/DOM1, CC BY 4.0 for open products | Nominal 1 m products. The attempted old ArcGIS export returned HTTP 404 and the WCS capabilities request returned HTTP 500. No downtown reference raster came from these calls. | Require a successful official download or independently measured checkpoints before claiming elevation accuracy. Export acquisition date and local surface error need verification. [Kartverket terrain products](https://www.kartverket.no/api-og-data/terrengdata) · [Official DTM WCS catalogue](https://data.norge.no/nn/data-services/1dc55424-6762-3c51-a705-6034c79b8b48/hoydedata-laser-nasjonal-hoydemodell-digital-terrengmodell-25832-wcs) |
+| OpenStreetMap / Geofabrik Vestlandet, 20 September 2026 extract, ODbL | 97 valid mapped standalone building outlines in the polygon. The road extract identifies centreline sections around the project. | Planimetric baseline and regression checks. OSM match quality shares source lineage with the models. Kerb lines, merchant façades, pavement subdivision and complete inventory need separate evidence. [OSM terms](https://www.openstreetmap.org/copyright) |
+| Commons photographs by Wolfmann, 3 September 2026, and Ssu, 11 July 2023, CC BY-SA 4.0 | Town hall, Torget and waterfront overview at 8,064 × 6,048 px. Storgata 33 at 3,911 × 2,933 px with camera position and heading. | Qualitative checks for façade modules, material families and identifiable forms. The 2023 frontage needs epoch corroboration. Image dimensions and EXIF alone do not establish scale. Use photographs as references for original assets and record any proposed derivative separately with its applicable terms. [Town centre overview](https://commons.wikimedia.org/wiki/File:MOLDE_Norway_2026-09-03_R%C3%A5dhuset_(1966)_R%C3%A5dhusplassen_Sparebanken_(1954)_Storgata_Mac%C3%A9-kvartalet_Torget_sj%C3%B8fronten_(harbour)_etc_Romsdalspanoramaet_(seen_from_R%C3%A5dhustaket_town_hall_rooftop)_IMG_1014.jpg) · [Storgata 33](https://commons.wikimedia.org/wiki/File:Storgata_33,_Molde.jpg) |
+| Detailed FKB and orthophotos | Access and derivative permission for the relevant detailed products remain unconfirmed. Published municipal project photographs provide site context with reuse terms unconfirmed. | Obtain explicit terms before any production use. The baseline acquisition uses public terrain metadata and existing scene inputs. Google Maps / Street View and licensed orthophoto mosaics are excluded from reconstruction inputs. [Kartverket terms](https://www.kartverket.no/api-og-data/vilkar-for-bruk) |
+
+## Actual simulator baseline
+
+The existing game uses generic and authored Molde landmarks, batched urban meshes, procedural façade shading, the bundled quay GLB and the normal terrain LOD and water renderer. The diagnostic route ran a disposable source snapshot at 1280 × 720, DPR 1, with the Årø capture instrumentation, fixed afternoon sun, clear weather, no wind and a neutral terrain tile. The neutral tile removes aerial photography from the comparison and exposes modeled streets and edges. Supplemental city-height requests returned 404, so measurements reflect the available terrain fallback. Use these images as geometry and material diagnostics. The final visual gate requires matched lighting and permitted reference photographs.
+
+- **95 of 97** mapped standalone building IDs are modeled. The two omissions are mapped public transport shelters. The 95 measured mesh sections reproduce their shared OSM source with **0.99991 IoU p10** and **0.00034 m centroid p95**. These figures describe faithful reproduction of the shared input outline. Independent position accuracy is unknown.
+- The in-scope mesh export has **8,244 triangles**, **23 degenerate triangles** under the cross-product threshold of \(10^{-7}\), and zero non-finite triangles. Ground-relative model tops range from **3.25 to 49.70 m**, with a median of **10.35 m**. These are model dimensions. Actual building heights, roof profile error and quay edge error await the reference measurements.
+- Ten distinct control positions were sampled in six views. Physics and rendered elevations differed by **0.263 m p95** across 60 observations. This is consistency between simulator samplers. Reference elevation accuracy is unknown.
+- Two 6 s windows per view after a 6 s warm-up on headless Chrome, Apple M5 and ANGLE Metal showed **16.70–16.80 ms frame p95** and no frames over 50 ms. CPU submission p95 medians were **4.60–8.10 ms**. F01 varied from **5.80 to 10.40 ms** at identical observed draw and triangle counts, so that camera needs a repeated matched control. Draws and triangles are instrumented WebGL submissions, and CPU timings include scene work and submission. GPU execution time was not measured.
+
+[Geometry](evidence/geometry.json) · [Performance](evidence/performance.json) · [Capture and terrain conditions](evidence/capture-context.json) · [Frozen source hashes](evidence/snapshot.json)
+
+| Fit view | What to address first |
+| --- | --- |
+| [F01 · Storgata west](evidence/screenshots/F01.png) and [F02 · Storgata east](evidence/screenshots/F02.png) | Model façade setbacks, recessed glazing, ground-floor shopfronts, kerbs, crossings and material transitions. The fixed views show repeated dark window rectangles and little modeled street surface detail. |
+| [F03 · Rådhusplassen toward Torget](evidence/screenshots/F03.png) | Rebuild the town hall and square as identifiable architecture and public space, with landings, accessible transitions and distinct paving. |
+| [F04 · Torget and quay](evidence/screenshots/F04.png) and [F05 · east promenade](evidence/screenshots/F05.png) | Replace generic quay-to-ground joins with the measured stepped edge, promenade alignment and tactile materials. Confirm the waterline, railings, furnishings and terrace heights against evidence. |
+| [F06 · low approach](evidence/screenshots/F06.png) | Preserve the shoreline and skyline at flight distance. Check that façade, quay and paving detail simplifies smoothly with distance. |
+
+## Proposed approval gates
+
+| Domain | Pass condition |
+| --- | --- |
+| Survey and topology | At least 30 spatially distributed fit/validation control observations in total, including street edges, steps, roof profiles and quay anchors. On features with control accuracy adequate for the threshold, use p95 plan residual ≤0.75 m for landmarks and quay edges, p95 absolute roof/eave residual ≤1.0 m and p95 absolute grade or deck residual ≤0.25 m. Log measurement uncertainty before finalizing each control tolerance. |
+| Completeness and contact | Preserve all 95 matched building IDs and resolve the two mapped shelter locations after geometric verification. Independently verify at least 30 eligible roof/building sections distributed across the blocks, with ≥95% matched and zero newly missing against the frozen baseline. Zero new invalid or degenerate faces. Maximum visible building, quay and street seam gap ≤0.10 m at sampled joints. One continuous promenade across the scope, including edge tie-ins, and no visible duplicate surfaces in the six fit and four reserved views. |
+| Photorealism | Register permitted, epoch-compatible photos for Storgata façades, central square, western quay and east promenade. At least two façade perspectives and two waterfront perspectives must be reserved from fitting, ideally from a separate acquisition. Compare normalized framing, illumination and scale. A human reviewer must pass all four reserved game views for recognizable façades, credible kerbs and paving, believable glazing and materials, and clean shoreline joins without a material visual discrepancy. AI can identify locations and discrepancies for review. It supplies no acceptance score. |
+| Runtime | Three paired 12 s windows per camera on the same renderer after at least 6 s warm-up. Frame-gap p95 ≤18.5 ms, p99 ≤25 ms and ≤1 frame over 50 ms per window. CPU submission p95 ≤ the lesser of 12 ms and 120% of the matched baseline. Instrumented draws and triangles ≤120% of baseline. Run a repeatable low approach with normal in-game lighting and verify stable streaming and smooth LOD transitions before promotion. Added compressed runtime assets ≤96 MiB. |
+
+The [six fit cameras](fit-cameras.json) are reproducible. Four reserve camera poses covering the western connection, an upper cross-street, the outer breakwater and a reverse aerial are outside the served root and [committed by SHA-256](evidence/reserved-camera.sha256). The reserve camera renders and reference photos remain unopened. Catalogue examples listed above establish availability; none substitute for an independent visual holdout. Freeze the fit and reserve sample sets and verify the source rights and quality before asset generation.
+
+## Proposed implementation budget and sequence
+
+Use at most three isolated candidates, four hours of local compute and render time, 1 GiB of new downloads and 2 GiB of generated scratch space. Use clone-based scene staging, keep stable assets in place, and use the existing GIS, Blender automation and browser tools with no paid sources.
+
+1. Ingest verified survey surfaces and catalogue priority façades and adjoining grade breaks. The first candidate resolves the Storgata and Torget street section, the quay decks, steps and water edge, then tests all fit cameras.
+2. Rebuild priority shopfront, town hall and promenade geometry with original PBR materials at measured texel scale. Validate lighting response, street details and terrain contact. Batch materials and provide distance-based LOD for the low approach.
+3. Spend the last candidate only on measured fit failures. Freeze the selected runtime and open the independent geometry samples and reference views once. Publish the isolated result only after the approved gates pass.
+
+The baseline phase ends at approval of the study polygon, gates and budget. The stable scene and existing scenery assets are untouched.
+
+## Replay the baseline
+
+Clone the current local inputs into a disposable root as described in [the Årø replay](../aro-reconstruction-challenge/REPLAY.md). Include root `.mjs` files and `scenery-place-data`. Verify the clone against the snapshot. Apply the existing `instrument.mjs` only to the clone and serve it on a separate loopback port. Keep `reference-only/molde-centrum-reconstruction/reserve-cameras.json` outside the Vite root and deny fitter access.
+
+Run `capture.mjs` with `fit-cameras.json`, a fresh output directory and the route from [capture context](evidence/capture-context.json), replacing the port with the isolated server port. Set `ARO_REPEATS=2`, `ARO_WARMUP_MS=6000`, `ARO_SAMPLE_MS=6000` and `ARO_CONTACT_POINTS` to the absolute [fit controls path](evidence/fit-controls.json). Use the existing `summarize.mjs` for the timing summary.
+
+For the downtown mesh export, copy the Årø `buildings.mjs` to the disposable root and replace its airport prefilter `Math.abs(x)<1250&&Math.abs(z)<1200` with `x>-5800&&x<-5150&&z>750&&z<1320`. Pass the disposable root and a new export filename to the copied script. Run `measure-baseline.py` with the export and an output path. The GIS step clips the buffered export to the actual study polygon.

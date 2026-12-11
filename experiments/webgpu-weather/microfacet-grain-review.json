@@ -1,0 +1,11 @@
+{
+  "scope":"experiments/webgpu-weather only",
+  "supersedes":"distant-glitter-review.json",
+  "reference":{"url":"https://www.youtube.com/watch?v=TM8mD6aZIpE&t=1146s","startSeconds":1146,"pausedAdjacentFrameSeconds":1148,"observation":"fine granular reflection over a soft broad path, no coarse comb-like bright ridges"},
+  "implementation":{"carriersRemoved":18,"textureSize":256,"format":"RGBA16F slope and moment field with mips","sampleCalls":3,"frameRandomSeeds":false,"independentPulseTimers":false,"fftSolarNormalMix":0.12,"extraFrameRenderPasses":0,"extraFftDispatches":0},
+  "nearGpu":{"status":"passed","means":[14.915979555211521,14.912307090766305],"rmsChange":10.073844996235852,"repeatMaximumDifference":0,"residualDeterminantMinimum":0.05530500411987305,"resolvedVarianceMaximum":0.7645782828330994,"correlation16px":{"horizontal":0.003403404502808637,"vertical":-0.005387140235584509}},
+  "distantGpu":{"status":"passed","metresPerPixel":[1.25,5],"means":[14.080511840467807,14.080128177825827],"rmsChange":0.12089105157389819,"repeatMaximumDifference":0,"residualDeterminantMinimum":0.7895905375480652,"resolvedVarianceMaximum":0.11121948063373566},
+  "live":{"fineGlitterOnFps":59.99803285138209,"fineGlitterOffFps":59.95085995085995,"finalFps":59.9803343166175,"finalCameraHeightM":149.69253699244328,"webglAttempts":0,"state":"ready","error":""},
+  "validation":{"tests":42,"build":"passed","gpuNear":"passed","gpuDistant":"passed"},
+  "limits":"Statistical optical approximation. Very distant unresolved highlights remain smooth. Visual review is not an exact MSFS comparison; FPS is display-capped, not GPU-duration measurement."
+}

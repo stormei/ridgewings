@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flightline atmospheric physics · execution report</title>
+<style>
+:root{--paper:#f4f6f4;--ink:#172b31;--muted:#425f63;--accent:#036f66;--line:#cedad6}
+*{box-sizing:border-box}body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+header,main,footer{max-width:1200px;margin:auto;padding:clamp(16px,4vw,44px)}
+header{padding-bottom:16px}main{padding-top:0}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(2.4rem,5.6vw,4.4rem);margin:12px 0 20px}h2{font-size:clamp(1.55rem,3.4vw,2.3rem);margin-top:0}
+a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+section{margin:16px 0 24px;background:#fff;border:1px solid var(--line);padding:clamp(15px,3vw,30px);border-radius:10px}
+p,li{max-width:91ch}li+li{margin-top:6px}.lead{font-size:1.2rem}
+.meta{font-size:.91rem;color:var(--muted)}.outcome{background:#e4f2eb;border-left:4px solid var(--accent);padding:13px 15px}
+.table{overflow:auto;margin:12px 0 18px}table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#e9f2ef}tbody tr:nth-child(even){background:#f8faf8}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;margin:19px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}figcaption{font-weight:670;margin-bottom:8px}
+svg{width:100%;display:block}svg text{font:12px system-ui;fill:var(--muted)}.grid{stroke:#e0e7e3;stroke-width:1}.zero{stroke:#99aaa7;stroke-dasharray:4 3}
+.legend{display:flex;gap:5px 13px;flex-wrap:wrap;font-size:.82rem}.legend i{display:inline-block;width:12px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
+pre{overflow:auto;padding:13px;background:#eaf1ec;font-size:.88rem}
+@media print{body,section,figure{background:white}section{border:0}nav{display:none}figure,.table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<p class="meta">Flightline engineering · approved isolated verification</p>
+<h1>Atmospheric physics challenge</h1>
+<p class="lead">{{headline}}</p>
+<p class="outcome">{{disposition}}</p>
+<p class="meta">{{runtime}}</p>
+<nav aria-label="Report sections"><a href="#decisions">Iterations</a><a href="#gates">Acceptance</a><a href="#thermals">Thermals</a><a href="#ridge">Ridge and wind</a><a href="#jsbsim">JSBSim</a><a href="#reserved">Reserved cases</a><a href="#evidence">Evidence</a></nav>
+</header>
+<main>
+<section id="decisions">
+<h2>Engineering iterations</h2>
+<p>The final run passed all 77 existing tests. The isolated copy exactly replayed the approved baseline outside of timing, timestamps and isolated Git metadata. The experiment used three model variants and three candidate evaluations, with one preparation-only scoring invocation retry and one single-use reserve evaluation. The ceiling was ten iterations, three variants, twelve total evaluations, 90 minutes elapsed and 30 CPU minutes. Reported CPU time sums user and system time for recorded commands. The approved experiment excludes empirical tuning and simulator promotion.</p>
+{{iterations}}
+<p><strong>Iteration 1.</strong> The baseline’s source getters changed parcel history. A simulation-clock neighbourhood advance separated state updates from reads. The ridge candidate added a tangent condition to the live terrain heuristic and a Fourier model for explicitly periodic gentle ridges in neutral uniform flow. The initial shared path recomputed parcel columns and cloud metadata during point sampling. Its p95 failed the centre-sample gate, so this candidate was rejected even though the numerical and aircraft checks passed.</p>
+<p><strong>Iteration 2.</strong> Cached clocked parcel columns and anchors removed repeated thermodynamic and terrain calculations. A midpoint step integrated horizontal and vertical packet motion and used fractional release timing to avoid advancing newborn parcels through an entire step. The headless clocked path failed at warm start due to a JavaScript lexical binding that shadowed the heat-response helper. Existing atmospheric and aircraft suites passed on their established paths. Scoring had no usable input and the paired run hit the same failure. The outputs and exception are retained.</p>
+<p><strong>Iteration 3.</strong> A distinct heat-response binding restored the intended midpoint scheme. The warm-start smoke check exercised the clocked path, verified parcel creation and repeated the sample with extra diagnostic calls. The full atmosphere and flight regression suites, fixed-protocol lab, held-in scoring and paired CPU measurements passed. The selected commit was frozen before reserved verification.</p>
+<h3>Parameter evolution and deterministic optimization</h3>
+<p>The constrained least-squares solve minimizes vertical residuals over the held-in analytic ridge points for a single non-negative gain in [0, 2]. It uses the exact projected least-squares minimizer. The original response still had incorrect phase and altitude decay after gain fitting. The gain was rejected for the terrain model. Candidate 3 uses coefficients projected from the sampled terrain and Fourier decay tied to wavelength, with unity response read from the same diagnostic fit. Its change to thermal transport is numerical; published Allen constants and empirical Flightline strength, shape and time scales were left fixed. The general terrain boundary correction reuses the existing 110 m fine-gradient scale as an engineering transition length.</p>
+{{fit}}
+</section>
+
+<section id="gates">
+<h2>Frozen acceptance criteria</h2>
+<p>A1 requires identical same-seed replay and diagnostic independence, cross-runtime and SDK wind error at most 10⁻⁸ m/s, correct signed NED injection and the 0.25 s filter response within one 120 Hz tick. The field trace was replayed in Node V8 and the system JavaScriptCore shell. This verifies the sampled cross-engine field. Browser render-cadence and flight frame-time checks are pending for any promotion.</p>
+{{metrics}}
+<p>A3 uses a 25 m amplitude, 4 km sinusoidal ridge, with 8 m/s uniform crosswind. The analytic outer-flow solution supplies vertical and horizontal perturbations. Each vertical NRMSE is normalized by the reference amplitude at that height. Phase is measured by first-harmonic projection. All candidate height planes pass the approved 5% and 25 m limits. The 8/16/32-point terrain grids were tested; the single resolved harmonic agrees to roundoff at all three resolutions. The retained measurements include signed biases and horizontal disturbance errors.</p>
+{{a3}}
+<p>The last level of the isolated flux quadrature uses 7.5 m cells over a 2.4 km square. Its volume balance is a section diagnostic. It leaves three-dimensional divergence, compressible continuity and coupled cloud mass unresolved.</p>
+{{section}}
+<p>R1 also checks no-gradient roll coefficient and left/right small-disturbance roll symmetry. The largest relative roll symmetry residual is about 2.3 × 10⁻⁸. LS8- and Arcus-gradient runs receive identical centre winds. See the paired performance results below.</p>
+</section>
+
+<section id="thermals">
+<h2>Thermal structure, drift and lifecycle</h2>
+<p>All curves use the single trigger in cell 0:0, flat terrain, seed 731, Fair profile and 8 m/s wind from west. Heating is held under overhead sun through t = 600 s and removed at 610 s. The field warm-starts under the initial forcing. The radial chart is a crosswind transect and the vertical chart follows the centroid at each height. The first absence of a reportable 600 m centroid can precede reappearance. A reported centroid follows a weighted packet slice and can shift as multiple parcels contribute.</p>
+{{thermal}}
+<div class="figures">{{thermalPlots}}</div>
+<h3>Sheared transport convergence</h3>
+<p>The held-in shear case varies in height and time. The packet model advances at 10, 5 and 2.5 s with the same forcing law and release configuration. Its initial conditions and sampling schedule are part of the frozen fixture. The 10→5 s change is tested against the 1% threshold. Uniform 8 m/s displacement equals 80 m per 10 s for the tested parcel trace. A separate candidate midpoint check verifies both east and south displacement for a uniform vector.</p>
+{{shear}}
+<h3>Allen reference model</h3>
+<p>The NASA public-use Appendix A/B check case specifies w* = 2.56 m/s, zᵢ = 1,401 m, z = 280 m, and a 1 km × 1 km domain. The oracle gives 79.37520 m outer radius, within the 0.05 m rounding band of the published 79.4 m, and five updrafts. The reconstructed plot uses the published grid and nearest-source placement. The plotted velocity samples are computed results. The publication gives the section as a figure, so radius and count are the numeric published checks. <a href="https://ntrs.nasa.gov/citations/20060004052">Allen, NASA NTRS 20060004052</a></p>
+<div class="figures">{{allenPlot}}</div>
+<p>The comparison below normalizes the simulator and Allen by the same reference w* and zᵢ and uses the prescribed Allen outer-radius disk for both area means. The simulator has an authored heat proxy and plume history. Its peak, width and surrounding sink can differ substantially from Allen’s dry-boundary-layer representation. The experiment retains the Flightline thermal shape and uses Allen as an independent comparator. No evidence in this experiment identifies a flux-to-strength calibration or an observational accuracy target.</p>
+{{allenComparison}}
+</section>
+
+<section id="ridge">
+<h2>Ridge sections, vector field and turbulence</h2>
+<p>The steep Gaussian case retains Flightline’s slope, shelter, and approach-flow heuristics with a near-ground correction toward the surface tangent. The neutral spectral case superposes linear decaying modes with uniform forcing over an explicitly periodic, low-slope terrain transect. Its horizontal velocity perturbation and vertical field are evaluated together. The model verifies an analytic attached-flow limit and requires a supplied cross-ridge section. General streamed terrain still uses the heuristic and its approximate ground transition.</p>
+<div class="figures">{{ridgePlots}}</div>
+<p>Gust statistics use fixed-seed paired experiments with the turbulence slider at 25% and off, reported across five seeds. σ is standard deviation and ρ is lagged correlation at 1 and 10 s. Integral time uses positive autocorrelation through the first zero within 40 s. Reported log power-spectrum slopes use Hann-windowed 512-point segments, 50% overlap and approximately 0.049–0.49 Hz. The 105 m offset thermal probe follows the source, so those statistics are track-conditioned. No atmospheric spectra were fit.</p>
+{{gust}}
+</section>
+
+<section id="jsbsim">
+<h2>JSBSim integration and performance</h2>
+<p>The headless lab executes the live gameplay adapter with the same WASM SDK and uses the shared world-air sampler. It supplies a fixed-step 120 Hz flight clock, about 10 Hz centre samples and a 0.25 s filter. Signs and units are verified against JSBSim total north/east/down wind each tick. Signed up and down cases move aerodynamic lift in the expected direction. External body-Z force is zero in these cases. The AS 33, and its unchanged aircraft configuration, retain the exact still-air trajectory. The documented roll increment remains antisymmetric in the zero/positive/negative gradient controls.</p>
+{{sw}}
+<p>The five paired repeats use warmed serial Node sampling on the same host and alternate execution order. Each operation reports the median of five p95 values; raw repeats also retain maxima. Centre sampling includes scheduled parcel updates. Synchronous neighbourhood advances concentrate work on a few ticks. The largest centre sample in the five measured pairs increased from 1.246 to 1.911 ms, while p95 decreased. Raw pairs retain all sample durations. Node timings exclude browser frame rendering, GPU cloud upload and live DEM streaming.</p>
+{{perf}}
+</section>
+
+<section id="reserved">
+<h2>Reserved verification and applicability</h2>
+<p>The reserved inputs were hashed before any model edit and stored outside the scoring checkout. The runner checked candidate commit, eligibility, clean tracked status, single-use output before opening the inputs, then verified the reserved checksum before scoring. The rotated shorter ridge and fresh time-varying shear fixture are synthetic reference verification. Observational inputs and thresholds remain unallocated under the approved stage.</p>
+{{validation}}
+<p>Linear neutral ridge theory is applicable to small slopes and steady attached flow. It does not address steep lee separation, mountain waves and rotors or sun-driven valley circulation. The 10 s site clock uses the latest available forcing at the site step, with a warm start for new regions; replay requires matching forcing history and terrain availability. Other cloud guides and visualization behavior may still depend on camera and cache state, and are outside this deterministic aircraft-field claim.</p>
+<ul>
+<li>Jackson and Hunt describe a low-hill turbulent boundary layer; the analytic test here uses the simpler inviscid outer equation. <a href="https://doi.org/10.1002/qj.49710143015">Jackson and Hunt (1975)</a></li>
+<li>Convective velocity scaling calls for independently specified surface buoyancy flux and mixed-layer depth. It does not establish the current geometry or aircraft climb rates. <a href="https://journals.ametsoc.org/abstract/journals/atsc/27/8/1520-0469_1970_027_1211_cvatsf_2_0_co_2.xml">Deardorff (1970)</a></li>
+<li>A Dryden turbulence law is relevant for aircraft-response verification. The current correlated noise field was measured and preserved without adopting a Dryden spectrum. <a href="https://ntrs.nasa.gov/citations/19980028448">Yeager (1998)</a></li>
+<li>Independent lidar, soundings and surface heat-flux records would be needed for observational tests. Suitable candidates include the ARM Southern Great Plains Doppler-lidar product for convective statistics and separate Perdigão episodes for ridge comparisons, after quality and representativeness screening. <a href="https://doi.org/10.5439/1178583">ARM observations</a> · <a href="https://doi.org/10.26023/2T1J-W8KJ-N60D">Perdigão Coplanar Lidar v1.0</a></li>
+</ul>
+</section>
+
+<section id="evidence">
+<h2>Execution evidence and reproducibility</h2>
+<p>Generated from the archived raw captures. The report is self-contained and embeds all charts. The bundle preserves the isolated baseline, the intermediate commits including rejected variants and the frozen candidate tag. The stable checkout received this report and evidence only.</p>
+<p><a href="README.md">Replay instructions</a> · <a href="evidence/protocol.json">Frozen protocol</a> · <a href="evidence/summary.json">Execution summary</a> · <a href="evidence/selection.json">Selection record</a> · <a href="evidence/holdout.json">Reserved verification result</a></p>
+<p><a href="flightline-atmosphere.bundle">Isolated Git bundle</a> · <a href="candidate-03.patch">Candidate runtime patch</a> · <a href="evidence/baseline/measurements.json.gz">Baseline measurements</a> · <a href="evidence/iter01/post/paired.json.gz">Rejected C1 paired timings</a> · <a href="evidence/iter02/post/lab.time">Rejected C2 exception</a> · <a href="evidence/iter03/post/measurements.json.gz">Final raw measurements</a> · <a href="evidence/iter03/post/scoring.json">Final gate values</a> · <a href="evidence/iter03/post/paired.json.gz">Final paired timings</a> · <a href="evidence/candidate-uniform-midpoint.json">Midpoint uniform-wind check</a> · <a href="evidence/CHECKSUMS">Evidence checksums</a></p>
+<pre>{{replay}}</pre>
+</section>
+</main>
+<footer class="meta">Flightline · synthetic verification complete · isolated candidate retained for review</footer>
+</body>
+</html>

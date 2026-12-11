@@ -1,0 +1,4 @@
+off baseline 5 median per-run fps 58.89 median per-run CPU ms 6.91 median pooled frame ms 16.7 frames over 50 ms 3 median CPU preceding recorded slow frames ms 45.75
+off candidate 5 median per-run fps 58.97 median per-run CPU ms 8.58 median pooled frame ms 16.7 frames over 50 ms 5 median CPU preceding recorded slow frames ms 43.75
+on baseline 5 median per-run fps 54.02 median per-run CPU ms 14.72 median pooled frame ms 16.7 frames over 50 ms 18 median CPU preceding recorded slow frames ms 45.9
+on candidate 5 median per-run fps 51.45 median per-run CPU ms 17.46 median pooled frame ms 16.7 frames over 50 ms 27 median CPU preceding recorded slow frames ms 45.4

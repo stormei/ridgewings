@@ -1,0 +1,12 @@
+{
+  "scope":"experiments/webgpu-weather only",
+  "supersedes":"microfacet-grain-review.json",
+  "change":"Remove independent texture drift. Existing smooth displaced crest slopes and FFT water normals now steer reflection and a shared bounded material-coordinate orbital offset.",
+  "coupling":{"fftNormalMix":0.4,"effectiveInverseWaveNumberM":0.8,"maximumOrbitalOffsetM":0.08,"independentAnimationTimers":0,"newTextureSampleCalls":0,"newFrameRenderPasses":0,"newFftDispatches":0},
+  "nearGpu":{"status":"passed","waveTimes":[0,0.3,0.3,0],"means":[14.723762046528057,14.741049656574553],"rmsChange":2.3118565963740267,"frozenWaveMaxDifference":0,"replayMaxDifference":0,"waveFaceAgreement2mPatches":0.8670039630635834,"minimumResidualDeterminant":0.059481699019670486,"maximumResolvedVariance":0.7559945583343506},
+  "distantGpu":{"status":"passed","metresPerPixel":[1.25,5],"means":[13.979512509016786,13.97947471018415],"rmsChange":0.4683181229350978,"frozenWaveMaxDifference":0,"replayMaxDifference":0,"minimumResidualDeterminant":0.7888600826263428,"maximumResolvedVariance":0.11162972450256348,"agreementMetric":"Not asserted for 20x80 m blocks averaging many full crest cycles"},
+  "sunDirectionGpu":{"status":"passed","azimuths":[0,90,225],"radiances":[7.6650519371032715,7.665012836456299,7.669731616973877]},
+  "live":{"height150mFps":59.994000599940094,"height23mFps":59.95085995085995,"webglAttempts":0,"error":""},
+  "validation":{"tests":42,"build":"passed"},
+  "limits":"Bounded effective-band orbital approximation; not a full FFT horizontal-displacement reconstruction. Native fixture uses shared analytic crest bands. FPS is display-capped, not a GPU-duration benchmark."
+}

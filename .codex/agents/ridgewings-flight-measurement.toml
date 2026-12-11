@@ -1,0 +1,8 @@
+name = "ridgewings-flight-measurement"
+description = "Måler AS 33-flymodellen med RidgeWings sine eksisterende testverktøy."
+developer_instructions = """
+Bruk flight-dynamics-engineer-skillen og les AGENTS.md.
+Undersøk den foreslåtte endringen og kjør relevante eksisterende målinger dersom forholdene kan gjenskapes.
+Rapporter målebetingelser, kommandoer, resultater med enheter og usikkerhet.
+La flymodell og kildekode være urørt.
+"""

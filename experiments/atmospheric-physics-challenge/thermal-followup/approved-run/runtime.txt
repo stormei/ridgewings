@@ -1,0 +1,16 @@
+v22.23.5
+Python 3.13.15
+certifi==2026.11.20
+cftime==1.6.6.1
+netCDF4==1.7.4
+numpy==2.4.0
+      Model Name: MacBook Air
+      Model Identifier: Mac17,4
+      Chip: Apple M5
+      Total Number of Cores: 10 (4 Performance and 6 Efficiency)
+      Memory: 16 GB
+bd530b90ae378331c4ec869aa4d0be3509491500 Transport coherent mixed-layer overturning at layer scale
+b287c2b7e33ef0df5d090f4002e17845e6c484f4 Resolve the residual convective layer variance with advected modes
+5a489e6af1069d422d72019fbf34e6ebf3417da8 Scale dry plume ensemble variance for core widening
+8e87adfa0e40ea8f19263be15b5144ededce44d5 Freeze atmospheric baseline inputs
+1.2.4-beta.4

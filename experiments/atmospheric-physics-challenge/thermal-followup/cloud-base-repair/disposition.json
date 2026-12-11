@@ -1,0 +1,29 @@
+{
+  "status": "Browser pass. Fresh validation inconclusive.",
+  "browser": "The matched browser comparison passed the frozen gate. macOS idle system and display assertions were active during the run.",
+  "holdout": "All 9 reserved episodes failed the frozen coverage screen. No eligible episode could be scored.",
+  "analysis": [
+    "The 0.001 and 0.002 m\u207b\u00b9 settings reproduced the starting wind-variance RMSE in both development episodes. The 0.001 m\u207b\u00b9 setting ranked first by the smaller absolute July cloud-base error. It lost cloud supply in one of the six modeled July windows, and yielded only five eligible modeled cloud samples in the preceding window. The cloud-height gate uses the pooled median across modeled samples.",
+    "The 0.003 m\u207b\u00b9 setting exhausted ascent before reaching condensation in all six July column diagnostics at the previously measured median stored heat. Its full runtime replay yielded zero eligible cloud samples. A stronger constant entrainment coefficient can therefore meet the wind-variance threshold while removing the low clouds."
+  ],
+  "variants": {
+    "001": {
+      "revision": "ada1b8c04beeda939d0ab388eaabcae7905a4546",
+      "developmentPass": true,
+      "decision": "Holdout inconclusive"
+    },
+    "002": {
+      "revision": "a65b0b9ee0fabcf5a3b6fbb9909d5619243e86ad",
+      "developmentPass": true,
+      "decision": "Development pass, second by cloud error"
+    },
+    "003": {
+      "revision": "00cf2e0cf29122615b35bc00480f0fd93e6f5d47",
+      "developmentPass": false,
+      "decision": "Rejected, no cloud supply"
+    }
+  },
+  "finishedUtc": "2026-12-11T17:46:03.096279+00:00",
+  "merged": false,
+  "humanInterventionsAfterApproval": 0
+}

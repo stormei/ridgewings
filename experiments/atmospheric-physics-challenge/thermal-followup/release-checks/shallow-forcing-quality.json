@@ -1,0 +1,21 @@
+{
+  "forcingWindowEndsUtc": [
+    11.5,
+    12.0,
+    12.5,
+    13.5,
+    14.0,
+    14.5
+  ],
+  "excluded": [
+    {
+      "endHour": 13.0,
+      "reason": "Incomplete good-quality surface forcing"
+    },
+    {
+      "endHour": 15.0,
+      "reason": "Incomplete good-quality surface forcing"
+    }
+  ],
+  "lidarTargetOpened": false
+}

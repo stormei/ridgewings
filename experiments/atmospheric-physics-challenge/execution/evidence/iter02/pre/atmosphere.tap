@@ -1,0 +1,358 @@
+TAP version 13
+# Subtest: the lesson starts on the shoulder and the core drifts with the wind
+ok 1 - the lesson starts on the shoulder and the core drifts with the wind
+  ---
+  duration_ms: 0.347667
+  type: 'test'
+  ...
+# Subtest: replay compares the last two full turns across north in either direction and discards a partial turn
+ok 2 - replay compares the last two full turns across north in either direction and discards a partial turn
+  ---
+  duration_ms: 1.09025
+  type: 'test'
+  ...
+# Subtest: replay does not join incomplete turns across a long straight segment or a reversal
+ok 3 - replay does not join incomplete turns across a long straight segment or a reversal
+  ---
+  duration_ms: 0.726291
+  type: 'test'
+  ...
+# Subtest: strong cumulus uses a higher moist convection ceiling without bypassing heating
+ok 4 - strong cumulus uses a higher moist convection ceiling without bypassing heating
+  ---
+  duration_ms: 0.790125
+  type: 'test'
+  ...
+# Subtest: rendered convective layer respects inversion and condensation
+ok 5 - rendered convective layer respects inversion and condensation
+  ---
+  duration_ms: 0.056375
+  type: 'test'
+  ...
+# Subtest: dry profile caps lift below condensation; fair profile reaches condensation
+ok 6 - dry profile caps lift below condensation; fair profile reaches condensation
+  ---
+  duration_ms: 0.07875
+  type: 'test'
+  ...
+# Subtest: stable air and reduced heating lower thermal depth
+ok 7 - stable air and reduced heating lower thermal depth
+  ---
+  duration_ms: 0.102875
+  type: 'test'
+  ...
+# Subtest: blue thermals remain usable without cloud caps and stop at their own ceiling
+ok 8 - blue thermals remain usable without cloud caps and stop at their own ceiling
+  ---
+  duration_ms: 22.126667
+  type: 'test'
+  ...
+# Subtest: profile cloud bases do not depend on legacy cloud-base slider
+ok 9 - profile cloud bases do not depend on legacy cloud-base slider
+  ---
+  duration_ms: 26.164958
+  type: 'test'
+  ...
+# Subtest: switching B back to A restores the original field at the same time
+ok 10 - switching B back to A restores the original field at the same time
+  ---
+  duration_ms: 1.864833
+  type: 'test'
+  ...
+# Subtest: profile wind changes smoothly with height and stays finite
+ok 11 - profile wind changes smoothly with height and stays finite
+  ---
+  duration_ms: 2.915833
+  type: 'test'
+  ...
+# Subtest: all eleven approved recordings exist
+ok 12 - all eleven approved recordings exist
+  ---
+  duration_ms: 3.674625
+  type: 'test'
+  ...
+# Subtest: mission progresses on actual climb and a safe finish, resets cleanly
+ok 13 - mission progresses on actual climb and a safe finish, resets cleanly
+  ---
+  duration_ms: 0.333875
+  type: 'test'
+  ...
+# Subtest: pause freezes mission; landing and timeout fail instead of awarding success
+ok 14 - pause freezes mission; landing and timeout fail instead of awarding success
+  ---
+  duration_ms: 0.159083
+  type: 'test'
+  ...
+# Subtest: worker ridge equations reproduce synchronous sources without advancing thermal state
+ok 15 - worker ridge equations reproduce synchronous sources without advancing thermal state
+  ---
+  duration_ms: 45.853792
+  type: 'test'
+  ...
+# Subtest: Terrarium sampler retains MSL offset, bilinear interpolation and missing-tile fallback
+ok 16 - Terrarium sampler retains MSL offset, bilinear interpolation and missing-tile fallback
+  ---
+  duration_ms: 1.92525
+  type: 'test'
+  ...
+# Subtest: client bounds requests, caches tiles, rejects stale conditions, and falls back on failure
+ok 17 - client bounds requests, caches tiles, rejects stale conditions, and falls back on failure
+  ---
+  duration_ms: 0.945333
+  type: 'test'
+  ...
+# Subtest: worker construction failure uses synchronous fallback
+ok 18 - worker construction failure uses synchronous fallback
+  ---
+  duration_ms: 0.061792
+  type: 'test'
+  ...
+# Subtest: moist windward ascent creates clouds without solar thermals
+ok 19 - moist windward ascent creates clouds without solar thermals
+  ---
+  duration_ms: 7.25125
+  type: 'test'
+  ...
+# Subtest: flat terrain, reversed wind, calm and high condensation do not create ridge caps
+ok 20 - flat terrain, reversed wind, calm and high condensation do not create ridge caps
+  ---
+  duration_ms: 11.58225
+  type: 'test'
+  ...
+# Subtest: ridge source positions are stable between fixed weather updates
+ok 21 - ridge source positions are stable between fixed weather updates
+  ---
+  duration_ms: 3.292959
+  type: 'test'
+  ...
+# Subtest: thermal field is deterministic and independent of observer/camera movement
+ok 22 - thermal field is deterministic and independent of observer/camera movement
+  ---
+  duration_ms: 3.617792
+  type: 'test'
+  ...
+# Subtest: solar thermals stop at night and do not originate over mapped water
+ok 23 - solar thermals stop at night and do not originate over mapped water
+  ---
+  duration_ms: 0.857292
+  type: 'test'
+  ...
+# Subtest: core lifts, surrounding air sinks, and thermals stop above the mixing cap
+ok 24 - core lifts, surrounding air sinks, and thermals stop above the mixing cap
+  ---
+  duration_ms: 0.848959
+  type: 'test'
+  ...
+# Subtest: convective gusts concentrate at a thermal edge and share a coherent field across the wings
+ok 25 - convective gusts concentrate at a thermal edge and share a coherent field across the wings
+  ---
+  duration_ms: 19.428458
+  type: 'test'
+  ...
+# Subtest: windward slope rises, wind reversal sinks, and ridge influence decays with height
+ok 26 - windward slope rises, wind reversal sinks, and ridge influence decays with height
+  ---
+  duration_ms: 0.18475
+  type: 'test'
+  ...
+# Subtest: sun-facing slopes generate stronger sources than shaded aspects
+ok 27 - sun-facing slopes generate stronger sources than shaded aspects
+  ---
+  duration_ms: 0.950167
+  type: 'test'
+  ...
+# Subtest: lee shelter increases mechanical turbulence and wind tilts rising columns
+ok 28 - lee shelter increases mechanical turbulence and wind tilts rising columns
+  ---
+  duration_ms: 1.282167
+  type: 'test'
+  ...
+# Subtest: afternoon ground heat and dry surfaces strengthen otherwise equal thermals
+ok 29 - afternoon ground heat and dry surfaces strengthen otherwise equal thermals
+  ---
+  duration_ms: 0.939709
+  type: 'test'
+  ...
+# Subtest: rising ground ahead starts a windward lift band before the slope
+ok 30 - rising ground ahead starts a windward lift band before the slope
+  ---
+  duration_ms: 0.497958
+  type: 'test'
+  ...
+# Subtest: terrain cache remains bounded across a long cross-country flight
+ok 31 - terrain cache remains bounded across a long cross-country flight
+  ---
+  duration_ms: 35.370125
+  type: 'test'
+  ...
+# Subtest: moderate cloud cover creates both capped and blue thermals
+ok 32 - moderate cloud cover creates both capped and blue thermals
+  ---
+  duration_ms: 0.161334
+  type: 'test'
+  ...
+# Subtest: clear skies retain lift but create no thermal cloud caps
+ok 33 - clear skies retain lift but create no thermal cloud caps
+  ---
+  duration_ms: 0.069959
+  type: 'test'
+  ...
+# Subtest: a distant ridge shades otherwise level trigger ground from low sun
+ok 34 - a distant ridge shades otherwise level trigger ground from low sun
+  ---
+  duration_ms: 0.216958
+  type: 'test'
+  ...
+# Subtest: strong wind retains lift beneath an advected cloud beyond the old search radius
+ok 35 - strong wind retains lift beneath an advected cloud beyond the old search radius
+  ---
+  duration_ms: 0.290375
+  type: 'test'
+  ...
+# Subtest: daylight drives upslope flow, and valley relief channels crosswind
+ok 36 - daylight drives upslope flow, and valley relief channels crosswind
+  ---
+  duration_ms: 1.576416
+  type: 'test'
+  ...
+# Subtest: stable cross-ridge wind produces wave bands and a low lee rotor
+ok 37 - stable cross-ridge wind produces wave bands and a low lee rotor
+  ---
+  duration_ms: 15.972333
+  type: 'test'
+  ...
+# Subtest: combined soaring preserves native erosion, uses profile coverage and the condensation guide in both passes
+ok 38 - combined soaring preserves native erosion, uses profile coverage and the condensation guide in both passes
+  ---
+  duration_ms: 3.805583
+  type: 'test'
+  ...
+# Subtest: native thermal coverage preserves weather and 3D shaping without footprint clipping
+ok 39 - native thermal coverage preserves weather and 3D shaping without footprint clipping
+  ---
+  duration_ms: 1.421833
+  type: 'test'
+  ...
+# Subtest: physical cloud depth follows parcel ceiling without a visual minimum
+ok 40 - physical cloud depth follows parcel ceiling without a visual minimum
+  ---
+  duration_ms: 0.083334
+  type: 'test'
+  ...
+# Subtest: zero depth emits no condensation guide and thin caps encode their true depth
+ok 41 - zero depth emits no condensation guide and thin caps encode their true depth
+  ---
+  duration_ms: 0.425042
+  type: 'test'
+  ...
+# Subtest: thermal cloud mask rasterizes mature cells and clears blue thermals
+ok 42 - thermal cloud mask rasterizes mature cells and clears blue thermals
+  ---
+  duration_ms: 0.276916
+  type: 'test'
+  ...
+# Subtest: preview is independent of guide; initialized empty field represents blue thermals
+ok 43 - preview is independent of guide; initialized empty field represents blue thermals
+  ---
+  duration_ms: 2.807
+  type: 'test'
+  ...
+# Subtest: production view and shadow shaders blend physical formation into native weather
+ok 44 - production view and shadow shaders blend physical formation into native weather
+  ---
+  duration_ms: 2.683625
+  type: 'test'
+  ...
+# Subtest: thermal-core gradient matches finite differences at the core shoulder and in return flow
+ok 45 - thermal-core gradient matches finite differences at the core shoulder and in return flow
+  ---
+  duration_ms: 0.408625
+  type: 'test'
+  ...
+# Subtest: core lifts and surrounding air sinks at every lifecycle phase
+ok 46 - core lifts and surrounding air sinks at every lifecycle phase
+  ---
+  duration_ms: 0.313709
+  type: 'test'
+  ...
+# Subtest: asymmetric core retains balanced integrated lift and return flow
+ok 47 - asymmetric core retains balanced integrated lift and return flow
+  ---
+  duration_ms: 18.125167
+  type: 'test'
+  ...
+# Subtest: core is asymmetric, deterministic and temporally continuous
+ok 48 - core is asymmetric, deterministic and temporally continuous
+  ---
+  duration_ms: 0.090083
+  type: 'test'
+  ...
+# Subtest: existing packets dilute and slow near their own ceiling
+ok 49 - existing packets dilute and slow near their own ceiling
+  ---
+  duration_ms: 0.248208
+  type: 'test'
+  ...
+# Subtest: released lift fades after ground heat is removed rather than vanishing instantly
+ok 50 - released lift fades after ground heat is removed rather than vanishing instantly
+  ---
+  duration_ms: 1.077958
+  type: 'test'
+  ...
+# Subtest: overlapping samples of one plume do not multiply its velocity
+ok 51 - overlapping samples of one plume do not multiply its velocity
+  ---
+  duration_ms: 0.434917
+  type: 'test'
+  ...
+# Subtest: condensed cloud persists and drifts after supply ends, then evaporates
+ok 52 - condensed cloud persists and drifts after supply ends, then evaporates
+  ---
+  duration_ms: 0.871334
+  type: 'test'
+  ...
+# Subtest: inversion below condensation produces no cumulus
+ok 53 - inversion below condensation produces no cumulus
+  ---
+  duration_ms: 0.551416
+  type: 'test'
+  ...
+# Subtest: heat survives shade briefly then cools; parcels persist independently
+ok 54 - heat survives shade briefly then cools; parcels persist independently
+  ---
+  duration_ms: 0.514083
+  type: 'test'
+  ...
+# Subtest: wind reversal moves old parcels without relocating them
+ok 55 - wind reversal moves old parcels without relocating them
+  ---
+  duration_ms: 0.376417
+  type: 'test'
+  ...
+# Subtest: sampling cannot advance parcels, and counts stay bounded
+ok 56 - sampling cannot advance parcels, and counts stay bounded
+  ---
+  duration_ms: 1.53275
+  type: 'test'
+  ...
+# Subtest: fixed-step updates are independent of caller frequency
+ok 57 - fixed-step updates are independent of caller frequency
+  ---
+  duration_ms: 1.258084
+  type: 'test'
+  ...
+# Subtest: isolated bubbles are spaced apart and sustained plumes retain overlapping parcels
+ok 58 - isolated bubbles are spaced apart and sustained plumes retain overlapping parcels
+  ---
+  duration_ms: 0.728791
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112.514458

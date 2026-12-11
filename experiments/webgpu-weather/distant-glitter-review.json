@@ -1,0 +1,11 @@
+{
+  "scope": "experiments/webgpu-weather only",
+  "supersedes": "wave-glitter-review.json",
+  "changes": ["18 localized carriers in 9 overlapping world-anchored wave packets", "PCG integer seeds", "per-carrier projected phase filtering and pixel-area convolution", "full local covariance budget and unresolved residual", "true displaced crest normals with reduced FFT tile amplification", "bounded local wind-group roughness"],
+  "nearGpu": {"status":"passed","means":[12.293748438986501,12.502915777671475],"rmsChange":24.025421673497803,"frozenTimeMaxDifference":0,"minimumResidualDeterminant":0.04393929988145828,"maximumResolvedVariance":0.7904047966003418,"metresPerPixel":[0.125,0.125]},
+  "distantGpu": {"status":"passed","means":[14.08940944133792,14.094065734985634],"rmsChange":1.3989347008707012,"frozenTimeMaxDifference":0,"minimumResidualDeterminant":0.33017125725746155,"maximumResolvedVariance":0.42680373787879944,"metresPerPixel":[1.25,5]},
+  "live": {"cameraHeightM":150,"fps":59.998032851381666,"waterVisualTime":28.334099999999854,"flightSimTime":0,"webglAttempts":0,"error":""},
+  "validation":{"tests":42,"build":"passed"},
+  "performance": "No extra passes, FFT dispatches or texture lookups. Additional material arithmetic. Short display-capped check, not a GPU timestamp benchmark.",
+  "appearanceLimit": "Very distant unresolved highlights still average into a smooth bright core. Wave packets and wind slopes are approximations, not an exact MSFS reconstruction."
+}

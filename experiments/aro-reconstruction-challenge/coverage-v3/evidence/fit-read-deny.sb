@@ -1,0 +1,3 @@
+(version 1)
+(allow default)
+(deny file-read* (literal "/Users/eivindstormyr/Documents/ChatGPT/flightsim/reference-only/aro-coverage-v3/fresh-spatial-holdout.json"))

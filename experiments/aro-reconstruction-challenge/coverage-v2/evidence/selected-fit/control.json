@@ -1,0 +1,431 @@
+{
+  "browser": {
+    "browserVersion": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "profile": "Geometry-first neutral-tile inspection at 1280x720, no active flight",
+  "sampleWindowMs": 12000,
+  "repeats": 3,
+  "results": [
+    {
+      "id": "C01",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 812,
+        "trianglesP95": 2976915,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.1,
+          "drawsP95": 812,
+          "trianglesP95": 2976915,
+          "geometries": 280,
+          "textures": 84,
+          "lods": "z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 712,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 29.929,
+          "stalledFrames": 1,
+          "cpuP95Ms": 5.645,
+          "drawsP95": 812,
+          "trianglesP95": 2976915,
+          "geometries": 280,
+          "textures": 84,
+          "lods": "z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 812,
+          "trianglesP95": 2976915,
+          "geometries": 280,
+          "textures": 84,
+          "lods": "z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 467,
+        "trianglesP95": 3190353,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.3,
+          "drawsP95": 467,
+          "trianglesP95": 3190353,
+          "geometries": 323,
+          "textures": 92,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.7,
+          "drawsP95": 467,
+          "trianglesP95": 3190353,
+          "geometries": 291,
+          "textures": 92,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 467,
+          "trianglesP95": 3190353,
+          "geometries": 291,
+          "textures": 92,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "medians": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.205,
+        "drawsP95": 521,
+        "trianglesP95": 3854452,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 720,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.205,
+          "drawsP95": 521,
+          "trianglesP95": 3854452,
+          "geometries": 410,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 719,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 4.81,
+          "drawsP95": 521,
+          "trianglesP95": 3854452,
+          "geometries": 410,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 8.6,
+          "drawsP95": 521,
+          "trianglesP95": 3854452,
+          "geometries": 410,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 443,
+        "trianglesP95": 3178566,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.3,
+          "drawsP95": 443,
+          "trianglesP95": 3178566,
+          "geometries": 412,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 443,
+          "trianglesP95": 3178566,
+          "geometries": 412,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.6,
+          "drawsP95": 443,
+          "trianglesP95": 3178566,
+          "geometries": 412,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.5,
+        "drawsP95": 894,
+        "trianglesP95": 3582280,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.71,
+          "drawsP95": 894,
+          "trianglesP95": 3582280,
+          "geometries": 472,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 894,
+          "trianglesP95": 3582280,
+          "geometries": 472,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.5,
+          "drawsP95": 894,
+          "trianglesP95": 3582280,
+          "geometries": 472,
+          "textures": 118,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 678,
+        "trianglesP95": 4509298,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 6.41,
+          "drawsP95": 678,
+          "trianglesP95": 4509298,
+          "geometries": 483,
+          "textures": 126,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.705,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.2,
+          "drawsP95": 678,
+          "trianglesP95": 4509298,
+          "geometries": 483,
+          "textures": 126,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 678,
+          "trianglesP95": 4509298,
+          "geometries": 483,
+          "textures": 126,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.7,
+        "drawsP95": 872,
+        "trianglesP95": 3568264,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.7,
+          "drawsP95": 872,
+          "trianglesP95": 3568264,
+          "geometries": 305,
+          "textures": 89,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 7.52,
+          "drawsP95": 872,
+          "trianglesP95": 3568264,
+          "geometries": 305,
+          "textures": 89,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 872,
+          "trianglesP95": 3568264,
+          "geometries": 305,
+          "textures": 89,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "medians": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 6.8,
+        "drawsP95": 1092,
+        "trianglesP95": 4715581,
+        "onePercentLowFps": 59.524
+      },
+      "windows": [
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 6.8,
+          "drawsP95": 1092,
+          "trianglesP95": 4715581,
+          "geometries": 488,
+          "textures": 126,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 719,
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 7.51,
+          "drawsP95": 1092,
+          "trianglesP95": 4715581,
+          "geometries": 470,
+          "textures": 126,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        },
+        {
+          "frames": 720,
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "onePercentLowFps": 59.524,
+          "stalledFrames": 0,
+          "cpuP95Ms": 6.7,
+          "drawsP95": 1092,
+          "trianglesP95": 4715581,
+          "geometries": 470,
+          "textures": 126,
+          "lods": "z19,z17,z16,z15,z14,z13,z12"
+        }
+      ]
+    }
+  ],
+  "refreshedView": "C03",
+  "originalControl": "/Users/eivindstormyr/Documents/ChatGPT/flightsim/experiments/aro-reconstruction-challenge/c04/evidence/baseline/performance.json",
+  "refreshedControl": "/Users/eivindstormyr/Documents/ChatGPT/flightsim/experiments/aro-reconstruction-challenge/coverage-v2/evidence/refreshed-control/performance.json"
+}

@@ -1,0 +1,86 @@
+forcing/sups_rao_oms_l2_turb_v00_20210614.nc [('time', 145)]
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00', 'long_name': 'time', 'standard_name': 'time'}
+hfss ('time',) {'units': 'W m-2', 'long_name': 'surface_upward_sensible_heat_flux'}
+hfss_flag ('time',) {'long_name': 'quality_flag_of_surface_upward_sensible_heat_flux'}
+hfls ('time',) {'units': 'W m-2', 'long_name': 'surface_upward_latent_heat_flux'}
+hfls_flag ('time',) {'long_name': 'quality_flag_of_surface_upward_latent_heat_flux'}
+forcing/sups_rao_oms_l2_turb_v00_20210627.nc [('time', 145)]
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00', 'long_name': 'time', 'standard_name': 'time'}
+hfss ('time',) {'units': 'W m-2', 'long_name': 'surface_upward_sensible_heat_flux'}
+hfss_flag ('time',) {'long_name': 'quality_flag_of_surface_upward_sensible_heat_flux'}
+hfls ('time',) {'units': 'W m-2', 'long_name': 'surface_upward_latent_heat_flux'}
+hfls_flag ('time',) {'long_name': 'quality_flag_of_surface_upward_latent_heat_flux'}
+forcing/sups_rao_sonde00_l1_any_v00_20210614104500.nc [('time', 6847), ('nv', 2)]
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00 UTC', 'standard_name': 'time'}
+time_bnds ('time', 'nv') {'long_name': 'start and end of time averaging intervals'}
+ta ('time',) {'units': 'K', 'long_name': 'air temperature', 'standard_name': 'air_temperature'}
+pa ('time',) {'units': 'Pa', 'long_name': 'air pressure', 'standard_name': 'air_pressure '}
+hur ('time',) {'units': '1', 'long_name': 'relative humidity of air', 'standard_name': 'relative_humidity'}
+wspeed ('time',) {'units': 'm s-1', 'long_name': 'wind speed', 'standard_name': 'wind_speed'}
+wdir ('time',) {'units': 'degree', 'long_name': 'wind direction', 'standard_name': 'wind_from_direction'}
+lat ('time',) {'units': 'degrees_north', 'long_name': 'latitude', 'standard_name': 'latitude'}
+lon ('time',) {'units': 'degrees_east', 'long_name': 'longitude', 'standard_name': 'longitude'}
+zg ('time',) {'units': 'm', 'long_name': 'geopotential height above mean sea level', 'standard_name': 'geopotential_height'}
+zsl_start () {'units': 'm', 'long_name': 'altitude above mean sea level of start location'}
+lon_start () {'units': 'degrees_east', 'long_name': 'longitude of start location'}
+lat_start () {'units': 'degrees_north', 'long_name': 'latitude of start location'}
+forcing/sups_rao_sonde00_l1_any_v00_20210614164500.nc [('time', 5129), ('nv', 2)]
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00 UTC', 'standard_name': 'time'}
+time_bnds ('time', 'nv') {'long_name': 'start and end of time averaging intervals'}
+ta ('time',) {'units': 'K', 'long_name': 'air temperature', 'standard_name': 'air_temperature'}
+pa ('time',) {'units': 'Pa', 'long_name': 'air pressure', 'standard_name': 'air_pressure '}
+hur ('time',) {'units': '1', 'long_name': 'relative humidity of air', 'standard_name': 'relative_humidity'}
+wspeed ('time',) {'units': 'm s-1', 'long_name': 'wind speed', 'standard_name': 'wind_speed'}
+wdir ('time',) {'units': 'degree', 'long_name': 'wind direction', 'standard_name': 'wind_from_direction'}
+lat ('time',) {'units': 'degrees_north', 'long_name': 'latitude', 'standard_name': 'latitude'}
+lon ('time',) {'units': 'degrees_east', 'long_name': 'longitude', 'standard_name': 'longitude'}
+zg ('time',) {'units': 'm', 'long_name': 'geopotential height above mean sea level', 'standard_name': 'geopotential_height'}
+zsl_start () {'units': 'm', 'long_name': 'altitude above mean sea level of start location'}
+lon_start () {'units': 'degrees_east', 'long_name': 'longitude of start location'}
+lat_start () {'units': 'degrees_north', 'long_name': 'latitude of start location'}
+forcing/sups_rao_sonde00_l1_any_v00_20210627104500.nc [('time', 7123), ('nv', 2)]
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00 UTC', 'standard_name': 'time'}
+time_bnds ('time', 'nv') {'long_name': 'start and end of time averaging intervals'}
+ta ('time',) {'units': 'K', 'long_name': 'air temperature', 'standard_name': 'air_temperature'}
+pa ('time',) {'units': 'Pa', 'long_name': 'air pressure', 'standard_name': 'air_pressure '}
+hur ('time',) {'units': '1', 'long_name': 'relative humidity of air', 'standard_name': 'relative_humidity'}
+wspeed ('time',) {'units': 'm s-1', 'long_name': 'wind speed', 'standard_name': 'wind_speed'}
+wdir ('time',) {'units': 'degree', 'long_name': 'wind direction', 'standard_name': 'wind_from_direction'}
+lat ('time',) {'units': 'degrees_north', 'long_name': 'latitude', 'standard_name': 'latitude'}
+lon ('time',) {'units': 'degrees_east', 'long_name': 'longitude', 'standard_name': 'longitude'}
+zg ('time',) {'units': 'm', 'long_name': 'geopotential height above mean sea level', 'standard_name': 'geopotential_height'}
+zsl_start () {'units': 'm', 'long_name': 'altitude above mean sea level of start location'}
+lon_start () {'units': 'degrees_east', 'long_name': 'longitude of start location'}
+lat_start () {'units': 'degrees_north', 'long_name': 'latitude of start location'}
+forcing/sups_rao_sonde00_l1_any_v00_20210627164500.nc [('time', 6438), ('nv', 2)]
+time ('time',) {'units': 'seconds since 1970-01-01 00:00:00 UTC', 'standard_name': 'time'}
+time_bnds ('time', 'nv') {'long_name': 'start and end of time averaging intervals'}
+ta ('time',) {'units': 'K', 'long_name': 'air temperature', 'standard_name': 'air_temperature'}
+pa ('time',) {'units': 'Pa', 'long_name': 'air pressure', 'standard_name': 'air_pressure '}
+hur ('time',) {'units': '1', 'long_name': 'relative humidity of air', 'standard_name': 'relative_humidity'}
+wspeed ('time',) {'units': 'm s-1', 'long_name': 'wind speed', 'standard_name': 'wind_speed'}
+wdir ('time',) {'units': 'degree', 'long_name': 'wind direction', 'standard_name': 'wind_from_direction'}
+lat ('time',) {'units': 'degrees_north', 'long_name': 'latitude', 'standard_name': 'latitude'}
+lon ('time',) {'units': 'degrees_east', 'long_name': 'longitude', 'standard_name': 'longitude'}
+zg ('time',) {'units': 'm', 'long_name': 'geopotential height above mean sea level', 'standard_name': 'geopotential_height'}
+zsl_start () {'units': 'm', 'long_name': 'altitude above mean sea level of start location'}
+lon_start () {'units': 'degrees_east', 'long_name': 'longitude of start location'}
+lat_start () {'units': 'degrees_north', 'long_name': 'latitude of start location'}
+fval_fmi_dlidST00_l2_any_v00_20210614.nc [('time', 48), ('height', 100), ('time2', 1440)]
+w2 ('time', 'height') {'units': 'm2/s2', 'long_name': 'variance of vertical velocity', 'standard_name': 'variance of w'}
+mld ('time',) {'units': 'm', 'long_name': 'mixing layer height', 'standard_name': 'atmosphere_boundary_layer_thickness'}
+w ('time2', 'height') {'units': 'm/s', 'long_name': 'vertical velocity ', 'standard_name': 'upward_air_velocity'}
+lat () {'units': 'degrees_north', 'long_name': 'latitude', 'standard_name': 'latitude'}
+lon () {'units': 'degrees_east', 'long_name': 'longitude', 'standard_name': 'longitude'}
+time ('time',) {'units': 'seconds since 2021-06-14T00:30:00.730008064', 'long_name': 'time'}
+height ('height',) {'units': 'm', 'long_name': 'height'}
+time2 ('time2',) {'units': 'seconds since 2021-06-14T00:01:01.930008064', 'long_name': 'time'}
+fval_fmi_dlidST00_l2_any_v00_20210627.nc [('time', 48), ('height', 100), ('time2', 1440)]
+w2 ('time', 'height') {'units': 'm2/s2', 'long_name': 'variance of vertical velocity', 'standard_name': 'variance of w'}
+mld ('time',) {'units': 'm', 'long_name': 'mixing layer height', 'standard_name': 'atmosphere_boundary_layer_thickness'}
+w ('time2', 'height') {'units': 'm/s', 'long_name': 'vertical velocity ', 'standard_name': 'upward_air_velocity'}
+lat () {'units': 'degrees_north', 'long_name': 'latitude', 'standard_name': 'latitude'}
+lon () {'units': 'degrees_east', 'long_name': 'longitude', 'standard_name': 'longitude'}
+time ('time',) {'units': 'seconds since 2021-06-27T00:30:01.720007936', 'long_name': 'time'}
+height ('height',) {'units': 'm', 'long_name': 'height'}
+time2 ('time2',) {'units': 'seconds since 2021-06-27T00:01:02.799983872', 'long_name': 'time'}

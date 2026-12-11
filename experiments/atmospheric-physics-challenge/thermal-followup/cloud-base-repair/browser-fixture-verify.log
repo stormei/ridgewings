@@ -1,0 +1,16 @@
+baseline/index.html: OK
+baseline/game.js: OK
+baseline/local.config.mjs: OK
+baseline/flight-benchmark-server.js: OK
+baseline/atmosphere-profile.js: OK
+baseline/soaring-weather.js: OK
+baseline/thermal-parcels.js: OK
+candidate/index.html: OK
+candidate/game.js: OK
+candidate/local.config.mjs: OK
+candidate/flight-benchmark-server.js: OK
+candidate/atmosphere-profile.js: OK
+candidate/soaring-weather.js: OK
+candidate/thermal-parcels.js: OK
+candidate/imported-moist-plume.js: OK
+candidate/convective-boundary-layer.js: OK

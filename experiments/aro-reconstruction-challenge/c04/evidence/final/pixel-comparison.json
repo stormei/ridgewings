@@ -1,0 +1,42 @@
+{
+  "C01": {
+    "meanAbsoluteChannelDelta": 0.12418583622685185,
+    "pixelsAbove8Of255Percent": 0.5826822916666666,
+    "identicalPixelPercent": 98.8623046875
+  },
+  "C02": {
+    "meanAbsoluteChannelDelta": 0.07075086805555555,
+    "pixelsAbove8Of255Percent": 0.2791883680555556,
+    "identicalPixelPercent": 98.85546875
+  },
+  "C03": {
+    "meanAbsoluteChannelDelta": 0.03402090567129629,
+    "pixelsAbove8Of255Percent": 0.10991753472222224,
+    "identicalPixelPercent": 99.72786458333334
+  },
+  "C04": {
+    "meanAbsoluteChannelDelta": 0.09234772858796296,
+    "pixelsAbove8Of255Percent": 0.4286024305555556,
+    "identicalPixelPercent": 98.13031684027777
+  },
+  "C05": {
+    "meanAbsoluteChannelDelta": 0.05163158275462963,
+    "pixelsAbove8Of255Percent": 0.2720269097222222,
+    "identicalPixelPercent": 99.03602430555556
+  },
+  "C06": {
+    "meanAbsoluteChannelDelta": 0.14976381655092594,
+    "pixelsAbove8Of255Percent": 0.7344835069444444,
+    "identicalPixelPercent": 98.15972222222223
+  },
+  "C07": {
+    "meanAbsoluteChannelDelta": 0.03936595775462963,
+    "pixelsAbove8Of255Percent": 0.15516493055555555,
+    "identicalPixelPercent": 98.69368489583333
+  },
+  "C08": {
+    "meanAbsoluteChannelDelta": 0.012528573495370371,
+    "pixelsAbove8Of255Percent": 0.05392795138888888,
+    "identicalPixelPercent": 99.59016927083333
+  }
+}

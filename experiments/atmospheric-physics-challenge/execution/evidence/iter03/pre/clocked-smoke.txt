@@ -1,0 +1,1 @@
+Clocked warm start and non-evolving queries passed.

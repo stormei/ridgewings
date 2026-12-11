@@ -1,0 +1,4 @@
+Denied ../ground-truth/perturbations.json EPERM
+Denied /Users/eivindstormyr/Documents/ChatGPT/flightsim/experiments/as33-calibration-challenge/../../public/jsbsim-data/aircraft/as33/as33.xml EPERM
+Denied /tmp/flightline-as33-stall-retest.fTvU9j/original.xml EPERM
+Perturbed XML available 18925

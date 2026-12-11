@@ -1,0 +1,80 @@
+{
+  "before": {
+    "actuators": 16,
+    "needles": 10,
+    "display_surfaces": 12,
+    "live_textures": 5,
+    "display_redraws": {
+      "ALTIMETER": 1,
+      "COMPASS": 26,
+      "NAV": 34,
+      "RADIO": 1,
+      "VARIO": 34
+    },
+    "instrument_lighting": 1,
+    "flightData": {
+      "iasKph": 97.70911548493322,
+      "altitudeM": 1459.4601399595963,
+      "varioMps": -2.3073554416140123,
+      "headingDeg": 67.79486219110987,
+      "qnhHpa": 1013.2554470072745,
+      "activeMHz": 123.5,
+      "standbyMHz": 122.475,
+      "backupVarioMps": -3.014546614835019,
+      "latitude": 62.65166329763293,
+      "longitude": 9.85386628764931
+    }
+  },
+  "committedRadioChange": {
+    "actuators": 16,
+    "needles": 10,
+    "display_surfaces": 12,
+    "live_textures": 5,
+    "display_redraws": {
+      "ALTIMETER": 1,
+      "COMPASS": 38,
+      "NAV": 520,
+      "RADIO": 2,
+      "VARIO": 310
+    },
+    "instrument_lighting": 1,
+    "flightData": {
+      "iasKph": 91.90817287952791,
+      "altitudeM": 1370.4284820364994,
+      "varioMps": -1.2672739104518198,
+      "headingDeg": 67.5513693236926,
+      "qnhHpa": 1013.2554470072745,
+      "activeMHz": 123.505,
+      "standbyMHz": 122.475,
+      "backupVarioMps": -1.3914546705722346,
+      "latitude": 62.658299623367206,
+      "longitude": 9.8956592013835
+    }
+  },
+  "restored": {
+    "actuators": 16,
+    "needles": 10,
+    "display_surfaces": 12,
+    "live_textures": 5,
+    "display_redraws": {
+      "ALTIMETER": 1,
+      "COMPASS": 43,
+      "NAV": 669,
+      "RADIO": 3,
+      "VARIO": 388
+    },
+    "instrument_lighting": 1,
+    "flightData": {
+      "iasKph": 107.21840237089398,
+      "altitudeM": 1326.977449624847,
+      "varioMps": -1.801864821152721,
+      "headingDeg": 67.33007211378606,
+      "qnhHpa": 1013.2554470072745,
+      "activeMHz": 123.5,
+      "standbyMHz": 122.475,
+      "backupVarioMps": -1.8842820934142637,
+      "latitude": 62.660374610020746,
+      "longitude": 9.90846575630602
+    }
+  }
+}

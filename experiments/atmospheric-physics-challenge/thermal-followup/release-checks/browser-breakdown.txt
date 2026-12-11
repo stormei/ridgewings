@@ -1,0 +1,6 @@
+off baseline 5 median per-run fps 53.58 median per-run CPU ms 6.69 median pooled frame ms 16.7 frames over 50 ms 220 median CPU preceding recorded slow frames ms 20.85
+off candidate 5 median per-run fps 52.91 median per-run CPU ms 7.24 median pooled frame ms 16.7 frames over 50 ms 496 median CPU preceding recorded slow frames ms 32.5
+off optimization-build 5 median per-run fps 52.91 median per-run CPU ms 7.24 median pooled frame ms 16.7 frames over 50 ms 496 median CPU preceding recorded slow frames ms 32.5
+on baseline 5 median per-run fps 51.01 median per-run CPU ms 9.15 median pooled frame ms 16.7 frames over 50 ms 489 median CPU preceding recorded slow frames ms 37.6
+on candidate 5 median per-run fps 49.17 median per-run CPU ms 10.65 median pooled frame ms 16.7 frames over 50 ms 490 median CPU preceding recorded slow frames ms 38.1
+on optimization-build 5 median per-run fps 49.17 median per-run CPU ms 10.65 median pooled frame ms 16.7 frames over 50 ms 490 median CPU preceding recorded slow frames ms 38.1

@@ -1,0 +1,18 @@
+{
+  "stable": "8e87adfa0e40ea8f19263be15b5144ededce44d5",
+  "candidate": "bd530b90ae378331c4ec869aa4d0be3509491500",
+  "frozenAtUtc": "2026-12-11T09:25:32.085093+00:00",
+  "scope": "Selected after development, headless regression and deterministic replay. Browser performance remains unscored.",
+  "evaluationSha256": {
+    "approved-protocol.md": "80693b965a81a18cb55b37f700a4406aa2bbecd068ccff98a289080cd2f87acd",
+    "reserved-quality-audit.txt": "0023880efe8aced7338c06084fce31c64db9d792f4324b04ec35377301885aae",
+    "development.mjs": "8cb07723b1288e64cabc984b97dcc67fb6cd04fb19892cb77db4d15fff6f937d",
+    "analytic.mjs": "367db50d6ce3c023d03e9621c470cd19dd426d8a455a2e012fc6bc75bf220e14",
+    "measure-circling.mjs": "1555e95b27e3e42ebe5f67603e2fedb08db61ad9b909184c9090feb97b314802",
+    "field-validation.py": "79b0728b094b893efc88585c9cc1aa36efbdfaa9720760aa90d3e5ce0f96eed0",
+    "field-model.mjs": "709cf7b7da7215e7bdc1cd3183947ec9f2f664e4ad67c8edba343bdf37c7e175",
+    "sealed-lidar.sha256": "1e29f506f9c26a9154b339455d9594f5d8090b4156c1c025bd2950eff7409c1d",
+    "sealed-forcing.sha256": "306cca11700a1e963c9f7a57c106fa591c3d0c0875506059eae94c876cd47d41",
+    "sealed-cloudnet.sha256": "c07ab8f1afed50ad5bdae529380247f5c67f5ce089450779e61a1574f6cca63c"
+  }
+}

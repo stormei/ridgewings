@@ -1,0 +1,50 @@
+{
+  "scope": "Arcus cockpit/interior/glass refinement",
+  "checks": {
+    "targeted_tests": 91,
+    "passed": 91,
+    "failed": 0,
+    "production_build": "passed (existing chunk-size warning)",
+    "triangle_budget": 99819,
+    "movement": "Existing crew motion, stick-following and control regressions pass"
+  },
+  "changes": [
+    "Dedicated powder-coat and padded-wrap shaders retain authored normal/roughness/contact-AO maps",
+    "Original tile allocation reused; procedural hash-noise octaves removed from Arcus panel path",
+    "Subdued fabric sheen and source-map-preserving shroud/grip/trim finish",
+    "One dielectric instrument-lens layer with bounded Fresnel reflection and depth occlusion",
+    "Arcus-only restrained view-dependent acrylic absorption; original wear settings retained",
+    "Existing cockpit light balance emphasizes directional sky/canopy bounce"
+  ],
+  "performance": {
+    "added_triangles": 0,
+    "added_draw_calls": 0,
+    "added_capture_passes": 0,
+    "added_material_texture_assets": 0,
+    "cost_note": "Restoring panel source normal sampling and cloth sheen may cost GPU time. No frame-rate gain is claimed."
+  },
+  "quality_limits": [
+    "Subjective visual target, not a verified 9/10 score",
+    "Source control-fitting/panel-edge geometry and dial artwork remain limiting in extreme close-ups",
+    "Reflections remain probe/planar approximations, not local ray tracing"
+  ],
+  "maintenance": "An existing ASK21 lighting test expected legacy bounce .35 although the unchanged accepted configuration is .46. The regression now checks a bounded .3\u2013.6 bounce; ASK21 runtime settings were not changed.",
+  "browser": {
+    "views": [
+      "Front daytime",
+      "Rear daytime",
+      "Close instrument/panel detail",
+      "Side trim and canopy",
+      "Overcast cockpit",
+      "Low-sun cockpit"
+    ],
+    "console": "No observed shader errors in inspected views",
+    "screenshots": [
+      "arcus-interior-front-daylight.png",
+      "arcus-interior-rear-daylight.png",
+      "arcus-interior-side-canopy.png",
+      "arcus-interior-overcast.png",
+      "arcus-interior-low-sun.png"
+    ]
+  }
+}

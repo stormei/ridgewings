@@ -1,0 +1,4 @@
+{
+  "sample": "{\"fps\":41.59012927598513,\"p95\":34,\"cpu\":14.388333333532016,\"render\":9.956666666517656,\"stalls\":0}",
+  "note": "Whole-scene flight sample; no isolated GPU comparison."
+}

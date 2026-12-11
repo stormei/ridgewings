@@ -1,0 +1,1391 @@
+{
+  "status": "Native Chrome loaded Bjorli, but no valid native timed run completed. Desktop control then reported the Mac locked again; manual unlock requested.",
+  "changes": [
+    "Fine scanned ground remains sharp until actual pixel minification; removed distance-based switch to a magnified scan",
+    "Tree atlas cells increased from 128 to 160 pixels. Same 800 cards, 1600 live tree triangles, six batches. RGBA8 atlas storage including mipmaps rises about 12 to 18.75 MiB; remains below original full-size atlas area",
+    "Streamed terrain vertex work yields in roughly 2 ms CPU slices between rows; final geometry upload and stitching can still stall",
+    "Hidden inspection tabs skip graphics work",
+    "Added gated test1080=1 mode: fixed 1920x1080 render buffer at ratio 1, 16:9 projection, contained within browser viewport; ordinary flight rendering unchanged",
+    "Added asynchronous GPU timing in perf=1 mode with separate status/sample keys and disjoint handling"
+  ],
+  "fallback1080p": {
+    "fps": 28.172057308114226,
+    "low1": 19.23076923076923,
+    "p99": 52,
+    "p95": 50.69999999999709,
+    "cpu": 7.507669616721373,
+    "render": 7.2008849556906736,
+    "stalls": 26,
+    "frames": 339,
+    "elapsedMs": 12033.199999999997,
+    "warmupMs": 5000,
+    "context": {
+      "view": "Field edge",
+      "trees": true,
+      "photo": false,
+      "clouds": "volumetric",
+      "cloudResolution": "0.460",
+      "composite": "scenery-direct",
+      "cloudBudget": "300/0/2",
+      "ready": true,
+      "terrain": "z18,z17,z16,z15,z14,z13,z12",
+      "treeCards": "800",
+      "groundRefreshes": "12",
+      "hidden": false,
+      "baseSignature": "[\"Field edge\",true,false,1920,1080,null]",
+      "signature": "[\"Field edge\",true,false,1920,1080,null,\"0.460\"]",
+      "width": 1920,
+      "height": 1080
+    },
+    "frameTimesMs": [
+      50,
+      48.69999999999709,
+      32.59999999999127,
+      35.30000000000291,
+      33.40000000000873,
+      49.89999999999418,
+      32.5,
+      16.89999999999418,
+      32,
+      33.30000000000291,
+      51.19999999999709,
+      17.5,
+      31.30000000000291,
+      35.40000000000873,
+      33.29999999998836,
+      33.30000000000291,
+      50,
+      32.60000000000582,
+      50.69999999999709,
+      16.39999999999418,
+      32.40000000000873,
+      34,
+      33.89999999999418,
+      33.40000000000873,
+      50,
+      31.29999999998836,
+      35.30000000000291,
+      16.69999999999709,
+      50,
+      33.30000000000291,
+      33.40000000000873,
+      47.89999999999418,
+      33.39999999999418,
+      35.30000000000291,
+      16.69999999999709,
+      49.90000000000873,
+      33.39999999999418,
+      48.10000000000582,
+      16.5,
+      35.39999999999418,
+      32.19999999999709,
+      34.5,
+      48,
+      35.30000000000291,
+      33.40000000000873,
+      16.69999999999709,
+      48.19999999999709,
+      34.5,
+      33.30000000000291,
+      50.59999999999127,
+      33.30000000000291,
+      50,
+      33.40000000000873,
+      49.89999999999418,
+      16.69999999999709,
+      33,
+      33.69999999999709,
+      49.10000000000582,
+      34.19999999999709,
+      48.10000000000582,
+      33.30000000000291,
+      33.29999999998836,
+      52,
+      33.40000000000873,
+      33.19999999999709,
+      33.39999999999418,
+      33.40000000000873,
+      47.89999999999418,
+      35.40000000000873,
+      32.19999999999709,
+      34.5,
+      15.89999999999418,
+      50.69999999999709,
+      33.30000000000291,
+      33.30000000000291,
+      50,
+      31.39999999999418,
+      51.20000000001164,
+      34.09999999999127,
+      33.30000000000291,
+      49.30000000000291,
+      32.5,
+      32.89999999999418,
+      51.40000000000873,
+      34,
+      49.89999999999418,
+      33.39999999999418,
+      33.30000000000291,
+      48,
+      35.40000000000873,
+      50,
+      33.29999999998836,
+      16.60000000000582,
+      32.80000000000291,
+      33.89999999999418,
+      33.40000000000873,
+      33.29999999998836,
+      33.30000000000291,
+      33.40000000000873,
+      33.29999999998836,
+      31.30000000000291,
+      35.30000000000291,
+      32.60000000000582,
+      50.79999999998836,
+      33.30000000000291,
+      15,
+      35,
+      50,
+      31.30000000000291,
+      51.89999999999418,
+      33.5,
+      33.30000000000291,
+      33.30000000000291,
+      16,
+      50.69999999999709,
+      33.30000000000291,
+      50.10000000000582,
+      31.29999999998836,
+      35.40000000000873,
+      47.89999999999418,
+      35.30000000000291,
+      33.39999999999418,
+      50,
+      33.30000000000291,
+      33.40000000000873,
+      33.19999999999709,
+      33.39999999999418,
+      33.30000000000291,
+      33.39999999999418,
+      16.60000000000582,
+      48.10000000000582,
+      18.59999999999127,
+      33.30000000000291,
+      50,
+      16.69999999999709,
+      33.30000000000291,
+      31.39999999999418,
+      33.70000000001164,
+      35,
+      33.29999999998836,
+      49.90000000000873,
+      16.80000000000291,
+      50,
+      16.59999999999127,
+      33.40000000000873,
+      31.79999999998836,
+      51.5,
+      33.30000000000291,
+      33.40000000000873,
+      31.29999999998836,
+      16.60000000000582,
+      51.89999999999418,
+      33.5,
+      33.40000000000873,
+      33.30000000000291,
+      50,
+      33.29999999998836,
+      33.30000000000291,
+      16.69999999999709,
+      50,
+      33.30000000000291,
+      33.30000000000291,
+      50,
+      33.39999999999418,
+      33.30000000000291,
+      32.30000000000291,
+      34.39999999999418,
+      32.60000000000582,
+      34,
+      33.39999999999418,
+      33.30000000000291,
+      33.30000000000291,
+      50.10000000000582,
+      32.59999999999127,
+      50.69999999999709,
+      31.40000000000873,
+      35.30000000000291,
+      49.89999999999418,
+      33.39999999999418,
+      48.10000000000582,
+      35.19999999999709,
+      32.60000000000582,
+      50.69999999999709,
+      33.39999999999418,
+      33.30000000000291,
+      16.60000000000582,
+      33.39999999999418,
+      48,
+      33.30000000000291,
+      35.19999999999709,
+      31.60000000000582,
+      33.19999999999709,
+      35.39999999999418,
+      32.80000000000291,
+      32.10000000000582,
+      51.69999999999709,
+      50,
+      14.69999999999709,
+      50,
+      34.30000000000291,
+      32.39999999999418,
+      35.30000000000291,
+      32,
+      34.69999999999709,
+      33.30000000000291,
+      33.30000000000291,
+      31.30000000000291,
+      35.39999999999418,
+      31.30000000000291,
+      33.30000000000291,
+      52,
+      16.80000000000291,
+      50,
+      14.599999999991269,
+      35.40000000000873,
+      33.29999999998836,
+      50,
+      33.30000000000291,
+      33.30000000000291,
+      16.69999999999709,
+      31.40000000000873,
+      52,
+      32.89999999999418,
+      50.30000000000291,
+      33.39999999999418,
+      33.30000000000291,
+      50.10000000000582,
+      33.29999999998836,
+      33.30000000000291,
+      33.30000000000291,
+      33.39999999999418,
+      33.30000000000291,
+      33.30000000000291,
+      33.39999999999418,
+      14.80000000000291,
+      51.90000000000873,
+      33.29999999998836,
+      33.30000000000291,
+      16.69999999999709,
+      33.30000000000291,
+      50.10000000000582,
+      33.30000000000291,
+      16.69999999999709,
+      33.30000000000291,
+      33.19999999999709,
+      33.39999999999418,
+      33.40000000000873,
+      48,
+      35.19999999999709,
+      33.30000000000291,
+      48.19999999999709,
+      35.19999999999709,
+      50,
+      33.30000000000291,
+      33.39999999999418,
+      33.40000000000873,
+      31.29999999998836,
+      33.30000000000291,
+      18.69999999999709,
+      50,
+      33.30000000000291,
+      33.30000000000291,
+      49,
+      34.39999999999418,
+      33.30000000000291,
+      50,
+      33.40000000000873,
+      49.89999999999418,
+      33.39999999999418,
+      31.30000000000291,
+      18.5,
+      33.60000000000582,
+      33.30000000000291,
+      33.19999999999709,
+      33.5,
+      33.19999999999709,
+      33.39999999999418,
+      33.30000000000291,
+      32.69999999999709,
+      34,
+      31.40000000000873,
+      33.30000000000291,
+      35.29999999998836,
+      31.40000000000873,
+      51.19999999999709,
+      34,
+      33.39999999999418,
+      33.30000000000291,
+      16.69999999999709,
+      50,
+      31.40000000000873,
+      33.30000000000291,
+      51.89999999999418,
+      33.39999999999418,
+      33.30000000000291,
+      31.30000000000291,
+      18.80000000000291,
+      48,
+      35.19999999999709,
+      33.39999999999418,
+      16.70000000001164,
+      49.89999999999418,
+      33.39999999999418,
+      33.40000000000873,
+      49.89999999999418,
+      33.30000000000291,
+      31.39999999999418,
+      18.60000000000582,
+      33.39999999999418,
+      33.30000000000291,
+      48,
+      18.69999999999709,
+      31.30000000000291,
+      33.30000000000291,
+      35.39999999999418,
+      33.30000000000291,
+      33.40000000000873,
+      33.29999999998836,
+      33.30000000000291,
+      31.30000000000291,
+      35.39999999999418,
+      50,
+      33.30000000000291,
+      33.30000000000291,
+      50,
+      15.39999999999418,
+      34.70000000001164,
+      33.29999999998836,
+      33.30000000000291,
+      33.40000000000873,
+      50,
+      16.59999999999127,
+      31.40000000000873,
+      35.19999999999709,
+      31.39999999999418,
+      52,
+      33.40000000000873,
+      33.19999999999709,
+      50
+    ],
+    "slowFrames": [
+      {
+        "atMs": 50,
+        "frameMs": 50,
+        "previousCpuMs": 6.100000008940697,
+        "renderSubmissionMs": 5.799999997019768,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 98.69999999999709,
+        "frameMs": 48.69999999999709,
+        "previousCpuMs": 8.5,
+        "renderSubmissionMs": 8.099999994039536,
+        "stages": {
+          "inspection": 0.20000000298023224,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0
+        }
+      },
+      {
+        "atMs": 249.89999999999418,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 7.600000008940697,
+        "renderSubmissionMs": 7.299999997019768,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 415.79999999998836,
+        "frameMs": 51.19999999999709,
+        "previousCpuMs": 9.200000002980232,
+        "renderSubmissionMs": 9,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.10000000894069672,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 616.5999999999913,
+        "frameMs": 50,
+        "previousCpuMs": 6.799999997019768,
+        "renderSubmissionMs": 6.5999999940395355,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 699.8999999999942,
+        "frameMs": 50.69999999999709,
+        "previousCpuMs": 7.199999988079071,
+        "renderSubmissionMs": 6.799999997019768,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 900,
+        "frameMs": 50,
+        "previousCpuMs": 8.300000011920929,
+        "renderSubmissionMs": 8.200000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 1033.2999999999884,
+        "frameMs": 50,
+        "previousCpuMs": 9.400000005960464,
+        "renderSubmissionMs": 9.100000008940697,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.19999998807907104
+        }
+      },
+      {
+        "atMs": 1147.8999999999942,
+        "frameMs": 47.89999999999418,
+        "previousCpuMs": 7.200000002980232,
+        "renderSubmissionMs": 6.799999997019768,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.29999999701976776
+        }
+      },
+      {
+        "atMs": 1283.199999999997,
+        "frameMs": 49.90000000000873,
+        "previousCpuMs": 7.199999988079071,
+        "renderSubmissionMs": 6.899999991059303,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0.09999999403953552,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 1364.699999999997,
+        "frameMs": 48.10000000000582,
+        "previousCpuMs": 7.299999997019768,
+        "renderSubmissionMs": 6.799999997019768,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0.09999999403953552,
+          "scenery": 0,
+          "environment": 0.30000001192092896
+        }
+      },
+      {
+        "atMs": 1531.2999999999884,
+        "frameMs": 48,
+        "previousCpuMs": 7.800000011920929,
+        "renderSubmissionMs": 7.299999997019768,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0.10000000894069672,
+          "scenery": 0,
+          "environment": 0.29999999701976776
+        }
+      },
+      {
+        "atMs": 1664.8999999999942,
+        "frameMs": 48.19999999999709,
+        "previousCpuMs": 7.299999997019768,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.29999999701976776
+        }
+      },
+      {
+        "atMs": 1783.2999999999884,
+        "frameMs": 50.59999999999127,
+        "previousCpuMs": 8.700000002980232,
+        "renderSubmissionMs": 8.200000002980232,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 1866.5999999999913,
+        "frameMs": 50,
+        "previousCpuMs": 6.600000008940697,
+        "renderSubmissionMs": 6.199999988079071,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 1949.8999999999942,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 10.100000008940697,
+        "renderSubmissionMs": 9.600000008940697,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.19999998807907104
+        }
+      },
+      {
+        "atMs": 2082.399999999994,
+        "frameMs": 49.10000000000582,
+        "previousCpuMs": 7.799999997019768,
+        "renderSubmissionMs": 7.299999997019768,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 2164.699999999997,
+        "frameMs": 48.10000000000582,
+        "previousCpuMs": 7.9000000059604645,
+        "renderSubmissionMs": 7.5999999940395355,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 2283.2999999999884,
+        "frameMs": 52,
+        "previousCpuMs": 7.100000008940697,
+        "renderSubmissionMs": 6.700000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.19999998807907104
+        }
+      },
+      {
+        "atMs": 2464.5999999999913,
+        "frameMs": 47.89999999999418,
+        "previousCpuMs": 6.5999999940395355,
+        "renderSubmissionMs": 6.299999997019768,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 2633.2999999999884,
+        "frameMs": 50.69999999999709,
+        "previousCpuMs": 6.700000002980232,
+        "renderSubmissionMs": 6.300000011920929,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.19999998807907104
+        }
+      },
+      {
+        "atMs": 2749.899999999994,
+        "frameMs": 50,
+        "previousCpuMs": 6.699999988079071,
+        "renderSubmissionMs": 6.399999991059303,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 2832.5,
+        "frameMs": 51.20000000001164,
+        "previousCpuMs": 6.5999999940395355,
+        "renderSubmissionMs": 6.199999988079071,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0.09999999403953552,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 2949.199999999997,
+        "frameMs": 49.30000000000291,
+        "previousCpuMs": 7.899999991059303,
+        "renderSubmissionMs": 7.5999999940395355,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 3066,
+        "frameMs": 51.40000000000873,
+        "previousCpuMs": 7,
+        "renderSubmissionMs": 6.600000008940697,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 3149.899999999994,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 7.699999988079071,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.4000000059604645
+        }
+      },
+      {
+        "atMs": 3264.5999999999913,
+        "frameMs": 48,
+        "previousCpuMs": 9.400000005960464,
+        "renderSubmissionMs": 9,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 3350,
+        "frameMs": 50,
+        "previousCpuMs": 8.400000005960464,
+        "renderSubmissionMs": 8.100000008940697,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 3783.2999999999884,
+        "frameMs": 50.79999999998836,
+        "previousCpuMs": 7.4000000059604645,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 3916.5999999999913,
+        "frameMs": 50,
+        "previousCpuMs": 8,
+        "renderSubmissionMs": 7.700000002980232,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0.10000000894069672,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 3999.7999999999884,
+        "frameMs": 51.89999999999418,
+        "previousCpuMs": 9,
+        "renderSubmissionMs": 8.700000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 4166.599999999991,
+        "frameMs": 50.69999999999709,
+        "previousCpuMs": 6.299999997019768,
+        "renderSubmissionMs": 6.0999999940395355,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 4250,
+        "frameMs": 50.10000000000582,
+        "previousCpuMs": 7,
+        "renderSubmissionMs": 6.5999999940395355,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 4364.599999999991,
+        "frameMs": 47.89999999999418,
+        "previousCpuMs": 7.199999988079071,
+        "renderSubmissionMs": 6.899999991059303,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0.09999999403953552,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 4483.299999999988,
+        "frameMs": 50,
+        "previousCpuMs": 8.200000002980232,
+        "renderSubmissionMs": 8,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0
+        }
+      },
+      {
+        "atMs": 4748,
+        "frameMs": 48.10000000000582,
+        "previousCpuMs": 7,
+        "renderSubmissionMs": 6.700000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 4849.899999999994,
+        "frameMs": 50,
+        "previousCpuMs": 5.399999991059303,
+        "renderSubmissionMs": 5.299999997019768,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 5083.199999999997,
+        "frameMs": 49.90000000000873,
+        "previousCpuMs": 7.700000002980232,
+        "renderSubmissionMs": 7.4000000059604645,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 5150,
+        "frameMs": 50,
+        "previousCpuMs": 5.600000008940697,
+        "renderSubmissionMs": 5.4000000059604645,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 5283.299999999988,
+        "frameMs": 51.5,
+        "previousCpuMs": 7.100000008940697,
+        "renderSubmissionMs": 6.699999988079071,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 5449.799999999988,
+        "frameMs": 51.89999999999418,
+        "previousCpuMs": 6.399999991059303,
+        "renderSubmissionMs": 6.299999997019768,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 5600,
+        "frameMs": 50,
+        "previousCpuMs": 7.899999991059303,
+        "renderSubmissionMs": 7.5999999940395355,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 5733.299999999988,
+        "frameMs": 50,
+        "previousCpuMs": 6.5,
+        "renderSubmissionMs": 6.299999997019768,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 5849.899999999994,
+        "frameMs": 50,
+        "previousCpuMs": 7,
+        "renderSubmissionMs": 6.700000002980232,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 6200,
+        "frameMs": 50.10000000000582,
+        "previousCpuMs": 6.700000002980232,
+        "renderSubmissionMs": 6.5,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 6283.299999999988,
+        "frameMs": 50.69999999999709,
+        "previousCpuMs": 6.700000002980232,
+        "renderSubmissionMs": 6.300000011920929,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.29999999701976776
+        }
+      },
+      {
+        "atMs": 6399.899999999994,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 7.399999991059303,
+        "renderSubmissionMs": 7.0999999940395355,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 6481.399999999994,
+        "frameMs": 48.10000000000582,
+        "previousCpuMs": 8.299999997019768,
+        "renderSubmissionMs": 8,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0.09999999403953552,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 6599.899999999994,
+        "frameMs": 50.69999999999709,
+        "previousCpuMs": 10.900000005960464,
+        "renderSubmissionMs": 10.700000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 6764.599999999991,
+        "frameMs": 48,
+        "previousCpuMs": 10.5,
+        "renderSubmissionMs": 10.099999994039536,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 7049.899999999994,
+        "frameMs": 51.69999999999709,
+        "previousCpuMs": 7.300000011920929,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 7099.899999999994,
+        "frameMs": 50,
+        "previousCpuMs": 7.200000002980232,
+        "renderSubmissionMs": 6.799999997019768,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 7164.599999999991,
+        "frameMs": 50,
+        "previousCpuMs": 7.799999997019768,
+        "renderSubmissionMs": 7.5999999940395355,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 7583.199999999997,
+        "frameMs": 52,
+        "previousCpuMs": 8.100000008940697,
+        "renderSubmissionMs": 7.700000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 7650,
+        "frameMs": 50,
+        "previousCpuMs": 7.0999999940395355,
+        "renderSubmissionMs": 6.899999991059303,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0.09999999403953552,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 7783.299999999988,
+        "frameMs": 50,
+        "previousCpuMs": 7.700000002980232,
+        "renderSubmissionMs": 7.5,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 7950,
+        "frameMs": 52,
+        "previousCpuMs": 6.9000000059604645,
+        "renderSubmissionMs": 6.5,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 8033.199999999997,
+        "frameMs": 50.30000000000291,
+        "previousCpuMs": 6.799999997019768,
+        "renderSubmissionMs": 6.399999991059303,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 8150,
+        "frameMs": 50.10000000000582,
+        "previousCpuMs": 7.200000002980232,
+        "renderSubmissionMs": 6.799999997019768,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 8450,
+        "frameMs": 51.90000000000873,
+        "previousCpuMs": 7.299999997019768,
+        "renderSubmissionMs": 6.899999991059303,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 8616.699999999997,
+        "frameMs": 50.10000000000582,
+        "previousCpuMs": 6.0999999940395355,
+        "renderSubmissionMs": 5.700000002980232,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 8848,
+        "frameMs": 48,
+        "previousCpuMs": 6.5,
+        "renderSubmissionMs": 6.199999988079071,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 8964.699999999997,
+        "frameMs": 48.19999999999709,
+        "previousCpuMs": 6.899999991059303,
+        "renderSubmissionMs": 6.5,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.29999999701976776
+        }
+      },
+      {
+        "atMs": 9049.899999999994,
+        "frameMs": 50,
+        "previousCpuMs": 8.099999994039536,
+        "renderSubmissionMs": 7.5,
+        "stages": {
+          "inspection": 0.20000000298023224,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.29999999701976776
+        }
+      },
+      {
+        "atMs": 9283.299999999988,
+        "frameMs": 50,
+        "previousCpuMs": 5.799999997019768,
+        "renderSubmissionMs": 5.5,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.10000000894069672,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 9398.899999999994,
+        "frameMs": 49,
+        "previousCpuMs": 10.900000005960464,
+        "renderSubmissionMs": 10.5,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.30000001192092896
+        }
+      },
+      {
+        "atMs": 9516.599999999991,
+        "frameMs": 50,
+        "previousCpuMs": 9.700000002980232,
+        "renderSubmissionMs": 9.5,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 9599.899999999994,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 9.700000002980232,
+        "renderSubmissionMs": 9.400000005960464,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 10165.899999999994,
+        "frameMs": 51.19999999999709,
+        "previousCpuMs": 7.299999997019768,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 10333.299999999988,
+        "frameMs": 50,
+        "previousCpuMs": 6.4000000059604645,
+        "renderSubmissionMs": 6.100000008940697,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.19999998807907104
+        }
+      },
+      {
+        "atMs": 10449.899999999994,
+        "frameMs": 51.89999999999418,
+        "previousCpuMs": 7.300000011920929,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 10614.699999999997,
+        "frameMs": 48,
+        "previousCpuMs": 10.899999991059303,
+        "renderSubmissionMs": 10.700000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 10749.899999999994,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 7.200000002980232,
+        "renderSubmissionMs": 6.9000000059604645,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.09999999403953552
+        }
+      },
+      {
+        "atMs": 10866.599999999991,
+        "frameMs": 49.89999999999418,
+        "previousCpuMs": 8.299999997019768,
+        "renderSubmissionMs": 7.799999997019768,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0.09999999403953552,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 11064.599999999991,
+        "frameMs": 48,
+        "previousCpuMs": 7.300000011920929,
+        "renderSubmissionMs": 7.200000002980232,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 11433.299999999988,
+        "frameMs": 50,
+        "previousCpuMs": 7.299999997019768,
+        "renderSubmissionMs": 7,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 11549.899999999994,
+        "frameMs": 50,
+        "previousCpuMs": 6.399999991059303,
+        "renderSubmissionMs": 6,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 11750,
+        "frameMs": 50,
+        "previousCpuMs": 8.400000005960464,
+        "renderSubmissionMs": 8.199999988079071,
+        "stages": {
+          "inspection": 0,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      },
+      {
+        "atMs": 11916.599999999991,
+        "frameMs": 52,
+        "previousCpuMs": 9.200000002980232,
+        "renderSubmissionMs": 8.899999991059303,
+        "stages": {
+          "inspection": 0.10000000894069672,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.20000000298023224
+        }
+      },
+      {
+        "atMs": 12033.199999999997,
+        "frameMs": 50,
+        "previousCpuMs": 7.9000000059604645,
+        "renderSubmissionMs": 7.5999999940395355,
+        "stages": {
+          "inspection": 0.09999999403953552,
+          "vegetation": 0,
+          "scenery": 0,
+          "environment": 0.10000000894069672
+        }
+      }
+    ],
+    "contextAtEnd": {
+      "view": "Field edge",
+      "trees": true,
+      "photo": false,
+      "clouds": "volumetric",
+      "cloudResolution": "0.460",
+      "composite": "scenery-direct",
+      "cloudBudget": "300/0/2",
+      "ready": true,
+      "terrain": "z18,z17,z16,z15,z14,z13,z12",
+      "treeCards": "800",
+      "groundRefreshes": "12",
+      "hidden": false,
+      "baseSignature": "[\"Field edge\",true,false,1920,1080,null]",
+      "signature": "[\"Field edge\",true,false,1920,1080,null,\"0.460\"]",
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "gpuDiagnostic": {
+    "batches": "6",
+    "gpuMs": "19.92",
+    "gpuSamples": "96",
+    "gpuTiming": "available",
+    "height": 1080,
+    "treeCards": "800",
+    "treeTriangles": "1600",
+    "width": 1920
+  },
+  "checks": {
+    "testsPassed": 68,
+    "build": "passed",
+    "browserErrors": []
+  },
+  "limitations": [
+    "Fallback run is in-app, not native Chrome. Native and embedded scenes may have shared GPU resources; this is not an isolated hardware baseline",
+    "GPU timing observation is a rolling asynchronous diagnostic, not a controlled benchmark average",
+    "Remaining stutters are not fixed/validated; scene is still below requested MSFS2024 quality",
+    "Normal-flight aircraft foreground rendering still needs native profiling"
+  ],
+  "nativeTestUrl": "http://127.0.0.1:4173/?location=bjorli&aircraft=ask21&airfieldinspect=1&perf=1&test1080=1",
+  "sourceHashes": {
+    "game.js": "8ccd1f1db451672106e379b2747939cdf76bf0a746aad82035e0b326edaa2ef5",
+    "scenery-work-slice.js": "c8fa0874b076db1d8349ef84fdc12a902a974dab79073b22aa5425302b9ace0d",
+    "terrain-surface-detail.js": "14ab3b2c5b38f574f5d26b9aac9baef6fd8e0a59ba1657abec013a21bfbc4827",
+    "bjorli-vegetation-budget.js": "38e0d2b74c142dfff5101e082d9691ab426793f9c2cdd6fdb0c46bdb34a8a534",
+    "water-gpu-timer.js": "d73570d9ccd79340180c176554f9510ad164dcbf8e44e947e8676be4f98aef0d"
+  }
+}

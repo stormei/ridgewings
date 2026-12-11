@@ -1,0 +1,13 @@
+{
+  "parentRegistrySha256": "be6954f5384c7f6352de10b4b5828234160cbda4d6fc00f7c91d70feab494aef",
+  "freshCohortSha256": "2a9cce7f37567faae66c3fef2246e719dfb9ffabeeab4bba842e577c45218eeb",
+  "cohortCount": 191,
+  "overlapWithPreviouslyScored": 0,
+  "sourceEpoch": "2026-12-10T13:27:13Z",
+  "siteCrs": "EPSG:25832",
+  "selection": {
+    "bounds": "previously excluded reserve interiors, eroded 5 m and clipped to AOI",
+    "guardM": 25,
+    "eligibility": "old verified point and in-use status rules retained"
+  }
+}

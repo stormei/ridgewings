@@ -1,0 +1,4 @@
+   PreventUserIdleDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   pid 20076(caffeinate): [0x000f52f90001a153] 01:10:56 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+   pid 20076(caffeinate): [0x000f52f90005a154] 01:10:56 PreventUserIdleDisplaySleep named: "caffeinate command-line tool"  

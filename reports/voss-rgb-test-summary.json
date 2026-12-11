@@ -1,0 +1,23 @@
+{
+  "testedProject": "Bilde Eidfjord 2025",
+  "testedLocation": "Eidfjord, within the Voss flying region",
+  "sample": {
+    "areaKm2": 0.35,
+    "rasterStepM": 0.25,
+    "pointsRead": 16509910,
+    "nativePixelPercent": 99.99948214285715,
+    "filledPixelPercent": 0.0005178571428571428,
+    "missingPixelPercent": 0.0,
+    "rawLazBytes": 85452552,
+    "texturePngBytes": 10620327
+  },
+  "flightRadiusKm": 120,
+  "potentialLandCoveragePercent": 96.9259525934873,
+  "uncoveredLandKm2": 1110.5530628485758,
+  "nearestSignificantGapKm": 5.622862425400493,
+  "coverageCaveat": "Potential coverage of public Bilde projects from 2020 onward. Not a verification of RGB attributes, point-level completeness, colour quality or redistribution terms for individual projects. Land outline and major lake exclusions are approximate Natural Earth 1:10m; this does not mean 10 m ground resolution.",
+  "airfieldExportJobId": 1823469,
+  "airfieldExportStatus": "processing",
+  "comparison": "voss-rgb-eidfjord-side-by-side.jpg",
+  "coverageFigure": "voss-rgb-potential-coverage.jpg"
+}

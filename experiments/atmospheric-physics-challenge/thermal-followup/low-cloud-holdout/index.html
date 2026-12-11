@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flightline independent low-cloud validation</title>
+<style>
+html{background:#f5f8fa;color:#173041;font:16px/1.55 system-ui,sans-serif}
+body{max-width:62rem;margin:3rem auto;padding:0 1rem}
+h1,h2{line-height:1.15}h2{margin-top:2rem}
+table{background:#fff;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem;text-align:left;border-bottom:1px solid #d5e1e8}
+svg{display:block;width:100%;max-width:35rem;fill:#193642;font:13px system-ui,sans-serif}
+a{color:#08646b}.table{overflow:auto}
+</style>
+<h1>Independent low-cloud validation</h1>
+<p><strong>Frozen holdout result: Fail.</strong> Falkenberg–Lindenberg on 2021-07-10 was the first eligible date in a frozen chronological list of 19 untouched dates. The comparison uses stable <code>8e87adf</code> and optimized <code>689a504</code>. No merge or source change to either simulator revision occurred.</p>
+<p>6 valid half-hour windows ending at 11:30, 12:00, 12:30, 13:00, 13:30, 14:00 UTC. 14 normalized lidar heights were common below the window-specific median cloud bases. Evaluation used real forcing, the same five seeds, and the existing steady half-hour replay. It took 13.70 minutes and finished at 2026-12-11T16:26:54Z.</p>
+<h2>Below-cloud wind variance</h2>
+<p>Normalized RMSE must improve on stable and stay within the RMS spread of the observed within-day profiles. Gate result <strong>Pass</strong>.</p>
+<table><thead><tr><th>Stable normalized RMSE</th><th>Optimized normalized RMSE</th><th>Observed RMS spread limit</th></tr></thead>
+<tbody><tr><td>0.410</td><td>0.095</td><td>0.186</td></tr></tbody></table>
+<svg viewBox="0 0 510 315" role="img" aria-label="Wind variance profile against independent lidar">
+<path d="M62.0 44V257M62 257.0H476" stroke="#dbe5ec"/><text x="62.0" y="279" text-anchor="middle">0.00</text><text x="48" y="261.0" text-anchor="end">0</text><path d="M165.5 44V257M62 203.8H476" stroke="#dbe5ec"/><text x="165.5" y="279" text-anchor="middle">0.12</text><text x="48" y="207.8" text-anchor="end">0.25</text><path d="M269.0 44V257M62 150.5H476" stroke="#dbe5ec"/><text x="269.0" y="279" text-anchor="middle">0.23</text><text x="48" y="154.5" text-anchor="end">0.5</text><path d="M372.5 44V257M62 97.2H476" stroke="#dbe5ec"/><text x="372.5" y="279" text-anchor="middle">0.35</text><text x="48" y="101.2" text-anchor="end">0.75</text><path d="M476.0 44V257M62 44.0H476" stroke="#dbe5ec"/><text x="476.0" y="279" text-anchor="middle">0.47</text><text x="48" y="48.0" text-anchor="end">1</text><polyline points="352.29,225.05 375.63,214.40 386.84,203.75 441.41,193.10 465.36,182.45 446.38,171.80 447.29,161.15 465.62,150.50 476.00,139.85 464.25,129.20 451.27,118.55 407.42,107.90 398.83,97.25 355.23,86.60" fill="none" stroke="#15394d" stroke-width="2.5"/><text x="65" y="23" fill="#15394d">Observed</text><polyline points="62.00,225.05 62.00,214.40 62.00,203.75 62.00,193.10 62.00,182.45 62.01,171.80 62.03,161.15 62.17,150.50 62.76,139.85 63.15,129.20 65.18,118.55 67.73,107.90 68.58,97.25 68.51,86.60" fill="none" stroke="#ac4b25" stroke-width="2.5"/><text x="204" y="23" fill="#ac4b25">Stable</text><polyline points="389.72,225.05 423.62,214.40 442.49,203.75 449.30,193.10 448.21,182.45 438.88,171.80 421.41,161.15 403.35,150.50 377.09,139.85 351.98,129.20 321.65,118.55 291.23,107.90 260.61,97.25 229.96,86.60" fill="none" stroke="#007660" stroke-width="2.5"/><text x="343" y="23" fill="#007660">Optimized</text><text x="268" y="306" text-anchor="middle">Normalized wind variance (σ²w / w*²)</text>
+<text transform="translate(12 154) rotate(-90)" text-anchor="middle">Normalized height (z / zi)</text></svg>
+<h2>Low-cloud base</h2>
+<p>Observed median <strong>1369.307 m AGL</strong> from 76 qualified Cloudnet reports. The absolute median error must be at most the observed interquartile width of <strong>172.685 m</strong>. Gate result <strong>Fail</strong>.</p>
+<table><thead><tr><th>Revision</th><th>Median base (m AGL)</th><th>Signed bias (m)</th><th>Modeled base samples</th></tr></thead>
+<tbody><tr><th>Stable</th><td>1068.216</td><td>-301.091</td><td>900</td></tr><tr><th>Optimized</th><td>1068.216</td><td>-301.091</td><td>900</td></tr></tbody></table>
+<p>Both revisions use the same sounding-based condensation-height calculation. The equal median bases in this replay leave the cloud-base bias unresolved even though the candidate improved vertical-wind variance.</p>
+<h2>Chronological coverage</h2>
+<p>The scan ended at the first eligible date. It screened coverage before model scoring. The lidar and Cloudnet have different footprints, and half-hours from the same episode are correlated.</p>
+<div class="table"><table><thead><tr><th>Date</th><th>Forced windows</th><th>Paired windows</th><th>Common heights</th><th>Coverage</th></tr></thead>
+<tbody><tr><th>20210525</th><td>6</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210526</th><td>2</td><td>—</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210527</th><td>4</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210528</th><td>5</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210529</th><td>6</td><td>3</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210530</th><td>7</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210531</th><td>8</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210615</th><td>5</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210626</th><td>6</td><td>0</td><td>—</td><td>Inconclusive</td></tr><tr><th>20210710</th><td>8</td><td>6</td><td>14</td><td>Qualified</td></tr></tbody></table></div>
+<p><a href="result.json">Measured scores and profiles</a> · <a href="observed.json">Observed cloud bases by half-hour</a> · <a href="coverage.json">Coverage by half-hour</a> · <a href="freeze.json">Frozen evidence manifest</a> · <a href="method.md">Method and observation sources</a> · <a href="README.md">Reproduction</a> · <a href="protocol.bundle">Versioned protocol</a></p>
+</html>

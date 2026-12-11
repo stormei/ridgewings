@@ -1,0 +1,406 @@
+{
+  "control": {
+    "revision": "689a5041b4934694a575d71526b211f2be1b863b",
+    "runtime": {
+      "node": "22.23.5",
+      "acorn": "8.16.0",
+      "ada": "2.9.2",
+      "amaro": "1.1.8",
+      "ares": "1.34.9",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "2.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "modules": "127",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.69.0",
+      "openssl": "3.5.9",
+      "simdjson": "4.5.0",
+      "simdutf": "6.4.2",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "6.29.1",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "12.4.254.21-node.57",
+      "zlib": "1.3.1-e00f703",
+      "zstd": "1.5.7"
+    },
+    "unchangedLabSections": [
+      "thermal",
+      "thermalEnsemble",
+      "parcelKernel",
+      "ridge",
+      "ridgeCloud",
+      "distribution",
+      "gust",
+      "queryEffect",
+      "stability"
+    ],
+    "windPresetParity": [
+      "legacy",
+      "fair",
+      "strong",
+      "blue",
+      "stable",
+      "imported"
+    ],
+    "jsbsimExactParity": true,
+    "jsbsimCases": 14,
+    "maximumNedErrorMps": 4.440892098500626e-16,
+    "maximumExternalVerticalForceLbf": 0,
+    "jsbsimAs33Cases": [
+      "still",
+      "signed-up",
+      "signed-down",
+      "step",
+      "ridge",
+      "thermal",
+      "thermal-following",
+      "imported"
+    ],
+    "terrainCases": 10,
+    "gustCases": 20,
+    "thermalProfileCases": 10,
+    "headlessLabTiming": [
+      {
+        "id": "aircraft centre",
+        "n": 300,
+        "p50Ms": 0.14475000000129512,
+        "p95Ms": 0.22991699999874982
+      },
+      {
+        "id": "two wings",
+        "n": 300,
+        "p50Ms": 0.2387909999997646,
+        "p95Ms": 0.3650419999994483
+      },
+      {
+        "id": "cloud cached ridge",
+        "n": 300,
+        "p50Ms": 0.32433300000047893,
+        "p95Ms": 0.5537089999997988
+      },
+      {
+        "id": "cloud ridge rebuild",
+        "n": 60,
+        "p50Ms": 2.5216660000005504,
+        "p95Ms": 3.4787499999983993
+      },
+      {
+        "id": "map tile, 100 probes",
+        "n": 60,
+        "p50Ms": 12.675666000001002,
+        "p95Ms": 17.214625000000524
+      }
+    ],
+    "archiveSha256": "485cc6dbb5a8daa7cd6eea53a1f3f8267f3d906832c8637eaabf00508c65ea9a"
+  },
+  "001": {
+    "revision": "ada1b8c04beeda939d0ab388eaabcae7905a4546",
+    "runtime": {
+      "node": "22.23.5",
+      "acorn": "8.16.0",
+      "ada": "2.9.2",
+      "amaro": "1.1.8",
+      "ares": "1.34.9",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "2.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "modules": "127",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.69.0",
+      "openssl": "3.5.9",
+      "simdjson": "4.5.0",
+      "simdutf": "6.4.2",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "6.29.1",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "12.4.254.21-node.57",
+      "zlib": "1.3.1-e00f703",
+      "zstd": "1.5.7"
+    },
+    "unchangedLabSections": [
+      "thermal",
+      "thermalEnsemble",
+      "parcelKernel",
+      "ridge",
+      "ridgeCloud",
+      "distribution",
+      "gust",
+      "queryEffect",
+      "stability"
+    ],
+    "windPresetParity": [
+      "legacy",
+      "fair",
+      "strong",
+      "blue",
+      "stable",
+      "imported"
+    ],
+    "jsbsimExactParity": true,
+    "jsbsimCases": 14,
+    "maximumNedErrorMps": 4.440892098500626e-16,
+    "maximumExternalVerticalForceLbf": 0,
+    "jsbsimAs33Cases": [
+      "still",
+      "signed-up",
+      "signed-down",
+      "step",
+      "ridge",
+      "thermal",
+      "thermal-following",
+      "imported"
+    ],
+    "terrainCases": 10,
+    "gustCases": 20,
+    "thermalProfileCases": 10,
+    "headlessLabTiming": [
+      {
+        "id": "aircraft centre",
+        "n": 300,
+        "p50Ms": 0.14991600000030303,
+        "p95Ms": 0.8309590000008029
+      },
+      {
+        "id": "two wings",
+        "n": 300,
+        "p50Ms": 0.24641700000029232,
+        "p95Ms": 3.356707999999344
+      },
+      {
+        "id": "cloud cached ridge",
+        "n": 300,
+        "p50Ms": 0.4216660000001866,
+        "p95Ms": 2.0638339999986783
+      },
+      {
+        "id": "cloud ridge rebuild",
+        "n": 60,
+        "p50Ms": 3.1986660000002303,
+        "p95Ms": 4.9678750000002765
+      },
+      {
+        "id": "map tile, 100 probes",
+        "n": 60,
+        "p50Ms": 14.646500000000742,
+        "p95Ms": 20.288375000000087
+      }
+    ],
+    "archiveSha256": "30220d779219363bbfeec3317a3e0c65e5087e5f796befd1136a4c0fb0d1851a"
+  },
+  "002": {
+    "revision": "a65b0b9ee0fabcf5a3b6fbb9909d5619243e86ad",
+    "runtime": {
+      "node": "22.23.5",
+      "acorn": "8.16.0",
+      "ada": "2.9.2",
+      "amaro": "1.1.8",
+      "ares": "1.34.9",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "2.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "modules": "127",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.69.0",
+      "openssl": "3.5.9",
+      "simdjson": "4.5.0",
+      "simdutf": "6.4.2",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "6.29.1",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "12.4.254.21-node.57",
+      "zlib": "1.3.1-e00f703",
+      "zstd": "1.5.7"
+    },
+    "unchangedLabSections": [
+      "thermal",
+      "thermalEnsemble",
+      "parcelKernel",
+      "ridge",
+      "ridgeCloud",
+      "distribution",
+      "gust",
+      "queryEffect",
+      "stability"
+    ],
+    "windPresetParity": [
+      "legacy",
+      "fair",
+      "strong",
+      "blue",
+      "stable",
+      "imported"
+    ],
+    "jsbsimExactParity": true,
+    "jsbsimCases": 14,
+    "maximumNedErrorMps": 4.440892098500626e-16,
+    "maximumExternalVerticalForceLbf": 0,
+    "jsbsimAs33Cases": [
+      "still",
+      "signed-up",
+      "signed-down",
+      "step",
+      "ridge",
+      "thermal",
+      "thermal-following",
+      "imported"
+    ],
+    "terrainCases": 10,
+    "gustCases": 20,
+    "thermalProfileCases": 10,
+    "headlessLabTiming": [
+      {
+        "id": "aircraft centre",
+        "n": 300,
+        "p50Ms": 0.15183299999989686,
+        "p95Ms": 0.4371659999997064
+      },
+      {
+        "id": "two wings",
+        "n": 300,
+        "p50Ms": 0.24020799999925657,
+        "p95Ms": 0.37462500000037835
+      },
+      {
+        "id": "cloud cached ridge",
+        "n": 300,
+        "p50Ms": 0.39754200000061246,
+        "p95Ms": 0.7373340000012831
+      },
+      {
+        "id": "cloud ridge rebuild",
+        "n": 60,
+        "p50Ms": 3.3816249999999854,
+        "p95Ms": 6.112457999999606
+      },
+      {
+        "id": "map tile, 100 probes",
+        "n": 60,
+        "p50Ms": 13.38799999999901,
+        "p95Ms": 16.84887499999968
+      }
+    ],
+    "archiveSha256": "69e36a2a349704ef6818b28cdf2999cec32541b8c5c037b8b352faa928841378"
+  },
+  "003": {
+    "revision": "00cf2e0cf29122615b35bc00480f0fd93e6f5d47",
+    "runtime": {
+      "node": "22.23.5",
+      "acorn": "8.16.0",
+      "ada": "2.9.2",
+      "amaro": "1.1.8",
+      "ares": "1.34.9",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "2.2.0",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "modules": "127",
+      "napi": "10",
+      "nbytes": "0.1.3",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.69.0",
+      "openssl": "3.5.9",
+      "simdjson": "4.5.0",
+      "simdutf": "6.4.2",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "6.29.1",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "12.4.254.21-node.57",
+      "zlib": "1.3.1-e00f703",
+      "zstd": "1.5.7"
+    },
+    "unchangedLabSections": [
+      "thermal",
+      "thermalEnsemble",
+      "parcelKernel",
+      "ridge",
+      "ridgeCloud",
+      "distribution",
+      "gust",
+      "queryEffect",
+      "stability"
+    ],
+    "windPresetParity": [
+      "legacy",
+      "fair",
+      "strong",
+      "blue",
+      "stable",
+      "imported"
+    ],
+    "jsbsimExactParity": true,
+    "jsbsimCases": 14,
+    "maximumNedErrorMps": 4.440892098500626e-16,
+    "maximumExternalVerticalForceLbf": 0,
+    "jsbsimAs33Cases": [
+      "still",
+      "signed-up",
+      "signed-down",
+      "step",
+      "ridge",
+      "thermal",
+      "thermal-following",
+      "imported"
+    ],
+    "terrainCases": 10,
+    "gustCases": 20,
+    "thermalProfileCases": 10,
+    "headlessLabTiming": [
+      {
+        "id": "aircraft centre",
+        "n": 300,
+        "p50Ms": 0.15129199999864795,
+        "p95Ms": 0.2931250000001455
+      },
+      {
+        "id": "two wings",
+        "n": 300,
+        "p50Ms": 0.24633299999914016,
+        "p95Ms": 0.48879200000010314
+      },
+      {
+        "id": "cloud cached ridge",
+        "n": 300,
+        "p50Ms": 0.42608300000028976,
+        "p95Ms": 1.2185839999983727
+      },
+      {
+        "id": "cloud ridge rebuild",
+        "n": 60,
+        "p50Ms": 3.955500000000029,
+        "p95Ms": 5.442500000001019
+      },
+      {
+        "id": "map tile, 100 probes",
+        "n": 60,
+        "p50Ms": 13.76629099999991,
+        "p95Ms": 17.33245800000077
+      }
+    ],
+    "archiveSha256": "c577d2da3c4f4e33374d1a43bfc9a20b52dbf55ea529cdcecec5ecf39569ace6"
+  }
+}

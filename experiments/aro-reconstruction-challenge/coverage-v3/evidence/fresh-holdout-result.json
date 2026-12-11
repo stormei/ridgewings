@@ -1,0 +1,24 @@
+{
+  "cohortCount": 191,
+  "holdoutSha256": "2a9cce7f37567faae66c3fef2246e719dfb9ffabeeab4bba842e577c45218eeb",
+  "baseline": {
+    "matched": 156,
+    "ambiguous": 0,
+    "unmatched": 35,
+    "coverage": 0.8167539267015707
+  },
+  "candidate": {
+    "matched": 156,
+    "ambiguous": 0,
+    "unmatched": 35,
+    "coverage": 0.8167539267015707
+  },
+  "newlyMatched": 0,
+  "newlyMissing": 0,
+  "threshold": {
+    "matchedAtLeast": 190,
+    "coverageAtLeast": 0.99,
+    "newlyMissingAtMost": 0
+  },
+  "passed": false
+}

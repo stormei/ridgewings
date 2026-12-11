@@ -1,0 +1,27 @@
+{
+  "project": "Bilde Molde Åndalsnes 2026, project 6648",
+  "license": "CC BY 4.0, Geovekst",
+  "acquisition": "2026-08-26",
+  "coordinateReference": "EPSG:25832 / NN2000",
+  "indexSha256": "9844e314c0b4501eacd2f6cd5a662b1c8960d0a76b73b77fbfaa874a204ce248",
+  "aoiTileEnvelopeCoverage": 0.99988364,
+  "tiles": [
+    {
+      "id": "32-05-485-199-24-10.copc",
+      "indexedPointCount": 7153702
+    },
+    {
+      "id": "32-05-485-199-24-00.copc",
+      "indexedPointCount": 7153699
+    },
+    {
+      "id": "32-05-485-199-23-11.copc",
+      "indexedPointCount": 7153703
+    },
+    {
+      "id": "32-05-485-199-23-01.copc",
+      "indexedPointCount": 7153699
+    }
+  ],
+  "inspectedPointReturns": false
+}

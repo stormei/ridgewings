@@ -1,0 +1,59 @@
+{
+  "reference": {
+    "url": "https://youtu.be/TM8mD6aZIpE?t=1146",
+    "requestedStartSeconds": 1146,
+    "requestedTime": "19:06",
+    "verifiedDOMPositionSeconds": 1146,
+    "observations": "Broad low-sun silver/gold path with fine surrounding glitter; followed the adjacent moving sequence as well. Exact video weather, exposure and sun elevation unknown."
+  },
+  "rootCause": {
+    "bug": "World-space sun direction was multiplied by the camera transform on the wrong side in the sun-only light gate. The gate rejected the real directional sun for many camera rotations. The new wind basis initially shared the same transform mistake.",
+    "fix": "Shared forward worldDirectionInView helper uses matrix.transformDirection(vector); applied to the water sun gate, wind basis and directional cloud-shadow gate.",
+    "scope": "test scene modules only"
+  },
+  "sunModel": {
+    "kind": "Gaussian Cox\u2013Munk-style wind-slope distribution with Fresnel reflection and approximate Smith masking",
+    "varianceAlong": ".00316 * windMps + .000006",
+    "varianceAcross": ".003 + .00192 * windMps + .000006",
+    "windFloorMps": 0.2,
+    "finitePixelTreatment": "finite-disc floor and normal-derivative variance",
+    "resolvedNormalContribution": 0.18,
+    "limitations": [
+      "Empirical open-water slope statistics used as a fjord approximation",
+      "Masking and resolved/unresolved separation are approximations, not full optical transport",
+      "Not a reconstruction of MSFS private shader code"
+    ]
+  },
+  "lighting": {
+    "default": "15 July, 14:00 CEST (~48.54 degrees elevation)",
+    "comparison": "Low sun reference: 15 July, 20:30 CEST (~13.12 degrees elevation)",
+    "selection": "Lighting selector reloads atmosphere, reflections and environment captures at the chosen sun angle; previous daylight setting remains available",
+    "colour": "low-sun direct light uses a conservative warm tint; not measured from the video"
+  },
+  "comparison": "Sun response selector: Wind-slope model / Previous GGX. Previous BRDF also benefits from the corrected sun gate.",
+  "validation": {
+    "testsPassed": 38,
+    "build": "passed",
+    "nativeGPUProbe": {
+      "url": "/molde/sun-probe.html",
+      "type": "1-pixel floating-point radiance readback, mirror-aligned camera at 0/90/225-degree azimuths",
+      "beforeTransformFixRadiance": 0,
+      "afterTransformFixRadiance": [
+        7.6650519371032715,
+        7.665018081665039,
+        7.669731616973877
+      ],
+      "status": "passed, including the final shared world-to-view helper and solar gate"
+    },
+    "mainScene": "No WebGPU errors; native WebGPU only, 0 WebGL attempts",
+    "settledLowSunFPS": 60.1163,
+    "performanceLimit": "Brief display-capped live sample. Some interactive moving-view samples varied 40\u201360 FPS, including previous GGX; not a controlled GPU-time comparison.",
+    "addedProductionRenderPasses": 0,
+    "addedFFTDispatches": 0,
+    "addedSunTextureLookups": 0
+  },
+  "sources": [
+    "https://www.oceanopticsbook.info/view/surfaces/cox-munk-sea-surface-slope-statistics",
+    "https://userpages.umbc.edu/~martins/PHYS650/Cox%20and%20Munk%20Glint%20paper.pdf"
+  ]
+}

@@ -1,0 +1,5 @@
+2026-12-11 10:15:46 +0100 
+   PreventUserIdleDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   pid 16781(caffeinate): [0x000f468300019d9e] 00:19:20 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+   pid 16781(caffeinate): [0x000f468300059da0] 00:19:20 PreventUserIdleDisplaySleep named: "caffeinate command-line tool"  

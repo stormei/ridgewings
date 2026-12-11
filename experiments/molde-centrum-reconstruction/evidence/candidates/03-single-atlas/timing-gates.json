@@ -1,0 +1,675 @@
+{
+  "passed": false,
+  "views": [
+    {
+      "id": "F01",
+      "control": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 6.8,
+          "drawsP95": 1107.0,
+          "trianglesP95": 4588837.0
+        },
+        "valid": false,
+        "preSampleErrors": [
+          1282
+        ],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.700000000000728,
+            "gapP99Ms": 16.800000000000765,
+            "cpuP95Ms": 6.800000071525574,
+            "drawsP95": 1107.0,
+            "trianglesP95": 4588837.0,
+            "stalledFrames": 0,
+            "valid": false,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.799999999999272,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 9.105000019073481,
+            "drawsP95": 1107.0,
+            "trianglesP95": 4588837.0,
+            "stalledFrames": 0,
+            "valid": false,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.700000000004366,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 6.0099999904632595,
+            "drawsP95": 1107.0,
+            "trianglesP95": 4588837.0,
+            "stalledFrames": 0,
+            "valid": false,
+            "webglErrors": []
+          }
+        ]
+      },
+      "candidate": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 6.51,
+          "drawsP95": 1121.0,
+          "trianglesP95": 4590849.0
+        },
+        "valid": false,
+        "preSampleErrors": [
+          1282
+        ],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.700000000000728,
+            "gapP99Ms": 16.799999999999272,
+            "cpuP95Ms": 9.510000002384189,
+            "drawsP95": 1121.0,
+            "trianglesP95": 4590849.0,
+            "stalledFrames": 0,
+            "valid": false,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.700000000004366,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 6.5,
+            "drawsP95": 1121.0,
+            "trianglesP95": 4590849.0,
+            "stalledFrames": 0,
+            "valid": false,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.700000000004366,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 6.5099999904632595,
+            "drawsP95": 1121.0,
+            "trianglesP95": 4590849.0,
+            "stalledFrames": 0,
+            "valid": false,
+            "webglErrors": []
+          }
+        ]
+      },
+      "limits": {
+        "gapP95Ms": 18.5,
+        "gapP99Ms": 25,
+        "cpuP95Ms": 8.16,
+        "drawsP95": 1328.3999999999999,
+        "trianglesP95": 5506604.399999999
+      },
+      "numericChecks": {
+        "gapP95Ms": true,
+        "gapP99Ms": true,
+        "cpuP95Ms": true,
+        "drawsP95": true,
+        "trianglesP95": true,
+        "stalls": true
+      },
+      "passed": false
+    },
+    {
+      "id": "F02",
+      "control": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.4,
+          "drawsP95": 456.0,
+          "trianglesP95": 3652294.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.799999999995634,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.600000023841858,
+            "drawsP95": 456.0,
+            "trianglesP95": 3652294.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.399999976158142,
+            "drawsP95": 456.0,
+            "trianglesP95": 3652294.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.399999988079071,
+            "drawsP95": 456.0,
+            "trianglesP95": 3652294.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "candidate": {
+        "medians": {
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 6.0,
+          "drawsP95": 470.0,
+          "trianglesP95": 3654306.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.799999999995634,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 6.0,
+            "drawsP95": 470.0,
+            "trianglesP95": 3654306.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 6.0,
+            "drawsP95": 470.0,
+            "trianglesP95": 3654306.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.79999999998836,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.799999952316284,
+            "drawsP95": 470.0,
+            "trianglesP95": 3654306.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "limits": {
+        "gapP95Ms": 18.5,
+        "gapP99Ms": 25,
+        "cpuP95Ms": 6.48,
+        "drawsP95": 547.1999999999999,
+        "trianglesP95": 4382752.8
+      },
+      "numericChecks": {
+        "gapP95Ms": true,
+        "gapP99Ms": true,
+        "cpuP95Ms": true,
+        "drawsP95": true,
+        "trianglesP95": true,
+        "stalls": true
+      },
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "control": {
+        "medians": {
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.7,
+          "drawsP95": 280.0,
+          "trianglesP95": 3432887.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.799999999989815,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.699999940395355,
+            "drawsP95": 280.0,
+            "trianglesP95": 3432887.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.79999999998836,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.799999964237213,
+            "drawsP95": 280.0,
+            "trianglesP95": 3432887.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.299999952316284,
+            "drawsP95": 280.0,
+            "trianglesP95": 3432887.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "candidate": {
+        "medians": {
+          "gapP95Ms": 16.71,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.5,
+          "drawsP95": 280.0,
+          "trianglesP95": 3432815.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.710000000009316,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.610000014305117,
+            "drawsP95": 280.0,
+            "trianglesP95": 3432815.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.79999999998836,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.5,
+            "drawsP95": 280.0,
+            "trianglesP95": 3432815.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.80000000000291,
+            "cpuP95Ms": 5.5,
+            "drawsP95": 280.0,
+            "trianglesP95": 3432815.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "limits": {
+        "gapP95Ms": 18.5,
+        "gapP99Ms": 25,
+        "cpuP95Ms": 6.84,
+        "drawsP95": 336.0,
+        "trianglesP95": 4119464.4
+      },
+      "numericChecks": {
+        "gapP95Ms": true,
+        "gapP99Ms": true,
+        "cpuP95Ms": true,
+        "drawsP95": true,
+        "trianglesP95": true,
+        "stalls": true
+      },
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "control": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.0,
+          "drawsP95": 358.0,
+          "trianglesP95": 3275285.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 720,
+            "gapP95Ms": 16.79999999998836,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.100000023841858,
+            "drawsP95": 358.0,
+            "trianglesP95": 3275285.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.0,
+            "drawsP95": 358.0,
+            "trianglesP95": 3275285.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 4.799999958276748,
+            "drawsP95": 358.0,
+            "trianglesP95": 3275285.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "candidate": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.6,
+          "drawsP95": 372.0,
+          "trianglesP95": 3277297.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.710000038146975,
+            "drawsP95": 372.0,
+            "trianglesP95": 3277297.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.5999999105930325,
+            "drawsP95": 372.0,
+            "trianglesP95": 3277297.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.600000023841858,
+            "drawsP95": 372.0,
+            "trianglesP95": 3277297.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "limits": {
+        "gapP95Ms": 18.5,
+        "gapP99Ms": 25,
+        "cpuP95Ms": 6.0,
+        "drawsP95": 429.59999999999997,
+        "trianglesP95": 3930342.0
+      },
+      "numericChecks": {
+        "gapP95Ms": true,
+        "gapP99Ms": true,
+        "cpuP95Ms": true,
+        "drawsP95": true,
+        "trianglesP95": true,
+        "stalls": true
+      },
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "control": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.1,
+          "drawsP95": 359.0,
+          "trianglesP95": 3307366.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.0,
+            "drawsP95": 359.0,
+            "trianglesP95": 3307366.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70500000001047,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.100000023841858,
+            "drawsP95": 359.0,
+            "trianglesP95": 3307366.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000011934,
+            "cpuP95Ms": 5.299999952316284,
+            "drawsP95": 359.0,
+            "trianglesP95": 3307366.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "candidate": {
+        "medians": {
+          "gapP95Ms": 16.8,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.5,
+          "drawsP95": 370.0,
+          "trianglesP95": 3309250.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.399999976158142,
+            "drawsP95": 370.0,
+            "trianglesP95": 3309250.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.79999999998836,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.5,
+            "drawsP95": 370.0,
+            "trianglesP95": 3309250.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.79999999998836,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.5,
+            "drawsP95": 370.0,
+            "trianglesP95": 3309250.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "limits": {
+        "gapP95Ms": 18.5,
+        "gapP99Ms": 25,
+        "cpuP95Ms": 6.119999999999999,
+        "drawsP95": 430.8,
+        "trianglesP95": 3968839.1999999997
+      },
+      "numericChecks": {
+        "gapP95Ms": true,
+        "gapP99Ms": true,
+        "cpuP95Ms": true,
+        "drawsP95": true,
+        "trianglesP95": true,
+        "stalls": true
+      },
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "control": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.8,
+          "drawsP95": 358.0,
+          "trianglesP95": 3276839.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 713,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.700000047683716,
+            "drawsP95": 358.0,
+            "trianglesP95": 3276839.0,
+            "stalledFrames": 1,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.799999952316284,
+            "drawsP95": 358.0,
+            "trianglesP95": 3276839.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.79999999998836,
+            "cpuP95Ms": 5.799999952316284,
+            "drawsP95": 358.0,
+            "trianglesP95": 3276839.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "candidate": {
+        "medians": {
+          "gapP95Ms": 16.7,
+          "gapP99Ms": 16.8,
+          "cpuP95Ms": 5.5,
+          "drawsP95": 372.0,
+          "trianglesP95": 3278851.0
+        },
+        "valid": true,
+        "preSampleErrors": [],
+        "windows": [
+          {
+            "frames": 719,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.5,
+            "drawsP95": 372.0,
+            "trianglesP95": 3278851.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.79999999998836,
+            "cpuP95Ms": 5.400000095367432,
+            "drawsP95": 372.0,
+            "trianglesP95": 3278851.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          },
+          {
+            "frames": 720,
+            "gapP95Ms": 16.70000000001164,
+            "gapP99Ms": 16.800000000017462,
+            "cpuP95Ms": 5.5,
+            "drawsP95": 372.0,
+            "trianglesP95": 3278851.0,
+            "stalledFrames": 0,
+            "valid": true,
+            "webglErrors": []
+          }
+        ]
+      },
+      "limits": {
+        "gapP95Ms": 18.5,
+        "gapP99Ms": 25,
+        "cpuP95Ms": 6.96,
+        "drawsP95": 429.59999999999997,
+        "trianglesP95": 3932206.8
+      },
+      "numericChecks": {
+        "gapP95Ms": true,
+        "gapP99Ms": true,
+        "cpuP95Ms": true,
+        "drawsP95": true,
+        "trianglesP95": true,
+        "stalls": true
+      },
+      "passed": true
+    }
+  ]
+}

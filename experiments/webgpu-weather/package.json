@@ -1,0 +1,19 @@
+{
+  "name": "flightline-webgpu-weather-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../node_modules/vite/bin/vite.js --config vite.config.js",
+    "baseline": "node ../../node_modules/vite/bin/vite.js --config baseline.config.js",
+    "build": "node ../../node_modules/vite/bin/vite.js build --config vite.config.js",
+    "start": "node start.mjs",
+    "test": "node --test regression.test.mjs molde/geography.test.mjs molde/shader-port.test.mjs molde/fjord-scale.test.mjs molde/shore-field.test.mjs molde/reflection-blend.test.mjs molde/sun-glitter.test.mjs molde/sun-facets.test.mjs molde/render-cache.test.mjs simulator/migration.test.mjs simulator/tow-runtime.test.mjs"
+  },
+  "dependencies": {
+    "@yong_three/three-clouds": "0.1.3",
+    "@takram/three-atmosphere": "0.19.1",
+    "@takram/three-geospatial": "0.9.1",
+    "postprocessing": "6.39.4",
+    "three": "0.184.0"
+  }
+}

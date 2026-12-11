@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-06",
+  "fixture": "material-compare.html",
+  "size": [
+    640,
+    480
+  ],
+  "scope": "Arcus materials, same assets/camera/lights/sky cube/exposure/AgX; non-screen-composite canopy path",
+  "limitations": [
+    "Whole-frame HDR RGB error includes the shared background, not a per-material score.",
+    "Remaining cockpit, shadow filtering and backend differences mean visual identity is not established.",
+    "Weather, terrain, water and flight-scene transmission compositor are outside this pixel comparison.",
+    "Not a performance benchmark."
+  ],
+  "sceneAudit": {
+    "meshes": 825,
+    "nodeMaterials": 356,
+    "webglContexts": 0,
+    "customHooksTranslated": 225,
+    "rawShadersTranslated": 1,
+    "captureAndSceneMaterialsConverted": 390,
+    "imageryTilesLoaded": 65
+  },
+  "cases": [
+    {
+      "view": "front",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.005296776501668824,
+      "relativeMeanError": 0.02176542022577142,
+      "maxAbsoluteLinearError": 0.66259765625,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "rear",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.004238014634077748,
+      "relativeMeanError": 0.017898680689459844,
+      "maxAbsoluteLinearError": 0.49462890625,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "exterior",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.0001673218576858441,
+      "relativeMeanError": 0.0007536729799386754,
+      "maxAbsoluteLinearError": 0.375,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "detail",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.0006246882920256919,
+      "relativeMeanError": 0.002735162740530865,
+      "maxAbsoluteLinearError": 0.4140625,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "detail",
+      "lighting": "overcast",
+      "meanAbsoluteLinearError": 0.00041012210357520317,
+      "relativeMeanError": 0.001872351452465094,
+      "maxAbsoluteLinearError": 0.3046875,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "rear",
+      "lighting": "overcast",
+      "meanAbsoluteLinearError": 0.003947069902593891,
+      "relativeMeanError": 0.016918380526024734,
+      "maxAbsoluteLinearError": 0.423095703125,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "front",
+      "lighting": "overcast",
+      "meanAbsoluteLinearError": 0.004665707615721557,
+      "relativeMeanError": 0.019349006181852584,
+      "maxAbsoluteLinearError": 0.653564453125,
+      "nonFiniteChannels": 0
+    }
+  ]
+}

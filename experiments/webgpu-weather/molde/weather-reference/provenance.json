@@ -1,0 +1,18 @@
+{
+  "generated": "2026-12-06",
+  "source": "Local original WebGL environment, exported by the explicit weather-export.html fixture. Procedural noise, not new authored artwork.",
+  "settings": "Molde, medium, frozen wind, 32% coverage input, 1200 m base, 950 m depth; native soaring cloud mode.",
+  "sha256": {
+    "experiments/webgpu-weather/molde/weather-reference/calibration.json": "24881982a15e416ea90378026c7888eee1fa19b518506d183adcd9cde445c786",
+    "experiments/webgpu-weather/molde/weather-reference/weather.bin": "59a4eb95d55cb6c1c44536dc0e04188eb6bac894cebf9b978e4d3181cffde958",
+    "experiments/webgpu-weather/molde/weather-reference/shape.bin": "c1b325729e75642a197cf44b78a02e89bab2a22b490e7f57194361365278a909",
+    "experiments/webgpu-weather/molde/weather-reference/detail.bin": "e1d9df3fbd16885e1cf3fe0e6c883241e0fdc5476914b66586c823df60706f5f",
+    "experiments/webgpu-weather/molde/weather-reference/turbulence.bin": "473734f223b450a2454c5a9461cbbdad694628391618d0ed9667d0e61db02234",
+    "environment.js": "2963ff148c2d8195687ee0c604af6634cef6d0f92e1cac8c759e0d4bd188b3e2",
+    "cloud-distribution.js": "8843559a3ef3938b1bcf337cc89f563fc1dc5583195369f4d01f5a5cdc616778",
+    "cloud-near-detail.js": "d780ab896c7da08bc05f7d9c4e7fdbd4a6848b8a62e089f60e64805390cda50d",
+    "thermal-cloud-field.js": "eb87f5d2b907626d02e5b979d4ce71dd52d8fb2db865b5cdfd6965f6671c4285",
+    "cloud-coverage.js": "7f9ba50917a9250242334cbe608f39bc749801d70b97c77b9f011573900869dc",
+    "flight-atmosphere.js": "9bfb65e0eab20285719fb07051b7ad3bdd5b97dfa3e25e96134c77ff81b2e450"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "date": "20210710",
+  "windows": [
+    {
+      "endHourUtc": 11.5,
+      "cloudBaseCount": 20,
+      "medianM": 1297.3551025390625
+    },
+    {
+      "endHourUtc": 12.0,
+      "cloudBaseCount": 17,
+      "medianM": 1412.478271484375
+    },
+    {
+      "endHourUtc": 12.5,
+      "cloudBaseCount": 21,
+      "medianM": 1297.355224609375
+    },
+    {
+      "endHourUtc": 13.0,
+      "cloudBaseCount": 7,
+      "medianM": 1354.916748046875
+    },
+    {
+      "endHourUtc": 13.5,
+      "cloudBaseCount": 9,
+      "medianM": 1441.259033203125
+    },
+    {
+      "endHourUtc": 14.0,
+      "cloudBaseCount": 2,
+      "medianM": 1426.86865234375
+    }
+  ],
+  "cloudBaseCount": 76,
+  "observedM": 1369.30712890625,
+  "spreadM": 172.684814453125
+}

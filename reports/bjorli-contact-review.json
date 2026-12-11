@@ -1,0 +1,74 @@
+{
+  "changes": [
+    "One terrain-conforming 484-triangle contact batch under hangar and clubhouse, 64x64 original alpha texture",
+    "Filtered fine cladding grain, more restrained board variation, base ambient occlusion",
+    "Reduced reflected fill on siding and roof; warmer static packing-hall material fill",
+    "Stronger small-scale apron normal detail while preserving pale aggregate",
+    "People remain removed; vegetation unchanged at 800 tree cards; no additional realtime lights"
+  ],
+  "references": [
+    {
+      "url": "https://www.lesjafsk.no/308-2/",
+      "usage": "Public club photographs inspected for light aggregate, strong ground contact and packing-hall materials. Precise facade arrangements remain interpreted."
+    }
+  ],
+  "visualValidation": {
+    "environment": "Embedded simulator",
+    "views": [
+      "clubhouse",
+      "apron"
+    ],
+    "assetsLoaded": "6/6",
+    "capturedConsoleErrors": 0
+  },
+  "nativeFlight": {
+    "result": "reports/native-flight/bjorli-complete-1794419330617.json",
+    "browser": "Native Google Chrome, separate window controlled through desktop UI",
+    "aircraft": "LS8, chase view",
+    "renderResolution": [
+      1920,
+      1080
+    ],
+    "cloudResolution": 0.5,
+    "treeCards": 800,
+    "controls": "Neutral; gamepad ignored for automated repeatability; normal JSBSim physics, weather, terrain streaming and cockpit systems remain active",
+    "fps": 22.970699448636584,
+    "onePercentLowFps": 4.259332501749357,
+    "p95FrameMs": 83.40000000000146,
+    "framesOver50Ms": 328,
+    "frames": 1379,
+    "elapsedMs": 60033,
+    "airborneValidation": {
+      "samples": 59,
+      "airborneSamples": 59,
+      "airborneFraction": 1
+    },
+    "measuredPathDisplacementM": 1467.5354236242415,
+    "sampledAglRangeM": [
+      109.25746735338112,
+      178.6896141953025
+    ],
+    "focus": "Focused and visible throughout; fixed quality signature",
+    "limits": "Single 60-second airborne pass; no controlled pre-change baseline. Poor frame pacing confirmed. CPU diagnostics are current-frame JavaScript time, not GPU duration; stall cause remains unresolved. Post-completion native UI screenshot retrieval timed out; raw result was saved directly by the local test endpoint."
+  },
+  "benchmarkFixes": [
+    "Loading tree counts may settle during preparation",
+    "Terrain streaming no longer restarts an active flight measurement",
+    "Automatic local result and progress capture survives desktop-control timeouts",
+    "Airborne track validation included in report"
+  ],
+  "checks": {
+    "targetedTests": 34,
+    "failed": 0,
+    "build": "passed; existing bundle-size advisory"
+  },
+  "qualityStatus": "Improved surface and ground-contact treatment; MSFS2024 visual parity and smooth full-flight performance are not achieved.",
+  "sourceSha256": {
+    "bjorli-airfield.js": "62ac9045b4d912d1f0e074197ac3679d7bc244b8168e4f248b9f93c0adeb63ad",
+    "bjorli-airfield-surfaces.js": "074a11234cc75a73a7efa7e4cbf689635ab7db3476a2125cde558efea3f4684c",
+    "bjorli-building-contact.js": "b2a18d43f4fe83d0976bdf897ec9964c1881ef1b57ef924ee45480c17327ea24",
+    "full-flight-benchmark.js": "1aab838ab238bc54e8284c80e6fcab5e5142ce2bb0fda61ed1c37145961a6086",
+    "flight-benchmark-server.js": "cac1b4ed31fc60ad2e16c9324a623feddba14fdcf1b91f02293e99cca73973a8",
+    "game.js": "c6e8fb3c3938cb8f78e887662b7b7b4ea41ca12cb359b65ffd95de54c4876bc4"
+  }
+}

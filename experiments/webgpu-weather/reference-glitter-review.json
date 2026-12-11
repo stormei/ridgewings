@@ -1,0 +1,12 @@
+{
+ "scope":"experiments/webgpu-weather only",
+ "supersedes":"wave-coupled-grain-review.json",
+ "reference":{"url":"https://www.youtube.com/watch?v=TM8mD6aZIpE&t=1146s","pausedFrameSeconds":1146.008299,"nextFrameSeconds":1146.308298,"frameSteps":18,"observation":"Fine silver flecks, softer contrast over a bright path; apparent motion also includes camera motion","calibration":"Qualitative; camera, exposure and measured sea state unknown"},
+ "tuning":{"grainScale":0.72,"detailContrast":0.82,"effectiveInverseWaveNumberM":0.576,"maxOrbitM":0.0576,"fftTiltMix":0.4,"waveTiming":"unchanged"},
+ "earlierGpu":{"status":"passed","relativeContrast":0.5689312765340147,"means":[14.723777937947082,14.741043998709877],"rmsChange":2.3118174942304712,"waveFaceAgreement":0.8670279847925018,"displayP05":0.7044802382136569,"displayP95":0.967459191787736},
+ "tunedNearGpu":{"status":"passed","relativeContrast":0.3862569737965017,"means":[14.660800956131425,14.653507104318123],"rmsChange":1.5391149338335735,"waveFaceAgreement":0.95250091776354,"frozenWaveMaxDifference":0,"replayMaxDifference":0,"residualDeterminantMinimum":0.08635140210390091,"resolvedVarianceMaximum":0.7059940695762634,"displayP05":0.8543007212460005,"displayP95":0.9609097536684013},
+ "tunedDistantGpu":{"status":"passed","metresPerPixel":[1.25,5],"means":[13.978074352315161,13.97809383663116],"rmsChange":0.4582462184230336,"frozenWaveMaxDifference":0,"replayMaxDifference":0,"residualDeterminantMinimum":0.8441454768180847,"resolvedVarianceMaximum":0.08122498542070389},
+ "live":{"height150mFps":60.00393468424168,"height23mFps":59.99400059993965,"finalFps":60.015741833924,"finalHeightM":23.28158819428877,"webglAttempts":0,"error":"","state":"ready"},
+ "validation":{"tests":42,"build":"passed","gpuEarlier":"passed","gpuNear":"passed","gpuDistant":"passed"},
+ "performance":"Same texture and three sample calls. No new per-frame render passes, FFT dispatches or independent animation timers. FPS is display-capped, not GPU-duration measurement."
+}

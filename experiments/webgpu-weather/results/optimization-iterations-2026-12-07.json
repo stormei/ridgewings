@@ -1,0 +1,774 @@
+{
+  "status": "ongoing; target not reached; no performance ceiling established",
+  "scope": "experiments/webgpu-weather only",
+  "viewportCss": [
+    1394,
+    690
+  ],
+  "acceptance": {
+    "sustainedNear60Fps": false,
+    "visualParityAccepted": false
+  },
+  "renderer185": {
+    "status": "isolated comparison on port 4187; pinned dependency unchanged",
+    "baselineMovingWindowsFps": [
+      9.6826,
+      9.6306
+    ],
+    "dynamicAndMirroredBatchMovingWindowsFps": [
+      12.4681,
+      10.8508
+    ],
+    "correctedShadowBatchMovingWindowsFps": [
+      10.6896,
+      11.7179,
+      9.2107,
+      11.6037,
+      12.3817
+    ],
+    "renderPixelsDuringLastWindows": [
+      1184,
+      586
+    ],
+    "cloudResolutionDuringLastWindows": 0.325,
+    "note": "Sequential live runs with existing dynamic render scaling. Startup/warmup excluded. These runs are insufficient to accept a default optimization or dependency upgrade."
+  },
+  "candidates": {
+    "mirroredBatch": "opt-in; packed winding reversed; original geometry retained; sign-change fallback",
+    "dynamicBatch": "opt-in; exact deformed vertex data copied; active morph fallback; includes shadow proxy batching",
+    "urbanBatch": "opt-in; no reliable moving improvement established",
+    "coalesceUniforms": "opt-in; C1 14.19\u201314.74 but C0 13.01\u201314.71 overlaps; no accepted gain",
+    "fastBindings": "opt-in; controlled static F1 11.51 versus F0 11.70\u201311.87 FPS; no accepted gain",
+    "sharedTextures": "opt-in; no accepted throughput benefit",
+    "paletteBatch": "removed after moving regression to roughly 5\u20137 FPS",
+    "localMatrices": "opt-in; direct component transforms match inverse-world transforms in tests; live throughput not yet measured",
+    "stableGroups": "opt-in; separate buffers retained; no accepted moving throughput gain",
+    "stableShaders": "opt-in; private temporary identifier normalization; no accepted moving throughput gain",
+    "lateSky": "opt-in; currently benchmarking unchanged native sky shader drawn after opaque geometry with depth test",
+    "staticUrbanMerge": "removed after 6.33\u20139.43 FPS versus restored control 9.24\u201310.77 FPS; same scene",
+    "singleDrawBatch": "opt-in; controlled fixed-scene D1 roughly 12.15\u201312.55 FPS versus D0 11.08\u201311.19; full flight and cockpit acceptance outstanding",
+    "uniformPlan": "removed; native byte equivalence passed but no sustained FPS improvement established",
+    "textureValidation": "controller removed; repeated static off/on/off medians 12.23 / 9.75 / 10.88 FPS did not establish an improvement; original helper retained for prior sharedTextures experiment",
+    "materialTextureGroups": "removed; direct repeated static A/B/A medians 11.35 / 10.56 / 10.13 FPS did not establish an improvement",
+    "vesselInstances": "opt-in; repeated fixed-scene improvement established; actual flight and final visual acceptance pending"
+  },
+  "towVerification": {
+    "renderer": "isolated 0.185.1 comparison",
+    "activeAircraftBatchParts": 532,
+    "activeGroundShadowBatchParts": 146,
+    "airborneAttached": {
+      "simulatedSeconds": 36.2167,
+      "tugPosition": [
+        201.4621,
+        21.9457,
+        -229.2861
+      ],
+      "speedKts": 70.5031,
+      "tensionN": 860.0189,
+      "ropeBroken": false
+    },
+    "manualRelease": {
+      "state": "released",
+      "simulatedSeconds": 45.4917,
+      "tugPosition": [
+        -101.2942,
+        47.6488,
+        -181.5787
+      ],
+      "speedKts": 71.1702,
+      "tensionN": 0,
+      "ropeBroken": false
+    },
+    "visualCheck": "Tug and glider airborne with attached rope before release; no renderer errors observed. Exact appearance comparison remains outstanding.",
+    "laterRun": {
+      "renderer": "pinned 0.184.0 with optional terrain uniform sharing",
+      "state": "broken",
+      "simulatedSeconds": 42.45,
+      "ropeBroken": true,
+      "note": "Earlier airborne release succeeded in the separate 0.185.1 comparison. Repeatable complete tow acceptance remains open; cause of later break not established."
+    }
+  },
+  "settingsVerified": {
+    "clouds": "volumetric",
+    "cloudMode": "soaring",
+    "quality": "cinematic",
+    "water": "saved",
+    "trees": "on",
+    "traffic": "on",
+    "date": "2026-06-19",
+    "hour": 14,
+    "visibilityKm": 95,
+    "windDirection": 260,
+    "windKts": 12
+  },
+  "tests": {
+    "labSuitePassed": 99,
+    "renderer185MigrationAndTowPassed": 45
+  },
+  "next": "Run the retained cockpit profile with persistent automatic airborne-release verification, then collect GPU phase timings and prioritize the largest measurable costs toward 30+ FPS.",
+  "pinnedRenderer": {
+    "version": "0.184.0",
+    "dynamicMirroredAndTerrainCullMovingWindowsFps": [
+      10.7688,
+      12.8237,
+      14.7723,
+      14.3026,
+      12.1735
+    ],
+    "terrainDrawsCulledPerFrameObserved": [
+      16,
+      23
+    ],
+    "sharedTerrainUniforms": {
+      "status": "opt-in; no reliable sustained gain accepted",
+      "eligibleDraws": 301,
+      "duplicateUpdatesSkipped": 281,
+      "leaders": 20,
+      "movingWindowsFps": [
+        14.5418,
+        13.1149,
+        12.4351,
+        11.8617,
+        7.7005,
+        13.4078
+      ]
+    },
+    "note": "Sequential live runs with dynamic scaling, scenery streaming and moving physics; formal visual and repeated performance acceptance remain outstanding."
+  },
+  "gpuDiagnostics": {
+    "computeIncluded": true,
+    "observedMedianComputeMs": 6.22592,
+    "largestComputeLabel": "CloudShadowNode.March",
+    "limitations": "Native timestamp results are diagnostic. Pass durations may overlap or be quantized; no hardware performance ceiling established."
+  },
+  "controlledStaticComparison": {
+    "viewport": [
+      1394,
+      690
+    ],
+    "renderScale": 1,
+    "cloudResolution": 0.5,
+    "motion": "small sinusoidal camera movement; aircraft and weather time fixed",
+    "visibleBrowser": true,
+    "batchesOnlyFps": [
+      7.5967,
+      9.118,
+      9.1761
+    ],
+    "batchesAndTerrainSharingFps": [
+      12.4463,
+      12.3822
+    ],
+    "lateSkyAlsoEnabledFps": [
+      13.176,
+      12.4251
+    ],
+    "limitations": "Fixed-pose rendering diagnostic, not flight FPS. Sky gain not established. Original unbatched movement sample was hidden and is excluded from acceptance."
+  },
+  "referenceWebGL": {
+    "viewport": [
+      1394,
+      690
+    ],
+    "canvas": [
+      1184,
+      586
+    ],
+    "scale": 0.85,
+    "settings": "same saved Molde/Arcus weather and water UI settings",
+    "towAttachedFps": [
+      21.3474,
+      24.0606,
+      21.7344,
+      21.7344
+    ],
+    "cpuMs": [
+      40.9267,
+      35.0158,
+      40.5275,
+      42.1025
+    ],
+    "renderSubmissionMs": [
+      33.2083,
+      28.6525,
+      32.8,
+      34.27
+    ],
+    "towSimulationSeconds": [
+      18.0833,
+      22.55,
+      27.5333,
+      32.6667
+    ],
+    "otherSimulatorStopped": true,
+    "limitations": "Separate sequential live runs, not synchronized frames. No hardware ceiling established."
+  },
+  "latestWebGPUFlight": {
+    "flags": [
+      "mirroredBatch",
+      "dynamicBatch",
+      "terrainCull",
+      "sharedTerrainUniforms",
+      "inventory"
+    ],
+    "canvas": [
+      1184,
+      586
+    ],
+    "attachedFps": [
+      7.5252,
+      6.0506,
+      6.9174
+    ],
+    "towRelease": {
+      "state": "released",
+      "time": 37.2,
+      "tensionN": 0,
+      "broken": false,
+      "towplane": [
+        175.8996,
+        14.9819,
+        -218.7328
+      ],
+      "speedKts": 65.1898
+    },
+    "note": "Latest controls-update and effective-shadow initialization fixes included. Performance is a regression versus earlier sequential runs; not accepted as final."
+  },
+  "bindingProfile": {
+    "type": "instrumented one-frame diagnostic, not acceptance FPS",
+    "nativeTextureSamplerValidationMs": 39.3,
+    "uniformValueValidationMs": 6.3,
+    "drawCommandsMs": 2.0,
+    "warning": "Prototype timing adds overhead. Stage times may include nested render work; use exclusive fields and unprofiled frame windows for comparisons."
+  },
+  "vesselInstances": {
+    "parts": 63,
+    "groups": 7,
+    "visiblePartsObserved": 52,
+    "offOnOff": {
+      "medianFps": [
+        13.2243062749,
+        14.7403849697,
+        12.2754613528
+      ],
+      "medianCpuMs": [
+        74.8166666657,
+        67.0983333329,
+        80.924999996
+      ],
+      "medianRenderMs": [
+        69.7324999988,
+        63.0008333266,
+        74.4691666643
+      ],
+      "samplesFps": [
+        [
+          12.3199490775,
+          13.2243062749,
+          13.4455288014
+        ],
+        [
+          14.7403849697,
+          14.8025707131,
+          14.5043150337
+        ],
+        [
+          11.4746887491,
+          12.2977279948,
+          12.2754613528
+        ]
+      ]
+    },
+    "scope": "same loaded fixed runway scene with small camera motion; 1394x690 pixels, renderScale1, cloud resolution0.5; one-draw aircraft batches and terrain uniform sharing enabled",
+    "quality": "identical shared geometry and materials; original hierarchy retained; per-camera instance buffers; conservative fallback for custom materials/callbacks and unsupported transforms; no final flight/cockpit acceptance yet",
+    "guardedCanonicalShaderRetest": {
+      "medianFps": [
+        18.1840223057,
+        19.6692291301,
+        19.7290543207
+      ],
+      "medianCpuMs": [
+        54.2433333268,
+        50.3800000081,
+        50.2741666526
+      ],
+      "medianRenderMs": [
+        50.4766666601,
+        46.8775000066,
+        47.0691666633
+      ],
+      "status": "Inconclusive under canonical shaders; remain optional, not enabled by new defaults"
+    }
+  },
+  "rawLightCache": {
+    "offOnOff": {
+      "medianFps": [
+        13.5993,
+        16.5003,
+        14.742
+      ],
+      "medianCpuMs": [
+        72.7933,
+        60.0925,
+        67.2883
+      ],
+      "medianRenderMs": [
+        67.1275,
+        55.7683,
+        62.2883
+      ],
+      "samplesFps": [
+        [
+          13.5993,
+          13.4721,
+          14.5647
+        ],
+        [
+          15.916,
+          17.0904,
+          16.5003
+        ],
+        [
+          14.742,
+          14.8331,
+          14.3038
+        ]
+      ]
+    },
+    "scope": "Same loaded fixed runway scene, small camera motion, 1394x690 pixels, renderScale1, clouds0.5. Not flight FPS.",
+    "status": "Retained: repeatable guarded benefit; Arcus cockpit, moving tow and release checked with cache enabled. Default integration pending final selected configuration.",
+    "guardedOffOnOff": {
+      "status": "complete; fixed pose, geometry and weather guards passed",
+      "structure": "1069:3825522428",
+      "medianFps": [
+        19.3554630795,
+        21.7525287315,
+        20.1646782053
+      ],
+      "medianCpuMs": [
+        51.1074999958,
+        45.4474999964,
+        49.1600000133
+      ],
+      "medianRenderMs": [
+        47.8108333339,
+        42.749999995,
+        46.1524999986
+      ],
+      "samplesFps": [
+        [
+          19.149445464,
+          19.618421698,
+          19.3554630795
+        ],
+        [
+          20.9303542462,
+          21.7525287315,
+          22.5001406259
+        ],
+        [
+          20.1646782053,
+          20.2282419972,
+          20.1646782053
+        ]
+      ]
+    }
+  },
+  "terrainIndexPruning": {
+    "status": "Removed after off/on/off comparison showed no repeatable benefit",
+    "initialObservation": {
+      "indicesSkipped": 283446,
+      "draws": 9,
+      "sourceIndices": 2257020,
+      "registeredGeometries": 21
+    },
+    "fix": "Filtered geometries now own attribute descriptors and GPU buffers; share original CPU arrays. Normal disposal retains descriptors while renderer handlers inspect them.",
+    "validation": "102 tests passed; production build passed. Corrected live warmup resumed without worker error; runway teleport and A/B still pending.",
+    "offOnOff": {
+      "medianFps": [
+        21.8846315175,
+        22.7130770541,
+        23.6113570627
+      ],
+      "medianCpuMs": [
+        44.5700000038,
+        43.4474999964,
+        41.9149999996
+      ],
+      "medianRenderMs": [
+        41.9325000038,
+        40.9991666625,
+        39.3699999958
+      ]
+    },
+    "quality": "Corrected implementation survived runway teleport without error; no reason to retain worker and GPU buffer overhead without gain."
+  },
+  "browserRecovery": {
+    "server": "HTTP 200 confirmed via read-only localhost request",
+    "interruption": "Embedded browser ERR_NETWORK_IO_SUSPENDED interrupted first corrected terrain run; excluded from measurements. Fresh tab recovered.",
+    "chromeCheck": "Second native Chrome attempt interrupted by changing user window; no Chrome FPS collected and no result attributed to Chrome."
+  },
+  "retainedPathProfile": {
+    "type": "Instrumented one-frame diagnostic, not acceptance FPS",
+    "draws": 1220,
+    "elapsedMs": 51,
+    "bindingInclusiveMs": 30.5,
+    "samplerValidationMs": 10.4,
+    "textureValidationMs": 10,
+    "uniformValidationMs": 3.9,
+    "uniformValues": 38830,
+    "drawCommandMs": 1.7,
+    "nativeRenderSubmissionMs": 38.9,
+    "waterReflectionSubmissionMs": 17.6
+  },
+  "retainedPathTow": {
+    "flags": [
+      "mirroredBatch",
+      "dynamicBatch",
+      "terrainCull",
+      "sharedTerrainUniforms",
+      "singleDrawBatch",
+      "vesselInstances",
+      "rawLightCache"
+    ],
+    "pixels": "1394x690",
+    "initialMovingFps": [
+      16.1797,
+      17.6931
+    ],
+    "initialCloudResolution": 0.325,
+    "note": "Early moving windows include loading stalls; no sustained 60 FPS claim. Camera toggled between cockpit and exterior.",
+    "airborne": {
+      "simulationSeconds": 31.2666666667,
+      "state": "towing",
+      "tensionN": 322.2148564,
+      "broken": false,
+      "towplane": [
+        369.7202367,
+        6.1769635,
+        -235.4833111
+      ],
+      "speedKts": 73.5216416
+    },
+    "released": {
+      "simulationSeconds": 34.4416666667,
+      "state": "released",
+      "tensionN": 0,
+      "broken": false,
+      "towplane": [
+        261.7113773,
+        12.9524203,
+        -227.4349706
+      ],
+      "speedKts": 69.5721785
+    },
+    "activeParts": {
+      "tug": 152,
+      "arcus": 532,
+      "groundShadow": 146,
+      "vesselParts": 63,
+      "vesselGroups": 7
+    },
+    "visualCheck": "Cockpit and exterior present under both D0 and D1 submission; no shader failure reported. Not an exact WebGL parity acceptance."
+  },
+  "urbanSingleDraw": {
+    "status": "Optional; first modest gain requires revalidation with strengthened fixture checks",
+    "partsObserved": 190,
+    "offOnOff": {
+      "medianFps": [
+        21.5571443969,
+        23.9201068431,
+        23.0724860604
+      ],
+      "medianCpuMs": [
+        45.6775000006,
+        41.4166666687,
+        42.8333333313
+      ],
+      "medianRenderMs": [
+        42.775000001,
+        38.9133333375,
+        40.0449999958
+      ]
+    },
+    "scope": "Same loaded runway fixture, 1394x690 pixels, scale1, clouds0.5, small camera motion. V/T/D/L on.",
+    "visualCheck": "Runway exterior screenshot preserves visible city silhouette; original streaming source meshes retained."
+  },
+  "uniformUploadRetest": {
+    "status": "Not accepted; changing fixture invalidates attribution",
+    "firstOffOnOffMedianFps": [
+      23.3009708738,
+      31.8589709552,
+      44.7227191413
+    ],
+    "secondOffOnOffMedianFps": [
+      38.503497401,
+      34.2857142857,
+      19.9444878422
+    ],
+    "finding": "Tow changed from ready to idle while phase still said static; draw workload changed. Do not credit the 31.9/44.7 FPS windows to this candidate or claim sustained flight FPS."
+  },
+  "benchmarkHardening": {
+    "checks": [
+      "Original scene geometry/material identity hash",
+      "Aircraft pose, FDM attitude, tow state, camera mode/distance, aircraft LOD",
+      "Weather revision",
+      "Fixed output pixels, render scale and cloud resolution per sample"
+    ],
+    "changes": [
+      "Static fixture forces physics paused and rejects resetFlight after preparation",
+      "Comparison panel contains keyboard events",
+      "Invalidates a comparison if fixture/structure/weather changes",
+      "Idle frame profiling now installs no render wrappers",
+      "Saved results excluded from Vite watching"
+    ],
+    "tests": "101 tests pass; transformed game syntax passes; latest build pending"
+  },
+  "guardedTerrainUniforms": {
+    "status": "complete; fixed pose, scene geometry and weather guards passed",
+    "structure": "1069:3825522428",
+    "medianFps": [
+      16.2142442135,
+      19.8376618009,
+      15.9980802304
+    ],
+    "medianCpuMs": [
+      60.624999996,
+      49.8091666689,
+      61.9266666651
+    ],
+    "medianRenderMs": [
+      57.0816666673,
+      46.3475000024,
+      57.7958333323
+    ],
+    "scope": "1394x690 pixels; scale1; clouds0.5; camera motion; B/V/D/L enabled"
+  },
+  "canonicalShaderNames": {
+    "status": "Opt-in stableShaders candidate; compiles and runway visuals checked; moving/stall acceptance pending",
+    "tests": 103,
+    "beforeMaterialNamespaceNormalization": {
+      "pipelines": 1148,
+      "vertexPrograms": 1064,
+      "fragmentPrograms": 521
+    },
+    "afterMaterialNamespaceNormalization": {
+      "pipelines": 889,
+      "vertexPrograms": 780,
+      "fragmentPrograms": 224
+    },
+    "scope": "Sequential same physical Molde/Arcus fixed runway pose and quality, separate page loads. Counts demonstrate cache reuse; not a controlled FPS speedup.",
+    "changes": "Joint alpha-renaming of generated identifiers and portedMaterial namespaces in vertex/fragment WGSL. Binding/location numbers, layout field order and arithmetic retained.",
+    "remainingDifferences": "Inventory examples differ in actual cockpit geometry constants or binding/varying layouts; not merged.",
+    "settledFpsSamples": [
+      21.8846315175,
+      22.3642767952
+    ]
+  },
+  "guardedSingleDraw": {
+    "status": "complete; fixed pose, geometry and weather guards passed",
+    "medianFps": [
+      21.3618157543,
+      22.0860250676,
+      19.0476190476
+    ],
+    "medianCpuMs": [
+      46.2433333337,
+      44.8633333355,
+      51.9858333309
+    ],
+    "medianRenderMs": [
+      43.9599999934,
+      42.2533333341,
+      48.9183333268
+    ],
+    "scope": "B/V/T/L and canonical shader names enabled. Modest improvement with baseline drift; retain opt-in pending final configuration acceptance."
+  },
+  "sharedRenderUniforms": {
+    "status": "Removed: zero reusable groups under exact-reference/layout checks",
+    "warmupEligible": 560,
+    "runwayEligible": 1449,
+    "reused": 0,
+    "next": "Remove experimental controller after active vessel comparison completes"
+  },
+  "defaults": {
+    "common": [
+      "rawLightCache",
+      "sharedTerrainUniforms",
+      "stableShaders"
+    ],
+    "moldeArcus": [
+      "mirroredBatch",
+      "dynamicBatch",
+      "terrainCull",
+      "singleDrawBatch",
+      "selectiveBatchUpdates"
+    ],
+    "optionalNotEnabled": [
+      "vesselInstances",
+      "urbanBatch",
+      "coalesceUniforms",
+      "fastBindings",
+      "lateSky"
+    ],
+    "rollback": "Append optimizations=0 to the normal simulator URL; the entry removes the automatic flags. Benchmark and comparison URLs remain explicit."
+  },
+  "normalDefaultTow": {
+    "status": "Unresolved performance regression and unattended rope break; not accepted as successful final flight",
+    "stationarySample": {
+      "fps": 43.6364,
+      "pixels": [
+        1280,
+        720
+      ],
+      "renderScale": 1,
+      "cloudResolution": 0.325
+    },
+    "movingSamples": {
+      "fps": [
+        10.5718,
+        9.8901
+      ],
+      "pixels": [
+        1088,
+        612
+      ],
+      "renderScale": 0.85,
+      "cloudResolution": 0.325
+    },
+    "airborne": {
+      "simulationSeconds": 31.6916666667,
+      "state": "towing",
+      "tensionN": 510.0063533,
+      "broken": false,
+      "towplane": [
+        354.8233803,
+        7.6900252,
+        -234.0908465
+      ],
+      "speedKts": 74.1215706
+    },
+    "later": {
+      "simulationSeconds": 44.2,
+      "state": "broken",
+      "tensionN": 0,
+      "broken": true
+    },
+    "note": "Earlier retained-path release check succeeded at34.44s. This later normal-mode run is separate; do not replace its failure with that earlier success."
+  },
+  "selectiveDynamicUpdates": {
+    "status": "Retained and enabled in normal Molde/Arcus default profile after guarded repeat",
+    "cpuMicrobenchmark": {
+      "type": "CPU-only deformation/packing, not rendering FPS",
+      "iterationsPerStage": 40,
+      "parts": 8,
+      "verticesPerPart": 20301,
+      "offOnOffTotalMs": [
+        91.114125,
+        2.07475,
+        90.772292
+      ]
+    },
+    "tests": 106,
+    "equivalence": "Packed vertex/index arrays matched full updates for indexed/non-indexed, mirrored, ordinary/single-draw geometry; hidden geometry restores unchanged index snapshots; topology changes keep full path. Interleaved version tracking fixed; unusual formats keep full updater.",
+    "liveCoverageObserved": {
+      "updates": 156881,
+      "attributes": 313762,
+      "copiedBytes": 1057521744,
+      "unchangedIndexBytes": 134811408
+    },
+    "benchmark": "Static FDM pose plus sinusoidal wing load. Real Arcus deformation and ground-shadow updates, same output and weather. Diagnostic, not flight FPS.",
+    "guardedFirstOffOnOff": {
+      "medianFps": [
+        18.4638109306,
+        16.3659424737,
+        15.0628875555
+      ],
+      "medianCpuMs": [
+        53.599999997,
+        60.5174999962,
+        65.3599999964
+      ],
+      "medianRenderMs": [
+        46.2524999996,
+        53.7574999948,
+        56.5375
+      ],
+      "status": "Downward baseline drift; no FPS attribution"
+    },
+    "guardedRepeatOffOnOff": {
+      "medianFps": [
+        16.9434090139,
+        17.9107150853,
+        17.064118425
+      ],
+      "medianCpuMs": [
+        58.6100000054,
+        55.32333333,
+        58.1149999917
+      ],
+      "medianRenderMs": [
+        50.5733333399,
+        49.6816666623,
+        50.3008333306
+      ],
+      "status": "Complete; same fixture, geometry and weather. Repeatable modest gain."
+    }
+  },
+  "localComponentMatrices": {
+    "status": "Experimental live switch; rigid-motion plus wing-flex comparison pending",
+    "tests": 107,
+    "cpuMicrobenchmark": {
+      "type": "CPU-only rigid-transform packing, not FPS",
+      "parts": 128,
+      "framesPerStage": 200,
+      "offOnOffTotalMs": [
+        35.832208,
+        25.339583,
+        13.349375
+      ],
+      "offOnOffMatrixTextureWrites": [
+        25503,
+        0,
+        25503
+      ],
+      "note": "CPU timings mixed after warmup; do not claim CPU or frame-rate gain from this microbenchmark."
+    },
+    "quality": "Tests verify rigid movement leaves component matrices unchanged, actual component motion still updates them, and both modes match world-relative transforms.",
+    "guardedOffOnOff": {
+      "medianFps": [
+        17.0595092548,
+        17.2250452157,
+        14.0625549319
+      ],
+      "medianCpuMs": [
+        58.1833333294,
+        57.4633333375,
+        70.3883333315
+      ],
+      "medianRenderMs": [
+        52.3899999956,
+        52.3325000018,
+        62.5541666706
+      ],
+      "status": "Small first-stage difference and later baseline drift; keep optional, not a default",
+      "visibleBrowser": true
+    }
+  },
+  "surfaceResultCache": {
+    "status": "Removed: multi-second first-use compilation/submission stalls and no clear settled gain",
+    "scope": "Memoize only the base surface result. Existing post-lighting optical evaluation retains its separate lighting inputs. No source shader arithmetic changed.",
+    "tests": 108,
+    "observedFirstRunSubmissionMs": 5043.5,
+    "settledFpsSamples": [
+      18.9975619795,
+      18.75
+    ]
+  },
+  "milestone": "Prioritize sustained 30+ FPS at existing visual quality; continue assessing headroom toward 60. Neither target is currently verified.",
+  "towResultPersistence": {
+    "status": "Added and tested; awaiting fresh live run",
+    "reason": "Previous verification tab disappeared before release outcome could be collected; no release success claimed for that interrupted run.",
+    "storage": "Only generated tow benchmark metadata and moving-flight windows, in the test app browser local storage. Read-only benchmark-results.html exposes them for review."
+  }
+}

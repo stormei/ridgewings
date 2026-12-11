@@ -1,0 +1,83 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "projection": "perspective",
+  "fovAxis": "vertical",
+  "nearM": 1,
+  "farM": 80000,
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "origin": {
+    "lat": 62.745594,
+    "lon": 7.267617,
+    "elevationM": 3
+  },
+  "views": [
+    {
+      "id": "W00",
+      "label": "Unscored warm-up",
+      "eye": [
+        -4111.543,
+        200,
+        1271.801
+      ],
+      "target": [
+        -4630.474,
+        15,
+        736.766
+      ],
+      "fov": 54
+    },
+    {
+      "id": "P01",
+      "label": "Fjord approach over Moldeg\u00e5rd",
+      "eye": [
+        -4111.543,
+        200,
+        1271.801
+      ],
+      "target": [
+        -4630.474,
+        15,
+        736.766
+      ],
+      "fov": 54
+    },
+    {
+      "id": "P02",
+      "label": "Molde M\u00f8lle and the coastal industrial roofs",
+      "eye": [
+        -4194.521,
+        72,
+        1159.203
+      ],
+      "target": [
+        -4339.149,
+        17,
+        983.384
+      ],
+      "fov": 49
+    },
+    {
+      "id": "P03",
+      "label": "Roseby and nearby residential slope",
+      "eye": [
+        -4895.851,
+        145,
+        879.226
+      ],
+      "target": [
+        -4480.103,
+        30,
+        407.684
+      ],
+      "fov": 50
+    }
+  ]
+}

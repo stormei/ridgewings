@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-08",
+  "scope": "WebGL terrain frame pacing and Summer fjord FFT cost; cloud detail, sun optics and wave spectrum retained",
+  "changes": [
+    "Prepare morphed terrain positions, normals and bounds in a worker, including affected finer rings; discard stale parent/dependant snapshots and publish complete results atomically.",
+    "Retain BufferAttribute identities and GPU buffers across dependent-ring updates. Fill typed vertex/index buffers directly instead of growing and converting temporary JavaScript arrays.",
+    "Use CPU-backed source mosaics for tile reuse, preventing repeated GPU readback. Generate vegetation thumbnails and full-resolution feathered imagery in a separate worker; commit completed images to GPU-backed display canvases.",
+    "Combine pairs of FFT butterfly stages, preserving intermediate half-float conversion. Probe render-target rounding once per renderer. No change to FFT sizes, wave spectra, update cadence, sun model, 3D crest geometry, cloud ray settings or cloud resolution."
+  ],
+  "validation": {
+    "productionBuild": "passed",
+    "waterTypecheck": "passed",
+    "existingWaterTests": 38,
+    "focusedRegressionTests": 12,
+    "terrainBrowserWorker": {
+      "differentPositionOrNormalComponents": 0,
+      "sphereEqual": true,
+      "synchronousRebuildAfterCommit": 0,
+      "mainThreadFallbacks": 0
+    },
+    "fftBrowserReadback": {
+      "testedTimesS": [
+        0,
+        0.2,
+        123.45
+      ],
+      "longFieldSize": 128,
+      "shortFieldSize": 64,
+      "differentHalfFloatComponents": 0,
+      "maxDifference": 0,
+      "shaderErrors": false,
+      "glError": 0
+    },
+    "imageryBrowserComparison": {
+      "thumbnailComponents": 524288,
+      "maxThumbnailChannelDifference": 1,
+      "maxFeatherChannelDifference": 0,
+      "note": "Thumbnail resampling has a bounded one-unit 8-bit difference; no claim of identical vegetation classification at every threshold."
+    },
+    "visualReview": "Full Molde cockpit terrain/coastline and separate low-pass water/sun view reviewed; no shader errors. Dark blue water, broad wave-driven sun glitter and crest motion retained."
+  },
+  "isolatedFftBenchmark": {
+    "protocol": "Original, combined, combined, original; 240 measured updates per implementation, warmup excluded; GPU timer queries",
+    "original": {
+      "gpuMs": 0.8005837000000001,
+      "cpuMs": 0.33708333025376,
+      "averageDrawCalls": 23
+    },
+    "combined": {
+      "gpuMs": 0.7118460416666668,
+      "cpuMs": 0.2520833303531011,
+      "averageDrawCalls": 14
+    },
+    "note": "About 11 percent lower FFT GPU cost, not 11 percent lower total water or frame cost."
+  },
+  "flightRuns": [
+    {
+      "name": "batched geometry before typed buffers",
+      "artifact": "reports/native-flight/bjorli-complete-1796706040221.json",
+      "fps": 39.71155816227435,
+      "low1": 13.848817080207935,
+      "p95": 33.40000000000873,
+      "stalls": 31,
+      "frames": 2384,
+      "cpu": 13.819882550395576,
+      "flightValidation": {
+        "samples": 60,
+        "airborneSamples": 60,
+        "airborneFraction": 1
+      },
+      "context": {
+        "view": "cockpit",
+        "running": true,
+        "ready": true,
+        "cloudResolution": "0.920",
+        "trees": "on",
+        "position": {
+          "x": 702.4876696902512,
+          "y": 877.3994695052058,
+          "z": -242.77771492059094
+        },
+        "speedKts": 54.08293979338294,
+        "aglM": 877.406881244066,
+        "renderScale": 1,
+        "aircraft": "arcus",
+        "controls": "neutral controls; gamepad disabled for repeatability",
+        "hidden": false,
+        "focused": true,
+        "width": 1920,
+        "height": 1080,
+        "baseSignature": "[\"cockpit\",1920,1080]",
+        "signature": "[\"cockpit\",1920,1080,\"0.920\",\"on\"]"
+      }
+    },
+    {
+      "name": "typed buffers before imagery worker",
+      "artifact": "reports/native-flight/bjorli-complete-1796706207496.json",
+      "fps": 47.487257585881125,
+      "low1": 16.470721871982523,
+      "p95": 34.19999999999709,
+      "stalls": 26,
+      "frames": 2850,
+      "cpu": 11.051684210969691,
+      "flightValidation": {
+        "samples": 59,
+        "airborneSamples": 59,
+        "airborneFraction": 1
+      },
+      "context": {
+        "view": "cockpit",
+        "running": true,
+        "ready": true,
+        "cloudResolution": "0.920",
+        "trees": "on",
+        "position": {
+          "x": 688.5271612202934,
+          "y": 887.9681699238539,
+          "z": -237.98316721735895
+        },
+        "speedKts": 47.397328515510516,
+        "aglM": 887.9262258591992,
+        "renderScale": 1,
+        "aircraft": "arcus",
+        "controls": "neutral controls; gamepad disabled for repeatability",
+        "hidden": false,
+        "focused": true,
+        "width": 1920,
+        "height": 1080,
+        "baseSignature": "[\"cockpit\",1920,1080]",
+        "signature": "[\"cockpit\",1920,1080,\"0.920\",\"on\"]"
+      }
+    },
+    {
+      "name": "main-thread geometry control before imagery worker",
+      "artifact": "reports/native-flight/bjorli-complete-1796706307565.json",
+      "fps": 49.95309607556614,
+      "low1": 17.04739174906247,
+      "p95": 33.400000000001455,
+      "stalls": 29,
+      "frames": 2998,
+      "cpu": 7.970146763952992,
+      "flightValidation": {
+        "samples": 60,
+        "airborneSamples": 60,
+        "airborneFraction": 1
+      },
+      "context": {
+        "view": "cockpit",
+        "running": true,
+        "ready": true,
+        "cloudResolution": "0.920",
+        "trees": "on",
+        "position": {
+          "x": 689.7875427539839,
+          "y": 887.8241113467068,
+          "z": -238.40593976506045
+        },
+        "speedKts": 47.47799206296671,
+        "aglM": 887.783776349044,
+        "renderScale": 1,
+        "aircraft": "arcus",
+        "controls": "neutral controls; gamepad disabled for repeatability",
+        "hidden": false,
+        "focused": true,
+        "width": 1920,
+        "height": 1080,
+        "baseSignature": "[\"cockpit\",1920,1080]",
+        "signature": "[\"cockpit\",1920,1080,\"0.920\",\"on\"]"
+      }
+    },
+    {
+      "name": "CPU canvases before worker feathering",
+      "artifact": "reports/native-flight/bjorli-complete-1796706688587.json",
+      "fps": 46.99456281900765,
+      "low1": 8.924724564534866,
+      "p95": 33.40000000000873,
+      "stalls": 94,
+      "frames": 2822,
+      "cpu": 8.875868179416251,
+      "flightValidation": {
+        "samples": 60,
+        "airborneSamples": 60,
+        "airborneFraction": 1
+      },
+      "context": {
+        "view": "cockpit",
+        "running": true,
+        "ready": true,
+        "cloudResolution": "0.920",
+        "trees": "on",
+        "position": {
+          "x": 670.4933365705385,
+          "y": 889.6507833402426,
+          "z": -231.94365546458735
+        },
+        "speedKts": 46.501354972817204,
+        "aglM": 889.6429121375584,
+        "renderScale": 1,
+        "aircraft": "arcus",
+        "controls": "neutral controls; gamepad disabled for repeatability",
+        "hidden": false,
+        "focused": true,
+        "width": 1920,
+        "height": 1080,
+        "baseSignature": "[\"cockpit\",1920,1080]",
+        "signature": "[\"cockpit\",1920,1080,\"0.920\",\"on\"]"
+      }
+    },
+    {
+      "name": "final geometry and imagery workers",
+      "artifact": "reports/native-flight/bjorli-complete-1796706894345.json",
+      "fps": 51.45286014919329,
+      "low1": 19.13107874598867,
+      "p95": 33.400000000001455,
+      "stalls": 9,
+      "frames": 3088,
+      "cpu": 10.07759067338983,
+      "flightValidation": {
+        "samples": 59,
+        "airborneSamples": 59,
+        "airborneFraction": 1
+      },
+      "context": {
+        "view": "cockpit",
+        "running": true,
+        "ready": true,
+        "cloudResolution": "0.920",
+        "trees": "on",
+        "position": {
+          "x": 687.519738756451,
+          "y": 888.0808959192753,
+          "z": -237.64531810435656
+        },
+        "speedKts": 47.33446311120417,
+        "aglM": 888.0464349891405,
+        "renderScale": 1,
+        "aircraft": "arcus",
+        "controls": "neutral controls; gamepad disabled for repeatability",
+        "hidden": false,
+        "focused": true,
+        "width": 1920,
+        "height": 1080,
+        "baseSignature": "[\"cockpit\",1920,1080]",
+        "signature": "[\"cockpit\",1920,1080,\"0.920\",\"on\"]"
+      }
+    }
+  ],
+  "finalRuntimeDiagnostics": {
+    "geometryWorkerJobs": 72,
+    "imageryWorkerJobs": 72,
+    "mainThreadFallbacks": 0,
+    "staleGeometryRetries": 0,
+    "maxRecordedSnapshotMs": 15.100000023841858
+  },
+  "interpretation": [
+    "Final 60-second sample: 51.45 FPS, p95 33.4 ms, 9 frames over 50 ms. Stable 60 FPS was not achieved.",
+    "Earlier main-thread control: 49.95 FPS, 29 frames over 50 ms. The final implementation changed both imagery and geometry handling, so this is not a worker-only comparison.",
+    "Frame pacing improved in the final sample. Sequential runs varied, including earlier faster and slower intermediate samples; these results do not establish a sustained 60 FPS gain.",
+    "Large readback spans of 35 to 70 ms and an outer imagery feather span of 146 ms were identified. Their expensive work is now off the main thread; bitmap snapshot/commit and texture upload still have a cost."
+  ],
+  "costsAndFallbacks": [
+    "One full-resolution source mosaic is retained per existing terrain LOD; it is cleared when replaced and on runtime disposal. This trades bounded CPU memory for fewer GPU readbacks.",
+    "Browsers without the required worker/OffscreenCanvas/ImageBitmap support fall back to synchronous preparation. terrainworker=0 explicitly selects the fallback for diagnostics.",
+    "Old completed terrain stays visible during worker preparation. Workers terminate on runtime disposal."
+  ],
+  "reviewUrl": "http://127.0.0.1:4192/?location=molde&aircraft=arcus&water=summer",
+  "codeSha256": {
+    "game.js": "8640b98a66b4f8906877ee9c5a4f361b2ffd08e31dfc312a18707f7be2909e66",
+    "terrain-morph.js": "fbb6494a9412dd704c4d561784e01953e08c7d98349f2608343d6e9005ef723e",
+    "terrain-morph-kernel.js": "af9dad5fb2455bafeb1d83cc1554750021efa804c42db5f979ebaced7a9d96a5",
+    "terrain-morph-worker.js": "ad8b6c58f4b885c9f3f9a0ff3763b8806268fc8a29fbea5e0e2259ec105b2eec",
+    "terrain-cover.js": "a9cb651eeb631065963ab0fb04bb8c72fd913d5c1e3426b219f3f188156fa8a1",
+    "terrain-cover-worker.js": "1e90829f77d5656ac9f38910792a3a045b1c50d58dd1dbf9f2b47a218fe0b480",
+    "terrain-imagery-feather.js": "6402454415c138a0e2fff783d28a68de37574fab3b3f49205be79323c87c8ae5",
+    "water/summer/raster-fft.js": "1fea3235e3908b02bb549b4962cd50bf9e8f16ccd98693df649b96da445589e0",
+    "water/summer/short-spectrum.js": "4daf7ef9251ec040ab6c206360d778bbe29e13d50adc85e275e9c0e1c52cc99c",
+    "water/LabWaveField.js": "0c929d2a4ca54c8f4bc53a254754d1a6c3f81b41444dab360ddfdb9fa8552bf0",
+    "water/WaterSystem.ts": "15000fb78860040eb6625042d87bb962a61b76c8c30f7f92fbd0469570de925c"
+  }
+}

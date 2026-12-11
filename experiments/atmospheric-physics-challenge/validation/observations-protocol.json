@@ -1,0 +1,32 @@
+{
+  "candidate":"22a8f3ca81f0144fae04e1440dc250e98a347f28",
+  "noTuning":true,
+  "datasetCapture":"Public archive bytes hashed before scoring. Source descriptions, published convective peak, and preview lines establishing Bolund schema were visible before the freeze. No candidate observational prediction was examined.",
+  "thermal":{
+    "id":"SGP-2015-cloud-free-composite",
+    "source":"https://repository.library.noaa.gov/view/noaa/20598/noaa_20598_DS1.pdf",
+    "sha256":"e0761217a2581c5ef04d1bcd9fdacd4abb421634a5436e030d8c9e3553b71958",
+    "selection":"Berg, Newsom, Turner (2017), Section 4a and Fig. 4a, d. 2015 ARM SGP cloud-free convective boundary layers. Compare normalized variance profile shape only.",
+    "measurement":"30 m vertical-stare coherent Doppler lidar, noise corrected, independent nonoverlapping 30 min windows of observed variance. Published normalized peak near 0.25 and stronger lower-layer variance. Paper estimates about 9% range-gate variance attenuation separately; this is not a peak-height confidence interval.",
+    "model":"Flat dry land, wind from 270 at 8 m/s, Blue profile, terrain airflow on, cover 0, synthetic steady overhead sun at 14:00, no added gusts. Use configured inversion as zi for primary and predicted buoyancy ceiling as sensitivity. Neither fitted against w.",
+    "seeds":[731,732,733,734,735],
+    "probeES":[[0,0],[520,340],[-440,700],[950,-475],[-780,-650]],
+    "levels":[0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65,0.70,0.75,0.80,0.85,0.90],
+    "sampling":"30 m boxcar by three 10 m-offset subprobes. 1800 s warmup, three nonoverlapping 1800 s windows, 10 s sample step. Median variance over windows, virtual lidars and seeds, no independent claim for correlated windows. Report peak by seed as sensitivity.",
+    "criterion":"Median sampled variance peak z/zi in [0.15,0.35] and variance at 0.35 exceeds that at 0.75. The band spans two comparison levels each side of the approximate published peak, an engineering shape screen, not an observational confidence interval.",
+    "exclusions":"No absolute thermal velocity, lifecycle or geographic transfer score. Archived aggregate lacks matched forcing and the simulator has no measured sensible-heat-to-w* input."
+  },
+  "ridge":{
+    "id":"Bolund-DTU-270-neutral-steep-hill",
+    "source":"https://www.bolund.vindenergi.dtu.dk/blind_comparison",
+    "orographySha256":"b3cfd388f38d6ec2c4897ad4c2b482bffe24314a4c45352b7865f0d64781ebf6",
+    "measurementsSha256":"73ca5c36cc243eb5db8f84247af7bb40c72d5e0886d8b6782c2dd48f89b93bd6",
+    "files":["Bolund.grd","Measurements/Dir_270.dat","Measurements/Dir_STD_270.dat","Measurements/Bolund_Validation.pdf"],
+    "selection":"DTU published neutral 270-degree case, all sonic records on M1 through M8 within the provided terrain rectangle with at least 10 ensemble samples and positive sensor height relative to the bilinear DEM. M0 upstream excluded from score. No filtering by observed or predicted w.",
+    "align":"DTU east/north/up relative UTM origin. Flightline x=east, z=-north and y=sensor elevation in archive metres. Decode Surfer grid rows south-to-north, bilinear; outside DEM apply declared 0.75 m lake level. Fallback may misrepresent distant east coast, document stencil sensitivity.",
+    "forcing":"Published WEMEP Case 1 neutral log-law with u*=0.4 m/s, kappa=0.4 and z0=0.0003 m. Supply horizontal vector via the same imported-atmosphere interface, unlit with turbulence off, no thermal sources, terrain-flow optional wave disabled. Use candidate ordinary terrain closure without periodic spectrum. Shared surface ramp remains part of both models; use shared stock path.",
+    "metric":"Compare published mean w/u*0, positive up, to model w/0.4. Use archive STD in the same normalized units as observed ensemble dispersion, not confidence interval. Also report m/s rescaled by case u* for orientation only, not a reconstruction of the physical ensemble means.",
+    "criterion":"RMSE across all selected sonic rows at most the RMS observed ensemble standard deviation, and proper up/down sign for rows where abs(observed mean) > 2 observed SD. Report signed bias, per-row residual, and terrain data status.",
+    "applicability":"Independent steep coastal escarpment stress test, not a gentle periodic hill or a typical alpine ridge lift operating condition. Single directional composite. As such, passing would not establish transfer to other ridges."
+  }
+}

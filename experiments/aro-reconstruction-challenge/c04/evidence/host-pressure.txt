@@ -1,0 +1,12 @@
+2026-12-10T14:02:27+01:00
+14:02  4 users, load averages: 55.64 35.39 17.01
+Pages free:                                    38701.
+Pages stored in compressor:                  1748192.
+Swapouts:                                  109608031.
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   460Gi   410Gi   3.8Gi   100%    1.9M   40M    5%   /System/Volumes/Data
+2026-12-10T14:03:11+01:00
+14:03  up 22 days, 15:28, 4 users, load averages: 29.66 31.23 16.32
+Pages free:                                     3791.
+Pages stored in compressor:                  1579020.
+Swapouts:                                  109608031.

@@ -1,0 +1,3 @@
+44778980f30048ef4f4aefd10b27ffc9473327ce8a719ac91d04c9262a4dc2a4  candidate-02/aro-airport-envelopes.json
+c88e8af2b0437063e2aa4d049ffa2834c0f4d0c7054b9b703f53dda4dbacf919  candidate-02/builder.js
+89834f2ec54f77186a2b8c36d593bbea949bcce5ca9925042284010ebcdf1456  candidate-02/fit-gates.json

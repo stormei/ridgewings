@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-06",
+  "method": "Sequential WebGL, previous WebGPU raster and new WebGPU compute. 128\u00b2, two independent fields updated per sample, wind 7 kt. 10 warmups then 35 individual CPU samples; a separate 60-update batch waits for GPU completion (WebGL fence/clientWaitSync, WebGPU queue.onSubmittedWorkDone). Other flight rendering paused. Values rounded to reported precision.",
+  "scope": "FFT evolution, inverse FFT, moments and output mips. Excludes full-screen water shading, weather, reflection captures and frame pacing. Not a whole-flight FPS comparison.",
+  "gpuTimestampNote": "WebGPU timestamp feature returned zero values; these are marked unavailable. Batch timings measure wall-clock submission plus completion, not pure GPU execution.",
+  "results": [
+    {
+      "backend": "webgl",
+      "fields": [
+        {
+          "kind": "JONSWAP",
+          "medianCpuSubmissionMs": 0.2,
+          "completedBatchUpdates": 60,
+          "completedBatchWallMs": 63.9,
+          "completedMsPerTwoFieldUpdate": 1.065
+        },
+        {
+          "kind": "Phillips",
+          "medianCpuSubmissionMs": 0.1,
+          "completedBatchUpdates": 60,
+          "completedBatchWallMs": 49.8,
+          "completedMsPerTwoFieldUpdate": 0.83
+        }
+      ]
+    },
+    {
+      "backend": "webgpu-raster",
+      "fields": [
+        {
+          "kind": "JONSWAP",
+          "medianCpuSubmissionMs": 0.3,
+          "completedBatchUpdates": 60,
+          "completedBatchWallMs": 92.6,
+          "completedMsPerTwoFieldUpdate": 1.5433333333333332
+        },
+        {
+          "kind": "Phillips",
+          "medianCpuSubmissionMs": 0.3,
+          "completedBatchUpdates": 60,
+          "completedBatchWallMs": 93.5,
+          "completedMsPerTwoFieldUpdate": 1.5583333333333333
+        }
+      ]
+    },
+    {
+      "backend": "webgpu-compute",
+      "fields": [
+        {
+          "kind": "JONSWAP",
+          "medianCpuSubmissionMs": 0.1,
+          "completedBatchUpdates": 60,
+          "completedBatchWallMs": 28.2,
+          "completedMsPerTwoFieldUpdate": 0.47
+        },
+        {
+          "kind": "Phillips",
+          "medianCpuSubmissionMs": 0.1,
+          "completedBatchUpdates": 60,
+          "completedBatchWallMs": 28.3,
+          "completedMsPerTwoFieldUpdate": 0.4716666666666667
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "unitImpulse": "128\u00b2 impulse maps to constant field; all output channels verified",
+    "seededFieldsVsWebGL": {
+      "jonswapRelativeRmsError": 5.616292677776592e-05,
+      "finePhillipsRelativeRmsError": 0,
+      "coarsePhillipsRelativeRmsError": 0,
+      "nonFiniteChannels": 0
+    },
+    "testsPassed": 30
+  }
+}

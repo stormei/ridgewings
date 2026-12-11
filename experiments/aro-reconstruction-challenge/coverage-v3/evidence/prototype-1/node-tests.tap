@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: mapped wall colours override inference and building families differ
+ok 1 - mapped wall colours override inference and building families differ
+  ---
+  duration_ms: 0.483667
+  type: 'test'
+  ...
+# Subtest: notched houses have pitched roofs and correctly facing walls without footprint expansion
+ok 2 - notched houses have pitched roofs and correctly facing walls without footprint expansion
+  ---
+  duration_ms: 1.910791
+  type: 'test'
+  ...
+# Subtest: estimated roofs vary predictably and preserve explicit colours
+ok 3 - estimated roofs vary predictably and preserve explicit colours
+  ---
+  duration_ms: 16.034958
+  type: 'test'
+  ...
+# Subtest: urban coverage excludes detailed IDs and all generated geometry is finite
+ok 4 - urban coverage excludes detailed IDs and all generated geometry is finite
+  ---
+  duration_ms: 525.56575
+  type: 'test'
+  ...
+# Subtest: city streaming waits for terrain, batches, evicts and disposes
+ok 5 - city streaming waits for terrain, batches, evicts and disposes
+  ---
+  duration_ms: 80.524667
+  type: 'test'
+  ...
+# Subtest: Glamox roof shader compiles its uniforms repeatedly without changing colours
+ok 6 - Glamox roof shader compiles its uniforms repeatedly without changing colours
+  ---
+  duration_ms: 23.944208
+  type: 'test'
+  ...
+# Subtest: Molde 07 is on west approach and 25 on east approach
+ok 7 - Molde 07 is on west approach and 25 on east approach
+  ---
+  duration_ms: 0.154583
+  type: 'test'
+  ...
+# Subtest: building body keeps walls and underside but no competing roof cap
+ok 8 - building body keeps walls and underside but no competing roof cap
+  ---
+  duration_ms: 0.103041
+  type: 'test'
+  ...
+# Subtest: slate variation preserves explicit colours and avoids walls and commercial roofs
+ok 9 - slate variation preserves explicit colours and avoids walls and commercial roofs
+  ---
+  duration_ms: 12.768875
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 711.953875

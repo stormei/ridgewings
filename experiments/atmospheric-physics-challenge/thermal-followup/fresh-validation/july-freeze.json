@@ -1,0 +1,36 @@
+{
+  "stable": "8e87adfa0e40ea8f19263be15b5144ededce44d5",
+  "candidate": "689a5041b4934694a575d71526b211f2be1b863b",
+  "frozenAtUtc": "2026-12-11T15:19:51.346146+00:00",
+  "screenOrder": {
+    "cloudTopped": [
+      "20210702",
+      "20210703",
+      "20210704"
+    ],
+    "clear": []
+  },
+  "inputSha256": {
+    "20210702_lindenberg_classification.nc": "dcd1dc4e9956c43ca0ec814ae227065c0c9f268e58a62b7828850f398dc131c5",
+    "20210703_lindenberg_classification.nc": "c73a9515f22b55d140a2c720f1634ef0608aa6eaf2e958d72933423c7b848c36",
+    "20210704_lindenberg_classification.nc": "0c8026c1a420882ad8f2f8b52dad5bc98e83919ca99f093bb76fba1c6e133ccf",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210702104500.nc": "669ded14ad1cdd6d90e0c5377edd552b43b097e233bb1bae2d6e6eb44a51885a",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210702164500.nc": "0e8da8df7b2ca52abfa9d7bb0ad550d742b1bef9593339a7a1a0db397bc5224b",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210703104500.nc": "30d63191a2d606ebcb68e0967d45b7d810f5d188d3e8654d462f8ce41d5fdc94",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210703164500.nc": "4f52e9e1d3469c12525bfcab7b8d2fdaed3337179d17c5bce884f83425e64e0c",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210704104500.nc": "a81a2c4be567b29fdde752c00ee3948a525433c18e136d1f0cabed833b501f42",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210704164500.nc": "dba5414a19ac8abdaa2374d549b4f9df63fdad231b857e177fcf4f454cf5d2a0",
+    "forcing/sups_rao_turb00_l2_any_v00_20210702.nc": "4cf6a6cde2372334e2712f485859a8fa31e4f3e5d458af4e7f360b4a4914c55a",
+    "forcing/sups_rao_turb00_l2_any_v00_20210703.nc": "a4849dae669ce5631928e531c9c0d570af193b81ad7f822745a5cd56438e6f76",
+    "forcing/sups_rao_turb00_l2_any_v00_20210704.nc": "fd070ab534d835530b47121a158f069a231c38cd9f038ed78571c1143ee4f89c",
+    "fval_fmi_dlidST00_l2_any_v00_20210702.nc": "a7596ebd736f86d878aae478fe63ac0ba0b53c9acd93027f7fedc60459d776a7",
+    "fval_fmi_dlidST00_l2_any_v00_20210703.nc": "0b2a5711952c93ac0fe3df64ec1e27c9566b768df37bba2873feabda6b2eeed7",
+    "fval_fmi_dlidST00_l2_any_v00_20210704.nc": "bca9d4c369d69d99872728fd3c9bc506d74e0207c809a5b686ce1371de905491"
+  },
+  "evaluationSha256": {
+    "july.py": "01cf2461d8d6f16ea87b60d8cbbf7168783d73a6e339baa082bd17b061a9e4f1",
+    "july-method.md": "eb2a806711dfca49172a2f6d9b708bb5cb794b046e986217ea6fae59bbedc05e",
+    "july-file-ids.tsv": "24143e1abcc4e11551fde981860c0e3d8f0fdcc2129b12afc3492fffdf18e4e4",
+    "field-model.mjs": "709cf7b7da7215e7bdc1cd3183947ec9f2f664e4ad67c8edba343bdf37c7e175"
+  }
+}

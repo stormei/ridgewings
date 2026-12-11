@@ -1,0 +1,130 @@
+{
+  "excludedPriorOrDeep": [
+    "20210601",
+    "20210602",
+    "20210603",
+    "20210605",
+    "20210606",
+    "20210607",
+    "20210608",
+    "20210609",
+    "20210610",
+    "20210611",
+    "20210613",
+    "20210614",
+    "20210616",
+    "20210617",
+    "20210618",
+    "20210627",
+    "20210629",
+    "20210702",
+    "20210703",
+    "20210704",
+    "20210812",
+    "20210814",
+    "20210815",
+    "20210818",
+    "20210819",
+    "20210821",
+    "20210824",
+    "20210825",
+    "20210828"
+  ],
+  "candidates": [
+    {
+      "date": "20210525",
+      "goodHeatFluxWindows": 6,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/8509f137-ee5c-4e71-982f-4069075577d9/20210525_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210526",
+      "goodHeatFluxWindows": 5,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/da9e6537-71cd-4e3f-9982-80c5a0e2b346/20210526_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210527",
+      "goodHeatFluxWindows": 6,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/2aede78d-1c7f-46bc-8f5d-b156f9c75e54/20210527_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210528",
+      "goodHeatFluxWindows": 5,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/00a4462a-1ffe-4c56-aadc-9ed6d8eb8f43/20210528_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210529",
+      "goodHeatFluxWindows": 6,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/f82df242-310a-4d6f-8f8b-b3a7f9594d68/20210529_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210530",
+      "goodHeatFluxWindows": 7,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/3fe816ee-234b-4c45-9779-a3657930c43a/20210530_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210531",
+      "goodHeatFluxWindows": 8,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/d1ad20cf-00a4-472a-b739-cc06507004db/20210531_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210615",
+      "goodHeatFluxWindows": 5,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/578a6e21-78c3-4c0f-8364-b176e7f6c6c8/20210615_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210626",
+      "goodHeatFluxWindows": 6,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/07864778-10fd-480e-aa85-a5b169500262/20210626_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210710",
+      "goodHeatFluxWindows": 8,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/e071b452-8612-4f90-911b-e4bb343c1641/20210710_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210711",
+      "goodHeatFluxWindows": 7,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/250b965f-c4e9-4f5f-8198-cc8c8881ef02/20210711_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210715",
+      "goodHeatFluxWindows": 5,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/2d391d6d-dc5d-4643-9409-745bdab3481f/20210715_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210810",
+      "goodHeatFluxWindows": 8,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/caef0b5f-3a1f-4196-87aa-f44f272590a3/20210810_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210811",
+      "goodHeatFluxWindows": 8,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/bf18002e-526f-4006-82e1-85c9e5a1f290/20210811_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210816",
+      "goodHeatFluxWindows": 6,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/92b7a65c-f91b-4aff-a93a-b8635eb7a88f/20210816_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210820",
+      "goodHeatFluxWindows": 8,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/dbc3b413-9244-450a-bab2-8661cc5701a3/20210820_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210822",
+      "goodHeatFluxWindows": 8,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/ce62e33c-a89a-45ea-a6b5-5f3e5ce8a581/20210822_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210826",
+      "goodHeatFluxWindows": 5,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/3e14108f-c100-4736-81fb-5cda695ba616/20210826_lindenberg_classification.nc"
+    },
+    {
+      "date": "20210827",
+      "goodHeatFluxWindows": 7,
+      "cloudnet": "https://cloudnet.fmi.fi/api/download/product/5c693408-02ff-4cfe-baa3-d5fbdab00a93/20210827_lindenberg_classification.nc"
+    }
+  ]
+}

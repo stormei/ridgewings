@@ -1,0 +1,17 @@
+{
+  "viewport": [1280, 720],
+  "devicePixelRatio": 1,
+  "projection": "perspective, vertical field of view in degrees",
+  "clipM": [1, 80000],
+  "sceneOrigin": {"latitude": 62.745594, "longitude": 7.267617, "mslM": 3, "axes": "east, up, south"},
+  "views": [
+    {"id":"C01","label":"Airport plan alignment","eye":[0,2270,0],"target":[0,0,0],"up":[0,0,-1],"fov":52},
+    {"id":"C02","label":"Terminal from apron","eye":[-421,24,30],"target":[-331,5,-96],"fov":52},
+    {"id":"C03","label":"Terminal from landside","eye":[-269,28,-185],"target":[-331,6,-96],"fov":52},
+    {"id":"C04","label":"Hangars and service buildings","eye":[-542,69,98],"target":[-502,6,-28],"fov":55},
+    {"id":"C05","label":"Tower and foreshore","eye":[33,33,334],"target":[-55,9,214],"fov":50},
+    {"id":"C06","label":"North commercial edge","eye":[-300,250,-627],"target":[-665,18,-168],"fov":54},
+    {"id":"C07","label":"Approach from west","eye":[-1250,166,449],"target":[-175,4,60],"fov":52},
+    {"id":"C08","label":"Approach from east","eye":[1280,175,-446],"target":[180,5,-63],"fov":52}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "aoiAreaM2": 156990,
+  "osmFootprints": 97,
+  "matchedSceneIds": 95,
+  "missingIds": [
+    1125400563,
+    1125400564
+  ],
+  "separateLandmarkIds": [],
+  "geometry": {
+    "assets": 95,
+    "triangles": 8244,
+    "degenerate": 23,
+    "nonFinite": 0
+  },
+  "unmatchedSectionIds": [],
+  "sharedMapFootprint": {
+    "n": 95,
+    "iouP10": 0.9999079697391057,
+    "centroidP95M": 0.0003372207493928728
+  },
+  "modelRoofTopMAboveAnchor": {
+    "min": 3.25,
+    "median": 10.350000381469727,
+    "max": 49.70000076293945
+  },
+  "mappedCentrelineM": {
+    "Storgata": 516.0,
+    "Fjordgata": 64.1,
+    "Elvemoloen": 89.4,
+    "Fl\u00f8tmannsgata": 45.4,
+    "Hamnegata": 110.6
+  }
+}

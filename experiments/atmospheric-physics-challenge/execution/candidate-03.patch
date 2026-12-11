@@ -1,0 +1,363 @@
+diff --git a/game.js b/game.js
+index a58e293..503578e 100644
+--- a/game.js
++++ b/game.js
+@@ -2167,7 +2167,7 @@ addEventListener('blur',()=>{for(const key of Object.keys(keys))delete keys[key]
+ addEventListener('gamepaddisconnected',event=>{if(activeGamepadIndex===event.gamepad.index){activeGamepadIndex=null;previousGamepadButtons=[];setControllerStatus(null)}});
+ addEventListener('keydown',event=>{if(event.key!=='Escape'&&event.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;let key=event.key.toLowerCase();if(!event.repeat&&key==='escape'&&soaringComputerPopoutOpen){closeSoaringComputerPopout();return}if(!event.repeat&&key==='m'){returnToLocationMenu();return}if(!event.repeat&&key==='h'){cycleAssistant();return}if(!event.repeat&&(key==='['||key===']')){adjustPerformanceSetting(key===']'?1:-1);return}if(!event.repeat&&(key==='p'||key==='escape')){if(key==='p'||weatherOpen)toggleWeather(key==='escape'?false:undefined);return}if(weatherOpen)return;if(running&&key==='t'&&!event.repeat&&!event.ctrlKey&&!event.metaKey&&!event.altKey)operateTow();if(isMe&&running&&!event.repeat){if(key==='e')electricDrive.toggle();if(key==='+'||key==='=')electricDrive.adjust(.05);if(key==='-')electricDrive.adjust(-.05);}if(arcusVisual&&!event.repeat){if(key==='j')arcusToggleSeat();if(key==='k')arcusToggleCanopy();if(key===','||key==='.')setFlaps(flapDegrees+(key==='.'?4:-4));}keys[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(event.key))event.preventDefault();if(!event.repeat&&key==='a')throttle=clamp(throttle+.04,0,1);if(!event.repeat&&key==='z')throttle=clamp(throttle-.04,0,1);if(!event.repeat&&key==='c')toggleCockpitView();if(!event.repeat&&key==='k'&&eurofoxVisual){eurofoxInputs.doorL=eurofoxInputs.doorR=eurofoxInputs.doorL?0:1;}if(as33Visual&&!event.repeat&&(key===','||key==='.'))as33Flap=clamp(as33Flap+(key==='.'?1:-1),0,7);if(!event.repeat&&key==='k'&&(discusVisual||discus2cVisual||as33Visual))discusCanopyOpen=discusCanopyOpen?0:1;if(!event.repeat&&(key==='v'||key==='home')&&cockpitView)recenterCockpitHead();if(!event.repeat&&key==='g'&&(AIRCRAFT.name==='LS8'||AIRCRAFT.retractableGear)){gearCommand=gearCommand>.5?0:1;if(fdm)set('gear/gear-cmd-norm',gearCommand)}if(key==='r'&&ready){if(advancedThermal)launchAdvancedThermal();else if(taskActive)launchFlight(true);else resetFlight(true)}});addEventListener('keyup',event=>keys[event.key.toLowerCase()]=0);
+ 
+-const soaringWeather=createSoaringWeather({height:terrainAtWorld,
++const soaringWeather=createSoaringWeather({height:terrainAtWorld,clocked:true,mechanicalBoundary:true,
+  isWater:(x,z)=>isMappedWater(terrainAtWorld(x,z)+AIRPORT.elevationM,x,z),
+  landClass:(x,z)=>soaringLandClass(x,z)});
+ environment.getThermalLift=p=>soaringWeather.thermal(p);
+@@ -2233,6 +2233,7 @@ function updateWeatherProfiled(){
+   }
+   updateFdmAtmosphere(atmosphere==='imported'&&!!weatherSnapshot);
+   soaringWeather.configure({atmosphere,terrainFlow:terrainFlowSetting.value==='on',windFrom:windFromDeg,windMps:baseWindKts*.514444,turbulence,ridge:ridgeStrength,cloudBase:cloudBaseSetting,cover:Number(q('#cloud-cover').value)/100,hourOfDay:Number(q('#time-of-day').value),sun:weatherSun});
++  soaringWeather.advanceThermals?.(worldPosition);
+   const column=soaringWeather.atmosphere();
+   q('#atmosphere-status').textContent=(column?`Local air ${column.temperature.toFixed(0)}°C / dew point ${column.dewPoint.toFixed(0)}°C · condensation ${Math.round(column.condensation+AIRPORT.elevationM)} m MSL · estimated lift ceiling ${Math.round(column.top+AIRPORT.elevationM)} m MSL. Clouds form only where rising air reaches condensation.`:'Preparing atmospheric conditions.')+(firstThermal.active||advancedThermal?' Scripted training lift overrides this model.':'');
+   if(weatherTime>=nextSoaringCloudSync){
+diff --git a/ridge-spectrum.js b/ridge-spectrum.js
+new file mode 100644
+index 0000000..4c89b2b
+--- /dev/null
++++ b/ridge-spectrum.js
+@@ -0,0 +1,42 @@
++// Linear neutral potential flow over an explicitly periodic two-dimensional
++// terrain section. Each Fourier mode solves Laplace's equation above the
++// mean plane. Use only for small slopes, steady uniform inflow and attached flow.
++export function createPeriodicRidgeFlow(height, {axis, period, terrainSamples = 32}) {
++ const [normalX,normalZ]=axis;
++ const spacing=period/terrainSamples;
++ const ground=Array.from({length:terrainSamples},(_,i)=>height(i*spacing*normalX,i*spacing*normalZ));
++ const mean=ground.reduce((sum,h)=>sum+h,0)/terrainSamples;
++ const relief=Math.max(...ground.map(h=>Math.abs(h-mean)));
++ const modes=[];
++ for(let n=1;n<terrainSamples/2;n++){
++  const waveNumber=2*Math.PI*n/period;
++  let cosine=0,sine=0;
++  for(let i=0;i<terrainSamples;i++){
++   const phase=waveNumber*i*spacing;
++   const anomaly=ground[i]-mean;
++   cosine+=anomaly*Math.cos(phase);
++   sine+=anomaly*Math.sin(phase);
++  }
++  modes.push({waveNumber,cosine:2*cosine/terrainSamples,sine:2*sine/terrainSamples});
++ }
++ return ({x,y,z},agl,wind)=>{
++  const offset=x*normalX+z*normalZ,normalWind=wind.x*normalX+wind.z*normalZ;
++  const altitude=Math.max(0,y-mean);
++  let localSlope=0,normalPerturbation=0,up=0;
++  for(const {waveNumber,cosine,sine} of modes){
++   const phase=waveNumber*offset;
++   const c=Math.cos(phase),s=Math.sin(phase);
++   const slope=waveNumber*(-cosine*s+sine*c);
++   const attenuation=normalWind*Math.exp(-waveNumber*altitude);
++   localSlope+=slope;
++   normalPerturbation+=waveNumber*(cosine*c+sine*s)*attenuation;
++   up+=slope*attenuation;
++  }
++  const horizontal={x:wind.x+normalPerturbation*normalX,z:wind.z+normalPerturbation*normalZ};
++  // The linearized terrain boundary applies on the mean plane. Use the
++  // actual tangent at the terrain and transition over the terrain relief.
++  const boundaryWeight=relief?Math.max(0,1-agl/relief):0;
++  up+=boundaryWeight*((normalWind+normalPerturbation)*localSlope-up);
++  return {up,horizontal,gx:localSlope*normalX,gz:localSlope*normalZ};
++ };
++}
+diff --git a/soaring-weather.js b/soaring-weather.js
+index e8f3055..d097074 100644
+--- a/soaring-weather.js
++++ b/soaring-weather.js
+@@ -4,6 +4,7 @@
+ import {atmosphericColumn,interpolateLayer,resolveProfile} from './atmosphere-profile.js';
+ import {slopeWind,mountainWave} from './terrain-airflow.js';
+ import {advanceThermalSite,parcelSlice} from './thermal-parcels.js';
++import {createPeriodicRidgeFlow} from './ridge-spectrum.js';
+ import {thermalCore} from './thermal-core.js';
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+@@ -11,9 +12,11 @@ const mix=(a,b,t)=>a+(b-a)*t;
+ function hash(x,z,s=0){let n=Math.imul(x,374761393)^Math.imul(z,668265263)^Math.imul(s,1274126177);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
+ function noise(x,z,s){const a=Math.floor(x),b=Math.floor(z),u=smooth(x-a),v=smooth(z-b);return ((hash(a,b,s)*(1-u)+hash(a+1,b,s)*u)*(1-v)+(hash(a,b+1,s)*(1-u)+hash(a+1,b+1,s)*u)*v)*2-1;}
+ 
+-export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,seed=731,initialAnchors=[]}){
++export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,seed=731,initialAnchors=[],clocked=false,mechanicalBoundary=false,uniformWind,ridgeSpectrum}){
+  let time=0,settings={atmosphere:'legacy',windFrom:260,windMps:6.17,turbulence:.25,ridge:1,cloudBase:1600,cover:.38,hourOfDay:14,sun:{x:0,y:.7,z:.7}};
+  const cell=1300,anchorCache=new Map(initialAnchors),thermalSites=new Map();
++ const spectralRidge=ridgeSpectrum?createPeriodicRidgeFlow(height,ridgeSpectrum):null;
++ let lastThermalStep=null;
+ 
+  function surfaceFactor(kind){
+   // 0 unknown, 1 forest, 2 scrub, 3 grass, 4 cultivated, 5 wetland, 6 urban.
+@@ -23,7 +26,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   const h=height(x,z),gx=(height(x+d,z)-height(x-d,z))/(2*d),gz=(height(x,z+d)-height(x,z-d))/(2*d);
+   return {h,gx,gz};
+  }
+- function anchor(i,j){
++ function anchor(i,j,writeCache=true){
+   const key=`${i}:${j}`,old=anchorCache.get(key),ttl=48+24*hash(i,j,seed+91);
+   if(old&&time-old.cachedAt<ttl)return old;
+   // Evaluate several stable trigger candidates, then keep one source per cell.
+@@ -45,10 +48,14 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   if(!best)best={...candidates[0],water:true};
+   const slope=best.water?{h:best.h,gx:0,gz:0}:terrainNormal(best.x,best.z);
+   const value={...best,...slope,cachedAt:time};
+-  if(anchorCache.size>=1024)anchorCache.delete(anchorCache.keys().next().value);
+-  anchorCache.set(key,value);return value;
++  if(writeCache){
++   if(anchorCache.size>=1024)anchorCache.delete(anchorCache.keys().next().value);
++   anchorCache.set(key,value);
++  }
++  return value;
+  }
+  function wind(agl,altitude=agl,x=0,z=0){
++  if(uniformWind)return uniformWind;
+   const profile=settings.atmosphere==='legacy'?null:resolveProfile(settings.atmosphere);
+   const surfaceAngle=(settings.windFrom+180)*Math.PI/180;
+   if(profile?.windLayers){
+@@ -117,38 +124,50 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   }
+   return mix(.12,1,smooth((sun.y/horizontal-a.horizon+.025)/.07));
+  }
+- function activeSources(p,range,atCloudBase=false,evolve=true){
++ function activeSources(p,range,atCloudBase=false,evolve=true,advanceOnly=false,metadata=true){
+   const out=[],cx=Math.floor(p.x/cell),cz=Math.floor(p.z/cell),sun=settings.sun,heating=solarHeating();
+   if(heating<.015&&settings.atmosphere==='legacy')return out;
+   for(let i=cx-range;i<=cx+range;i++)for(let j=cz-range;j<=cz+range;j++){
+-   const a=anchor(i,j);if(a.water||!Number.isFinite(a.h))continue;
+-   if(settings.atmosphere!=='legacy'){
+-    const incidence=clamp((-a.gx*sun.x+sun.y-a.gz*sun.z)/Math.hypot(a.gx,1,a.gz),0,1);
+-    const exposure=mix(.35,1,smooth(incidence/.72))*terrainSun(a);
+-    const key=`${i}:${j}`,previous=thermalSites.get(key);
+-    const cadence=hash(i,j,seed+143);
+-    const regime=cadence<.2?'isolated':cadence>.72?'sustained':'pulsed';
+-    // Stored heat determines release and buoyancy, including after shading.
+-    const initialHeat=heating*exposure*surfaceFactor(a.land)*streetAt(a.x,a.z,heating);
+-    const column=atmosphericColumn(settings.atmosphere,a.h,previous?.heat??initialHeat);
+-    if(!evolve&&!previous)continue;
+-    const depth=Math.max(0,column.top-a.h);
+-    // Convective velocity scale varies approximately with the cube root of
+-    // layer depth for a fixed sensible heat flux. Stored heat is the flux proxy.
+-    const velocityScale=settings.terrainFlow?clamp(Math.cbrt(depth/1500),.65,1.28):1;
+-    let state=previous;
+-    if(evolve){
+-     const target=initialHeat*(settings.terrainFlow?ownCloudShade(a,previous,column.condensation):1);
+-     const transport=(agl,x=0,z=0)=>wind(agl,a.h+agl,a.x+x,a.z+z);
+-     state=advanceThermalSite(previous,time,{target,velocityScale,capacity:a.land===1?420:a.land===6?300:240,
+-      ground:a.h,top:column.top,base:column.condensation,wind:transport,variation:.8+.4*hash(i,j,seed+4),regime});
+-     thermalSites.delete(key);thermalSites.set(key,state);
+-     if(thermalSites.size>1024)thermalSites.delete(thermalSites.keys().next().value);
++   const key=`${i}:${j}`;
++   const parcelMode=settings.atmosphere!=='legacy';
++   let state=parcelMode?thermalSites.get(key):null;
++   const readClock=clocked&&parcelMode&&!evolve;
++   if(readClock&&!state)continue;
++   const a=readClock?state.anchor:anchor(i,j,!clocked||evolve);
++   if(a.water||!Number.isFinite(a.h))continue;
++   if(parcelMode){
++    if(!evolve&&!state)continue;
++    let column=state?.column,regime=state?.regime,widthScale=state?.widthScale;
++    if(!readClock){
++     const incidence=clamp((-a.gx*sun.x+sun.y-a.gz*sun.z)/Math.hypot(a.gx,1,a.gz),0,1);
++     const exposure=mix(.35,1,smooth(incidence/.72))*terrainSun(a);
++     const cadence=hash(i,j,seed+143);
++     regime=cadence<.2?'isolated':cadence>.72?'sustained':'pulsed';
++     const initialHeat=heating*exposure*surfaceFactor(a.land)*streetAt(a.x,a.z,heating);
++     column=atmosphericColumn(settings.atmosphere,a.h,state?.heat??initialHeat);
++     const depth=Math.max(0,column.top-a.h);
++     widthScale=settings.terrainFlow?clamp(Math.sqrt(depth/1500),.72,1.22):1;
++     if(evolve){
++      const velocityScale=settings.terrainFlow?clamp(Math.cbrt(depth/1500),.65,1.28):1;
++      const target=initialHeat*(settings.terrainFlow?ownCloudShade(a,state,column.condensation):1);
++      const transport=(agl,x=0,z=0)=>wind(agl,a.h+agl,a.x+x,a.z+z);
++      const stateTime=clocked?10*Math.floor(time/10):time;
++      state=advanceThermalSite(state,stateTime,{target,velocityScale,capacity:a.land===1?420:a.land===6?300:240,
++       ground:a.h,top:column.top,base:column.condensation,wind:transport,variation:.8+.4*hash(i,j,seed+4),regime,midpoint:clocked});
++      if(clocked)Object.assign(state,{anchor:a,column,regime,widthScale});
++      thermalSites.delete(key);thermalSites.set(key,state);
++      if(thermalSites.size>1024)thermalSites.delete(thermalSites.keys().next().value);
++     }
+     }
++    if(advanceOnly)continue;
+     const slice=atCloudBase?(state.cloud.amount>.015?{...state.cloud,strength:state.cloud.amount*4.5}:null):parcelSlice(state,p.y,time);
+     if(!slice||slice.strength<.16)continue;
+-    const widthScale=settings.terrainFlow?clamp(Math.sqrt(depth/1500),.72,1.22):1;
+     const radius=(58+.078*Math.max(0,(atCloudBase?column.condensation:p.y)-a.h))*widthScale;
++    if(!metadata){
++     out.push({x:a.x+slice.x,z:a.z+slice.z,ground:a.h,top:slice.top,radius,strength:slice.strength,
++      sourceX:a.x,sourceZ:a.z});
++     continue;
++    }
+     const cloud=state.cloud.amount*smooth(settings.cover/.12);
+     // Condensation amount is not cloud height. Most caps are shallow; only
+     // sources with headroom and a sustained parcel history develop towers.
+@@ -201,7 +220,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   }
+   return out;
+  }
+- function sources(p,evolve=true){return activeSources(p,3,false,evolve);}
++ function sources(p,evolve=true){return activeSources(p,3,false,evolve&&!clocked);}
+  function thermal(p,evolve=true,flow){
+   let lift=0,gradientX=0,gradientZ=0;
+   const gradient=flow&&settings.atmosphere!=='legacy'?{}:null;
+@@ -210,7 +229,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   const {windLayers}=settings.atmosphere==='imported'?resolveProfile('imported'):{};
+   const searchWind=windLayers?Math.max(settings.windMps,...windLayers.map(layer=>Math.hypot(layer.x,layer.z))):settings.windMps;
+   const driftCells=Math.ceil(Math.min(480,Math.max(0,p.y)/1.1)*searchWind*.64/cell);
+-  for(const t of activeSources(p,Math.min(6,2+driftCells),false,evolve)){
++  for(const t of activeSources(p,Math.min(6,2+driftCells),false,evolve&&!clocked,false,false)){
+    const h=p.y-t.ground,depth=t.top-t.ground;
+    const vertical=smooth(h/120)*(1-smooth((h-depth*.86)/(depth*.13)));
+    const w=wind(h,p.y,p.x,p.z),ws=Math.hypot(w.x,w.z),alongX=ws?w.x/ws:1,alongZ=ws?w.z/ws:0;
+@@ -251,6 +270,10 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+  // these slopes, shelter and height decay, rather than separate ridge rules.
+  function ridgeFlow(p){
+   const ground=height(p.x,p.z),agl=Math.max(0,p.y-ground);
++  if(spectralRidge){
++   const {up,horizontal:w,gx,gz}=spectralRidge(p,agl,wind(agl,p.y,p.x,p.z));
++   return {ridge:up*settings.ridge,ground,agl,w,speed:Math.hypot(w.x,w.z),gx,gz,shelter:0};
++  }
+   const fine=gradient(p.x,p.z,110),broad=gradient(p.x,p.z,420);
+   const gx=fine.x*.38+broad.x*.62,gz=fine.z*.38+broad.z*.62;
+   const background=wind(agl,p.y,p.x,p.z);
+@@ -267,6 +290,8 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   let ridge=(localSlope*.72+approachingRise)*Math.exp(-agl/verticalReach);
+   ridge-=shelter*speed*.2*Math.exp(-agl/620);
+   ridge=clamp(ridge*settings.ridge,-4.5,5.5);
++  if(mechanicalBoundary&&settings.ridge>0)
++   ridge+=Math.exp(-agl/110)*(localSlope*(1-.38*shelter)-ridge);
+   return {ridge,ground,agl,w,speed,gx,gz,shelter};
+  }
+  let ridgeCloudCache=null;
+@@ -279,7 +304,7 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+   if(speed>1&&settings.cover>0){
+    const ux=w.x/speed,uz=w.z/speed;
+    for(let i=cx-7;i<=cx+7;i++)for(let j=cz-7;j<=cz+7;j++){
+-    const a=anchor(i,j);if(!Number.isFinite(a.h))continue;
++    const a=anchor(i,j,!clocked);if(!Number.isFinite(a.h))continue;
+     const base=settings.atmosphere==='legacy'?settings.cloudBase:atmosphericColumn(settings.atmosphere,0,0).condensation;
+     // Follow an incoming streamline from 1.8 km upwind, 120 m AGL.
+     // Condensation requires an actual crossing of the regional dew-point
+@@ -326,13 +351,20 @@ export function createSoaringWeather({height,isWater=()=>false,landClass=()=>0,s
+    turbulence:turb+convection.up-th,convectiveShear:convection.shear,convectiveGust:convection.up-th,shelter,agl};
+  }
+  return {
+-  configure(next){if(next.atmosphere&&next.atmosphere!==settings.atmosphere)thermalSites.clear();settings={...settings,...next,sun:{...settings.sun,...next.sun}};},
+-  setTime(t){if(t<time){anchorCache.clear();thermalSites.clear();ridgeCloudCache=null;}time=t;},sample,thermal,convectiveAir,sources,ridgeAt:ridgeFlow,
+-  cloudSources(p,ridgeSources){return [...activeSources(p,9,true),...(ridgeSources??ridgeCloudSources(p))];},
++  configure(next){if(next.atmosphere&&next.atmosphere!==settings.atmosphere)thermalSites.clear();if(next.atmosphere&&next.atmosphere!==settings.atmosphere)lastThermalStep=null;settings={...settings,...next,sun:{...settings.sun,...next.sun}};},
++  setTime(t){if(t<time){anchorCache.clear();thermalSites.clear();ridgeCloudCache=null;lastThermalStep=null;}time=t;},sample,thermal,convectiveAir,sources,ridgeAt:ridgeFlow,
++  advanceThermals(p){
++   if(!clocked||settings.atmosphere==='legacy')return;
++   const step=`${Math.floor(p.x/cell)}:${Math.floor(p.z/cell)}:${Math.floor(time/10)}`;
++   if(step===lastThermalStep)return;
++   activeSources(p,9,false,true,true);
++   lastThermalStep=step;
++  },
++  cloudSources(p,ridgeSources){return [...activeSources(p,9,true,!clocked),...(ridgeSources??ridgeCloudSources(p))];},
+   ridgeCloudSources,ridgeCloudKey,
+   ridgeCloudJob(p){
+    const anchors=[],cx=Math.floor(p.x/cell),cz=Math.floor(p.z/cell);
+-   for(let i=cx-7;i<=cx+7;i++)for(let j=cz-7;j<=cz+7;j++)anchors.push([`${i}:${j}`,{...anchor(i,j)}]);
++   for(let i=cx-7;i<=cx+7;i++)for(let j=cz-7;j<=cz+7;j++)anchors.push([`${i}:${j}`,{...anchor(i,j,!clocked)}]);
+    return {p:{x:p.x,y:p.y,z:p.z},time,settings:{...settings,sun:{...settings.sun}},seed,anchors};
+   },
+   atmosphere(){return settings.atmosphere==='legacy'?null:atmosphericColumn(settings.atmosphere,0,solarHeating());},
+diff --git a/thermal-parcels.js b/thermal-parcels.js
+index 09253a6..b612fed 100644
+--- a/thermal-parcels.js
++++ b/thermal-parcels.js
+@@ -6,40 +6,55 @@ const releaseProfiles={
+ 
+ // Bounded, fixed-step heat reservoir and buoyant packets. New regions are
+ // equilibrated under current weather; this is not reconstructed weather history.
+-export function advanceThermalSite(state,time,{target,capacity=240,ground,top,base=Infinity,wind,variation=1,velocityScale=1,regime='pulsed'}){
++export function advanceThermalSite(state,time,{target,capacity=240,ground,top,base=Infinity,wind,variation=1,velocityScale=1,regime='pulsed',stepSeconds=10,midpoint=false}){
+  const profile=releaseProfiles[regime];
+- if(!state)state={time:time-900,heat:0,charge:0,serial:0,parcels:[],cloud:{amount:0,x:0,z:0,top:ground}};
++ if(!state)state={time:time-900,heat:0,charge:0,serial:0,stepSeconds,parcels:[],cloud:{amount:0,x:0,z:0,top:ground}};
+  // A long-inactive region is explicitly re-equilibrated, never caught up forever.
+- if(time-state.time>1200)return advanceThermalSite(null,time,{target,capacity,ground,top,base,wind,variation,velocityScale,regime});
+- while(state.time+10<=time){
+-  state.time+=10;
+-  state.heat+=(target-state.heat)*(1-Math.exp(-10/capacity));
+-  state.charge+=Math.max(0,state.heat-.12)*10;
++ if(time-state.time>1200)return advanceThermalSite(null,time,{target,capacity,ground,top,base,wind,variation,velocityScale,regime,stepSeconds,midpoint});
++ const heatResponse=dt=>-Math.expm1(-dt/capacity);
++ while(state.time+stepSeconds<=time){
++  state.time+=stepSeconds;
++  const oldHeat=state.heat,oldCharge=state.charge;
++  state.heat+=(target-state.heat)*(midpoint?heatResponse(stepSeconds):1-Math.exp(-stepSeconds/capacity));
++  const heating=midpoint?oldHeat+(target-oldHeat)*heatResponse(stepSeconds/2):state.heat;
++  const increment=Math.max(0,heating-.12)*stepSeconds;
++  state.charge+=increment;
+   const threshold=profile.charge/variation;
++  let released,releaseTime;
+   if(state.charge>=threshold&&top>ground+280){
+    state.charge-=threshold;
+    const id=state.serial++;
+-   // Deterministic release-to-release variability, not frame-random gusts.
+    const pulse=.9+.1*Math.sin(id*2.399+variation*4.1);
+-   state.parcels.push({id,x:0,z:0,y:ground+40,ground,age:0,strength:3.8*state.heat*pulse*velocityScale,top,envelope:profile.envelope});
++   releaseTime=midpoint?stepSeconds*Math.max(0,(threshold-oldCharge)/Math.max(increment,1e-12)):0;
++   const releaseHeat=midpoint?oldHeat+(target-oldHeat)*heatResponse(releaseTime):state.heat;
++   released={id,x:0,z:0,y:ground+40,ground,age:0,strength:3.8*releaseHeat*pulse*velocityScale,top,envelope:profile.envelope};
++   state.parcels.push(released);
+   }
+   state.charge=Math.min(state.charge,threshold);
+   for(const p of state.parcels){
+-   const velocity=wind(Math.max(0,p.y-ground),p.x,p.z);
+-   p.x+=velocity.x*10;p.z+=velocity.z*10;
++   const duration=p===released?stepSeconds-releaseTime:stepSeconds;
+    const depth=Math.max(280,p.top-(p.ground??ground));
+-   const fraction=Math.max(0,Math.min(1,(p.y-(p.ground??ground))/depth));
+-   // Entrainment weakens the packet as it rises; buoyant rise slows near
+-   // its neutral ceiling. A small overshoot is retained, then the packet dies.
+-   p.dilution=1/(1+.35*fraction);
+-   const ceiling=1-.65*Math.max(0,Math.min(1,(fraction-.65)/.35));
+-   p.vx=velocity.x;p.vz=velocity.z;p.vy=Math.max(.55,p.strength*.8*p.dilution*ceiling);
+-   p.y+=p.vy*10;p.age+=10;
++   const fractionAt=y=>Math.max(0,Math.min(1,(y-(p.ground??ground))/depth));
++   const dilution=fraction=>1/(1+.35*fraction);
++   const ascent=fraction=>Math.max(.55,p.strength*.8*dilution(fraction)*
++     (1-.65*Math.max(0,Math.min(1,(fraction-.65)/.35))));
++   const initialFraction=fractionAt(p.y);
++   const initialAscent=ascent(initialFraction);
++   const firstWind=wind(Math.max(0,p.y-ground),p.x,p.z,midpoint?state.time-duration:undefined);
++   const half=duration/2;
++   const midHeight=p.y+initialAscent*half;
++   const velocity=midpoint?wind(Math.max(0,midHeight-ground),p.x+firstWind.x*half,p.z+firstWind.z*half,state.time-half):firstWind;
++   p.x+=velocity.x*duration;p.z+=velocity.z*duration;
++   p.y+=(midpoint?ascent(fractionAt(midHeight)):initialAscent)*duration;p.age+=duration;
++   const finalFraction=midpoint?fractionAt(p.y):initialFraction;
++   p.dilution=dilution(finalFraction);
++   const outWind=midpoint?wind(Math.max(0,p.y-ground),p.x,p.z,state.time):velocity;
++   p.vx=outWind.x;p.vz=outWind.z;p.vy=ascent(finalFraction);
+   }
+   state.parcels=state.parcels.filter(p=>p.age<900&&p.y<p.top+220).slice(-profile.limit);
+   const cap=parcelSlice(state,base),cloud=state.cloud;
+   const supply=cap&&cap.top>=base?Math.min(.85,cap.strength/4.5):0;
+-  const response=1-Math.exp(-10/(supply>cloud.amount?45:150));
++  const response=1-Math.exp(-stepSeconds/(supply>cloud.amount?45:150));
+   const newCloud=cloud.amount<.015;
+   cloud.amount+=(supply-cloud.amount)*response;
+   cloud.supply=supply;
+@@ -47,13 +62,13 @@ export function advanceThermalSite(state,time,{target,capacity=240,ground,top,ba
+    const follow=newCloud?1:.2;
+    cloud.x+=(cap.x-cloud.x)*follow;cloud.z+=(cap.z-cloud.z)*follow;cloud.top=cap.top;
+   }
+-  else if(cloud.amount>.001){const w=wind(Math.max(0,base-ground),cloud.x,cloud.z);cloud.x+=w.x*10;cloud.z+=w.z*10;}
++  else if(cloud.amount>.001){const w=wind(Math.max(0,base-ground),cloud.x,cloud.z);cloud.x+=w.x*stepSeconds;cloud.z+=w.z*stepSeconds;}
+  }
+  return state;
+ }
+ 
+ export function parcelSlice(state,y,time=state.time){
+- const dt=Math.max(0,Math.min(10,time-state.time));
++ const dt=Math.max(0,Math.min(state.stepSeconds??10,time-state.time));
+  let strength=0,envelopeSum=0,x=0,z=0,top=0;
+  for(const p of state.parcels){
+   const envelope=Math.exp(-.5*((y-p.y-(p.vy??0)*dt)/(p.envelope??220))**2);

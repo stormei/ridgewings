@@ -1,0 +1,85 @@
+{
+  "origin": {
+    "lat": 62.745594,
+    "lon": 7.267617,
+    "elevationM": 3
+  },
+  "models": [
+    {
+      "id": 88452674,
+      "name": "Scandic Seilet",
+      "anchorXZ": [
+        -6307.614,
+        1391.945
+      ],
+      "modelBoundsXYZM": [
+        61.897,
+        60.55,
+        80.672
+      ],
+      "minYAboveModelOriginM": -1.55,
+      "maxYAboveModelOriginM": 59,
+      "meshes": 7,
+      "triangles": 17624,
+      "degenerate": 62,
+      "nonFinite": 0
+    },
+    {
+      "id": 74887533,
+      "name": "Aker Stadion",
+      "anchorXZ": [
+        -6094.207,
+        1358.494
+      ],
+      "modelBoundsXYZM": [
+        153.3,
+        17,
+        121.027
+      ],
+      "minYAboveModelOriginM": 0,
+      "maxYAboveModelOriginM": 17,
+      "meshes": 8,
+      "triangles": 12028,
+      "degenerate": 0,
+      "nonFinite": 0
+    },
+    {
+      "id": 310662273,
+      "name": "Molde domkirke",
+      "anchorXZ": [
+        -5473.117,
+        817.208
+      ],
+      "modelBoundsXYZM": [
+        56.425,
+        50,
+        47.954
+      ],
+      "minYAboveModelOriginM": 0,
+      "maxYAboveModelOriginM": 50,
+      "meshes": 4,
+      "triangles": 664,
+      "degenerate": 0,
+      "nonFinite": 0
+    },
+    {
+      "id": 339193542,
+      "name": "Hatleliblokka",
+      "anchorXZ": [
+        -5469.954,
+        -9.351
+      ],
+      "modelBoundsXYZM": [
+        154.789,
+        28.25,
+        35.603
+      ],
+      "minYAboveModelOriginM": 0,
+      "maxYAboveModelOriginM": 28.25,
+      "meshes": 5,
+      "triangles": 20308,
+      "degenerate": 0,
+      "nonFinite": 0
+    }
+  ]
+}

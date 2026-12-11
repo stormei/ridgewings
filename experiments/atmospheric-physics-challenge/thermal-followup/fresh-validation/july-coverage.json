@@ -1,0 +1,162 @@
+{
+  "candidate": "689a5041b4934694a575d71526b211f2be1b863b",
+  "coverage": [
+    {
+      "date": "20210702",
+      "cloudy": true,
+      "usableForcingWindows": 7,
+      "excluded": [
+        {
+          "endHour": 13.5,
+          "reason": "Incomplete good-quality surface forcing"
+        }
+      ],
+      "decision": "inconclusive",
+      "lidarOpened": true,
+      "pairedWindows": 2,
+      "coverage": [
+        {
+          "endHour": 11.5,
+          "validLevels": 13,
+          "liquidCloudReports": 2
+        },
+        {
+          "endHour": 12.0,
+          "validLevels": 15,
+          "liquidCloudReports": 2
+        },
+        {
+          "endHour": 12.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 13.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 15.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        }
+      ],
+      "reason": "Fewer than four eligible colocated-in-time cloud and lidar windows"
+    },
+    {
+      "date": "20210703",
+      "cloudy": true,
+      "usableForcingWindows": 7,
+      "excluded": [
+        {
+          "endHour": 11.5,
+          "reason": "Incomplete good-quality surface forcing"
+        }
+      ],
+      "decision": "inconclusive",
+      "lidarOpened": true,
+      "pairedWindows": 0,
+      "coverage": [
+        {
+          "endHour": 12.0,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 12.5,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 13.0,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 13.5,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.0,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.5,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 15.0,
+          "validLevels": 14,
+          "liquidCloudReports": 0
+        }
+      ],
+      "reason": "Fewer than four eligible colocated-in-time cloud and lidar windows"
+    },
+    {
+      "date": "20210704",
+      "cloudy": true,
+      "usableForcingWindows": 8,
+      "excluded": [],
+      "decision": "inconclusive",
+      "lidarOpened": true,
+      "pairedWindows": 1,
+      "coverage": [
+        {
+          "endHour": 11.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 12.0,
+          "validLevels": 15,
+          "liquidCloudReports": 1
+        },
+        {
+          "endHour": 12.5,
+          "validLevels": 15,
+          "liquidCloudReports": 1
+        },
+        {
+          "endHour": 13.0,
+          "validLevels": 15,
+          "liquidCloudReports": 4
+        },
+        {
+          "endHour": 13.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 15.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        }
+      ],
+      "reason": "Fewer than four eligible colocated-in-time cloud and lidar windows"
+    }
+  ],
+  "scores": []
+}

@@ -1,0 +1,466 @@
+[
+  {
+    "name": "Footprint and placement",
+    "value": {
+      "baseline": [
+        0.999862441920431,
+        0.0003137265278939352
+      ],
+      "candidate": [
+        0.9998574203262616,
+        0.0003209138056539974
+      ]
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Eligible inventory",
+    "value": 1.0,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Mesh finite and nondegenerate",
+    "value": {
+      "triangles": 92299,
+      "degenerate": 0,
+      "nonFinite": 0,
+      "validSections": 775
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Unchanged terrain p95",
+    "value": {
+      "baseline": {
+        "n": 773,
+        "bias": 0.4988744313698101,
+        "rmse": 0.8366797360743369,
+        "median": 0.42099776211509976,
+        "medianAbs": 0.4589832680686925,
+        "p95Abs": 1.6508106031631082,
+        "maxAbs": 4.412916414124965
+      },
+      "candidate": {
+        "n": 773,
+        "bias": 0.4988744313698101,
+        "rmse": 0.8366797360743369,
+        "median": 0.42099776211509976,
+        "medianAbs": 0.4589832680686925,
+        "p95Abs": 1.6508106031631082,
+        "maxAbs": 4.412916414124965
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Priority roof height p90",
+    "value": {
+      "75059232": {
+        "baseline": -3.48387847520387,
+        "candidate": -0.1133939434285054
+      },
+      "393295964": {
+        "baseline": -4.441434909110624,
+        "candidate": 0.11872603525903358
+      },
+      "393295969": {
+        "baseline": 1.2894599202073458,
+        "candidate": 0.12135182706503223
+      },
+      "695652396": {
+        "baseline": 2.189034717255545,
+        "candidate": -0.5698928208007956
+      },
+      "183316787": {
+        "baseline": -1.0958517999040271,
+        "candidate": -0.05825645597725604
+      },
+      "183316786": {
+        "baseline": -2.7352794956666457,
+        "candidate": -0.03905850780751585
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Centred roof profile residual",
+    "value": {
+      "baseline": 1.2362557752844268,
+      "candidate": 0.47567088983320893
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Perimeter terrain-contact gap",
+    "value": {
+      "75059232": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "393295964": {
+        "baseline": 0.06072199931158284,
+        "candidate": 0.06072199931158284
+      },
+      "393295969": {
+        "baseline": 0.815980500741869,
+        "candidate": 0.1200000000000001
+      },
+      "695652396": {
+        "baseline": 0.2377332041932143,
+        "candidate": 0.2377332041932143
+      },
+      "183316787": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "183316786": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Unchanged footprint IoU loss",
+    "value": 0.0,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C01",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 812,
+        "trianglesP95": 2976915,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 4.3,
+        "drawsP95": 277,
+        "trianglesP95": 2649908,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C02",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 467,
+        "trianglesP95": 3190353,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.1,
+        "drawsP95": 201,
+        "trianglesP95": 2982686,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C03",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.205,
+        "drawsP95": 521,
+        "trianglesP95": 3854452,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.8,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.705,
+        "drawsP95": 341,
+        "trianglesP95": 3712768,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C04",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 443,
+        "trianglesP95": 3178566,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 258,
+        "trianglesP95": 3043797,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C05",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.5,
+        "drawsP95": 894,
+        "trianglesP95": 3582280,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.31,
+        "drawsP95": 359,
+        "trianglesP95": 3255105,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C06",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.4,
+        "drawsP95": 678,
+        "trianglesP95": 4509298,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5,
+        "drawsP95": 493,
+        "trianglesP95": 4367420,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C07",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.7,
+        "drawsP95": 872,
+        "trianglesP95": 3568264,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.3,
+        "drawsP95": 348,
+        "trianglesP95": 3282946,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Render performance C08",
+    "value": {
+      "baseline": {
+        "gapP95Ms": 16.7,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 6.8,
+        "drawsP95": 1092,
+        "trianglesP95": 4715581,
+        "onePercentLowFps": 59.524
+      },
+      "candidate": {
+        "gapP95Ms": 16.725,
+        "gapP99Ms": 16.8,
+        "cpuP95Ms": 5.3,
+        "drawsP95": 563,
+        "trianglesP95": 4396084,
+        "onePercentLowFps": 59.524
+      }
+    },
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Priority roof meshes byte-equivalent in the export",
+    "passed": true
+  },
+  {
+    "name": "No vessel projected onto runway",
+    "passed": true,
+    "value": {
+      "C01": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C02": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C03": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C04": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C05": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C06": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C07": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ],
+      "C08": [
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        },
+        {
+          "visible": 0,
+          "onRunway": 0,
+          "stationaryScene": true
+        }
+      ]
+    }
+  }
+]

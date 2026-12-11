@@ -1,0 +1,43 @@
+{
+  "date": "20210609",
+  "candidate": "689a5041b4934694a575d71526b211f2be1b863b",
+  "pairedWindows": 0,
+  "coverage": [
+    {
+      "endHourUtc": 11.5,
+      "liquidCloudReports": 0
+    },
+    {
+      "endHourUtc": 12.0,
+      "liquidCloudReports": 0
+    },
+    {
+      "endHourUtc": 12.5,
+      "liquidCloudReports": 0
+    },
+    {
+      "endHourUtc": 13.0,
+      "liquidCloudReports": 0
+    },
+    {
+      "endHourUtc": 13.5,
+      "liquidCloudReports": 0
+    },
+    {
+      "endHourUtc": 14.0,
+      "liquidCloudReports": 0
+    },
+    {
+      "endHourUtc": 14.5,
+      "liquidCloudReports": 0
+    }
+  ],
+  "excluded": [
+    {
+      "endHour": 15.0,
+      "reason": "Incomplete good-quality surface forcing"
+    }
+  ],
+  "cloudDecision": "inconclusive",
+  "fullWetValidation": "inconclusive: matching FMI L2 wind-variance archive has no June 9 file"
+}

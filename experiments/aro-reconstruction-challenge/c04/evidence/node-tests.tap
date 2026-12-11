@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: keeps shadow updates for changed casters, lights and camera state
+ok 1 - keeps shadow updates for changed casters, lights and camera state
+  ---
+  duration_ms: 1.743625
+  type: 'test'
+  ...
+# Subtest: benchmark excludes warm-up and measures a timed frame window
+ok 2 - benchmark excludes warm-up and measures a timed frame window
+  ---
+  duration_ms: 0.447625
+  type: 'test'
+  ...
+# Subtest: new scenery work restarts warm-up instead of contaminating measurement
+ok 3 - new scenery work restarts warm-up instead of contaminating measurement
+  ---
+  duration_ms: 0.094375
+  type: 'test'
+  ...
+# Subtest: benchmark rejects {"signature":"changed resolution"}
+ok 4 - benchmark rejects {"signature":"changed resolution"}
+  ---
+  duration_ms: 0.223916
+  type: 'test'
+  ...
+# Subtest: benchmark rejects {"signature":"changed view"}
+ok 5 - benchmark rejects {"signature":"changed view"}
+  ---
+  duration_ms: 0.050083
+  type: 'test'
+  ...
+# Subtest: benchmark rejects {"hidden":true}
+ok 6 - benchmark rejects {"hidden":true}
+  ---
+  duration_ms: 0.042958
+  type: 'test'
+  ...
+# Subtest: benchmark rejects {"focused":false}
+ok 7 - benchmark rejects {"focused":false}
+  ---
+  duration_ms: 0.036584
+  type: 'test'
+  ...
+# Subtest: preparation permits adaptive cloud changes, then locks sample quality
+ok 8 - preparation permits adaptive cloud changes, then locks sample quality
+  ---
+  duration_ms: 0.056042
+  type: 'test'
+  ...
+# Subtest: benchmark can be cancelled without leaving controls locked
+ok 9 - benchmark can be cancelled without leaving controls locked
+  ---
+  duration_ms: 0.040833
+  type: 'test'
+  ...
+# Subtest: airport models preserve mapped centres and have finite batched geometry
+ok 10 - airport models preserve mapped centres and have finite batched geometry
+  ---
+  duration_ms: 24.512125
+  type: 'test'
+  ...
+# Subtest: airport service hall is removed from generic city batches
+ok 11 - airport service hall is removed from generic city batches
+  ---
+  duration_ms: 7.354292
+  type: 'test'
+  ...
+# Subtest: Molde DTM uses pixel centres, north-up and nodata fallback
+ok 12 - Molde DTM uses pixel centres, north-up and nodata fallback
+  ---
+  duration_ms: 0.575333
+  type: 'test'
+  ...
+# Subtest: Molde imagery prioritizes both shots shared flight corridor
+ok 13 - Molde imagery prioritizes both shots shared flight corridor
+  ---
+  duration_ms: 0.152875
+  type: 'test'
+  ...
+# Subtest: bundled elevation export is 4096 square
+ok 14 - bundled elevation export is 4096 square
+  ---
+  duration_ms: 1.803625
+  type: 'test'
+  ...
+# Subtest: mapped wall colours override inference and building families differ
+ok 15 - mapped wall colours override inference and building families differ
+  ---
+  duration_ms: 0.453333
+  type: 'test'
+  ...
+# Subtest: notched houses have pitched roofs and correctly facing walls without footprint expansion
+ok 16 - notched houses have pitched roofs and correctly facing walls without footprint expansion
+  ---
+  duration_ms: 3.222875
+  type: 'test'
+  ...
+# Subtest: estimated roofs vary predictably and preserve explicit colours
+ok 17 - estimated roofs vary predictably and preserve explicit colours
+  ---
+  duration_ms: 12.53275
+  type: 'test'
+  ...
+# Subtest: urban coverage excludes detailed IDs and all generated geometry is finite
+ok 18 - urban coverage excludes detailed IDs and all generated geometry is finite
+  ---
+  duration_ms: 515.991625
+  type: 'test'
+  ...
+# Subtest: city streaming waits for terrain, batches, evicts and disposes
+ok 19 - city streaming waits for terrain, batches, evicts and disposes
+  ---
+  duration_ms: 28.861417
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 640.536333

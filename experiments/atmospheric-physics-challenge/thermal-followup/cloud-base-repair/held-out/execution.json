@@ -1,0 +1,8 @@
+{
+  "resultSha256": "817a8d819e35fb63fdf949dac0516c2ff0ce82642b3886f85112714860e68397",
+  "resultWrittenUtc": "2026-12-11T17:44:28.379937+00:00",
+  "candidateReplays": 0,
+  "coverage": 9,
+  "captureWrapperExit": 1,
+  "captureWrapperIssue": "zsh reserved status variable prevented recording the evaluator exit code. The complete evaluator output and timing record were verified. Screening was not repeated."
+}

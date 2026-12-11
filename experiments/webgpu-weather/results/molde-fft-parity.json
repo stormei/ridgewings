@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "method": "Original production WebGL vs test-only native WebGPU kernels. Raw half-float RGBA textures, identical seeds/spectra and time 12.5 s, two 128x128 fields per system; JONSWAP wind 7 kt, fetch 6000 m, energy .65. Numerical comparison before shading. One local GPU/browser, not a performance benchmark.",
+  "fields": [
+    {
+      "field": "Realistic JONSWAP",
+      "relativeRmsError": 5.616292677776592e-05,
+      "maxAbsoluteError": 6.103515625e-05,
+      "nonFiniteChannels": 0
+    },
+    {
+      "field": "Advanced/Reference fine Phillips",
+      "relativeRmsError": 0,
+      "maxAbsoluteError": 0,
+      "nonFiniteChannels": 0
+    },
+    {
+      "field": "Advanced/Reference coarse Phillips",
+      "relativeRmsError": 0,
+      "maxAbsoluteError": 0,
+      "nonFiniteChannels": 0
+    }
+  ]
+}

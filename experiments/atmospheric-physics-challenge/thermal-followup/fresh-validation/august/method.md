@@ -1,0 +1,3 @@
+# Final campaign archive coverage screen
+
+Use the exact corrected [July retrieval](../july-method.md) and the same fixed candidate. Qualify August 12, 14, 15, 18, 19, 21, 24, 25 and 28 in chronological order. The published [campaign table](https://elib.dlr.de/197162/1/hohenegger_23.pdf#page=12) classifies these dates as cloud-topped without a cold pool. Forcing metadata and the lidar catalog confirm adequate paired heat-flux windows and archived files. The raw targets in this set remained unopened when the dates and method were frozen. Stop at the first eligible date. Report an inconclusive cloud gate if the permitted archive search produces no qualifying case.

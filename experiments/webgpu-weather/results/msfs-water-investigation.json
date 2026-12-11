@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-06",
+  "request": "Investigate MSFS 2020/2024 water rendering and feasibility of replicating its appearance in the isolated WebGPU flight test.",
+  "conclusion": "A reference-driven visual recreation is feasible. Exact implementation or pixel identity cannot be established from the public sources reviewed. No MSFS shader binaries, source, renderer capture or matched Molde reference footage were provided. No visual shader changes made during this investigation.",
+  "evidence": [
+    {
+      "scope": "MSFS 2020 historical pre-release rendering",
+      "source": "https://arstechnica.com/gaming/2020/07/ms-flight-simulator-our-yoke-on-look-at-new-features-gorgeous-flights/",
+      "confidence": "Asobo explanation reported by the interviewer; historical, not a 2024 specification",
+      "finding": "Reported hybrid reflection techniques include ray marching in some cases, plus screen-space reflections and cube maps."
+    },
+    {
+      "scope": "MSFS 2024 flighting SDK shorelines",
+      "source": "https://docs.flightsimulator.com/msfs2024/flighting/devmode/editors/scenery-editor/objects/polygon-objects/",
+      "confidence": "Official SDK",
+      "finding": "Water polygons select water type; a water-side distance field feathers the land/water boundary."
+    },
+    {
+      "scope": "MSFS shallow-water imagery workflow",
+      "source": "https://forums.flightsimulator.com/t/dev-livestream-transcript-april-2024/640294",
+      "confidence": "Developer statements in an officially posted community transcript",
+      "finding": "Developers describe harmonizing aerial imagery and derived LODs to remove shallow-water colour discontinuities."
+    },
+    {
+      "scope": "MSFS 2024 interaction effects",
+      "source": "https://docs.flightsimulator.com/msfs2024/retail/content-configuration/models/modelbehaviors/usingbehaviours/vfx/visual-effects-templates/",
+      "confidence": "Official SDK",
+      "finding": "Separate VFX templates cover float splashes, propeller spray, wave trails, rudders and low-altitude aircraft spray. These do not specify the core ocean shader."
+    }
+  ],
+  "unknowns": [
+    "Exact wave spectrum, cascade layout, FFT normalization and wave seed in each MSFS build.",
+    "Core BRDF, sun filtering, normal/roughness mip rules, foam model and exposure calibration.",
+    "Differences between current MSFS 2020 and 2024 water pipelines.",
+    "Exact native rendering costs or a browser performance equivalence."
+  ],
+  "current_test_scene": [
+    {
+      "component": "Geometry",
+      "implementation": "experiments/webgpu-weather/molde/water.js creates a single plane quad. FFT slopes animate normals; geometry is not wave-displaced.",
+      "gap": "Use camera-centred geometry LOD and an appropriate height/displacement field for close wave silhouettes. This is a proposed implementation, not a claim about MSFS internals."
+    },
+    {
+      "component": "Wave simulation",
+      "implementation": "Native compute inverse FFT, two 128\u00b2 fields; original JONSWAP or Phillips spectra.",
+      "gap": "Retain optimized compute core. Tune wavelength/energy/directional distribution against moving references; do not assume an undocumented MSFS spectrum."
+    },
+    {
+      "component": "Reflections",
+      "implementation": "768\u00b2 planar terrain capture, separate 512\u00b2 cloud reflection, mip filtering and environment fallback.",
+      "gap": "Match visible reflection contrast, glint and blur. Historical MSFS 2020 reflection architecture differs; matching the appearance does not require duplicating every backend pass."
+    },
+    {
+      "component": "Optics and foam",
+      "implementation": "Fresnel, fixed approximate fjord absorption/scattering/depth and wind-based foam onset.",
+      "gap": "Tune with references; add local depth/shore transitions and breaking-wave foam if required by the target."
+    },
+    {
+      "component": "Shoreline",
+      "implementation": "Georeferenced water mask.",
+      "gap": "The test does not currently carry a dedicated water-side distance field or measured Molde seabed map."
+    }
+  ],
+  "proposed_reversible_scope": "Add a separately selectable MSFS-reference water mode within experiments/webgpu-weather, keeping current modes as comparison baselines. Prefer MSFS 2024 Molde as the first target; keep 2020 comparisons separate.",
+  "reference_needed": {
+    "media": "Short original in-sim clip over Moldefjord; low over water and from flight altitude. Include a sun-facing view and a coastline. A still image alone cannot constrain wave timing and shimmer.",
+    "metadata": [
+      "MSFS version/build and any water/lighting mods",
+      "Location, altitude and camera field of view",
+      "Date, local time, wind speed/direction and cloud preset",
+      "Water/reflection quality, render resolution/scale, anti-aliasing and HDR setting"
+    ],
+    "evaluation": [
+      "Wave scale and apparent travel speed",
+      "Sun highlight width, intensity and temporal stability",
+      "Reflection contrast and blur as view angle changes",
+      "Colour and shoreline transitions",
+      "Frame time at identical test-scene settings"
+    ]
+  }
+}

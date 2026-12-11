@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flightline thermal engine release checks</title>
+<style>
+html{background:#f7fafb;color:#1b3038;font:16px/1.55 system-ui,sans-serif}
+body{max-width:67rem;margin:3rem auto;padding:0 1rem}
+h1,h2{line-height:1.16}h2{margin-top:2.5rem}table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:.65rem;border-bottom:1px solid #d9e2e6}a{color:#155569}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;margin-top:1.5rem}
+figure{margin:0;background:white;border:1px solid #d9e2e6;padding:.7rem}
+figcaption{font-weight:650}svg{display:block;width:100%;height:auto;fill:#1b3038;font:12px system-ui,sans-serif}
+.grid path{fill:none;stroke:#d9e2e6;stroke-width:1}
+</style>
+<h1>Thermal engine release checks</h1>
+<p><strong>Keep the candidate isolated.</strong> The 8/10 target remains unverified because a field or browser gate has not passed. Stable <code>8e87adfa</code> and candidate <code>bd530b9</code> were run in isolation. Simulator source and aircraft data were preserved and no merge occurred.</p>
+<h2>Browser frame times</h2>
+<p>The matched scenario is the AS 33 Es at Starmoen, 1920 × 1080. The approved limit is 1.10× stable median p95, with five eligible pairs per diagnostic mode. macOS idle and display sleep assertions covered the replay.</p>
+<p>The browser replay took 71.1 minutes including setup and transitions. Native telemetry contains 20.0 minutes of measured flight. Human interventions during the run were zero.</p>
+<table><thead><tr><th>Lift diagnostics</th><th>Eligible pairs</th><th>Stable p95 (ms)</th><th>Candidate p95 (ms)</th><th>Ratio</th><th>Gate</th></tr></thead><tbody><tr><th scope="row">Off</th><td>5/5</td>
+<td>18.80</td><td>47.90</td>
+<td>2.548</td><td>Fail</td></tr><tr><th scope="row">On</th><td>5/5</td>
+<td>18.80</td><td>49.90</td>
+<td>2.654</td><td>Fail</td></tr></tbody></table>
+<p>The largest paired start separation was 0.0 m. The largest ending separation was 219.9 m, so the timing includes the effect of the naturally diverging flight paths. Pooled median frame time was 16.7 ms across all four groups. The gate measures slower frames. These captures do not isolate the cost of individual simulator subsystems.</p>
+<p><a href="browser-results.json">Browser run data</a> · <a href="browser-raw.tar.gz">Raw frame and flight captures</a> · <a href="browser-method.md">Matched browser method</a> · <a href="browser-breakdown.txt">Frame and CPU timing breakdown</a></p>
+<h2>Independent observations</h2>
+<p>The shallow-cumulus sensitivity uses the same preselected 27 June lidar target and scoring thresholds with independent local grassland heat-flux measurements. The six quality-screened forcing windows were identified before opening the targets. The original scintillometer-forced check remains inconclusive.</p>
+<table><thead><tr><th>Case</th><th>Valid windows</th><th>Common levels</th><th>Stable RMSE</th><th>Candidate RMSE</th><th>Observed RMS spread</th><th>Profile gate</th></tr></thead><tbody><tr><th scope="row">Clear air</th>
+<td>8</td>
+<td>15</td><td>0.357</td><td>0.0999</td>
+<td>0.149</td><td>Pass</td></tr><tr><th scope="row">Shallow cumulus · local eddy-covariance forcing</th>
+<td>6</td>
+<td>13</td><td>0.407</td><td>0.102</td>
+<td>0.313</td><td>Pass</td></tr></tbody></table>
+<p> The modeled median cloud base was 1874 m AGL. The observed median was 8406 m AGL, with an interquartile width of 1065 m. The cloud-base gate scored fail.</p>
+<p>The Cloudnet variable pools cloud layers. Only 25 of 267 reported bases were at or below the sounding-derived inversion. The closest classified range bin contained ice at 219 of the reported bases. The frozen all-cloud score is recorded as failed. Its target cannot establish shallow-cumulus cloud-base accuracy. No alternative cloud score was computed. <a href="cloud-base-audit.json">Post-score cloud-layer audit</a></p>
+<p>The shallow-cumulus replay took 2656.1 seconds.</p>
+<div class="plots"><figure><figcaption>Clear air</figcaption><svg viewBox="0 0 440 280" role="img" aria-label="Clear air vertical wind variance"><g class="grid"><path d="M61 223.0H409"/><text x="49" y="227.0" text-anchor="end">0.00</text><path d="M61 178.8H409"/><text x="49" y="182.8" text-anchor="end">0.25</text><path d="M61 134.5H409"/><text x="49" y="138.5" text-anchor="end">0.50</text><path d="M61 90.2H409"/><text x="49" y="94.2" text-anchor="end">0.75</text><path d="M61 46.0H409"/><text x="49" y="50.0" text-anchor="end">1.00</text><path d="M61.0 46V223"/><text x="61.0" y="244" text-anchor="middle">0.00</text><path d="M148.0 46V223"/><text x="148.0" y="244" text-anchor="middle">0.12</text><path d="M235.0 46V223"/><text x="235.0" y="244" text-anchor="middle">0.25</text><path d="M322.0 46V223"/><text x="322.0" y="244" text-anchor="middle">0.38</text><path d="M409.0 46V223"/><text x="409.0" y="244" text-anchor="middle">0.50</text></g><polyline points="267.32,196.45 296.04,187.60 321.53,178.75 345.04,169.90 341.92,161.05 339.68,152.20 334.27,143.35 330.08,134.50 318.42,125.65 300.95,116.80 291.34,107.95 292.20,99.10 294.24,90.25 281.89,81.40 265.92,72.55" fill="none" stroke="#132e36" stroke-width="2.5"/><polyline points="61.00,196.45 61.00,187.60 61.00,178.75 61.00,169.90 61.00,161.05 61.00,152.20 61.00,143.35 61.01,134.50 61.01,125.65 61.01,116.80 61.02,107.95 61.02,99.10 61.02,90.25 61.02,81.40 61.04,72.55" fill="none" stroke="#a3501b" stroke-width="2.5"/><polyline points="264.24,196.45 285.49,187.60 297.35,178.75 301.87,169.90 300.58,161.05 294.65,152.20 284.93,143.35 272.21,134.50 257.09,125.65 240.28,116.80 222.08,107.95 203.04,99.10 183.82,90.25 164.91,81.40 146.33,72.55" fill="none" stroke="#087e83" stroke-width="2.5"/><path d="M60 22h18" stroke="#132e36" stroke-width="2.5"/><text x="83" y="26">Observed</text><path d="M178 22h18" stroke="#a3501b" stroke-width="2.5"/><text x="201" y="26">Stable</text><path d="M296 22h18" stroke="#087e83" stroke-width="2.5"/><text x="319" y="26">Candidate</text><text x="235" y="271" text-anchor="middle">Normalized variance (σ²w / w*²)</text><text transform="translate(13 132) rotate(-90)" text-anchor="middle">Normalized height (z / zi)</text></svg></figure><figure><figcaption>Shallow cumulus</figcaption><svg viewBox="0 0 440 280" role="img" aria-label="Shallow cumulus vertical wind variance"><g class="grid"><path d="M61 223.0H409"/><text x="49" y="227.0" text-anchor="end">0.00</text><path d="M61 178.8H409"/><text x="49" y="182.8" text-anchor="end">0.25</text><path d="M61 134.5H409"/><text x="49" y="138.5" text-anchor="end">0.50</text><path d="M61 90.2H409"/><text x="49" y="94.2" text-anchor="end">0.75</text><path d="M61 46.0H409"/><text x="49" y="50.0" text-anchor="end">1.00</text><path d="M61.0 46V223"/><text x="61.0" y="244" text-anchor="middle">0.00</text><path d="M148.0 46V223"/><text x="148.0" y="244" text-anchor="middle">0.12</text><path d="M235.0 46V223"/><text x="235.0" y="244" text-anchor="middle">0.25</text><path d="M322.0 46V223"/><text x="322.0" y="244" text-anchor="middle">0.38</text><path d="M409.0 46V223"/><text x="409.0" y="244" text-anchor="middle">0.50</text></g><polyline points="362.33,196.45 333.42,187.60 335.66,178.75 322.22,169.90 336.89,161.05 340.12,152.20 381.98,143.35 386.97,134.50 360.67,125.65 374.44,116.80 356.25,107.95 303.64,99.10 259.72,90.25" fill="none" stroke="#132e36" stroke-width="2.5"/><polyline points="61.05,196.45 61.13,187.60 61.38,178.75 61.74,169.90 61.91,161.05 61.72,152.20 61.63,143.35 61.52,134.50 61.59,125.65 61.74,116.80 61.80,107.95 61.78,99.10 61.65,90.25" fill="none" stroke="#a3501b" stroke-width="2.5"/><polyline points="287.80,196.45 311.87,187.60 323.96,178.75 327.73,169.90 325.49,161.05 318.91,152.20 308.61,143.35 294.73,134.50 278.23,125.65 260.00,116.80 240.16,107.95 219.29,99.10 197.97,90.25" fill="none" stroke="#087e83" stroke-width="2.5"/><path d="M60 22h18" stroke="#132e36" stroke-width="2.5"/><text x="83" y="26">Observed</text><path d="M178 22h18" stroke="#a3501b" stroke-width="2.5"/><text x="201" y="26">Stable</text><path d="M296 22h18" stroke="#087e83" stroke-width="2.5"/><text x="319" y="26">Candidate</text><text x="235" y="271" text-anchor="middle">Normalized variance (σ²w / w*²)</text><text transform="translate(13 132) rotate(-90)" text-anchor="middle">Normalized height (z / zi)</text></svg></figure></div>
+<p><a href="shallow-results.json">Shallow-cumulus scoring</a> · <a href="shallow-freeze.json">Sensitivity freeze</a> · <a href="shallow-method.md">Field method</a> · <a href="../approved-run/index.html">Clear-air, physics and AS 33 regressions</a> · <a href="reference-notes.md">Scientific reference notes</a></p>
+<h2>Mechanical ridge lift and JSBSim</h2>
+<p>The frozen thermal revision reproduced stable's sampled mechanical ridge lift and still-air JSBSim trace. The earlier candidate 22a8f3c failed the independent ridge observations, with a normalized RMSE of 1.98 against observed RMS spread of 0.336. In the prior AS 33 free crossing the candidate lost 4.4 m of altitude and stable lost 5.0 m. Both revisions descended in the 60-second circling fixture.</p>
+<p><a href="../../validation/index.html">Earlier independent ridge test</a> · <a href="../approved-run/index.html">AS 33 and thermal fixture measurements</a></p>
+
+<h2>Separate sampling optimization</h2>
+<p>The isolated cache and terrain-query changes preserve exact sampled wind values across the listed cases. Timing covers each full sampling batch. The matched browser results above apply to the original frozen candidate. This revision has no matched browser score.</p>
+<table><thead><tr><th>Preset</th><th>Samples</th><th>Frozen median (ms)</th><th>Optimized median (ms)</th><th>Frozen terrain reads</th><th>Optimized terrain reads</th></tr></thead><tbody><tr><th scope="row">Fair</th><td>1056</td><td>51.5</td><td>44.0</td><td>60,989</td><td>58,809</td></tr><tr><th scope="row">Imported</th><td>1056</td><td>1375.1</td><td>250.9</td><td>69,026</td><td>66,846</td></tr></tbody></table>
+<p>77 of 77 atmospheric and aircraft regression tests passed, with 0 failures. The full deterministic development output matched the frozen candidate byte for byte.</p>
+<p>Vite bundled the simulator and viewer entry points in the isolated fixture with public-asset copying disabled. The first two attempts exposed missing fixture files and path resolution through linked aircraft assets. Restoring the fixture inputs and preserving symlinks resolved the build. <a href="optimization-build.log">Final build log</a></p>
+<p><a href="sampling-results.json">Headless timings and parity hashes</a> · <a href="sampling-performance.patch">Optimization patch</a> · <a href="optimization.bundle">Isolated commit bundle</a></p>
+
+<h2>Next experiment</h2>
+<p><a href="next-experiment.md">Proposed profiling, moist convection and flight validation protocol</a></p>
+</html>

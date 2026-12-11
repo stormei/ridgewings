@@ -1,0 +1,318 @@
+{
+  "rows": {
+    "75059232": {
+      "name": "Molde airport terminal",
+      "paired": 14519,
+      "coverage": 1.0,
+      "modelP90M": 14.206657360678024,
+      "referenceP90M": 14.28,
+      "p90ResidualM": -0.07334263932197516,
+      "rmseM": 0.5163730416153016,
+      "profileRmseM": 0.5274839874901394,
+      "contact": {
+        "C01": {
+          "topEmbeddingM": 5.324183995936938,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C02": {
+          "topEmbeddingM": 5.2559903555380805,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C03": {
+          "topEmbeddingM": 5.348942122649124,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C04": {
+          "topEmbeddingM": 5.255678194060694,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C05": {
+          "topEmbeddingM": 5.245762203998503,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C06": {
+          "topEmbeddingM": 5.324107315688012,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C07": {
+          "topEmbeddingM": 5.32341930024682,
+          "maxGapM": 0.0,
+          "count": 47
+        },
+        "C08": {
+          "topEmbeddingM": 4.335293431514519,
+          "maxGapM": 0.0,
+          "count": 47
+        }
+      }
+    },
+    "393295964": {
+      "name": "\u00c5r\u00f8 hangar",
+      "paired": 2429,
+      "coverage": 1.0,
+      "modelP90M": 18.02251751019583,
+      "referenceP90M": 18.08,
+      "p90ResidualM": -0.057482489804169035,
+      "rmseM": 0.5780299615540474,
+      "profileRmseM": 0.6252807509252694,
+      "contact": {
+        "C01": {
+          "topEmbeddingM": 3.110621699092646,
+          "maxGapM": 0.058704220094148774,
+          "count": 13
+        },
+        "C02": {
+          "topEmbeddingM": 3.294062771512663,
+          "maxGapM": 0.0,
+          "count": 13
+        },
+        "C03": {
+          "topEmbeddingM": 3.293795934260393,
+          "maxGapM": 0.0,
+          "count": 13
+        },
+        "C04": {
+          "topEmbeddingM": 3.3073410921621393,
+          "maxGapM": 0.0,
+          "count": 13
+        },
+        "C05": {
+          "topEmbeddingM": 3.1124278062685873,
+          "maxGapM": 0.045086755831426295,
+          "count": 13
+        },
+        "C06": {
+          "topEmbeddingM": 3.109134740956528,
+          "maxGapM": 0.05947989363479067,
+          "count": 13
+        },
+        "C07": {
+          "topEmbeddingM": 3.092335491681945,
+          "maxGapM": 0.06072199931158284,
+          "count": 13
+        },
+        "C08": {
+          "topEmbeddingM": 2.417743441086185,
+          "maxGapM": 0.0,
+          "count": 13
+        }
+      }
+    },
+    "393295969": {
+      "name": "Molde Aero Klubb hangar",
+      "paired": 1367,
+      "coverage": 1.0,
+      "modelP90M": 10.948710178542783,
+      "referenceP90M": 11.03,
+      "p90ResidualM": -0.08128982145721686,
+      "rmseM": 0.19318474138222338,
+      "profileRmseM": 0.1930022031097152,
+      "contact": {
+        "C01": {
+          "topEmbeddingM": 3.2709899557852307,
+          "maxGapM": 0.08640987656725052,
+          "count": 11
+        },
+        "C02": {
+          "topEmbeddingM": 3.4915465140003574,
+          "maxGapM": 0.0,
+          "count": 11
+        },
+        "C03": {
+          "topEmbeddingM": 3.491788035412882,
+          "maxGapM": 0.0,
+          "count": 11
+        },
+        "C04": {
+          "topEmbeddingM": 3.9246927649056946,
+          "maxGapM": 0.0,
+          "count": 11
+        },
+        "C05": {
+          "topEmbeddingM": 3.2709899557852307,
+          "maxGapM": 0.08670597831414284,
+          "count": 11
+        },
+        "C06": {
+          "topEmbeddingM": 3.272844970485279,
+          "maxGapM": 0.08479814749984271,
+          "count": 11
+        },
+        "C07": {
+          "topEmbeddingM": 2.8331341335735143,
+          "maxGapM": 0.1200000000000001,
+          "count": 11
+        },
+        "C08": {
+          "topEmbeddingM": 2.0528321295577525,
+          "maxGapM": 0.0,
+          "count": 11
+        }
+      }
+    },
+    "695652396": {
+      "name": "\u00c5r\u00f8 control tower",
+      "paired": 1712,
+      "coverage": 1.0,
+      "modelP90M": 16.82324768089378,
+      "referenceP90M": 17.42,
+      "p90ResidualM": -0.5967523191062227,
+      "rmseM": 0.7425040884143312,
+      "profileRmseM": 0.7422909604435703,
+      "contact": {
+        "C01": {
+          "topEmbeddingM": 0.37867662961716153,
+          "maxGapM": 0.23645252175881204,
+          "count": 13
+        },
+        "C02": {
+          "topEmbeddingM": 0.3223080614800069,
+          "maxGapM": 0.077076651561657,
+          "count": 13
+        },
+        "C03": {
+          "topEmbeddingM": 0.32228599185885454,
+          "maxGapM": 0.07630645532607838,
+          "count": 13
+        },
+        "C04": {
+          "topEmbeddingM": 0.29858306002596047,
+          "maxGapM": 0.03851585281943848,
+          "count": 13
+        },
+        "C05": {
+          "topEmbeddingM": 0.3261863553852269,
+          "maxGapM": 0.07902827202279727,
+          "count": 13
+        },
+        "C06": {
+          "topEmbeddingM": 0.37802287259079526,
+          "maxGapM": 0.2377332041932143,
+          "count": 13
+        },
+        "C07": {
+          "topEmbeddingM": 0.45638036419454764,
+          "maxGapM": 0.024112773065476212,
+          "count": 13
+        },
+        "C08": {
+          "topEmbeddingM": 0.5203971051262002,
+          "maxGapM": 0.0,
+          "count": 13
+        }
+      }
+    },
+    "183316787": {
+      "name": "\u00c5r\u00f8 operations and service hall",
+      "paired": 11173,
+      "coverage": 1.0,
+      "modelP90M": 11.858149867835268,
+      "referenceP90M": 11.86,
+      "p90ResidualM": -0.0018501321647317326,
+      "rmseM": 0.06890227548926138,
+      "profileRmseM": 0.06898743218112521,
+      "contact": {
+        "C01": {
+          "topEmbeddingM": 0.8562084777884627,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C02": {
+          "topEmbeddingM": 0.5519475398095519,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C03": {
+          "topEmbeddingM": 0.6000278304038336,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C04": {
+          "topEmbeddingM": 0.6000413620049132,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C05": {
+          "topEmbeddingM": 0.6003334276850989,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C06": {
+          "topEmbeddingM": 0.8561486936787936,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C07": {
+          "topEmbeddingM": 0.8569881145443885,
+          "maxGapM": 0.0,
+          "count": 33
+        },
+        "C08": {
+          "topEmbeddingM": 1.777757192213163,
+          "maxGapM": 0.0,
+          "count": 33
+        }
+      }
+    },
+    "183316786": {
+      "name": "\u00c5r\u00f8 small apron service building",
+      "paired": 1304,
+      "coverage": 1.0,
+      "modelP90M": 11.30697632886323,
+      "referenceP90M": 11.32,
+      "p90ResidualM": -0.013023671136769721,
+      "rmseM": 0.041941585115004676,
+      "profileRmseM": 0.04239722709619408,
+      "contact": {
+        "C01": {
+          "topEmbeddingM": 0.4299846585810201,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C02": {
+          "topEmbeddingM": 0.44146249804062254,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C03": {
+          "topEmbeddingM": 0.4258400677399301,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C04": {
+          "topEmbeddingM": 0.4209713037128129,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C05": {
+          "topEmbeddingM": 0.42133846954445353,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C06": {
+          "topEmbeddingM": 0.42993357366458174,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C07": {
+          "topEmbeddingM": 0.42980259641562313,
+          "maxGapM": 0.0,
+          "count": 12
+        },
+        "C08": {
+          "topEmbeddingM": 0.36896248618792704,
+          "maxGapM": 0.0,
+          "count": 12
+        }
+      }
+    }
+  },
+  "medianAbsP90M": 0.0654125645630721,
+  "medianProfileRmseM": 0.36024309529992726
+}

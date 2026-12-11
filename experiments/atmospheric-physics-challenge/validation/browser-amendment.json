@@ -1,0 +1,7 @@
+{
+ "appliesBeforeScoring":true,
+ "reason":"Native Bjorli startup stalled in preparing with 5 of 6 authored objects and missing /models/eurofox-2k/eurofox-parked.glb. No measurement window began.",
+ "replacementLocation":"Starmoen",
+ "urlQuery":"location=starmoen&aircraft=as33&flighttest=1&autotest=1&test1080=1",
+ "unchanged":"Revisions, benchmark phases, neutral controls, date, chase view, fixed resolution, diagnostics settings, pairing, eligibility and 10% gate remain frozen."
+}

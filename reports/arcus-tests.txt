@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: ground shadow fades at altitude, missing terrain and night
+ok 1 - ground shadow fades at altitude, missing terrain and night
+  ---
+  duration_ms: 1.024833
+  type: 'test'
+  ...
+# Subtest: shadow proxies share deformed wing geometry without writing world colour or depth
+ok 2 - shadow proxies share deformed wing geometry without writing world colour or depth
+  ---
+  duration_ms: 4.80475
+  type: 'test'
+  ...
+# Subtest: exterior skylight is normalized, sky-dominant and follows the world sun
+ok 3 - exterior skylight is normalized, sky-dominant and follows the world sun
+  ---
+  duration_ms: 1.467292
+  type: 'test'
+  ...
+# Subtest: sky fill remains above the aircraft even with the sun below the horizon
+ok 4 - sky fill remains above the aircraft even with the sun below the horizon
+  ---
+  duration_ms: 0.122541
+  type: 'test'
+  ...
+# Subtest: Arcus all LODs: budgets, axes, references, no pilot, authored geometry, full control travel and neutral return
+ok 5 - Arcus all LODs: budgets, axes, references, no pilot, authored geometry, full control travel and neutral return
+  ---
+  duration_ms: 1134.807916
+  type: 'test'
+  ...
+# Subtest: Arcus runtime LOD switches preserve controls and gear inversion, both pilot eyes and disposal
+ok 6 - Arcus runtime LOD switches preserve controls and gear inversion, both pilot eyes and disposal
+  ---
+  duration_ms: 177.071958
+  type: 'test'
+  ...
+# Subtest: Arcus gear sequencing: helper retracts wheel before closing doors and reverses that sequence
+ok 7 - Arcus gear sequencing: helper retracts wheel before closing doors and reverses that sequence
+  ---
+  duration_ms: 210.811917
+  type: 'test'
+  ...
+# Subtest: Arcus disposal does not dispose the host-owned reflection map
+ok 8 - Arcus disposal does not dispose the host-owned reflection map
+  ---
+  duration_ms: 128.335083
+  type: 'test'
+  ...
+# Subtest: Arcus dedicated experimental FDM: stable 120-second glide, trim, controls, flaps, gear and drag response
+ok 9 - Arcus dedicated experimental FDM: stable 120-second glide, trim, controls, flaps, gear and drag response
+  ---
+  duration_ms: 691.49375
+  type: 'test'
+  ...
+# Subtest: Arcus simple collision proxies support the aircraft on the ground with gear down and stowed
+ok 10 - Arcus simple collision proxies support the aircraft on the ground with gear down and stowed
+  ---
+  duration_ms: 214.638042
+  type: 'test'
+  ...
+# Subtest: ASK21 painted panel and padded rim have distinct physical finishes
+ok 11 - ASK21 painted panel and padded rim have distinct physical finishes
+  ---
+  duration_ms: 151.125333
+  type: 'test'
+  ...
+# Subtest: close front shell is refined offline with native UVs and a bounded triangle count
+ok 12 - close front shell is refined offline with native UVs and a bounded triangle count
+  ---
+  duration_ms: 4.456125
+  type: 'test'
+  ...
+# Subtest: coaming edge refinement retains colour and AO UV channels
+ok 13 - coaming edge refinement retains colour and AO UV channels
+  ---
+  duration_ms: 23.042209
+  type: 'test'
+  ...
+# Subtest: authored glass samples composited background without replacing its PBR properties
+ok 14 - authored glass samples composited background without replacing its PBR properties
+  ---
+  duration_ms: 1.606417
+  type: 'test'
+  ...
+# Subtest: ASK21 wear uses cylindrical surface coordinates without changing LS8 defaults
+ok 15 - ASK21 wear uses cylindrical surface coordinates without changing LS8 defaults
+  ---
+  duration_ms: 1.904709
+  type: 'test'
+  ...
+# Subtest: acrylic reflection is energy bounded and increases toward grazing angles
+ok 16 - acrylic reflection is energy bounded and increases toward grazing angles
+  ---
+  duration_ms: 0.279958
+  type: 'test'
+  ...
+# Subtest: canopy wear is surface anchored and improved reflections exclude distorted near-field projection
+ok 17 - canopy wear is surface anchored and improved reflections exclude distorted near-field projection
+  ---
+  duration_ms: 0.307292
+  type: 'test'
+  ...
+# {
+#   "checks": "PASS",
+#   "scope": "Unmodified supplied adapter; runtime instruments and gear tested in discus2b-systems.test.mjs",
+#   "asset_revision": 41,
+#   "loader": "Ridge Wing installed Three.js GLTFLoader",
+#   "texture_decode": "Geometry tests use placeholder textures; real textures checked separately in browser preview.",
+#   "lods": [
+#     {
+#       "lod": 0,
+#       "triangles": 49905,
+#       "bytes": 8198980,
+#       "checks": "PASS: CG, forward axis, pilot eye, idempotence, finite/clamped controls, neutral return, nested brakes, preserved geometry/normals/materials, resource cleanup"
+#     },
+#     {
+#       "lod": 1,
+#       "triangles": 21549,
+#       "bytes": 2838928,
+#       "checks": "PASS: CG, forward axis, pilot eye, idempotence, finite/clamped controls, neutral return, nested brakes, preserved geometry/normals/materials, resource cleanup"
+#     },
+#     {
+#       "lod": 2,
+#       "triangles": 1708,
+#       "bytes": 270584,
+#       "checks": "PASS: CG, forward axis, pilot eye, idempotence, finite/clamped controls, neutral return, nested brakes, preserved geometry/normals/materials, resource cleanup"
+#     }
+#   ],
+#   "flight_dynamics_included": false,
+#   "gear_retraction_calibrated": false,
+#   "avionics_calibrated": false
+# }
+# Subtest: tests/discus2b-aircraft.test.mjs
+ok 8 - tests/discus2b-aircraft.test.mjs
+  ---
+  duration_ms: 482.946583
+  type: 'test'
+  ...
+# Subtest: shared glider finishes preserve revision 41 geometry, UVs, liveries and gauge artwork
+ok 19 - shared glider finishes preserve revision 41 geometry, UVs, liveries and gauge artwork
+  ---
+  duration_ms: 264.964375
+  type: 'test'
+  ...
+# Subtest: printed Discus scales use km/h, metres and signed m/s
+ok 20 - printed Discus scales use km/h, metres and signed m/s
+  ---
+  duration_ms: 1.381958
+  type: 'test'
+  ...
+# Subtest: actual asset needles pivot on dial centres and gear returns to the authored down pose
+ok 21 - actual asset needles pivot on dial centres and gear returns to the authored down pose
+  ---
+  duration_ms: 194.536834
+  type: 'test'
+  ...
+# Subtest: map releases mouse focus and flight shortcuts while preserving keyboard navigation
+ok 22 - map releases mouse focus and flight shortcuts while preserving keyboard navigation
+  ---
+  duration_ms: 1.75575
+  type: 'test'
+  ...
+# Subtest: heading smoothing crosses north by the short path
+ok 23 - heading smoothing crosses north by the short path
+  ---
+  duration_ms: 0.240709
+  type: 'test'
+  ...
+# Subtest: heading-up map clicks transform back into east/south world coordinates
+ok 24 - heading-up map clicks transform back into east/south world coordinates
+  ---
+  duration_ms: 0.7805
+  type: 'test'
+  ...
+# Subtest: map identifies net sink despite a weak thermal and prioritises dangerous lee air
+ok 25 - map identifies net sink despite a weak thermal and prioritises dangerous lee air
+  ---
+  duration_ms: 0.230333
+  type: 'test'
+  ...
+# Subtest: ridge coaching explicitly instructs clearance and turns away from the slope
+ok 26 - ridge coaching explicitly instructs clearance and turns away from the slope
+  ---
+  duration_ms: 0.221125
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1944.1905

@@ -1,0 +1,30 @@
+{
+  "checks": "PASS",
+  "scope": "Unmodified supplied adapter; runtime instruments and gear tested in discus2b-systems.test.mjs",
+  "asset_revision": 41,
+  "loader": "Ridge Wing installed Three.js GLTFLoader",
+  "texture_decode": "Geometry tests use placeholder textures; real textures checked separately in browser preview.",
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 49905,
+      "bytes": 8198980,
+      "checks": "PASS: CG, forward axis, pilot eye, idempotence, finite/clamped controls, neutral return, nested brakes, preserved geometry/normals/materials, resource cleanup"
+    },
+    {
+      "lod": 1,
+      "triangles": 21549,
+      "bytes": 2838928,
+      "checks": "PASS: CG, forward axis, pilot eye, idempotence, finite/clamped controls, neutral return, nested brakes, preserved geometry/normals/materials, resource cleanup"
+    },
+    {
+      "lod": 2,
+      "triangles": 1708,
+      "bytes": 270584,
+      "checks": "PASS: CG, forward axis, pilot eye, idempotence, finite/clamped controls, neutral return, nested brakes, preserved geometry/normals/materials, resource cleanup"
+    }
+  ],
+  "flight_dynamics_included": false,
+  "gear_retraction_calibrated": false,
+  "avionics_calibrated": false
+}

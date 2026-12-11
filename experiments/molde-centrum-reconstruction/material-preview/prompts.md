@@ -1,0 +1,11 @@
+# Storgata 33 material prompts
+
+Both assets were generated with the built-in OpenAI image generation tool. The input photographs were used as material and colour references.
+
+## Painted masonry
+
+Create one square photorealistic seamless PBR ALBEDO / BASE COLOR tile for the red painted exterior render of the low curved-roof building in the references, Storgata 33, Molde, Norway. The two linked CC BY-SA photographs are material and hue references only. Fill every pixel with a flat, front-facing close material sample of matte oxide-red painted mineral render with fine tight stipple and extremely subtle age variation, matching the deep warm subdued red between shade and sun in the two photographs. Tile covers approximately 3 × 3 meters. The patch must repeat cleanly left/right and top/bottom. Material texture only: exclude bricks, joints, seams, panel edges, windows, signage, text, frames, roof, vegetation, silhouettes, large stains, large directional streaks, perspective, shadows, highlights, baked ambient occlusion, gradients and printed guide marks. Uniform diffuse cross-polarized lighting. No presentation border or labels. The output will be UV wrapped around an independently measured exterior mesh.
+
+## Patinated copper
+
+Create one square photorealistic seamless PBR ALBEDO / BASE COLOR tile for the weathered folded copper on the curved barrel roof of the low red building in the reference photographs, Storgata 33, Molde, Norway. The two linked CC BY-SA photographs are material and hue references only. Fill every pixel with a flat orthographic sample of authentic mature copper patina, subdued dark grey-green bronze/verdigris with restrained olive and graphite variation and faint fine rolling striations. Keep variation low, characteristic of a Northern European aged standing-seam roof. The actual seams and barrel shape are already modeled separately and must not be painted into the texture. The sample covers about 4 × 4 m and repeats cleanly left/right and top/bottom. Exclude raised ribs, panel seams, metal plates, fasteners, roof edges, greenery, windows, signs, text, border, shadows, light gradients, reflections, bright turquoise, showy rust and baked highlights. Uniform diffuse cross-polarized material capture. Use a continuous surface sample, not a roof illustration.

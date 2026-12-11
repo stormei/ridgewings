@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moldegård–Roseby · Survey</title>
+<style>
+:root{color-scheme:dark;background:#121a22;color:#f1f5f9;font:14px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer{padding:14px clamp(16px,3vw,30px);background:#16212b}
+header{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.05;margin:0 0 6px;letter-spacing:-.035em}p{margin:0;color:#c4d1de}
+nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}button,label{background:#253746;border:1px solid #4b6071;border-radius:7px;padding:8px 11px;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#c4dcea;color:#112534;border-color:#c4dcea}label{display:flex;gap:5px;align-items:center}input{accent-color:#6be7ee;margin:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #67e8f9;outline-offset:4px}
+main{position:relative;min-height:400px;overflow:hidden;background:#1e445d}
+#scene,canvas{width:100%;height:100%;position:absolute;inset:0;display:block}
+#status{position:absolute;bottom:14px;left:16px;background:#122232e8;padding:9px 11px;border-radius:6px;pointer-events:none;font-size:13px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#c4d1de;font-size:13px}footer a{color:#d6edf9;margin-right:10px}
+</style>
+<header>
+ <div><h1>Moldegård–Roseby</h1><p>2026 colour survey · 1.2 km² east of Molde centre</p></div>
+ <nav aria-label="Inspection controls">
+  <button type="button" data-view="approach" aria-pressed="true">Fjord approach</button>
+  <button type="button" data-view="waterfront" aria-pressed="false">Waterfront</button>
+  <button type="button" data-view="map" aria-pressed="false">Overhead</button>
+  <label><input type="checkbox" id="streets"> Street traces</label>
+ </nav>
+</header>
+<main><div id="scene" role="img" aria-label="Interactive 3D survey of Moldegård–Roseby"></div><p id="status" role="status">Loading the survey surface…</p></main>
+<footer>
+ <span>Drag to orbit · Scroll to zoom · <a href="/centrum-survey/">Molde centre viewer</a></span>
+ <span><a href="https://hoydedata.no/LaserServices/REST/DownloadPDF.ashx?projectId=6648">Geovekst · CC BY 4.0</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span>
+</footer>
+<script type="module" src="./survey-pilot.mjs"></script>

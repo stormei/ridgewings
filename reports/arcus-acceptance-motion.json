@@ -1,0 +1,22 @@
+{
+  "capturedFrames": 48,
+  "elapsedSeconds": 72.918,
+  "lods": [
+    0,
+    1,
+    2
+  ],
+  "maxAbsBankDeg": 6.897692290986143,
+  "maxAirbrake": 0.9224999999999912,
+  "minDistanceM": 10.70854963111938,
+  "maxDistanceM": 391.9140099513939,
+  "captureType": "Timestamped screenshots; stage gaps shortened in animated review. Not continuous video, GPU timing or a frame-pacing benchmark.",
+  "stages": [
+    "Steady flight",
+    "Banking",
+    "Airbrakes extended",
+    "Camera pullback and LOD changes",
+    "Medium detail",
+    "Return to close detail"
+  ]
+}

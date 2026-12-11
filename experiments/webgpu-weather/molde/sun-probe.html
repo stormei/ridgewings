@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Sun radiance regression probe</title><pre id="result">Checking native sun radiance…</pre><script type="module">
+import * as T from 'three/webgpu';import * as N from 'three/tsl';import {waterSunGlitter,worldDirectionInView} from './sun-glitter.js';
+try{
+ const renderer=new T.WebGPURenderer({forceWebGL:false});await renderer.init();renderer.setSize(4,4);
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.1,2000),light=new T.Vector3(),results=[];
+ const m=new T.MeshBasicNodeMaterial();const incoming=N.cameraViewMatrix.transformDirection(N.uniform(light)),gate=N.step(.995,incoming.dot(worldDirectionInView(N.uniform(light))));m.fragmentNode=N.vec4(waterSunGlitter(incoming,N.vec3(1.9),N.normalViewGeometry,N.vec2(.985,.174),N.float(3.601),N.float(0),N.normalViewGeometry,N.vec4(0),N.vec4(0),N.vec2(0),N.vec2(.5),N.vec2(0)).mul(gate),1);m.toneMapped=false;
+ const mesh=new T.Mesh(new T.PlaneGeometry(20,20),m);mesh.rotation.x=-Math.PI/2;scene.add(mesh);const rt=new T.RenderTarget(1,1,{type:T.FloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
+ for(const azimuth of [0,90,225]){
+  const a=azimuth*Math.PI/180,e=13.120194*Math.PI/180;light.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));camera.position.set(-light.x,light.y,-light.z).multiplyScalar(500);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+  renderer.setRenderTarget(rt);renderer.render(scene,camera);const values=await renderer.readRenderTargetPixelsAsync(rt,0,0,1,1);results.push({azimuth,radiance:values[0]});
+ }
+ const values=results.map(r=>r.radiance);if(values.some(v=>!Number.isFinite(v)||v<.5)||Math.max(...values)/Math.min(...values)>1.02)throw Error('Sun radiance changed incorrectly with camera azimuth: '+JSON.stringify(results));
+ const report={status:'passed',results,backend:'WebGPU'};document.querySelector('#result').textContent=JSON.stringify(report,null,2);document.documentElement.dataset.result=JSON.stringify(report);renderer.dispose();
+}catch(e){document.querySelector('#result').textContent=String(e.stack||e);document.documentElement.dataset.error=String(e);}
+</script>

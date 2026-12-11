@@ -1,0 +1,51 @@
+{
+  "route": "http://127.0.0.1:4205/?location=molde&aircraft=as33&aroBaseline=1&shoreblend=0&centrum=1&survey=1",
+  "browser": "Chrome/158.0.8127.108",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "warmupMs": 4500,
+  "sampleWindowMs": 2500,
+  "views": [
+    {
+      "id": "W00",
+      "valid": false,
+      "preSampleErrors": [
+        1282
+      ],
+      "sampleErrors": [],
+      "frameP95Ms": 16.7,
+      "cpuP95Ms": 4.9,
+      "drawsP95": 543,
+      "trianglesP95": 3843905
+    },
+    {
+      "id": "P01",
+      "valid": true,
+      "preSampleErrors": [],
+      "sampleErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 4.5,
+      "drawsP95": 543,
+      "trianglesP95": 3843905
+    },
+    {
+      "id": "P02",
+      "valid": true,
+      "preSampleErrors": [],
+      "sampleErrors": [],
+      "frameP95Ms": 16.8,
+      "cpuP95Ms": 7.1,
+      "drawsP95": 452,
+      "trianglesP95": 3547601
+    },
+    {
+      "id": "P03",
+      "valid": true,
+      "preSampleErrors": [],
+      "sampleErrors": [],
+      "frameP95Ms": 16.7,
+      "cpuP95Ms": 6.1,
+      "drawsP95": 1024,
+      "trianglesP95": 4296792
+    }
+  ]
+}

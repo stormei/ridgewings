@@ -1,0 +1,6 @@
+{
+  "viewport": "1214x1127",
+  "sample": "{\"fps\":58.488083053077816,\"p95\":17.200000000000728,\"cpu\":3.8491666668405133,\"render\":2.6466666674862305,\"stalls\":1}",
+  "capture": "{\"faces\":6,\"size\":128,\"meshes\":16,\"triangles\":8764,\"bakes\":15,\"faceRenders\":90,\"refreshing\":false,\"blend\":0,\"minRefreshMs\":1000}",
+  "note": "Whole-scene sample during live flight; not isolated GPU timing."
+}

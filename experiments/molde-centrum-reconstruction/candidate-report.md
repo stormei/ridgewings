@@ -1,0 +1,45 @@
+# Molde centrum · Isolated reconstruction fit
+
+The approved study polygon is unchanged. This iteration built and rendered a street and public-space material layer plus an original Storgata 33 model in a disposable Flightline scene. The live flight scene retains the baseline. [Approved scope](street-level-scope.md) · [Baseline](README.md)
+
+## Street and waterfront coverage
+
+The local OpenStreetMap extract accounts for **313 outdoor ways**. The GIS build produced street surface bands for **300**. It recorded **10 grade-separated segments** for separate review and **three footways** outside usable footprints after shoreline and building clipping. The 300 surface bands include 299 road-class width proxies and one accepted width tag. Open paths, drives, asphalt streets, mapped crossings, Torget and Rådhusplassen are included. The atlas covers roughly **23,526 m²** of asphalt, **7,019 m²** of paving, **1,582 m²** of concrete and **1,893 m²** of grass. Crosswalk markings cover 234 m² over asphalt. The four ground material regions have zero measured polygon-area overlap. The shoreline clip preserves the fjord. Existing quay walls, steps and pier geometry remain visible as modeled in the baseline. [GIS counts and per-way disposition](evidence/surface-audit.json)
+
+The fit uses ODbL OpenStreetMap locations and surface classes where available, original paving patterns and the existing simulator terrain. Proxy curb and surface widths are inferred. NVDB width reconciliation and an independently surveyed grade and quay-edge comparison remain open. [OSM copyright](https://www.openstreetmap.org/copyright) · [NVDB network catalogue](https://dataut.vegvesen.no/dataset/vegnett-og-vegregulering-i-nvdb)
+
+## Storgata 33
+
+The new Blender asset uses the mapped rectangular footprint and the measured curved roof, with red painted walls, pale surrounds, recessed-looking dark glazing and standing-seam oxidized copper based on Ssu's licensed 2023 photograph. Window dimensions, façade colors and the plinth are inferred. The photo was used for visual modeling and its pixels are absent from the exported model. The cloud contributes **13,516 interior points**, with roof elevation p10 / median / p90 **14.01 / 15.66 / 16.92 m NN2000**. The measured central profile slice is **17.03 m**. Placement uses a **4.44 m NN2000** nearby surface proxy, so accurate continuous footing contact still requires validation. The export has **1,042 triangles**, seven materials, and zero degenerate or non-finite triangles under the export check. [Ssu photograph, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Storgata_33,_Molde.jpg) · [Roof survey and source hashes](evidence/storgata-fit.json) · [Export validity](evidence/storgata-export.json)
+
+The four project 6648 Geovekst COPC files were retrieved as fit inputs and verified in ETRS89 UTM32 / NN2000. The 26 August 2026 source is CC BY 4.0. Wolfmann's 3 September 2026 overview completed on retry after the candidate was generated. Qualitative inspection confirms the red Storgata 33 façade and green barrel roof were still present in September 2026. It also shows roof-mounted equipment, a predominantly rectangular slab layout across the square, tree planters, ramps and distinct storefront bands that still need modeling. Photo SHA-256 is `6fcabfc55481b9015a812b5379e501dcad2af14b73971e8cbeff3ea0be5e068f`. [Wolfmann panorama, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:MOLDE_Norway_2026-09-03_R%C3%A5dhuset_(1966)_R%C3%A5dhusplassen_Sparebanken_(1954)_Storgata_Mac%C3%A9-kvartalet_Torget_sj%C3%B8fronten_(harbour)_etc_Romsdalspanoramaet_(seen_from_R%C3%A5dhustaket_town_hall_rooftop)_IMG_1014.jpg) [Geovekst project report](https://hoydedata.no/LaserServices/REST/DownloadPDF.ashx?projectId=6648)
+
+## Trees, vehicles and other façades
+
+The existing vegetation data contains all **12 mapped tree IDs** in the boundary, but **10** of those locations trigger an existing road, building or other exclusion. The source photo shows ground-level trees near Storgata 33. Surveyed trunk locations and clearance at those flagged points have yet to be reconciled. No tree instances or flags were changed in this fit. [Tree exclusion audit](evidence/candidate-tree-conflicts.json)
+
+The parking inventory has **19 candidate polygons**, including seven tagged surface lots, and no individually mapped stalls. No static cars were placed. I checked the cloud’s colour returns for four potentially public surface lots. The three-space lot admits zero cars under the approved ratio. One ten-space lot only intersects the trial boundary at its edge. The larger lot with unspecified access and the seven-space lot still lack a validated set of eligible stall footprints. The 25% per lot and 12-car district caps remain in force. Additional storefronts, logo and sign details, tree positions and elements of the waterfront promenade still need licensed close-range reference coverage. Rendering those features as verified would overstate the evidence.
+
+## Iterations and isolation
+
+1. The draped overlay developed gaps where the visual terrain rose through the experimental mesh. That geometry was rejected.
+2. The terrain projection eliminated the competing mesh but added three texture samplers. The renderer's 16-unit fragment limit caused terrain shader failure. That material was rejected.
+3. The current fit uses one atlas, procedural joint detail and an existing map sampler for the original terrain emissive response. It adds the measured Storgata 33 roof model. [Bundle checksums](evidence/candidate-runtime-sha256.txt)
+
+The isolated bundle is approximately **840 KiB**. The fit sources took about **210 MiB**, below the 1 GiB source-download cap. The reserved views and upcoming photographic comparisons remain sealed. This candidate is a limited preview. The whole-district photorealism and independent geometric gates require more evidence.
+
+## Reproduction
+
+In the disposable baseline root, save the instrumented `game.js` and original `molde-urban.js` to `centre-reconstruction/control-game.js` and `centre-reconstruction/control-molde-urban.js`. Copy `centre-material.mjs`, `centre-atlas-bounds.json` and `storgata-model.json` into `centre-reconstruction/`, and `colour.png` and `storgata-33.glb` into `public/centrum-materials/`. Run `node candidate/install.mjs <disposable-stage>`. Use `centrum=1` on the Molde game route. The six fixed cameras, `aroBaseline=1`, `shoreblend=0`, 6 s settle, three 12 s samples and matched controls define the fit benchmark. The original captures and fixed cameras are in the baseline report.
+
+To regenerate the fit, run [the map extraction](candidate/extract.py), [surface geometry](candidate/build-surfaces.py), [atlas bake](candidate/rasterize.py), [roof probe](candidate/probe-storgata.py), and [Blender exporter](candidate/storgata-blender.py). Keep input photography and COPC files outside the Vite root. Assets are attributed to OpenStreetMap contributors (ODbL 1.0) for mapped geography and Geovekst (CC BY 4.0) for roof samples. Original game materials and modeled façade detail are supplied in the bundle.
+
+## Fit disposition
+
+All six views met the numerical CPU, frame-time, draw and triangle limits in the matched comparison. The corrected candidate measured **16.70–16.80 ms frame p95** and **5.50–6.51 ms CPU submission p95**. Five of the six camera pairs were formally valid. F01 recorded a WebGL 1282 error before the sample in both the candidate and the unchanged control, invalidating that pair under the capture rule. Its timed windows reported zero further GL errors. [Timing gates](evidence/candidates/03-single-atlas/timing-gates.json) · [Regression tests](evidence/candidates/03-single-atlas/regression.tap)
+
+The open NVDB pull returned 363 segment records before study clipping. Against that independent catalogue, 988 sampled driving centreline points had **0.41 m median** and **3.65 m p95** distance to the nearest modeled driving centreline. The 1,354 walking/cycling samples measured **0.46 m median** and **13.39 m p95**. The comparison flags incomplete or differently segmented ways and excludes the ferry from road testing. These distances describe catalogue alignment. They cannot substitute for the survey of kerbs, road edges and elevation in the acceptance plan. [NVDB catalogue](https://dataut.vegvesen.no/dataset/vegnett-og-vegregulering-i-nvdb) · [Centreline measurements](evidence/nvdb-centreline-check.json)
+
+The three candidate slots are used. The fit remains experimental, with remaining frontage and signage, tree, parking, quay and independent-reference checks. The held-out cameras were kept sealed. The simulator source diff hash stayed identical to the baseline.
+
+Nine relevant simulator regression tests passed. The isolated production build passed after restoring the existing attribution document to the disposable copy. It used 81 MiB with copying of shared public assets disabled. [Production build check](evidence/candidates/03-single-atlas/bundle-check.txt)

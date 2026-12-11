@@ -1,0 +1,155 @@
+{
+  "iteration": 1,
+  "directory": "evidence/01-candidate",
+  "reason": "Probe overall clean drag. A broadly positive residual warrants a reduction in drag.",
+  "params": [
+    -0.04,
+    0
+  ],
+  "sha256": "018620c1f7f06adc9e20abf431bef1fd777b7b13af9686a88083e43cd29e6735",
+  "fit": [
+    {
+      "speedKmh": 80,
+      "referenceSinkMps": 0.47,
+      "modelSinkMps": 0.5250063969749325,
+      "sinkDeltaMps": 0.05500639697493248,
+      "referenceGlideRatio": 47.27074769419512,
+      "modelGlideRatio": 42.485154145287915,
+      "glideRatioDelta": -4.785593548907208
+    },
+    {
+      "speedKmh": 100,
+      "referenceSinkMps": 0.5,
+      "modelSinkMps": 0.5819642592873834,
+      "sinkDeltaMps": 0.08196425928738338,
+      "referenceGlideRatio": 55.546554826437436,
+      "modelGlideRatio": 47.909067882381144,
+      "glideRatioDelta": -7.637486944056292
+    },
+    {
+      "speedKmh": 110,
+      "referenceSinkMps": 0.55,
+      "modelSinkMps": 0.62048072758231,
+      "sinkDeltaMps": 0.07048072758230994,
+      "referenceGlideRatio": 55.54655482643742,
+      "modelGlideRatio": 49.429028768642084,
+      "glideRatioDelta": -6.117526057795338
+    },
+    {
+      "speedKmh": 130,
+      "referenceSinkMps": 0.71,
+      "modelSinkMps": 0.7991166633082013,
+      "sinkDeltaMps": 0.08911666330820134,
+      "referenceGlideRatio": 50.85088815530483,
+      "modelGlideRatio": 45.34936444779954,
+      "glideRatioDelta": -5.501523707505292
+    },
+    {
+      "speedKmh": 140,
+      "referenceSinkMps": 0.82,
+      "modelSinkMps": 0.911358450676455,
+      "sinkDeltaMps": 0.0913584506764551,
+      "referenceGlideRatio": 47.41493022548118,
+      "modelGlideRatio": 42.816981556809935,
+      "glideRatioDelta": -4.597948668671243
+    },
+    {
+      "speedKmh": 150,
+      "referenceSinkMps": 0.93,
+      "modelSinkMps": 1.0705334558425665,
+      "sinkDeltaMps": 0.1405334558425665,
+      "referenceGlideRatio": 44.79170599323732,
+      "modelGlideRatio": 39.046725307813446,
+      "glideRatioDelta": -5.744980685423876
+    },
+    {
+      "speedKmh": 170,
+      "referenceSinkMps": 1.24,
+      "modelSinkMps": 1.398155965459301,
+      "sinkDeltaMps": 0.158155965459301,
+      "referenceGlideRatio": 38.06930560017325,
+      "modelGlideRatio": 33.87155446879115,
+      "glideRatioDelta": -4.197751131382098
+    },
+    {
+      "speedKmh": 180,
+      "referenceSinkMps": 1.41,
+      "modelSinkMps": 1.6008879308374864,
+      "sinkDeltaMps": 0.19088793083748645,
+      "referenceGlideRatio": 35.44689010346524,
+      "modelGlideRatio": 31.315322348698754,
+      "glideRatioDelta": -4.13156775476649
+    },
+    {
+      "speedKmh": 190,
+      "referenceSinkMps": 1.62,
+      "modelSinkMps": 1.8296167467574123,
+      "sinkDeltaMps": 0.20961674675741215,
+      "referenceGlideRatio": 32.563524186397245,
+      "modelGlideRatio": 28.915591845660234,
+      "glideRatioDelta": -3.647932340737011
+    },
+    {
+      "speedKmh": 210,
+      "referenceSinkMps": 2.12,
+      "modelSinkMps": 2.4089006669492656,
+      "sinkDeltaMps": 0.2889006669492655,
+      "referenceGlideRatio": 27.49754583768244,
+      "modelGlideRatio": 24.25895874394945,
+      "glideRatioDelta": -3.238587093732992
+    }
+  ],
+  "fitRms": 0.15479129894930832,
+  "fitMax": 0.2889006669492655,
+  "minimumSink": {
+    "targetCasKmh": 85,
+    "measuredCasKmh": 84.99848201303763,
+    "tasKmh": 85.34075203706446,
+    "sinkMps": 0.5114209969822904,
+    "horizontalMps": 23.700247156146215,
+    "glideRatio": 46.341951730556175,
+    "detent": "5",
+    "flapDeg": 7.0000004999999,
+    "massKg": 400,
+    "cgXIn": 0,
+    "casRangeKmh": 0.01234382545982271,
+    "sinkRangeMps": 0.004251456219132921
+  },
+  "bestGlide": {
+    "targetCasKmh": 98,
+    "measuredCasKmh": 97.99837770595141,
+    "tasKmh": 98.39001704341763,
+    "sinkMps": 0.5503095869503873,
+    "horizontalMps": 27.32501933728931,
+    "glideRatio": 49.65390388474692,
+    "detent": "N",
+    "flapDeg": 3,
+    "massKg": 400,
+    "cgXIn": 0,
+    "casRangeKmh": 0.017267052753282996,
+    "sinkRangeMps": 0.005631564211759255
+  },
+  "gates": {
+    "sweep": true,
+    "fitPoint": false,
+    "fitRms": false,
+    "minimumSink": false,
+    "bestGlide": false,
+    "es": false,
+    "me": true
+  },
+  "commandStatus": {
+    "polar": 0,
+    "es": 1,
+    "me": 0
+  },
+  "commandSeconds": {
+    "polar": 5.400619916,
+    "es": 0.13260491700000057,
+    "me": 0.1178466669999998
+  },
+  "regressions": [],
+  "accepted": true,
+  "disposition": "Accepted as incumbent",
+  "seconds": 5.6516473750000005
+}

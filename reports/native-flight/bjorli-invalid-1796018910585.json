@@ -1,0 +1,47 @@
+{
+  "invalid": true,
+  "reason": "View, resolution or tree setting changed",
+  "flightTrack": [
+    {
+      "atMs": 18904.1,
+      "phase": "preparing",
+      "position": {
+        "x": -620,
+        "y": 204.96000000000004,
+        "z": -265
+      },
+      "speedKts": 57.99999999999976,
+      "aglM": 213.36,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 19937.4,
+      "phase": "preparing",
+      "position": {
+        "x": -614.304719074523,
+        "y": 204.7930039975614,
+        "z": -261.43991284525475
+      },
+      "speedKts": 49.90245015606148,
+      "aglM": 213.2686405770637,
+      "running": true,
+      "cloudResolution": "0.500"
+    },
+    {
+      "atMs": 20954,
+      "phase": "preparing",
+      "position": {
+        "x": -587.1707264551699,
+        "y": 203.20476520991326,
+        "z": -245.04138672726157
+      },
+      "speedKts": 50.62151687722918,
+      "aglM": 211.4047652099133,
+      "running": true,
+      "cloudResolution": "0.500"
+    }
+  ],
+  "capturedBy": "same-origin local Vite server",
+  "receivedAt": "2026-11-30T06:08:30.585Z"
+}

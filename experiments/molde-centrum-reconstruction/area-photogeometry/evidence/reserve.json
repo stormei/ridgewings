@@ -1,0 +1,38 @@
+{
+  "mode": "reserve",
+  "browser": "Chrome/158.0.8127.108",
+  "routes": {
+    "control": "http://127.0.0.1:4192/centrum-survey/",
+    "pilot": "http://127.0.0.1:4192/moldegard-survey/?bench=1"
+  },
+  "pilot": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "errors": [],
+    "measurements": [
+      {
+        "id": "shoreReverse",
+        "gl": [],
+        "viewer": {
+          "ready": true,
+          "loaded": 51,
+          "detail": 12,
+          "pending": 0,
+          "triangles": 730002,
+          "draws": 51
+        }
+      },
+      {
+        "id": "slopeReverse",
+        "gl": [],
+        "viewer": {
+          "ready": true,
+          "loaded": 51,
+          "detail": 8,
+          "pending": 0,
+          "triangles": 640002,
+          "draws": 45
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "reference": "https://www.youtube.com/watch?v=TM8mD6aZIpE&t=1150s",
+  "observedPlaybackTimeS": 1150.002883,
+  "interpretation": "Visual reference, not photometric measurement or proprietary MSFS shader reconstruction",
+  "scope": "experiments/webgpu-weather only",
+  "look": "Bright fjord \u00b7 video",
+  "revert": "Sky look \u2192 WebGL match; or ?water=video&look=webgl",
+  "gains": {
+    "directSun": 1.45,
+    "atmosphericSkyAndCloudOutput": 1.18,
+    "hemisphereAndFill": 1.2,
+    "environment": 1.1,
+    "cameraSolarDiscRadiance": 128,
+    "previousCameraSolarDiscRadiance": 32
+  },
+  "unchanged": [
+    "Exposure",
+    "Solar angular radius",
+    "Wave spectrum",
+    "Wave-driven glitter slope budget",
+    "Broad sun-path shape",
+    "Sun-free reflection environments"
+  ],
+  "verification": {
+    "testsPassed": 45,
+    "warmedObservedFps": 59.998,
+    "webglAttempts": 0,
+    "currentShaderErrors": 0
+  },
+  "limits": [
+    "Visual approximation",
+    "View and hardware dependent frame rate",
+    "Does not retain pixel parity with WebGL unless WebGL match is selected"
+  ]
+}

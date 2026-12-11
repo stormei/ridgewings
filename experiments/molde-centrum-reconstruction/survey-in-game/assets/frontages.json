@@ -1,0 +1,34 @@
+{
+  "storgata": {
+    "id": 172573646,
+    "x": -5513.69287109375,
+    "z": 872.0530395507812,
+    "worldY": 1.4400000000000004
+  },
+  "mace": {
+    "id": 976346077,
+    "x": -5488.6640625,
+    "z": 922.8402709960938,
+    "worldY": 0.75
+  },
+  "openingCounts": {
+    "storgataWest": {
+      "upperWindows": 7,
+      "lowerWindows": 7
+    },
+    "storgataSouth": {
+      "upperWindows": 2,
+      "slits": 7,
+      "entrances": 1
+    },
+    "maceNorth": {
+      "upperWindows": 18,
+      "signs": 1
+    },
+    "maceWest": {
+      "upperWindows": 20,
+      "shopGlazingBays": 10
+    }
+  },
+  "removedStorgataFaces": 96
+}

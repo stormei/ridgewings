@@ -1,0 +1,7 @@
+{
+  "stage":"Prescoring fixture repair after the first exploratory pair was ineligible",
+  "pilotFinding":"Both native runs recorded 17.6 ms p95, but their start positions differed by 11.27 m. The exploratory pair is excluded under the original 1 m gate.",
+  "fixture":"In the matched sequence, continue full rendering through the identical 15 s and 5 s phases while holding the aircraft at its common launch pose. Begin normal 120 Hz simulation on the first measuring frame. The benchphase flag gates this setup-only change in both isolated copies.",
+  "unchanged":"All timing and eligibility criteria, aircraft inputs, display, two diagnostic settings and pair order are preserved. Do not pool the exploratory pair with the matched sequence.",
+  "consequence":"The 60 s interval includes the first weather/parcel updates. Real physics, terrain, weather and chase camera run normally during measurement."
+}

@@ -1,0 +1,13 @@
+{
+  "commit": "22a8f3ca81f0144fae04e1440dc250e98a347f28",
+  "eligible": true,
+  "gates": {
+    "a1": true,
+    "a2": true,
+    "a3": true,
+    "airframe": true,
+    "timing": true,
+    "existingSuites": true,
+    "signedRidgeImprovement": true
+  }
+}

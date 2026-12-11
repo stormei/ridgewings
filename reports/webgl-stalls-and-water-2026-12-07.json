@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "scope": "WebGL Molde / Arcus; cloud detail preserved; accepted WebGPU water ported into selectable Summer fjord mode",
+  "changes": [
+    "Cache terrain morph dependency revisions, rebuilding only changed rings and their finer dependants. Positions, normals and bounds match the previous complete-chain algorithm in regression tests.",
+    "Decode fetched imagery with asynchronous ImageBitmap when supported, retaining the HTML image fallback.",
+    "Yield cached tile copies, image-task batches, terrain rows and index construction between short CPU work slices. Publish completed terrain meshes atomically.",
+    "Add opt-in long-task / long-animation-frame attribution; align frame gaps with previous frame CPU work.",
+    "Port seeded FFT short-wave slopes and moments, finite-sun specular integration, physically timed gravity waves, adaptive centimetre-scale 3D crests and conservative reflection blending to WebGL.",
+    "Keep Standard and older water modes selectable. Explicit water URL selection overrides a saved local preset. No experimental WebGPU production imports."
+  ],
+  "preserved": {
+    "cloudResolution": 0.920,
+    "cloudRayQuality": "unchanged",
+    "terrainSamplingAndMorphMath": "unchanged",
+    "waterMeshTriangleBudget": 32768,
+    "extraSceneryOrCloudCaptures": 0
+  },
+  "validation": {
+    "build": "passed",
+    "waterTypecheck": "passed",
+    "existingWaterTests": {"passed": 38, "failed": 0},
+    "focusedRegressionTests": {"passed": 9, "failed": 0},
+    "browserWaveReadback": {"passed": true, "changedComponents": 16379, "rewindDeterministic": true, "finite": true, "maxMomentError": 0.000022470951080322266, "glError": 0},
+    "visualReview": "Actual production WebGL shader compiled without errors. Reviewed broad wave-driven sun highlight near the surface and filtered, calmer detail from 900 m. Full Molde cockpit scene rendered with summer mode selected."
+  },
+  "benchmarkProtocol": {
+    "browser": "Codex in-app browser",
+    "viewport": [1920,1080],
+    "durationSeconds": 60,
+    "view": "cockpit",
+    "aircraft": "arcus",
+    "location": "molde",
+    "cloudResolution": 0.920,
+    "trees": "on",
+    "renderScale": 1,
+    "controls": "neutral; gamepad disabled",
+    "gpuTimer": false,
+    "allMeasuredSamplesAirborne": true
+  },
+  "runs": [
+    {"name":"earlier stall capture before terrain changes", "water":"saved reference profile", "fps":38.1,"p95Ms":34.4,"framesOver50Ms":77,"low1Fps":5.2},
+    {"name":"summer after dependency cache and bitmap decode, before final work slicing", "fps":49.20346373723051,"p95Ms":33.40000000000873,"framesOver50Ms":26,"low1Fps":16.498927569708176,"frames":2953,"cpuMs":6.39701997809922},
+    {"name":"summer final repeat", "fps":35.60699343345058,"p95Ms":34.40000000000873,"framesOver50Ms":73,"low1Fps":10.475691633731662,"frames":2137,"cpuMs":10.865044455077529},
+    {"name":"standard final control", "fps":37.97365005256993,"p95Ms":34.5,"framesOver50Ms":64,"low1Fps":11.340104526180866,"frames":2279,"cpuMs":10.046248355106387}
+  ],
+  "limitations": [
+    "Stable 60 FPS was not achieved. Remaining terrain completion and normal/bounds work can still cause hitches.",
+    "Runs varied substantially. The 49.2 FPS sample is not a reliable sustained gain and is not the final measured result.",
+    "The later sequential Summer/Standard comparison shows about 6.2 percent lower FPS for Summer, but is not a randomized repeated A/B benchmark.",
+    "No claim of pixel-identical water rendering between WebGPU and WebGL. Cloud quality and lighting outside water were retained.",
+    "ImageBitmap colour conversion uses browser defaults; no cross-browser imagery pixel-equivalence claim."
+  ],
+  "reviewUrl": "http://127.0.0.1:4186/?location=molde&aircraft=arcus&water=summer",
+  "revertWaterUrl": "http://127.0.0.1:4186/?location=molde&aircraft=arcus&water=standard"
+}

@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: AS 33 Es 18 m reproduces the manual 400 kg polar and drives all eight flap detents
+not ok 1 - AS 33 Es 18 m reproduces the manual 400 kg polar and drives all eight flap detents
+  ---
+  duration_ms: 78.932959
+  type: 'test'
+  location: '/Users/eivindstormyr/Documents/ChatGPT/flightsim/experiments/as33-calibration-challenge/calibration/tests/as33-flight.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: '100 km/h: 0.5851019238847351 m/s'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/eivindstormyr/Documents/ChatGPT/flightsim/experiments/as33-calibration-challenge/calibration/tests/as33-flight.test.mjs:28:4)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.352041

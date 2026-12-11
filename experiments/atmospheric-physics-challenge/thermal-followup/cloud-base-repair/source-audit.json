@@ -1,0 +1,54 @@
+{
+  "date": "20210710",
+  "diagnosticOnly": true,
+  "windows": [
+    {
+      "endHourUtc": 11.5,
+      "samples": 150,
+      "medianModeledBaseM": 962.4680879742369,
+      "medianHeatedBaseM": 1471.4374470186644,
+      "medianStoredExcessK": 5.173940309659863,
+      "reachableSamples": 150
+    },
+    {
+      "endHourUtc": 12,
+      "samples": 150,
+      "medianModeledBaseM": 1004.0729190508065,
+      "medianHeatedBaseM": 1525.2558941731377,
+      "medianStoredExcessK": 5.29308036672342,
+      "reachableSamples": 136
+    },
+    {
+      "endHourUtc": 12.5,
+      "samples": 150,
+      "medianModeledBaseM": 1046.5376158445356,
+      "medianHeatedBaseM": 1586.732714354103,
+      "medianStoredExcessK": 5.367156342701761,
+      "reachableSamples": 0
+    },
+    {
+      "endHourUtc": 13,
+      "samples": 150,
+      "medianModeledBaseM": 1089.8948251740399,
+      "medianHeatedBaseM": 1680.546866728028,
+      "medianStoredExcessK": 6.180648411099142,
+      "reachableSamples": 0
+    },
+    {
+      "endHourUtc": 13.5,
+      "samples": 150,
+      "medianModeledBaseM": 1134.1792340476613,
+      "medianHeatedBaseM": 1741.7544705879657,
+      "medianStoredExcessK": 6.3052505574656434,
+      "reachableSamples": 0
+    },
+    {
+      "endHourUtc": 14,
+      "samples": 150,
+      "medianModeledBaseM": 1179.4277482604218,
+      "medianHeatedBaseM": 1833.0611786960126,
+      "medianStoredExcessK": 6.272674104955823,
+      "reachableSamples": 0
+    }
+  ]
+}

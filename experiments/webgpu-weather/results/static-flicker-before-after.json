@@ -1,0 +1,51 @@
+{
+  "method": {
+    "camera": "static",
+    "weather": "frozen",
+    "resolution": [
+      960,
+      540
+    ],
+    "cloudScale": 0.5,
+    "quality": "medium",
+    "sampleResolution": [
+      320,
+      180
+    ],
+    "skyFraction": 0.65,
+    "warmupSeconds": 2,
+    "sampleSeconds": 2,
+    "temporalUpscale": true,
+    "units": "0\u2013255 scene-output luma",
+    "limitation": "Measures temporal noise at a stationary camera, not motion artifacts or performance. Cloud fields differ between WebGL and WebGPU."
+  },
+  "before": {
+    "gl": {
+      "framePairs": 115,
+      "meanLumaDelta": 0.15411128943701224,
+      "rmsLumaDelta": 0.7550535155208944,
+      "changedPixelPercent": 2.1232580824972143
+    },
+    "gpu": {
+      "framePairs": 117,
+      "meanLumaDelta": 0.21028019253597857,
+      "rmsLumaDelta": 0.9094515798873786,
+      "changedPixelPercent": 3.099820111038058
+    }
+  },
+  "after": {
+    "gl": {
+      "framePairs": 116,
+      "meanLumaDelta": 0.153816022877984,
+      "rmsLumaDelta": 0.7527981256843961,
+      "changedPixelPercent": 2.1186772399056886
+    },
+    "gpu": {
+      "framePairs": 118,
+      "meanLumaDelta": 0.09280099200528755,
+      "rmsLumaDelta": 0.5185419235947896,
+      "changedPixelPercent": 1.0292400043459353
+    }
+  },
+  "gpuMeanLumaDeltaReductionPercent": 55.86793464181869
+}

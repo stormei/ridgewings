@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "scope": "experiments/webgpu-weather only",
+  "status": "partial: 60 FPS acceptance failed",
+  "changes": [
+    "Separate atmospheric context draw caches",
+    "Opaque procedural depth-only shadow selection",
+    "One cubemap mip generation after six faces",
+    "Reuse completed shadow maps during reflection captures",
+    "Skip aircraft shadow-only copies in colour passes",
+    "Batch opaque Eurofox parts while retaining original animation hierarchy"
+  ],
+  "allEffectsEnabled": true,
+  "liveRun": {
+    "url": "http://127.0.0.1:4185/simulator.html?location=molde&aircraft=arcus",
+    "fpsObserved": [
+      7.6,
+      8.3,
+      8.7
+    ],
+    "cpuSubmitMs": {
+      "waterReflections": 43.5,
+      "mainPipeline": 61.9,
+      "total": 105.6
+    },
+    "webglAttempts": 0,
+    "tow": {
+      "state": "towing",
+      "timeSeconds": 9.766666666666753,
+      "positionStart": [
+        943.9867659627322,
+        1.0699999991059304,
+        -325.4093355870755
+      ],
+      "positionEnd": [
+        895.5891282520653,
+        0.9605629596054555,
+        -309.3513924896827
+      ],
+      "speedKts": 28.28006289883989,
+      "ropeBroken": false,
+      "tensionN": 949.679276279043
+    }
+  },
+  "limitations": [
+    "Live DOM samples, not a controlled benchmark or GPU timings",
+    "60 FPS not achieved",
+    "Takeoff and release not verified",
+    "Exact visual parity not accepted; no water or sky shader changes",
+    "Command bundles removed after stale texture validation failure"
+  ],
+  "tests": {
+    "passed": 72,
+    "build": "passed; large-chunk warning"
+  }
+}

@@ -1,0 +1,7 @@
+# Next low-cloud evidence
+
+The ARM Southern Great Plains LASSO shallow-convection archive has a purpose-built observational cloud-base product, LASSODLCBHSHCU, based on Doppler lidar. The ARM DLFPT and DLPROF products provide fixed-stare velocity and noise-corrected variance. Select a day before downloading any measurements for scoring. Require contemporaneous ground eddy-covariance fluxes, soundings and the low-cloud-specific observations. Keep the existing window and error requirements and match the sampling operator to ARM's range resolution and time convention.
+
+I verified the public Project Pythia mirror inventory for April 4, 2019. It lists the dedicated cloud-base datasets and thermodynamic observations. The listed observation and metrics prefixes do not include a contemporaneous surface-flux product or directly comparable full-depth vertical-stare variance. The full ARM retrieval service requires an account and access token. This follow-up did not read any April 4 target values. [ARM archive retrieval requirements](https://armlive.svcs.arm.gov/)
+
+[ARM data-bundle description](https://www.arm.gov/publications/programdocs/doe-sc-arm-24-012.pdf#page=19) · [Lidar product and sampling details](https://journals.ametsoc.org/view/journals/mwre/153/5/MWR-D-24-0055.1.xml) · [Public mirror inventory documentation](https://projectpythia.org/lasso-those-clouds-cookbook/notebooks/lassoarmclouds/)

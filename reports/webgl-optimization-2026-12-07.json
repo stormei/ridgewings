@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-07",
+  "scope": "WebGL Molde / Arcus; current visuals preserved",
+  "retainedChanges": [
+    {
+      "file": "aircraft/arcus-s/wing-flex.mjs",
+      "change": "Cache model-relative bend factors; transform displacement instead of round-tripping each vertex; preserve normals/tangents and neutral buffers; use conservative flex bounds"
+    },
+    {
+      "file": "environment.js",
+      "change": "Copy resolved HDR cockpit colour directly for canopy background; unchanged sizes, MSAA, lighting and cloud settings"
+    },
+    {
+      "file": "game.js",
+      "change": "Count all frame draws in perf mode; fix full-flight readiness for airfields without vectorScenery and track tree setting instead of moving LOD statistics"
+    },
+    {
+      "file": "webgl-pass-profiler.js",
+      "change": "Opt-in passprofile=1; asynchronous GPU queries, at most one selected named scope every eight frames"
+    }
+  ],
+  "wingFlexSyntheticMs": [
+    {
+      "before": 12.56818354,
+      "after": 4.972349375
+    },
+    {
+      "before": 11.09432625,
+      "after": 4.467005205
+    },
+    {
+      "before": 11.39711625,
+      "after": 4.338510205
+    }
+  ],
+  "wingFlexBenchmarkScope": "Synthetic dense wing geometry, 200 changing bend applications per sample; not whole-simulator FPS",
+  "hdrCopy": {
+    "size": [
+      1920,
+      1080
+    ],
+    "iterationsPerSample": 30,
+    "repetitions": 6,
+    "alternatingOrder": true,
+    "shaderGpuMs": [
+      0.0560875,
+      0.0508666333,
+      0.038625,
+      0.0403249667,
+      0.0395513667,
+      0.0472875
+    ],
+    "directGpuMs": [
+      0.0058222,
+      0.0058402667,
+      0.0096624667,
+      0.0059374667,
+      0.0055416667,
+      0.0059416667
+    ],
+    "pixelValidation": {
+      "halfFloatComponents": 62156,
+      "differences": 0,
+      "glError": 0
+    }
+  },
+  "fullFlightRuns": [
+    {
+      "path": "updated",
+      "fps": 23.4204910973816,
+      "cpuMs": 18.052987197215323,
+      "p95Ms": 100,
+      "stallsOver50Ms": 191,
+      "frames": 1406,
+      "airborneFraction": 1,
+      "server": 4186
+    },
+    {
+      "path": "previous wing flex + shader copy",
+      "fps": 28.109639256852457,
+      "cpuMs": 14.19116775369107,
+      "p95Ms": 50.1,
+      "stallsOver50Ms": 96,
+      "frames": 1687,
+      "airborneFraction": 1,
+      "server": 4190
+    }
+  ],
+  "fullFlightContext": {
+    "width": 1920,
+    "height": 1080,
+    "cloudResolution": 0.92,
+    "trees": "on",
+    "view": "cockpit",
+    "durationSeconds": 60,
+    "controls": "neutral; gamepad disabled"
+  },
+  "limitations": [
+    "Whole-flight runs have substantial stalls and changing workload; results do not demonstrate an integrated FPS gain. Short reference snapshots later exceeded 50 FPS.",
+    "Fixed benchmark holds high cloud resolution; it does not reproduce adaptive normal-play settings.",
+    "Reference server uses the normal Vite config plus original-wing source substitution; updated run uses existing WebGL reference server."
+  ],
+  "rejectedCandidate": "Conservative reflected-cloud terrain mask: no repeatable saving in the tested fjord view; removed completely",
+  "validation": {
+    "targetedNodeTestsPassed": 29,
+    "build": "passed",
+    "visual": "Cockpit, water and horizon inspected in running WebGL scene; no aircraft assets edited"
+  },
+  "conclusion": "Small component savings verified. 60 FPS and an overall frame-rate improvement have not been demonstrated."
+}

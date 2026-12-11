@@ -1,0 +1,67 @@
+{
+  "verdict": "Pass for the inspected exterior rendering cases; retain the current materials.",
+  "scope": "Arcus exterior only. Pilots, aerodynamic calibration and professional flight validation excluded.",
+  "lightingCases": {
+    "midday": {
+      "location": "Oppdal",
+      "date": "2026-06-19",
+      "localHour": 14,
+      "cover": 0.38,
+      "finding": "Readable composite curvature and markings; no observed instrument highlights leaking through the fuselage."
+    },
+    "lowSun": {
+      "location": "Oppdal",
+      "date": "2026-06-19",
+      "localHour": 20,
+      "cover": 0.38,
+      "finding": "Direct highlights and shaded paint remain distinguishable; no new blocking cap/glass normal defect observed."
+    },
+    "overcast": {
+      "location": "Oppdal",
+      "date": "2026-06-19",
+      "localHour": 14,
+      "cover": 0.98,
+      "baseAboveAirfieldM": 2400,
+      "depthM": 1000,
+      "renderOnly": true,
+      "finding": "Reduced direct lighting with readable airframe curvature and clear canopy. This is a rendering fixture, not a saved weather or soaring profile."
+    }
+  },
+  "motion": {
+    "capture": "48 timestamped screenshots across 72.918 seconds; animated review shortens stage gaps. Not continuous video or a frame-pacing benchmark.",
+    "maxBankDegrees": 6.9,
+    "maxAirbrakeFraction": 0.9225,
+    "cameraDistanceM": [
+      10.71,
+      391.91
+    ],
+    "lodsObserved": [
+      0,
+      1,
+      2
+    ],
+    "finding": "No new blocking alignment or surface artifact observed in sampled bank, airbrake and pullback views. Close detail restored after distant and medium views."
+  },
+  "changesDuringAcceptance": [
+    "Added isolated, reproducible rendering fixtures and regression checks.",
+    "No changes to accepted aircraft materials, source assets, pilots, flight physics or saved weather."
+  ],
+  "validation": {
+    "targetedTestsPassed": 42,
+    "productionBuildPassed": true,
+    "consoleErrorsDuringLightingAndMotionChecks": 0
+  },
+  "limits": [
+    "Shallow banking only in the captured flight; not a high-G or complete lighting-envelope validation.",
+    "Discrete LOD switches and lazy first-load work remain.",
+    "Reflection temporal damping can lag small environmental changes.",
+    "A subjective 9/10 MSFS-equivalence rating is not established by passing these checks."
+  ],
+  "artifacts": [
+    "arcus-acceptance-lighting-comparison.jpg",
+    "arcus-acceptance-motion.webp",
+    "arcus-acceptance-motion-contact-sheet.jpg",
+    "arcus-acceptance-motion.json"
+  ],
+  "inspectionRestore": "Original cached tab encountered a transient failed dynamic module fetch on restoration. Local server/dependency responses were verified and a fresh inspection tab loaded successfully without errors; the failed tab was closed."
+}

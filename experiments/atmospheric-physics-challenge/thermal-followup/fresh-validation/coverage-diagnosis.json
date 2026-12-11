@@ -1,0 +1,126 @@
+{
+  "diagnosticOnly": true,
+  "results": {
+    "20210617": [
+      {
+        "endHourUtc": 11.5,
+        "soundingDepthM": 2259.02,
+        "listedBases": 0,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 12.0,
+        "soundingDepthM": 2261.05,
+        "listedBases": 0,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 12.5,
+        "soundingDepthM": 2265.2,
+        "listedBases": 10,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 13.0,
+        "soundingDepthM": 2270.46,
+        "listedBases": 0,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 13.5,
+        "soundingDepthM": 2277.05,
+        "listedBases": 0,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 14.0,
+        "soundingDepthM": 2285.31,
+        "listedBases": 6,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      }
+    ],
+    "20210609": [
+      {
+        "endHourUtc": 11.5,
+        "soundingDepthM": 1810.32,
+        "listedBases": 0,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 12.0,
+        "soundingDepthM": 1812.98,
+        "listedBases": 8,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 12.5,
+        "soundingDepthM": 1816.54,
+        "listedBases": 14,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 13.0,
+        "soundingDepthM": 1860.19,
+        "listedBases": 0,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 13.5,
+        "soundingDepthM": 1882.98,
+        "listedBases": 22,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 14.0,
+        "soundingDepthM": 1890.32,
+        "listedBases": 41,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      },
+      {
+        "endHourUtc": 14.5,
+        "soundingDepthM": 1897.27,
+        "listedBases": 8,
+        "reportedBelowInversion": 0,
+        "pureLiquidWithLidarAnyHeight": 0,
+        "qualified": 0,
+        "medianHeightOfPureLiquidM": null
+      }
+    ]
+  }
+}

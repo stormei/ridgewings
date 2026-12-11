@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-06",
+  "scope": "Read-only shader audit, independent analytical checks, public documentation and visual references. No visual shaders or settings changed. Temporary research tabs closed; active user scene preserved.",
+  "verdict": "Physically motivated and visually plausible mean sun path, artistically approximated fine glitter, and unvalidated absolute brightness/sea state. The current checks establish stability and repeatability, not measured realism.",
+  "currentObservedScene": {
+    "url": "http://127.0.0.1:4185/molde.html?water=video",
+    "cameraHeightM": 290.11730966072486,
+    "lighting": "Summer 14:00",
+    "sunElevationDeg": 48.537564076136746,
+    "waterWindKnots": 24,
+    "cloudCoverage": 0.56,
+    "view": "off-axis, user-orbited",
+    "fps": 59.97600959616014,
+    "sunDirectionAlignment": 1,
+    "directSunIntensity": 1.8067728720983156,
+    "observation": "Dark-blue foreground, smooth bright reflected/cloud regions farther away; no strong direct solar path in the inspected off-axis view. Settings differ from the low-sun 7 kt reference."
+  },
+  "supportedPhysics": [
+    {
+      "finding": "Specular half-vector geometry and Gaussian Cox-Munk-style wind slope coefficients are present.",
+      "evidence": "molde/sun-glitter.js:11-25",
+      "confidence": "source-confirmed"
+    },
+    {
+      "finding": "Normal-incidence water Fresnel constant .02037 agrees with refractive index 1.333.",
+      "normalFresnelComputed": 0.020373187841971414,
+      "confidence": "independent calculation"
+    },
+    {
+      "finding": "Low-sun flat mirror geometry at height 150 m and sun elevation 13.120194 degrees puts the mirror point at 643.559 m.",
+      "mirrorRangeM": 643.5590062220801,
+      "confidence": "independent geometry"
+    },
+    {
+      "finding": "Real distant glints can merge into a smooth bright core; a white central band alone is not proof of an unrealistic renderer.",
+      "source": "https://psl.noaa.gov/outreach/education/science/glitter/",
+      "confidence": "published optics explanation and inspected real photograph"
+    }
+  ],
+  "gaps": [
+    {
+      "priority": 1,
+      "finding": "Finest normals are a fixed independent-Gaussian slope texture with bounded macro-wave-driven motion. They do not evolve as a capillary height/slope spectrum. Their marginal distribution can approximate roughness, but their resolved spatial/temporal correlations are not validated water dynamics.",
+      "evidence": "molde/sun-facets.js:11-55",
+      "confidence": "source-confirmed implementation; perceptual consequence is inference"
+    },
+    {
+      "priority": 1,
+      "finding": "Direct solar light and solar radiance embedded in the captured sky both feed the water. Both paths are present; their relative contribution and possible double-counting have not been isolated.",
+      "evidence": [
+        "molde/weather.js:35-46",
+        "molde/sky-parity.js:21",
+        "sun-glare.js:4-10",
+        "molde/sun-glitter.js:45"
+      ],
+      "confidence": "source-confirmed paths; magnitude unknown"
+    },
+    {
+      "priority": 1,
+      "finding": "Solar strength, sky scale and exposure are scene-calibrated rather than tied to an independently measured radiometric reference.",
+      "evidence": [
+        "molde/main.js:25",
+        "molde/weather.js:20-22",
+        "molde/sky-parity.js:21",
+        "sun-glare.js:10"
+      ],
+      "confidence": "source-confirmed"
+    },
+    {
+      "priority": 2,
+      "finding": "Gaussian slope NDF is paired with a product GGX-style masking approximation. This is an approximation rather than matched Gaussian masking/shadowing. Finite solar disc is approximated by a variance floor rather than explicit angular integration.",
+      "evidence": "molde/sun-glitter.js:23-44",
+      "confidence": "source-confirmed"
+    },
+    {
+      "priority": 2,
+      "finding": "Whole-surface Cox-Munk variance, resolved FFT tilt and texture detail are not derived from a single calibrated wave-spectrum partition. Potential overlap in resolved and unresolved slope energy needs measurement.",
+      "evidence": [
+        "molde/sun-glitter.js:17-43",
+        "molde/sun-facets.js:51-55"
+      ],
+      "confidence": "source audit; amount of overlap unknown"
+    },
+    {
+      "priority": 2,
+      "finding": "Open-water wind statistics are applied without a local fetch, wind-duration, shelter or swell model. The selected calm-water preset disables foam, and geometric crest energy clamps at 1.4.",
+      "evidence": [
+        "molde/video-water.js:VIDEO_WATER_TUNING",
+        "molde/water-crests.js:update",
+        "molde/fjord-scale.js:CREST_BANDS"
+      ],
+      "maximumGeometricCrestHeightAt24ktM": 0.063,
+      "note": "This bounds the analytic displaced bands only. Shading has additional FFT slopes. At flight altitude geometric height may be subpixel. It does not prove every sheltered fjord must have larger waves.",
+      "confidence": "source-confirmed limits; actual fjord sea state unmeasured"
+    },
+    {
+      "priority": 3,
+      "finding": "The microfacet texture stores isotropic unresolved variance and cross covariance, not the full two unequal diagonal moments. Terrain/cloud reflection deltas also use look-preserving clamps. These are deliberate approximations.",
+      "evidence": [
+        "molde/sun-facets.js:14-15,47-48",
+        "molde/reflection-blend.js:24-39"
+      ],
+      "confidence": "source-confirmed"
+    }
+  ],
+  "numericalMaskDiagnostic": {
+    "windMps": 3.601108,
+    "slopeVarianceAlong": 0.011385501280000002,
+    "slopeVarianceAcross": 0.009920127360000001,
+    "comparison": [
+      {
+        "elevationDeg": 1,
+        "currentProductGgxMask": 0.04505935031329145,
+        "referenceJointGaussianMask": 0.2023232030383358,
+        "currentRelativeToReference": 0.22270975170729032
+      },
+      {
+        "elevationDeg": 5,
+        "currentProductGgxMask": 0.46116208422862487,
+        "referenceJointGaussianMask": 0.7793894543590972,
+        "currentRelativeToReference": 0.591696592312562
+      },
+      {
+        "elevationDeg": 13.120194,
+        "currentProductGgxMask": 0.8417510537530096,
+        "referenceJointGaussianMask": 0.9953443167714647,
+        "currentRelativeToReference": 0.8456883106374126
+      },
+      {
+        "elevationDeg": 30,
+        "currentProductGgxMask": 0.9692637212628309,
+        "referenceJointGaussianMask": 0.9999999979833685,
+        "currentRelativeToReference": 0.9692637232174787
+      },
+      {
+        "elevationDeg": 48.537564,
+        "currentProductGgxMask": 0.9917690912306864,
+        "referenceJointGaussianMask": 1.0,
+        "currentRelativeToReference": 0.9917690912306864
+      }
+    ],
+    "assumptions": "Flat mirror condition, along-wind incidence, same slope distribution and Fresnel. Compare only masking factors, not the full rendered image or measured brightness error. Gaussian joint Smith reference uses the analytical Lambda expression also present in public Bruneton ocean implementations."
+  },
+  "msfsInvestigation": {
+    "method": "Public developer statements, SDK contracts and videos. No MSFS executable, shader artifact or GPU capture was found in the bounded workspace artifact search. No binary was decompiled.",
+    "msfs2020": {
+      "confirmed": "A July 2020 Asobo interview reported ray-marching in some reflection cases, screen-space reflections and cubemaps. A historical 10 kt Water Waves video visibly changes surface/glint detail between Low and Medium. These observations do not identify the core solar BRDF.",
+      "sources": [
+        "https://arstechnica.com/gaming/2020/07/ms-flight-simulator-our-yoke-on-look-at-new-features-gorgeous-flights/",
+        "https://www.youtube.com/watch?v=QFQQaP7PKDk&t=1320s"
+      ],
+      "buildLimitation": "Historical footage and pre-release interview; not a specification for all subsequent MSFS 2020 builds.",
+      "approximateVideoPositionsSeconds": [
+        1321.9,
+        1331.9,
+        1341.9
+      ]
+    },
+    "msfs2024": {
+      "confirmed": "SDK exposes water types and shoreline distance fields. Developer-support discussion identifies cubemap and screen-space/raymarched reflection paths for glass. Hands-on reporting describes weather-responsive 3D waves. Supplied 19:06 footage shows fine glints over a soft bright path.",
+      "sources": [
+        "https://docs.flightsimulator.com/msfs2024/flighting/devmode/editors/scenery-editor/objects/polygon-objects/",
+        "https://devsupport.flightsimulator.com/t/windshield-reflection-intensity-not-working/16987/22",
+        "https://fselite.net/content/first-look-hands-on-with-microsoft-flight-simulator-2024/",
+        "https://www.youtube.com/watch?v=TM8mD6aZIpE&t=1146s"
+      ],
+      "limitation": "Glass reflection implementation is not proof of the precise water path. A 2024-specific FFT layout, solar BRDF and filtering scheme were not established."
+    },
+    "inferenceOnly": [
+      "Multi-scale surface detail and view-dependent reflection are consistent with the visuals.",
+      "Filtering, exposure, motion and graphics settings affect apparent sparkle size.",
+      "The scene-reflection backend alone cannot establish how direct sunlight glints are evaluated."
+    ],
+    "unknown": [
+      "Exact per-build wave spectrum and FFT or analytic construction",
+      "Microfacet NDF and shadowing model",
+      "Sun-disc integration and radiometric normalization",
+      "Normal/roughness mip filtering and temporal reconstruction",
+      "Version-matched cost and source code"
+    ],
+    "neededForExactImplementationEvidence": "A compatible Windows GPU frame capture and matching shader/game artifacts from an identified build; footage alone cannot determine the implementation."
+  },
+  "otherImplementations": [
+    {
+      "name": "Bruneton/Proland",
+      "documentedApproach": "A hierarchy of geometry, normals and BRDF with missing fine-scale wave energy transferred consistently across viewing distances.",
+      "source": "https://diglib.eg.org/items/fb727c69-2be2-4edd-833e-f7a9baea9b63",
+      "relevance": "Strong published guide for aircraft-altitude transitions."
+    },
+    {
+      "name": "Unity HDRP",
+      "documentedApproach": "GPU FFT simulation with frequency bands for swell, agitation and ripples; view-dependent geometry resolution.",
+      "source": "https://unity.com/blog/engine-platform/new-hdrp-water-system-in-2022-lts-and-2023-1",
+      "relevance": "Tie fine motion to a coherent simulation band instead of generic normal-field motion."
+    },
+    {
+      "name": "Unreal Single Layer Water",
+      "documentedApproach": "Physical scattering/absorption/refraction and water shadowing with SSR and captured-scene reflection composition.",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/single-layer-water-shading-model-in-unreal-engine",
+      "relevance": "Treat sun lighting, water optics and scene-reflection transport as related but separately testable contributions."
+    }
+  ],
+  "recommendedOrder": [
+    "Isolate direct solar, sun-in-environment and non-solar sky contributions; calibrate exposure consistently.",
+    "Use a matched slope-distribution/masking model and a consistent finite-sun treatment.",
+    "Partition one wave spectrum into geometry, resolved normals and unresolved BRDF variance; add genuinely evolving short-wave detail only where resolved.",
+    "Parameterize a sheltered/fetch-limited fjord sea state and compare matched camera/sun/wind conditions against real footage.",
+    "Measure GPU timings and temporal stability at fixed resolution before claiming performance equivalence to another engine."
+  ],
+  "additionalPhysicalSources": [
+    {
+      "url": "https://psl.noaa.gov/outreach/education/science/glitter/",
+      "finding": "Real glints follow reflecting slopes; distant bright cores are natural; slope statistics depend on more than wind alone."
+    },
+    {
+      "url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-50-28-f39",
+      "finding": "2011 observations identify capillary waves as responsible for much glitter and describe effects of thin cloud and slope asymmetry."
+    },
+    {
+      "url": "https://www.mdpi.com/2072-4292/1/4/697",
+      "finding": "Review of the wind-dependent Cox-Munk slope variances and limitations of glint models."
+    },
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-subtleties-of-sunglint-151456/",
+      "finding": "Real wind, roughness and observing geometry can produce either bright or dark patches."
+    }
+  ]
+}

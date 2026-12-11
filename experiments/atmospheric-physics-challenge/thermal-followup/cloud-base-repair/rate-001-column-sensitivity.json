@@ -1,0 +1,44 @@
+[
+  {
+    "endHour": 11.5,
+    "heatedSourceExcessK": 5.173940309659863,
+    "capM": 1563.8262085932863,
+    "topM": 1563.8262085932863,
+    "condensationM": 1325
+  },
+  {
+    "endHour": 12,
+    "heatedSourceExcessK": 5.29308036672342,
+    "capM": 1562.5475956963292,
+    "topM": 1562.5475956963292,
+    "condensationM": 1375
+  },
+  {
+    "endHour": 12.5,
+    "heatedSourceExcessK": 5.367156342701761,
+    "capM": 1561.1277218498553,
+    "topM": 1561.1277218498553,
+    "condensationM": 1425
+  },
+  {
+    "endHour": 13,
+    "heatedSourceExcessK": 6.180648411099142,
+    "capM": 1553.809678388271,
+    "topM": 1553.809678388271,
+    "condensationM": 1500
+  },
+  {
+    "endHour": 13.5,
+    "heatedSourceExcessK": 6.3052505574656434,
+    "capM": 1520.8537212002645,
+    "topM": 1520.8537212002645,
+    "condensationM": null
+  },
+  {
+    "endHour": 14,
+    "heatedSourceExcessK": 6.272674104955823,
+    "capM": 1444.3774128706525,
+    "topM": 1444.3774128706525,
+    "condensationM": null
+  }
+]

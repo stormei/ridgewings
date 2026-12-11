@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "method": "Interactive paired 640x480 original WebGL and native WebGPU views. Same actual procedural weather fields, site, input coverage .32 and frozen wind. Visual review, not a pixel metric or performance benchmark.",
+  "views": [
+    {
+      "height": 700,
+      "look": "north"
+    },
+    {
+      "height": 1500,
+      "look": "north"
+    },
+    {
+      "height": 2800,
+      "look": "south"
+    },
+    {
+      "height": 700,
+      "look": "sun",
+      "yaw": 3,
+      "pitch": 0.847
+    }
+  ],
+  "observations": [
+    "Matched main cloud placement after rationalizing the globe UV square root; removed the extra native cloud patches.",
+    "Sky horizon, solar disc and HDR glare/metering now use the source arithmetic around native atmospheric tables.",
+    "Fine cloud edges remain slightly softer under the native anti-flicker history filter; backend shadow/atmosphere differences mean pixel identity is not established.",
+    "All four flight water modes viewed on a native WebGPU backend; no WebGL context attempts."
+  ],
+  "checks": {
+    "automatedTests": 29,
+    "testsPassed": 29,
+    "experimentalBuild": "passed"
+  }
+}

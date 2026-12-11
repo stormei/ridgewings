@@ -1,0 +1,53 @@
+{
+  "scope": "experiments/webgpu-weather only",
+  "unchanged": [
+    "Bright-fjord sun and sky settings",
+    "Blue horizon",
+    "Wave-driven glitter and slope budget",
+    "FFT cadence and dispatches",
+    "Wave geometry",
+    "Output pixel ratio",
+    "Reflection and shadow resolutions",
+    "Cloud quality and ray-step counts"
+  ],
+  "method": {
+    "scene": "low sun, bright fjord, 150 m sun-facing, 7 kt, .32 cover",
+    "isolation": "Other Molde flight previews suspended temporarily via expiring benchmark lease",
+    "gpuTimestamps": "Unavailable: query returned zero",
+    "timings": "CPU submission measurements, not isolated GPU timings"
+  },
+  "uncached": {
+    "fps": 47.42547425474251,
+    "frameCpuMs": 19.971428576780824,
+    "reflectionCpuMs": 10.638775511663788,
+    "compositeCpuMs": 8.03673469047157,
+    "rasterCallsPerFrame": 19
+  },
+  "optimized": {
+    "fps": 60.00393468424168,
+    "frameCpuMs": 3.9180327927479977,
+    "reflectionCpuMs": 0.008196719357224762,
+    "compositeCpuMs": 3.3524590222561947,
+    "rasterCallsPerFrame": 12,
+    "waveRasterCallsPerFrame": 4,
+    "cloudUpdates": 32,
+    "cloudReused": 371,
+    "reflectionCaptures": 33,
+    "reflectionReused": 370
+  },
+  "checks": {
+    "offAxisFps": 60.05710347543562,
+    "fixedCameraWhileFlyingFps": 59.994000599940094,
+    "weatherChangeRecoveryFps": 59.99803285138209,
+    "resumedMainSummer650mFps": 59.94496855345878,
+    "webglAttempts": 0,
+    "currentShaderErrors": 0,
+    "testsPassed": 47,
+    "build": "passed"
+  },
+  "limits": [
+    "Moving chase view remained approximately 39\u201344 FPS; no universal 60 FPS claim",
+    "Camera movement and weather changes require full rendering and temporal settling",
+    "Frame-rate display capped by display refresh"
+  ]
+}

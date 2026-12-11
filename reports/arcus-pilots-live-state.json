@@ -1,0 +1,209 @@
+{
+  "before": {
+    "cameraDistance": 22,
+    "targetCameraDistance": 22,
+    "visible": true,
+    "levels": [
+      {
+        "lod": 0,
+        "visible": true,
+        "triangles": 99819
+      }
+    ],
+    "lod": 0,
+    "seat": 0,
+    "crewHeads": [
+      {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": -0.000015854066559545775,
+        "time": 11.723400000000007
+      },
+      {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": -0.00001681545705998739,
+        "time": 11.723400000000007
+      }
+    ],
+    "flexM": 0.24741649101884858,
+    "flexBudget": {
+      "hz": 30,
+      "cpuMs": 2.4499724411854498
+    },
+    "aileron": 0,
+    "elevator": 0.007543522406032194,
+    "rudder": 0,
+    "flaps": 0,
+    "airbrake": 0,
+    "gear": 1,
+    "canopy": 0,
+    "lock": 0,
+    "frontWindow": 0,
+    "rearWindow": 0,
+    "trim": 0,
+    "tow": 0,
+    "vent": 0,
+    "frontPedals": 0,
+    "rearPedals": 0,
+    "lighting": 1,
+    "wheelBrake": 0,
+    "cockpit": {
+      "actuators": 16,
+      "needles": 10,
+      "display_surfaces": 12,
+      "live_textures": 5,
+      "instrument_lighting": 1,
+      "flightData": {
+        "iasKph": 127.1487380262965,
+        "altitudeM": 1414.2765027734185,
+        "varioMps": -2.2751770996168617,
+        "headingDeg": 67.90833976189037,
+        "qnhHpa": 1013.2554470072745,
+        "activeMHz": 123.5,
+        "standbyMHz": 122.475,
+        "backupVarioMps": -2.228150279087823,
+        "latitude": 62.65264579719841,
+        "longitude": 9.860024046953713
+      }
+    }
+  },
+  "after": {
+    "cameraDistance": 9.50000045865325,
+    "targetCameraDistance": 9.5,
+    "visible": true,
+    "levels": [
+      {
+        "lod": 0,
+        "visible": true,
+        "triangles": 99819
+      }
+    ],
+    "lod": 0,
+    "seat": 0,
+    "crewHeads": [
+      {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0.0009225852880487071,
+        "time": 13.808299999999997
+      },
+      {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0.0009225847268559034,
+        "time": 13.808299999999997
+      }
+    ],
+    "flexM": 0.21050872783683344,
+    "flexBudget": {
+      "hz": 30,
+      "cpuMs": 2.512257306324103
+    },
+    "aileron": 0,
+    "elevator": 0.007543522406032194,
+    "rudder": 0,
+    "flaps": 0,
+    "airbrake": 0,
+    "gear": 1,
+    "canopy": 0,
+    "lock": 0,
+    "frontWindow": 0,
+    "rearWindow": 0,
+    "trim": 0,
+    "tow": 0,
+    "vent": 0,
+    "frontPedals": 0,
+    "rearPedals": 0,
+    "lighting": 1,
+    "wheelBrake": 0,
+    "cockpit": {
+      "actuators": 16,
+      "needles": 10,
+      "display_surfaces": 12,
+      "live_textures": 5,
+      "instrument_lighting": 1,
+      "flightData": {
+        "iasKph": 120.2283960993515,
+        "altitudeM": 1417.4518314311615,
+        "varioMps": -2.132690669408833,
+        "headingDeg": 67.29379742179157,
+        "qnhHpa": 1013.2554470072745,
+        "activeMHz": 123.5,
+        "standbyMHz": 122.475,
+        "backupVarioMps": -2.1594920861712184,
+        "latitude": 62.652919954051455,
+        "longitude": 9.861728257487366
+      }
+    }
+  },
+  "later": {
+    "cameraDistance": 9.5,
+    "targetCameraDistance": 9.5,
+    "visible": true,
+    "levels": [
+      {
+        "lod": 0,
+        "visible": true,
+        "triangles": 99819
+      }
+    ],
+    "lod": 0,
+    "seat": 0,
+    "crewHeads": [
+      {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0.0012328812845270093,
+        "time": 24.44439999999998
+      },
+      {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0.0012328812845825677,
+        "time": 24.44439999999998
+      }
+    ],
+    "flexM": 0.17761854931078394,
+    "flexBudget": {
+      "hz": 15,
+      "cpuMs": 4.993621114890155
+    },
+    "aileron": 0,
+    "elevator": 0.007543522406032194,
+    "rudder": 0,
+    "flaps": 0,
+    "airbrake": 0,
+    "gear": 1,
+    "canopy": 0,
+    "lock": 0,
+    "frontWindow": 0,
+    "rearWindow": 0,
+    "trim": 0,
+    "tow": 0,
+    "vent": 0,
+    "frontPedals": 0,
+    "rearPedals": 0,
+    "lighting": 1,
+    "wheelBrake": 0,
+    "cockpit": {
+      "actuators": 16,
+      "needles": 10,
+      "display_surfaces": 12,
+      "live_textures": 5,
+      "instrument_lighting": 1,
+      "flightData": {
+        "iasKph": 96.45835273580093,
+        "altitudeM": 1425.3669386975603,
+        "varioMps": -1.1866467530140405,
+        "headingDeg": 73.2022157220639,
+        "qnhHpa": 1013.2554470072745,
+        "activeMHz": 123.5,
+        "standbyMHz": 122.475,
+        "backupVarioMps": -1.2447304572270883,
+        "latitude": 62.65397063894693,
+        "longitude": 9.869269256211192
+      }
+    }
+  }
+}

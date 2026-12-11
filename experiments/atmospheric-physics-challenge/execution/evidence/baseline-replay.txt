@@ -1,0 +1,1 @@
+Original and isolated measurements compared as parsed JSON. Excluded runtime timing, manifest.createdUtc and the isolated Git branch and HEAD fields. Exact equality verified, including 32 input hashes.

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flightline candidate 22a8f3c · Browser and observation checks</title>
+<style>
+:root{color-scheme:light;--ink:#172d36;--muted:#425e65;--line:#cfddd9;--bg:#f3f6f3;--accent:#08665c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1160px;margin:auto;padding:clamp(18px,4vw,48px)}
+header{padding-bottom:15px}main{padding-top:0}h1,h2,h3{letter-spacing:-.03em;line-height:1.14}
+h1{font-size:clamp(2.1rem,5.3vw,4rem);margin:10px 0 20px}h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+section{margin:14px 0 25px;border:1px solid var(--line);border-radius:8px;background:white;padding:clamp(15px,3vw,28px)}
+p,li{max-width:94ch}nav{display:flex;flex-wrap:wrap;gap:10px 18px}a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;margin:10px 0 18px}
+th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#ecf3ef}
+svg{display:block;width:min(100%,620px)}svg text{fill:var(--muted);font:11px system-ui}.grid{stroke:#d9e4dd;stroke-width:1}
+</style>
+</head>
+<body>
+<header><p class="meta">Flightline validation · frozen candidate 22a8f3c</p><h1>Browser and field-evidence checks</h1>
+<p>Paired browser frame times, an independent observed convection shape screen, and a measured escarpment stress test. Candidate and stable runtime code were preserved.</p>
+<nav aria-label="Report sections"><a href="#browser">Browser</a><a href="#thermal">Convection</a><a href="#ridge">Ridge lift</a><a href="#evidence">Evidence</a></nav>
+</header>
+<main>
+<section id="browser"><h2>Browser frame time</h2>
+<p>The native 1920 × 1080 benchmark advances normal gameplay and JSBSim with neutral controls in chase view. Each run settles for 15 s, warms for 5 s and captures 60 s of active flight in the focused ChatGPT in-app browser. Both copies used the same installation and shared local scenery assets. Flightline's Bjorli preparation never reached ready because the local parked Eurofox GLB is missing. Starmoen was substituted in a recorded amendment before measurement or scoring. The browser comparison thresholds were preserved. The first Starmoen pair was excluded because its starting flight positions differed by 11.27 m. The matched sequence held the common launch pose during the unchanged warm-up phases and began normal physics with the 60 s measurement window.</p>
+{{browser}}
+<p>The approved gate requires five eligible pairs per mode and candidate median p95 ≤110% of baseline median p95. Capture validity and pair eligibility are tracked separately. A completed native run can still be ineligible if its paired initial camera-following flight position differs by more than 1 m. CPU time is current-frame JavaScript and render submission work, with no GPU timing claim. The pilot confirms that unconstrained, wall-clock preparation does not synchronize the flight state at measurement start.</p>
+{{pairs}}
+<details><summary>All native captures</summary>{{runs}}</details>
+</section>
+<section id="thermal"><h2>Thermal convection</h2>
+<p>Independent observations are the published 2015 ARM Southern Great Plains cloud-free composite. The noise-corrected vertically staring lidar response peaks near 0.25 of boundary-layer depth. The frozen shape screen allowed 0.15–0.35, two of the discrete comparison levels on each side of the published approximate peak. It also required greater variance at 0.35 than at 0.75. These are shape criteria, without an uncertainty claim for the observed peak. The simulation uses its dry Blue profile and replicated 30-minute virtual-lidar windows. <a href="https://repository.library.noaa.gov/view/noaa/20598">Berg, Newsom and Turner (2017), §4a and Fig. 4</a></p>
+{{thermal}}
+{{plot}}
+<p>Observed and simulated variance amplitudes cannot be validated in common forcing units here. The source supplies a multi-episode composite, and Flightline has no measured surface sensible-heat-flux input that defines w*. Variance profile shape alone does not determine individual thermal strength, radius, drift or lifecycle. Both frozen depth definitions give 1,900 m in this case, so the supplementary normalization yields the same result.</p>
+</section>
+<section id="ridge"><h2>Ridge lift and vertical wind</h2>
+<p>The independent Bolund field campaign recorded sonic-anemometer data over a small coastal escarpment. The frozen case is DTU’s 270° near-neutral composite. The scorer uses the published terrain grid and WEMEP neutral inlet. It compares positive-up w normalized by the case’s upstream friction velocity against the archived ensemble w/u* and its dispersion. The diagnostic m/s scales use the WEMEP nominal u*=0.4 m/s. The score uses the ordinary simulator terrain path and measured positions. <a href="https://www.bolund.vindenergi.dtu.dk/blind_comparison">DTU Bolund archives and instrument definition</a> · <a href="https://wemep.readthedocs.io/en/latest/windconditions/benchmarks/bolund.html">WEMEP case setup</a></p>
+{{ridge}}
+<p>The frozen screen requires RMSE no greater than the RMS spread of observed ensemble means and correct signs where the observed mean exceeds twice its ensemble standard deviation in magnitude. The spread is a scale for comparison, without a confidence interval interpretation. The candidate predicts only 0.145 w/u* at the windward M1Z09S sensor, where the observed mean is 3.400 w/u*. It also predicts a weak upward mean at M6Z02S while the observed mean is downward. Several instruments share the same directional ensemble. Bolund’s 12 m escarpment is narrower than the simulator’s broader terrain-flow stencil, and the terrain grid does not cover all long stencil offsets. Off-grid samples use the published lake level. Flightline’s stock imported-profile sampler also clamps reference height to at least 10 m and applies a near-surface wind reduction. These are limits of the simulator’s forcing and terrain interfaces, not uncertainty in the mast measurements. This is a stress test of resolved vertical wind around a steep feature and does not establish accuracy in broader attached flow.</p>
+<details><summary>Per-sensor residuals</summary>{{masts}}</details>
+</section>
+<section id="evidence"><h2>Frozen evidence and replay</h2>
+<p><a href="browser-start-alignment.json">Browser start alignment</a> · <a href="browser-protocol.json">Browser protocol</a> · <a href="browser-amendment.json">Pre-measurement Bjorli amendment</a> · <a href="observations-protocol.json">Observation protocol and archive hashes</a> · <a href="PROTOCOL.sha256">Protocol hashes</a> · <a href="ALIGNMENT.sha256">Alignment hash</a> · <a href="BROWSER-INPUTS.sha256">Served source hashes</a></p>
+<p><a href="browser-results.json">Browser scores and eligibility</a> · <a href="observations-results.json">Observation scores and measurements</a> · <a href="README.md">Replay and custody notes</a> · <a href="browser-raw.tar.gz">Raw browser captures</a></p>
+</section>
+</main>
+</body>
+</html>

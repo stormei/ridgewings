@@ -1,0 +1,121 @@
+{
+  "revision": "22a8f3ca81f0144fae04e1440dc250e98a347f28",
+  "mode": "candidate",
+  "seed": 731,
+  "depthM": 1900,
+  "gridOffsetsM": [
+    -1200,
+    -960,
+    -720,
+    -480,
+    -240,
+    0,
+    240,
+    480,
+    720,
+    960,
+    1200
+  ],
+  "sampleTimesS": [
+    1800,
+    1980,
+    2160,
+    2340,
+    2520,
+    2700,
+    2880,
+    3060,
+    3240,
+    3420
+  ],
+  "profile": [
+    {
+      "depthFraction": 0.15,
+      "heightM": 285,
+      "meanSpatialVarianceM2S2": 0.07519861998677482,
+      "meanPointTemporalVarianceM2S2": 0.00476856642793196,
+      "meanVerticalAirMps": -0.01919063558340511,
+      "updraftCoverageAbovePointOne": 0.03801652892561983,
+      "sampledSources": 490,
+      "meanSourceRadiusM": 84.140613650191,
+      "meanSourceStrengthMps": 3.093309648375156
+    },
+    {
+      "depthFraction": 0.25,
+      "heightM": 475,
+      "meanSpatialVarianceM2S2": 0.13255808534862903,
+      "meanPointTemporalVarianceM2S2": 0.0056939227550544475,
+      "meanVerticalAirMps": -0.0036536925918675017,
+      "updraftCoverageAbovePointOne": 0.0834710743801653,
+      "sampledSources": 490,
+      "meanSourceRadiusM": 99.68297803129289,
+      "meanSourceStrengthMps": 3.3902640809803435
+    },
+    {
+      "depthFraction": 0.35,
+      "heightM": 665,
+      "meanSpatialVarianceM2S2": 0.18720755173099152,
+      "meanPointTemporalVarianceM2S2": 0.005672106257896274,
+      "meanVerticalAirMps": -0.006152582794460282,
+      "updraftCoverageAbovePointOne": 0.12396694214876033,
+      "sampledSources": 490,
+      "meanSourceRadiusM": 115.22534241239548,
+      "meanSourceStrengthMps": 3.275819148020336
+    },
+    {
+      "depthFraction": 0.5,
+      "heightM": 950,
+      "meanSpatialVarianceM2S2": 0.38706363774437885,
+      "meanPointTemporalVarianceM2S2": 0.006775119487479049,
+      "meanVerticalAirMps": 0.017267128704929583,
+      "updraftCoverageAbovePointOne": 0.13553719008264462,
+      "sampledSources": 478,
+      "meanSourceRadiusM": 139.40296329928756,
+      "meanSourceStrengthMps": 3.1773918263199197
+    },
+    {
+      "depthFraction": 0.65,
+      "heightM": 1235,
+      "meanSpatialVarianceM2S2": 0.4659260757425967,
+      "meanPointTemporalVarianceM2S2": 0.012812835178951421,
+      "meanVerticalAirMps": 0.04209428846340317,
+      "updraftCoverageAbovePointOne": 0.2024793388429752,
+      "sampledSources": 456,
+      "meanSourceRadiusM": 164.5816051468405,
+      "meanSourceStrengthMps": 3.0601691294200095
+    },
+    {
+      "depthFraction": 0.75,
+      "heightM": 1425,
+      "meanSpatialVarianceM2S2": 0.30191043537873924,
+      "meanPointTemporalVarianceM2S2": 0.004259094641757751,
+      "meanVerticalAirMps": -0.06746029360970908,
+      "updraftCoverageAbovePointOne": 0.13801652892561983,
+      "sampledSources": 438,
+      "meanSourceRadiusM": 182.05022912991808,
+      "meanSourceStrengthMps": 3.0780358125221805
+    },
+    {
+      "depthFraction": 0.85,
+      "heightM": 1615,
+      "meanSpatialVarianceM2S2": 0.32883224850191967,
+      "meanPointTemporalVarianceM2S2": 0.006170251844538502,
+      "meanVerticalAirMps": -0.022134466010943443,
+      "updraftCoverageAbovePointOne": 0.11818181818181818,
+      "sampledSources": 409,
+      "meanSourceRadiusM": 200.53156577129383,
+      "meanSourceStrengthMps": 3.076707615689056
+    },
+    {
+      "depthFraction": 0.95,
+      "heightM": 1805,
+      "meanSpatialVarianceM2S2": 0.019195360010398916,
+      "meanPointTemporalVarianceM2S2": 0.0003788837991448282,
+      "meanVerticalAirMps": 0.010566846470243065,
+      "updraftCoverageAbovePointOne": 0.12148760330578512,
+      "sampledSources": 349,
+      "meanSourceRadiusM": 221.5351047941171,
+      "meanSourceStrengthMps": 3.2889003994474924
+    }
+  ]
+}

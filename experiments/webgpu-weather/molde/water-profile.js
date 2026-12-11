@@ -1,0 +1,9 @@
+import {fftTimer,timingStats} from './fft-timing.js';
+// Opt-in diagnostics only. Queue markers include GPU idle submission gaps;
+// they are elapsed GPU timeline measurements, not pure shader execution time.
+export function waterProfiler(renderer){
+ const timer=fftTimer(renderer,true),samples={},names=['fft','reflection','composite','frame'];let pending=false,index=0,active=null,count=0;
+ const panel=document.createElement('pre');panel.id='water-profile';panel.style.cssText='position:fixed;left:18px;top:150px;z-index:4;background:#102437dd;padding:10px;pointer-events:none';panel.textContent='Profiling water…';document.body.append(panel);
+ const button=document.createElement('button');button.textContent='Pause rendering';let paused=false;button.onclick=()=>{paused=!paused;button.textContent=paused?'Resume rendering':'Pause rendering';};document.querySelector('nav').append(button);
+ return {get paused(){return paused;},next(){active=!pending&&timer&&++count%30===0?names[index++%names.length]:null;},begin(name){if(active===name){pending=true;timer.begin();}},end(name){if(active!==name)return;active=null;timer.end().then(ms=>{if(ms===null){document.documentElement.dataset.waterGpuProfile=JSON.stringify({status:'unavailable',reason:'Timestamp query returned zero; CPU measurements remain separate.'});panel.textContent='GPU timestamps unavailable · CPU profile in diagnostics';return;}(samples[name]??=[]).push(ms);samples[name]=samples[name].slice(-30);const result=Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,timingStats(v)]));document.documentElement.dataset.waterGpuProfile=JSON.stringify(result);panel.textContent=Object.entries(result).map(([k,v])=>`${k}: ${v.medianMs.toFixed(2)} ms elapsed GPU`).join('\n');}).finally(()=>pending=false);},dispose(){timer?.dispose();panel.remove();button.remove();}};
+}

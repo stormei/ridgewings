@@ -1,0 +1,27 @@
+{
+  "location": "oppdal",
+  "date": "2026-11-09",
+  "higher": {
+    "capture": {
+      "cloudSize": 128,
+      "cpuSubmitMs": 4.899999998509884,
+      "faceSize": 256,
+      "intervalMs": 1500
+    },
+    "fps": 60,
+    "gpuMs": 14.52,
+    "samples": 13
+  },
+  "baseline": {
+    "capture": {
+      "cloudSize": 128,
+      "cpuSubmitMs": 3.099999997764826,
+      "faceSize": 128,
+      "intervalMs": 1500
+    },
+    "fps": 60,
+    "gpuMs": 15.2,
+    "samples": 18
+  },
+  "notes": "Sequential browser samples, rolling GPU query means; not a controlled cross-device benchmark. Query covers six-face capture, excludes later PMREM. Existing cloud render resolution/refresh count unchanged."
+}

@@ -1,0 +1,140 @@
+TAP version 13
+# Subtest: Arcus dedicated experimental FDM: stable 120-second glide, trim, controls, flaps, gear and drag response
+ok 1 - Arcus dedicated experimental FDM: stable 120-second glide, trim, controls, flaps, gear and drag response
+  ---
+  duration_ms: 270.330167
+  type: 'test'
+  ...
+# Subtest: Arcus simple collision proxies support the aircraft on the ground with gear down and stowed
+ok 2 - Arcus simple collision proxies support the aircraft on the ground with gear down and stowed
+  ---
+  duration_ms: 122.328042
+  type: 'test'
+  ...
+# Subtest: Arcus separated airflow and sideslip dissipate energy
+ok 3 - Arcus separated airflow and sideslip dissipate energy
+  ---
+  duration_ms: 32.739083
+  type: 'test'
+  ...
+# Subtest: Arcus published polar: free glides at reference mass remain within 0.08 m/s
+ok 4 - Arcus published polar: free glides at reference mass remain within 0.08 m/s
+  ---
+  duration_ms: 218.582875
+  type: 'test'
+  ...
+# Subtest: Arcus full-control turn reversal matches manual within 15 percent
+ok 5 - Arcus full-control turn reversal matches manual within 15 percent
+  ---
+  duration_ms: 39.414167
+  type: 'test'
+  ...
+# Subtest: Arcus stall lift and aileron softening vary with flap configuration
+ok 6 - Arcus stall lift and aileron softening vary with flap configuration
+  ---
+  duration_ms: 33.334958
+  type: 'test'
+  ...
+# Subtest: Arcus physical CG displacement changes longitudinal stability without a synthetic CG controller
+ok 7 - Arcus physical CG displacement changes longitudinal stability without a synthetic CG controller
+  ---
+  duration_ms: 66.077333
+  type: 'test'
+  ...
+# Subtest: Arcus pitch and yaw control impulses produce finite signed responses
+ok 8 - Arcus pitch and yaw control impulses produce finite signed responses
+  ---
+  duration_ms: 39.929917
+  type: 'test'
+  ...
+# Subtest: Arcus CG sweep: trim, static stability, pitch/yaw impulses and free recovery
+ok 9 - Arcus CG sweep: trim, static stability, pitch/yaw impulses and free recovery
+  ---
+  duration_ms: 2527.282125
+  type: 'test'
+  ...
+# Subtest: Arcus generated model matches default configuration and rejects CG outside envelope
+ok 10 - Arcus generated model matches default configuration and rejects CG outside envelope
+  ---
+  duration_ms: 0.516583
+  type: 'test'
+  ...
+# Subtest: AS 33 Es 18 m reproduces the manual 400 kg polar and drives all eight flap detents
+ok 11 - AS 33 Es 18 m reproduces the manual 400 kg polar and drives all eight flap detents
+  ---
+  duration_ms: 265.397334
+  type: 'test'
+  ...
+# Subtest: electric variant applies thrust and mast drag in JSBSim and indexes before stowing
+ok 12 - electric variant applies thrust and mast drag in JSBSim and indexes before stowing
+  ---
+  duration_ms: 125.060958
+  type: 'test'
+  ...
+# Subtest: LS8 trim directions and airbrake response use the actual WASM model
+ok 13 - LS8 trim directions and airbrake response use the actual WASM model
+  ---
+  duration_ms: 1050.899375
+  type: 'test'
+  ...
+# Subtest: LS8 wing and tail ballast reach the intended masses and affect CG
+ok 14 - LS8 wing and tail ballast reach the intended masses and affect CG
+  ---
+  duration_ms: 278.424708
+  type: 'test'
+  ...
+# Subtest: balanced LS8 launch converges across fixed simulation steps
+ok 15 - balanced LS8 launch converges across fixed simulation steps
+  ---
+  duration_ms: 488.380459
+  type: 'test'
+  ...
+# Subtest: hands-off disturbances decay at 60, 120 and 240 Hz and with ballast
+ok 16 - hands-off disturbances decay at 60, 120 and 240 Hz and with ballast
+  ---
+  duration_ms: 1952.723875
+  type: 'test'
+  ...
+# Subtest: actual model equilibrium solver balances dry and loaded launches
+ok 17 - actual model equilibrium solver balances dry and loaded launches
+  ---
+  duration_ms: 723.410417
+  type: 'test'
+  ...
+# Showcase JSBSim ranges {
+#   load: [ 0.7441765934274599, 1.3680010514484309 ],
+#   speed: [ 23.86930235342073, 31.936303472675277 ],
+#   pitch: [ -0.0910245387519863, 0.30555793196905934 ],
+#   bank: [ -0.02062119309623716, 0.02713033357296192 ],
+#   y: [ -40.73981880345948, -0.08609318928120048 ]
+# }
+# Cloud shot stability {
+#   pitchSpan: 0.00021114397150996667,
+#   bankMin: -0.2522638496957958,
+#   loadMin: 0.9735536247883094,
+#   loadMax: 1.0515218086340872
+# }
+# Subtest: showcase turbulence flies the installed LS8 through JSBSim and survives seeks
+ok 18 - showcase turbulence flies the installed LS8 through JSBSim and survives seeks
+  ---
+  duration_ms: 554.518333
+  type: 'test'
+  ...
+# arcus 190.74850666668726 -0.458271249427522 220.20620568174235
+# ls8 178.09660558927953 -0.4421981646598715 204.2645310184656
+# as33 188.31472497240907 -0.5828041140387841 259.58477914194094
+# Subtest: Arcus, AS33 and Discus physics circle and gain altitude in the same coherent thermal
+ok 19 - Arcus, AS33 and Discus physics circle and gain altitude in the same coherent thermal
+  ---
+  duration_ms: 886.087917
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4538.802875

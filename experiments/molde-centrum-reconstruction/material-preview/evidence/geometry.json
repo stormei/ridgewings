@@ -1,0 +1,18 @@
+{
+  "meshUnchangedAtM": 0.0001,
+  "before": {
+    "triangles": 1042,
+    "mappedMaterials": [],
+    "embeddedImages": 0,
+    "bytes": 61952
+  },
+  "after": {
+    "triangles": 1042,
+    "mappedMaterials": [
+      "Red painted masonry",
+      "Weathered copper"
+    ],
+    "embeddedImages": 2,
+    "bytes": 5517768
+  }
+}

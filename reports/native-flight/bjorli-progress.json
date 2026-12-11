@@ -1,0 +1,31 @@
+{
+  "kind": "progress",
+  "phase": "complete",
+  "context": {
+    "view": "cockpit",
+    "running": true,
+    "ready": true,
+    "cloudResolution": "0.920",
+    "trees": "on",
+    "position": {
+      "x": 3935.1395324659625,
+      "y": 760.9579708242238,
+      "z": -1426.779107771521
+    },
+    "speedKts": 52.44687996502194,
+    "aglM": 727.7812290964972,
+    "renderScale": 1,
+    "aircraft": "arcus",
+    "controls": "neutral controls; gamepad disabled for repeatability",
+    "hidden": false,
+    "focused": true,
+    "width": 1920,
+    "height": 1080,
+    "baseSignature": "[\"cockpit\",1920,1080]",
+    "signature": "[\"cockpit\",1920,1080,\"0.920\",\"on\"]"
+  },
+  "frames": 3088,
+  "flightSamples": 80,
+  "capturedBy": "same-origin local Vite server",
+  "receivedAt": "2026-12-08T05:15:27.594Z"
+}

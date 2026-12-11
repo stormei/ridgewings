@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "scope": "experiments/webgpu-weather only",
+  "reference": "Active WebGL installScatteringSky after weather startup, not fallback gradient",
+  "matched": [
+    "direct sun RGB/intensity",
+    "hemisphere/ambient/fill RGB/intensity",
+    "fill direction",
+    "exposure",
+    "fog endpoint",
+    "altitude-dependent horizon haze",
+    "camera solar disc and halo"
+  ],
+  "preserved": [
+    "FFT-driven glitter",
+    "broad sun path",
+    "sun-free reflection environments"
+  ],
+  "clearSummerNorth700m": {
+    "webgl": {
+      "upper": [
+        126.70332,
+        152.53604,
+        186.65234
+      ],
+      "middle": [
+        153.36377,
+        175.57832,
+        203.21729
+      ],
+      "horizon": [
+        183.02695,
+        193.08906,
+        199.76641
+      ]
+    },
+    "webgpu": {
+      "upper": [
+        128.99062,
+        155.23936,
+        187.84248
+      ],
+      "middle": [
+        154.19707,
+        176.72383,
+        202.95918
+      ],
+      "horizon": [
+        182.58203,
+        192.92813,
+        198.7043
+      ]
+    },
+    "metric": "Mean displayed RGB, 8-bit levels. Clear sky, 640x480, settled 32 frames. Upper/middle/horizon bands; not per-pixel equality."
+  },
+  "lowSunMaxMeanBandChannelDifference": 1.67,
+  "lowSunViews": [
+    "south at 700 m",
+    "west at 700 m"
+  ],
+  "additionalVisualChecks": [
+    "clear summer north at 2800 m before final sky gain",
+    "flight horizon at 2 m",
+    "flight sun path at 150 m"
+  ],
+  "flight": {
+    "fps": 60.0571,
+    "webglContexts": 0,
+    "shaderErrors": 0
+  },
+  "tests": 45,
+  "limitations": [
+    "Small native atmospheric LUT differences remain",
+    "Cloud placement/temporal reconstruction not asserted pixel-identical",
+    "Frame rate display is capped; no isolated before-after GPU timing"
+  ]
+}

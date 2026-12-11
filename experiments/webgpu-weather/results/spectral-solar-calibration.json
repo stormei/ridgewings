@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "automatedTests": 44,
+  "build": "passed",
+  "scope": "experiments/webgpu-weather only",
+  "solar": {
+    "sceneScale": 1.2268134521084437,
+    "middayIrradiance": [
+      2.162910593215242,
+      1.73751914535459,
+      1.4373112214589707
+    ],
+    "lowSunIrradiance": [
+      1.8057554781643017,
+      1.146476303686135,
+      0.6435203417701394
+    ],
+    "environmentContainsAddedSolarDisk": false,
+    "absoluteLuxCalibrated": false
+  },
+  "shortWaveProbe": {
+    "size": 64,
+    "domainM": 0.75,
+    "measuredVariance": [
+      0.49794804036139956,
+      0.46986464091707797
+    ],
+    "expectedVariance": [
+      0.5178425635320281,
+      0.4821574391791539
+    ],
+    "rmsSlopeChange": 1.509378352605855,
+    "frozenDifference": 0,
+    "replayDifference": 0,
+    "momentError": 0.003726959228515625,
+    "completedBatchMsPerUpdate": 0.375,
+    "timing": "60 warmed updates; wall time including submissions through GPU queue completion, not isolated GPU timestamps"
+  },
+  "sunProbe": {
+    "azimuths": [
+      0,
+      90,
+      225
+    ],
+    "radiance": [
+      9.084335327148438,
+      9.06844425201416,
+      9.080013275146484
+    ]
+  },
+  "mainScene": {
+    "webglContexts": 0,
+    "shaderErrors": 0,
+    "observedWarmedFps": {
+      "lowSun": 59.998,
+      "summer": 46.228
+    },
+    "fullSceneBeforeAfterGpuTiming": false
+  },
+  "limits": [
+    "Scene-referred daylight anchor, not absolute lux/EV calibration",
+    "Diagonal unresolved covariance",
+    "Approximate Phillips short-wave spectral weighting",
+    "Fixed 1/60 s optical exposure",
+    "Device/view-dependent frame rate"
+  ]
+}

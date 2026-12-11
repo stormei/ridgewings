@@ -1,0 +1,19 @@
+{
+  "project": "Bilde Eidfjord 2025",
+  "projectId": 6495,
+  "vpcTiles": 2955,
+  "rgbSchemaTiles": 2955,
+  "declaredPoints": 10754192641,
+  "actualSample": {
+    "areaKm2": 0.35,
+    "rasterStepM": 0.25,
+    "pointsRead": 16509910,
+    "nativePixelPercent": 99.99948214285715,
+    "filledPixelPercent": 0.0005178571428571428,
+    "missingPixelPercent": 0.0,
+    "rawLazBytes": 85452552,
+    "texturePngBytes": 10620327
+  },
+  "coverageAudit": "voss-rgb-coverage-audit.json",
+  "notes": "RGB schema is not a per-tile colour-quality guarantee. Actual colours were read and validated in four adjacent sample tiles."
+}

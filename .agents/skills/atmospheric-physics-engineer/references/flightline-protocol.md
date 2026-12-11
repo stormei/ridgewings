@@ -1,0 +1,31 @@
+# Flightline experiment protocol
+
+## Trace the deployed path
+
+Verify these starting points against the checkout. Record which paths the experiment actually exercises.
+
+- Free flight enters through `game.js` and uses `createSoaringWeather` in `soaring-weather.js`. Follow `atmosphere-profile.js`, `weather-import.js`, `thermal-core.js`, `thermal-parcels.js`, and `terrain-airflow.js` for the selected settings and forcing. Check whether authored thermalling lessons or the separate showcase route bypass the target.
+- Trace renderer consumers through `environment.js` and `thermal-cloud-field.js`. Use identical input snapshots for any worker and synchronous parity check. Separate cloud appearance and frame time from simulated wind or condensate. Check camera, map, probe, warm-up, cache eviction, and preload effects on physics samples.
+- Trace `sampleFlightAir`, `updateWeatherProfiled`, the imported thermodynamic overrides, and any spanwise lift moment in `game.js`. Verify terrain and altitude datums, wind-from versus wind-to, east/north/up velocity, conversion from m/s to ft/s, and the sign reversal for `atmosphere/wind-down-fps`. Check the 120 Hz JSBSim step separately from weather sampling cadence and filtering. Use uniform signed wind cases for the adapter, then a changing field for sampling and response lag. Check that wind, SDK gust models, and supplemental forces do not double-count a contribution.
+- Start with [the atmosphere test notes](../../../../ATMOSPHERE-TESTING.md). Inspect `tests/{soaring-weather,atmosphere-profile,thermal-core,thermal-parcels,terrain-airflow,thermal-cloud-field}.test.mjs` and `scripts/benchmark-soaring.mjs`. Select affected checks with `node --test`. Inspect `scripts/soaring-terrain-audit.mjs` for network, cache, and report writes before running it. Its terrain and uniform-air FDM checks are separate. Add a shared-path integration check when the change affects actual coupled flight.
+- Use the lockfile's JSBSim WASM SDK on the project Node version. For parity, run headless and browser with identical inputs and compare their field and, where relevant, applied JSBSim traces at matching simulation ticks. When browser changes are in scope, exercise the relevant Vite preview and record the mode and controls used.
+
+## Reproduce and freeze
+
+Record the revision and relevant dirty or untracked inputs, exact dependency/runtime versions and commands, and hashes of fixtures, configuration, and candidate code. Preserve terrain samples, height datum, land cover, masks, and weather profiles offline for deterministic tests. Include site and position, UTC forcing time, elapsed simulation ticks, timestep and sampling schedule, initial state and warm-up, forcing history, seed or seed list, and sample windows. Capture JSBSim aircraft configuration, trim, control schedule, and properties where applicable.
+
+Advance state from simulation time with an explicit update order. Seed random streams or derive samples from stable seed, time, and location keys. Use a replay or equivalent checkpoint for seeking stateful runs. Test same-seed repeat runs and compare a flight-path trace with and without extra read-only queries or different render cadences. Define exact equality where feasible and approved cross-runtime numeric tolerances where necessary. Use several fixed seeds and distribution metrics for stochastic behavior. Establish any timing gate on a specified environment with warm-up and repeat samples. Compare like-for-like CPU timings and browser frame times separately.
+
+Before tuning, present case IDs and roles, exact fixture and evidence versions, conditions, metrics and units, statistical treatment, target bands and reasons, regression floors or ceilings, baseline exceptions, reserved-data access plan, and stopping rules. Include maximum iterations, total evaluations, elapsed time and compute limits. Define how failed and retried evaluations count. Keep baseline and candidate run outputs separate. If evidence supports only a qualitative trend, use an invariant or directional check and record that a quantitative validation target is unavailable.
+
+## Preserve experiment custody
+
+Follow the [flight-dynamics methodology](../../flight-dynamics-engineer/SKILL.md) and [AS 33 controlled recovery example](../../../../experiments/as33-calibration-challenge/README.md). Reuse its frozen manifest, per-candidate evidence, and delayed scoring. Use a standalone experimental directory or isolated checkout as appropriate. Reproduce the intended baseline in it before changing code. Keep fitting scripts and inputs separate from reserved observations and reference implementations they must not consult. In a blind recovery experiment, verify that the calibration process cannot read the hidden inputs or recover them via a fallback or network path. Record the checks and any remaining analyst exposure. A split within one weather episode can check within-episode behavior. Do not treat separate samples from that episode as independent evidence of transfer to other conditions. If the available observations cannot support a meaningful holdout, document the gap and limit the result to verification or exploratory comparison. Seek independent observations before making a real-world accuracy claim.
+
+## Engineering report
+
+Put the report in the run's agreed location. Record approved integration changes, verification commands, assumptions and limits in the relevant `docs/` note. Record required attribution for imported or derived assets in `ATTRIBUTION.md`.
+
+- Identify scope, deployment path, authorizations, baseline and candidate hashes, reference ledger, data split and exposure, run manifest, commands, and replay instructions.
+- Include a table keyed by case and metric with units, baseline, candidate, reference, uncertainty, signed residual, change from baseline, threshold and pass/fail. Report analytic, observational, integration, parity, and performance evidence with their measurement conditions. Link raw traces and test exit status. Mark missing or unverified measurements explicitly.
+- Include candidate parameters and rationales, rejected trials and reasons, resource use, reserved results, unresolved discrepancies, applicability and limits, and the decision to retain the baseline, hold the candidate, or promote it with authorization.

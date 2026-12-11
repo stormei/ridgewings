@@ -1,0 +1,5 @@
+{
+  "sample": "{\"fps\":46.71441918405489,\"p95\":33.700000000004366,\"cpu\":11.035000000645717,\"render\":7.927500000844399,\"stalls\":1}",
+  "capture": "{\"faces\":6,\"size\":128,\"meshes\":16,\"triangles\":8764,\"bakes\":18,\"faceRenders\":108,\"refreshing\":false,\"blend\":0,\"minRefreshMs\":1000}",
+  "note": "Live whole-scene sample, not isolated GPU cost; initial turn sample 41.8 FPS during scene/loading activity."
+}

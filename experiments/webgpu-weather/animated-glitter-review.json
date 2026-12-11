@@ -1,0 +1,60 @@
+{
+  "scope": "Norwegian summer preset, test scene only",
+  "reference": "https://www.youtube.com/watch?v=TM8mD6aZIpE&t=1146s",
+  "changes": [
+    "Replaced thresholded value-noise patches with jittered individual Gaussian glints",
+    "Added independent continuous glint flashes driven by time and FFT slope changes",
+    "Pixel-footprint convolution preserves small highlight energy while avoiding hard aliasing; distant glints average back into the existing broad sun lobe"
+  ],
+  "geometryOfGlints": {
+    "nominalCellM": [
+      0.7,
+      1.1
+    ],
+    "gaussianRadiusInCellUnits": 0.085,
+    "note": "visible stochastic highlight groups, not a measured capillary-wave simulation",
+    "randomness": "fixed per-cell seeds, no frame-random reseeding",
+    "pulsePeriodAt7KnotsS": [
+      1.366,
+      2.856
+    ]
+  },
+  "validation": {
+    "testsPassed": 40,
+    "build": "passed",
+    "webgpuErrors": 0,
+    "webglAttempts": 0,
+    "fixedCameraNativeGPUProbe": {
+      "url": "/molde/glitter-probe.html",
+      "timesS": [
+        0,
+        0.7
+      ],
+      "waveSlope": "held zero to isolate animation-clock binding",
+      "means": [
+        1.0050812463180137,
+        0.9691779493628019
+      ],
+      "rmsChange": 4.429769128372796,
+      "fractionChangedByMoreThanPointOne": 0.52301025390625,
+      "status": "passed"
+    },
+    "liveFPS": {
+      "enabled": 59.998032851381666,
+      "disabled": 59.994000599940094
+    },
+    "performanceLimit": "Short live display-capped checks, not GPU-time measurements"
+  },
+  "performance": {
+    "newRenderPasses": 0,
+    "newFFTDispatches": 0,
+    "newTextureLookups": 0,
+    "shaderCost": "nine local procedural glint contributions, each with a cheap seed hash, Gaussian footprint and normalized smooth pulse"
+  },
+  "comparison": "Fine glitter checkbox retains the smooth broad sun path for immediate A/B",
+  "limitations": [
+    "Procedural stochastic glint approximation, not an exact MSFS recreation",
+    "Distant unresolved glitter remains smoother by design",
+    "Temporal flashes include an analytic microfacet phase term in addition to FFT slope response"
+  ]
+}

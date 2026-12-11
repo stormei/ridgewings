@@ -1,0 +1,21 @@
+{
+  "size": [
+    256,
+    256
+  ],
+  "channels": {
+    "RG": "tangent normal XY",
+    "B": "linear roughness",
+    "A": "subtle albedo variation"
+  },
+  "tiles": [
+    "extruded rubber",
+    "satin metal",
+    "painted frame",
+    "seam tape"
+  ],
+  "tileRepeatM": 0.04,
+  "trianglesAdded": 0,
+  "sourceAssetsChanged": false,
+  "relief": "visual estimates, not measured Arcus coating data"
+}

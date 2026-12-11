@@ -1,0 +1,66 @@
+{
+  "scope": "Norwegian summer preset in the test scene only",
+  "approach": "Retain reflection-off environment return and blend bounded premultiplied scene deltas over it",
+  "preserved": [
+    "filtered environment foundation",
+    "dark-blue body colour",
+    "shallow-water appearance",
+    "direct sun glitter including wide lobe",
+    "wave animation and geometry"
+  ],
+  "blend": {
+    "terrainWeightRange": [
+      0.08,
+      0.55
+    ],
+    "cloudWeightRange": [
+      0.04,
+      0.2
+    ],
+    "roughnessFade": [
+      0.18,
+      0.42
+    ],
+    "viewCosineTransition": [
+      0.18,
+      0.8
+    ],
+    "cloudDeltaBoundRelativeToSky": 0.25,
+    "maxCloudChangeRelativeToBase": 0.05,
+    "maxTerrainDarkeningRelativeToBase": 0.55,
+    "captureConfidence": [
+      "capture-screen edge fade",
+      "positive projection",
+      "large ray-shift fade"
+    ],
+    "coverage": "premultiplied terrain/sky coverage, no near-zero division"
+  },
+  "performance": {
+    "newCapturePasses": 0,
+    "newSimulationDispatches": 0,
+    "waterCaptureSamples": 2,
+    "removed": "previous additional sky-detail IBL sampling block",
+    "inspectedViews": [
+      "650 m",
+      "150 m",
+      "2 m",
+      "off-axis sun glitter"
+    ],
+    "settledObservedFPS": {
+      "waterline": 59.982,
+      "offAxisSun": 59.998
+    },
+    "limit": "Short live display-capped observations, not a controlled GPU-duration benchmark"
+  },
+  "checks": {
+    "tests": 36,
+    "build": "passed",
+    "webgpuErrors": 0,
+    "webglAttempts": 0
+  },
+  "limitations": [
+    "Existing planar single-depth capture remains an approximation",
+    "Angle/roughness weighting and contrast bounds are conservative appearance controls, not full angular integration",
+    "At invalid captures the blend returns to the filtered environment base"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "aircraftSpanM": 20.000002,
+  "aircraftLengthM": 8.734368,
+  "scale": 1,
+  "seats": [
+    {
+      "seat": 0,
+      "bodySizeM": [
+        0.5321108102798462,
+        0.8695242255926132,
+        1.3831763267517092
+      ],
+      "headTopM": 0.4408599124896525,
+      "canopyCentreTopM": 0.4743688023885435,
+      "headClearanceM": 0.033508889898891,
+      "cushionTopM": -0.22138479724526405
+    },
+    {
+      "seat": 1,
+      "bodySizeM": [
+        0.5752531886100769,
+        0.9348662048578262,
+        1.3432565927505493
+      ],
+      "headTopM": 0.5007128905284405,
+      "canopyCentreTopM": 0.5278319166728958,
+      "headClearanceM": 0.02711902614445527,
+      "cushionTopM": -0.16138479486107826
+    }
+  ],
+  "note": "Aircraft dimensions verified in arcus-import-validation.json. Head clearance is a vertical centreline sample, not a complete body/canopy collision certification. Static pose fit remains an approximation."
+}

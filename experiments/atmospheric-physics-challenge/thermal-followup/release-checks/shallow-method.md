@@ -1,0 +1,9 @@
+# Shallow-cumulus forcing sensitivity
+
+Freeze this analysis before opening the 27 June lidar or cloud-base values. The candidate remains bd530b90ae378331c4ec869aa4d0be3509491500. The analysis retains the 27 June target data, timeframe, sonde-derived depths, range matching, wind sampler, baseline, ensemble seeds, quality threshold, and all scoring gates of the approved protocol. The original regional-scintillometer run remains inconclusive as reported.
+
+Use the Falkenberg station's published local grassland eddy-covariance sensible and latent heat fluxes from DOI 10.25592/uhhfdm.14516 as a separate forcing sensitivity. Each flux measurement already covers exactly 30 minutes and carries a publisher-provided quality code. Accept only windows with both sensible and latent quality code 3, defined by the file as good. This gives six forcing windows before applying the remaining precipitation, sounding, and lidar criteria. Require four valid windows and ten common below-cloud heights, lower normalized variance RMSE than stable and RMSE within observed RMS spread. The same cloud-base interquartile gate applies where a score is supported.
+
+This reuses a previously reserved target that has never been scored or opened. Choosing the local forcing responds to missing regional forcing. It conditions the result on a smaller surface footprint than the original 4.85 km scintillometer. No thermal parameter or atmospheric coefficient is fit to this result. The earlier clear-air profile was already exposed and is not part of this sensitivity test.
+
+Sources are linked from the original protocol and the [eddy-covariance archive](https://www.fdr.uni-hamburg.de/record/14516). The [published field campaign analysis](https://doi.org/10.1002/qj.70037) documents the short-grass footprint and instrument processing.

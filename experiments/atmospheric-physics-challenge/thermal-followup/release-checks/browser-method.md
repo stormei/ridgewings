@@ -1,0 +1,3 @@
+# Frozen browser comparison
+
+The original matched Starmoen AS 33 Es criteria, alignment, order, resolution, diagnostic settings and scorer apply. Each mode requires five eligible pairs and a ratio of median frame-time p95 at or below 1.10. The stable revision remains 8e87adfa. This replay substitutes the previously frozen bd530b9 for the earlier candidate. Both browser fixtures use the original baseline game, alignment and aircraft data. Only the candidate's two committed thermal files differ. Ports 4326 and 4327 isolate the new replay from the previous one. The runner uses macOS idle and display sleep assertions.

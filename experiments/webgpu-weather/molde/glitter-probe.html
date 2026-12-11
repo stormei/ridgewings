@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Spectral glitter regression</title><pre id="result">Checking actual short-wave FFT motion…</pre><script type="module">
+import * as T from 'three/webgpu';
+import {createSpectralGlitterField,SHORT_SPECTRUM} from './spectral-glitter.js';
+try{
+ const renderer=new T.WebGPURenderer({forceWebGL:false});await renderer.init();renderer.setSize(64,64);
+ const field=createSpectralGlitterField(),frames=[],size=SHORT_SPECTRUM.size;
+ for(const time of [0,.05,.05,0]){field.update(renderer,time);frames.push(await renderer.readRenderTargetPixelsAsync(field.target,0,0,size,size));}
+ // Half-float render targets read back as binary16 on this backend.
+ const decode=v=>{const sign=v>>15?-1:1,e=(v>>10)&31,m=v&1023;return e===0?sign*m*2**-24:e===31?(m?NaN:sign*Infinity):sign*(1+m/1024)*2**(e-15);};
+ const values=frames.map(frame=>frame instanceof Uint16Array?Array.from(frame,decode):frame);
+ let moving=0,frozen=0,replay=0,variance=[0,0],momentError=0;
+ for(let i=0;i<size*size;i++)for(let axis=0;axis<2;axis++){
+  const j=i*4+axis,a=values[0][j],b=values[1][j];if(!Number.isFinite(a)||!Number.isFinite(b))throw Error('Nonfinite slopes');
+  moving+=(a-b)**2/(size*size);frozen=Math.max(frozen,Math.abs(b-values[2][j]));replay=Math.max(replay,Math.abs(a-values[3][j]));variance[axis]+=a*a/(size*size);
+  momentError=Math.max(momentError,Math.abs(values[0][j+2]-a*a));
+ }
+ const power=variance[0]+variance[1];if(moving<.001||frozen>1e-6||replay>1e-6||power<.5||power>1.5||momentError>.02)throw Error(JSON.stringify({moving,frozen,replay,variance,momentError}));
+ for(let i=0;i<6;i++)field.update(renderer,1+i*.016);await renderer.backend.device.queue.onSubmittedWorkDone();
+ const start=performance.now();for(let i=0;i<60;i++)field.update(renderer,2+i/60);await renderer.backend.device.queue.onSubmittedWorkDone();const completedBatchMsPerUpdate=(performance.now()-start)/60;
+ const report={completedBatchMsPerUpdate,timingMethod:'60 warmed updates, wall time through GPU queue completion; includes submission overhead, not isolated GPU time',status:'passed',spectrum:SHORT_SPECTRUM,measuredVariance:variance,expectedVariance:field.variance,temporalLost:field.temporalLost,rmsSlopeChange:Math.sqrt(moving),frozenDifference:frozen,replayDifference:replay,momentError,independentFlashTimers:0};
+ document.querySelector('#result').textContent=JSON.stringify(report,null,2);document.documentElement.dataset.result=JSON.stringify(report);field.dispose();renderer.dispose();
+}catch(e){document.querySelector('#result').textContent=String(e.stack||e);document.documentElement.dataset.error=String(e);}
+</script>

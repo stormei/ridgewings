@@ -1,0 +1,63 @@
+{
+  "changes": [
+    "Pressed channels and weather strips on open hangar doors; concrete threshold and expansion joints",
+    "Clubhouse window sashes, reveals and entrance detail",
+    "Local cladding grain, board variation, damp footings and roof panel variation",
+    "Longer, stronger sealed apron seams, distinct repairs and worn margins",
+    "No people added; tree counts and realtime lights unchanged"
+  ],
+  "references": [
+    "https://www.lesjafsk.no/308-2/",
+    "https://nordicgliding.com/lentic-galore-i-norge/"
+  ],
+  "referenceLimits": "Original interpreted geometry; precise exterior arrangements are not verified by close-up facade photos. No reference photo pixels or third-party scenery copied.",
+  "facilityMetrics": [
+    {
+      "asset": "hangar",
+      "triangles": 20183,
+      "materialBatches": 15,
+      "bytes": 1508812
+    },
+    {
+      "asset": "clubhouse",
+      "triangles": 9530,
+      "materialBatches": 8,
+      "bytes": 720160
+    },
+    {
+      "asset": "community",
+      "triangles": 2996,
+      "materialBatches": 7,
+      "bytes": 220464
+    }
+  ],
+  "materialBatches": 30,
+  "triangles": 32709,
+  "addedTrianglesFromPhotoPass4": 696,
+  "validation": {
+    "targetedChecks": 31,
+    "failedChecks": 0,
+    "build": "passed, existing bundle-size advisory",
+    "visualReview": "Embedded simulator apron and clubhouse views; all 6/6 assets loaded; no captured console errors"
+  },
+  "nativeFlight": {
+    "url": "http://127.0.0.1:4175/?location=bjorli&aircraft=ls8&flighttest=1&test1080=1&perf=1",
+    "aircraft": "LS8",
+    "renderSize": [
+      1920,
+      1080
+    ],
+    "controller": "15 seconds settling + 5 seconds warm-up + 60 seconds measurement, rejects focus loss, hidden tab or stopped flight; exports track and raw frame times",
+    "attempt1": "Started native Chrome free flight; invalidated by lost focus. Not a valid FPS result.",
+    "attempt2": "Started normal flight timing, then waited 80 seconds without UI calls. Subsequent native Chrome state retrieval and repeated recovery timed out; no result retrieved.",
+    "completedResult": null,
+    "rollingDiagnosticsOnly": "Short live panels varied approximately 24-60 FPS and showed stalls. These are not a controlled sustained result.",
+    "status": "Sustained native performance remains unresolved; no claim of unchanged FPS or solved stutters."
+  },
+  "sources": {
+    "blender": "assets/source/bjorli/bjorli-surface-pass5.blend",
+    "script": "assets/source/bjorli/refine_surface_details.py",
+    "baseline": "assets/source/bjorli/photo-pass5-base"
+  },
+  "qualityStatus": "Further material, lighting and reference accuracy work remains before MSFS2024 visual parity."
+}

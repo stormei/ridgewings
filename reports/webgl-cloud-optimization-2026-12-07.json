@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-07",
+  "renderer": "WebGL",
+  "library": "@takram/three-clouds 0.7.6",
+  "retainedChanges": [
+    {
+      "file": "cloud-unused-shadow-length.js",
+      "change": "Skip the no-cloud shadow-length march only when haze is disabled; retain cloud lighting, aerial perspective, Beer shadow maps and all cloud sampling budgets"
+    },
+    {
+      "file": "cloud-unused-shadow-length.js",
+      "change": "Eliminate unused shadow-length export history/variance filtering; preserve MRT layout and independent colour resolve"
+    },
+    {
+      "file": "environment.js",
+      "change": "Apply both shader patches before building weather-mode shader variants; default enabled; cloudwork=reference restores original cloud work; unknown shader layouts retain originals"
+    },
+    {
+      "file": "game.js",
+      "change": "Skip main cloud rendering and cockpit reflection captures while document.hidden; keep existing physics behavior"
+    }
+  ],
+  "unchanged": [
+    "Cloud density/shape/erosion",
+    "Lighting model and exposure",
+    "Resolution and raymarch steps",
+    "Temporal upscaling and cloud motion vectors",
+    "Weather and terrain shadows",
+    "Water and reflections"
+  ],
+  "gpuBenchmarks": {
+    "method": "Same renderer/camera/inputs; frozen wind and Beer shadow maps; 6 alternating-order samples per path; asynchronous GPU timer queries; median milliseconds",
+    "quality": "cinematic",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "clearSkyRaymarchRun1": [
+      {
+        "view": "below",
+        "referenceMs": 7.7543593125,
+        "updatedMs": 7.253973875
+      },
+      {
+        "view": "inside",
+        "referenceMs": 6.7594244375,
+        "updatedMs": 5.267359375
+      },
+      {
+        "view": "above",
+        "referenceMs": 9.13270825,
+        "updatedMs": 8.52475775
+      },
+      {
+        "view": "low sun",
+        "referenceMs": 7.53217175,
+        "updatedMs": 7.30479425
+      }
+    ],
+    "clearSkyRaymarchRun2": [
+      {
+        "view": "below",
+        "referenceMs": 7.4955910625,
+        "updatedMs": 7.300401
+      },
+      {
+        "view": "inside",
+        "referenceMs": 7.1021196875,
+        "updatedMs": 5.460854125
+      },
+      {
+        "view": "above",
+        "referenceMs": 8.8328071875,
+        "updatedMs": 8.724809875
+      },
+      {
+        "view": "low sun",
+        "referenceMs": 7.0621744375,
+        "updatedMs": 6.717080625
+      }
+    ],
+    "unusedResolve": [
+      {
+        "view": "below",
+        "referenceMs": 0.9717578125,
+        "updatedMs": 0.667041625
+      },
+      {
+        "view": "inside",
+        "referenceMs": 0.381528625,
+        "updatedMs": 0.264276
+      },
+      {
+        "view": "above",
+        "referenceMs": 0.3606848125,
+        "updatedMs": 0.2624686875
+      },
+      {
+        "view": "low sun",
+        "referenceMs": 0.3621900625,
+        "updatedMs": 0.2549374375
+      }
+    ]
+  },
+  "pixelValidation": {
+    "views": [
+      "below clouds",
+      "inside cloud layer",
+      "above clouds",
+      "low sun"
+    ],
+    "unchangedShaderControl": "passed; zero component differences",
+    "rawCloudColorComponents": 1760928,
+    "rawCloudColorDifferences": 0,
+    "rawDepthVelocityComponents": 1760928,
+    "rawDepthVelocityDifferences": 0,
+    "resolvedColorComponents": 28086464,
+    "resolvedColorDifferences": 0,
+    "glError": 0,
+    "scope": "Exact half-float comparisons on controlled production cloud shaders; excludes the intentionally unused shadow-length export"
+  },
+  "fullFlightContext": {
+    "location": "Molde",
+    "aircraft": "Arcus",
+    "view": "cockpit",
+    "width": 1920,
+    "height": 1080,
+    "cloudResolution": 0.92,
+    "trees": "on",
+    "renderScale": 1,
+    "durationSeconds": 60,
+    "warmupSeconds": 5,
+    "settleSeconds": 15,
+    "controls": "neutral, gamepad disabled",
+    "browser": "Codex in-app browser"
+  },
+  "fullFlightRuns": [
+    {
+      "path": "reference",
+      "fps": 45.3081972395777,
+      "cpuMs": 7.38560411276031,
+      "p95Ms": 34.2,
+      "low1Fps": 6.003430531732465,
+      "stallsOver50Ms": 66,
+      "frames": 2723,
+      "airborneFraction": 1
+    },
+    {
+      "path": "clear-sky raymarch shortcut only",
+      "fps": 43.85475279215813,
+      "cpuMs": 6.680205166702213,
+      "p95Ms": 34.3,
+      "low1Fps": 7.735503094201218,
+      "stallsOver50Ms": 64,
+      "frames": 2632,
+      "airborneFraction": 1
+    },
+    {
+      "path": "final raymarch plus resolve optimization",
+      "fps": 48.13700300918752,
+      "cpuMs": 6.172170301464116,
+      "p95Ms": 33.4,
+      "low1Fps": 6.235218232638114,
+      "stallsOver50Ms": 59,
+      "frames": 2889,
+      "airborneFraction": 1
+    }
+  ],
+  "rejectedCandidates": [
+    "Per-ray scattering phase cache: no consistent gain",
+    "Zero-weight thermal guide sampling guard: failed strict pixel comparison, no consistent gain",
+    "Exact-zero sunlight sample guard: failed strict pixel comparison, no consistent overall gain"
+  ],
+  "validation": {
+    "targetedNodeTestsPassed": 47,
+    "build": "passed",
+    "diffWhitespaceCheck": "passed",
+    "hiddenTabPolicy": "Implemented; in-app browser kept document.hidden=false when opening a background tab, so the actual hidden-state transition was not exercised"
+  },
+  "limitations": [
+    "The final 48.1 vs 45.3 FPS comparison is one pair, not a repeated statistical estimate. Streaming, scheduling and frame stalls still vary.",
+    "The intermediate run did not improve overall FPS despite cloud-kernel savings.",
+    "Fixed cinematic quality is not the same workload as adaptive normal gameplay.",
+    "60 FPS was not sustained; long frame stalls remain."
+  ],
+  "conclusion": "Confirmed identical visible cloud data and repeatable GPU component savings. Latest full-flight comparison was about 6.2% higher FPS; sustained 60 FPS is not achieved."
+}

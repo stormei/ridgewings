@@ -1,0 +1,31 @@
+{
+  "treesOn": {
+    "height": 720,
+    "near": "0",
+    "performance": {
+      "cpu": 15.395833333954217,
+      "fps": 33.46066977107322,
+      "p95": 33.40000000000873,
+      "render": 15.037500000496705,
+      "stalls": 0
+    },
+    "trees": "2400",
+    "triangles": "4800",
+    "view": "Field edge",
+    "width": 1280
+  },
+  "treesOff": {
+    "height": 720,
+    "performance": {
+      "cpu": 20.375833332786957,
+      "fps": 27.99225547598492,
+      "p95": 50,
+      "render": 19.930833333109817,
+      "stalls": 6
+    },
+    "view": "Field edge",
+    "width": 1280
+  },
+  "notes": "120-frame summaries from the same field-edge view at 1280x720. CPU/render submission are not GPU timings; no previous-version FPS benchmark.",
+  "conclusion": "Timing samples varied (trees off about 28 FPS, trees on about 33 FPS); these do not establish a before/after FPS gain. The hard geometry and texture budgets, live counts, and absence of rendering errors were verified."
+}

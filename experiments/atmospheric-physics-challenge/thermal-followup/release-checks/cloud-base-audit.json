@@ -1,0 +1,91 @@
+{
+  "frozenScoreChanged": false,
+  "diagnosticOnly": true,
+  "windows": [
+    {
+      "endHourUtc": 11.5,
+      "inversionM": 2328.1272263248247,
+      "cloudBaseSamples": 11,
+      "cloudBaseAglMinimumM": 1872.97119140625,
+      "cloudBaseAglMedianM": 1901.751953125,
+      "cloudBaseAglMaximumM": 1901.751953125,
+      "cloudBasesAtOrBelowInversion": 11,
+      "profilesWithLiquidClassBelowInversion": 1,
+      "classificationCountsAtNearestBaseBin": {
+        "3": 11
+      }
+    },
+    {
+      "endHourUtc": 12.0,
+      "inversionM": 2325.1698561862045,
+      "cloudBaseSamples": 26,
+      "cloudBaseAglMinimumM": 1872.97119140625,
+      "cloudBaseAglMedianM": 9643.787109375,
+      "cloudBaseAglMaximumM": 9902.814453125,
+      "cloudBasesAtOrBelowInversion": 5,
+      "profilesWithLiquidClassBelowInversion": 1,
+      "classificationCountsAtNearestBaseBin": {
+        "1": 1,
+        "3": 4,
+        "4": 21
+      }
+    },
+    {
+      "endHourUtc": 12.5,
+      "inversionM": 2322.533287848686,
+      "cloudBaseSamples": 60,
+      "cloudBaseAglMinimumM": 9039.3896484375,
+      "cloudBaseAglMedianM": 9197.6845703125,
+      "cloudBaseAglMaximumM": 9586.2255859375,
+      "cloudBasesAtOrBelowInversion": 0,
+      "profilesWithLiquidClassBelowInversion": 6,
+      "classificationCountsAtNearestBaseBin": {
+        "4": 60
+      }
+    },
+    {
+      "endHourUtc": 13.5,
+      "inversionM": 2318.3893648878993,
+      "cloudBaseSamples": 60,
+      "cloudBaseAglMinimumM": 2131.998291015625,
+      "cloudBaseAglMedianM": 8578.8974609375,
+      "cloudBaseAglMaximumM": 8665.2392578125,
+      "cloudBasesAtOrBelowInversion": 8,
+      "profilesWithLiquidClassBelowInversion": 1,
+      "classificationCountsAtNearestBaseBin": {
+        "3": 8,
+        "4": 52
+      }
+    },
+    {
+      "endHourUtc": 14.0,
+      "inversionM": 2317.0284592287658,
+      "cloudBaseSamples": 60,
+      "cloudBaseAglMinimumM": 2160.779052734375,
+      "cloudBaseAglMedianM": 8262.30810546875,
+      "cloudBaseAglMaximumM": 8550.1162109375,
+      "cloudBasesAtOrBelowInversion": 1,
+      "profilesWithLiquidClassBelowInversion": 0,
+      "classificationCountsAtNearestBaseBin": {
+        "1": 2,
+        "3": 3,
+        "4": 54,
+        "5": 1
+      }
+    },
+    {
+      "endHourUtc": 14.5,
+      "inversionM": 2316.301100997436,
+      "cloudBaseSamples": 50,
+      "cloudBaseAglMinimumM": 2506.148681640625,
+      "cloudBaseAglMedianM": 7931.328857421875,
+      "cloudBaseAglMaximumM": 8550.1162109375,
+      "cloudBasesAtOrBelowInversion": 0,
+      "profilesWithLiquidClassBelowInversion": 0,
+      "classificationCountsAtNearestBaseBin": {
+        "1": 18,
+        "4": 32
+      }
+    }
+  ]
+}

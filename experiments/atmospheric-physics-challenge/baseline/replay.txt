@@ -1,0 +1,4 @@
+Baseline: 1ffa32248227bd40213c987d5630e8958ac6c3f693e20993978a7c2685c5d44a
+Separate-process replay: 1ffa32248227bd40213c987d5630e8958ac6c3f693e20993978a7c2685c5d44a
+Identical outside measured timing and UTC timestamp: True
+SHA-256 over sorted compact JSON via Python json.dumps, dropping timing and manifest.createdUtc.

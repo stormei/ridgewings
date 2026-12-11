@@ -1,0 +1,13 @@
+Node v22.23.5
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=22872163)	100%; charged; 0:00 remaining present: true
+Original and instrumented inputs
+c388e4bf18ea024bbed1c0db4f1aeeec29399afd03d713a4d3054a766234e2a6  /private/tmp/flightline-aro.SXEg3X/game.js
+37c51efebc850a14a76582132c1e488d934e76279a77d905bc59c5a2f082ed76  /private/tmp/flightline-aro.SXEg3X/gameplay-coast-mask.js
+4d06e31446edb96370025e214a473e395fb88d4e35373152fc8cdc68d33617fe  /private/tmp/flightline-aro.SXEg3X/aro-vite.config.mjs
+d794650adbe2040d3091bf8866b1dd1c05b645696114bf45a5f97b3efbefe25a  /private/tmp/flightline-aro.SXEg3X/molde-airport-buildings.js
+1516782deeaee4dc03755a03bd632dacece0246c6ff180edbea7bc38eb12323b  experiments/aro-reconstruction-challenge/stability/../cameras.json
+baf2420f45b5f8e8a61b8f23bd1d26dc125ba91965b8e525ad7cfd0bf6089cdb  /private/tmp/flightline-aro.SXEg3X/stability/cache-before.json

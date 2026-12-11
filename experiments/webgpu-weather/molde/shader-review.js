@@ -1,0 +1,31 @@
+import {matchForegroundShadows} from './shadow-parity.js';
+import * as T from 'three/webgpu';
+import {WebGLRenderer,WebGLRenderTarget,WebGLCubeRenderTarget} from 'three';
+import {texture} from 'three/tsl';
+import {createMaterialPort,auditGpuScene} from './materials.js';
+import {createArcusGpu} from './arcus.js';
+import {createArcusLighting} from './lighting.js';
+import {solarDirection,SITE} from './geography.js';
+const gpu=new URLSearchParams(location.search).get('backend')!=='webgl',state=document.querySelector('#state'),size={width:640,height:480};let renderer,arcus,target,view='front',mode='daylight';
+try{
+ window.addEventListener('shader-port-error',event=>{state.textContent=event.detail.stack;document.documentElement.dataset.state='error';});
+ if(gpu){for(const proto of [HTMLCanvasElement.prototype,OffscreenCanvas.prototype]){const get=proto.getContext;proto.getContext=function(type,...args){if(/webgl/i.test(type))throw Error('WebGL forbidden in GPU material reference');return get.call(this,type,...args);};}renderer=new T.WebGPURenderer({antialias:true});await renderer.init();if(!renderer.backend.isWebGPUBackend)throw Error('WebGPU required');}
+ else renderer=new WebGLRenderer({antialias:true});
+ if(gpu)renderer.backend.device.addEventListener('uncapturederror',event=>{if(document.documentElement.dataset.state==='error')return;state.textContent=event.error.message;document.documentElement.dataset.state='error';renderer.setAnimationLoop(null);});renderer.setSize(size.width,size.height,false);renderer.setPixelRatio(1);renderer.toneMapping=T.NoToneMapping;renderer.outputColorSpace=T.LinearSRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.append(renderer.domElement);
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(65,size.width/size.height,.025,20000),sunDirection=new T.Vector3(...solarDirection()).normalize(),sun=new T.DirectionalLight(0xfff9ec,1.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun,sun.target);const lighting=createArcusLighting(scene,sun,sunDirection);
+ const sky=new T.Scene();sky.background=new T.Color(0x9dbbd1);const floor=new T.Mesh(new T.PlaneGeometry(20000,20000),new T.MeshBasicMaterial({color:0x58684d}));floor.rotation.x=-Math.PI/2;floor.position.y=-4;sky.add(floor);
+ const skyCube=gpu?new T.CubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}):new WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});new T.CubeCamera(.1,10000,skyCube).update(renderer,sky);scene.background=skyCube.texture;scene.environment=skyCube.texture;
+ const generator=gpu?new T.PMREMGenerator(renderer):null;const env=gpu?generator.fromCubemap(skyCube.texture):null;
+ const port=gpu?createMaterialPort(renderer,env.texture):{material:m=>m,convert:root=>{root.traverse(o=>{if(o.isMesh)o.castShadow=o.userData.foregroundCastsShadow??!o.material.transparent;});return root;},cache:new Map()};
+ arcus=await createArcusGpu(scene,port,{skyCube,sunDirection});arcus.pose({x:0,y:0,z:0,heading:0,pitch:0,bank:0,ias:58,climb:-.6,load:1,lat:SITE.lat,lon:SITE.lon,time:0},0,{pitch:0,roll:0,rudder:0,gear:0,canopy:0,flaps:0,airbrake:0});
+ target=gpu?new T.RenderTarget(size.width,size.height,{type:T.HalfFloatType,samples:4}):new WebGLRenderTarget(size.width,size.height,{type:T.HalfFloatType,samples:4});
+ let pipeline,quad,quadScene,quadCamera;
+ if(gpu){pipeline=new T.RenderPipeline(renderer,texture(target.texture));}else{quadScene=new T.Scene();quadCamera=new T.Camera();quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:target.texture,depthTest:false,depthWrite:false}));quadScene.add(quad);}
+ const eye=new T.Vector3();
+ function positionCamera(){arcus.setView(view);camera.up.set(0,1,0);if(view==='front'||view==='rear'){arcus.eye(view==='rear'?1:0,eye);camera.position.copy(eye);camera.lookAt(eye.clone().add(new T.Vector3(0,-.12,1).applyQuaternion(arcus.model.quaternion)));camera.fov=86;}else{camera.position.set(...(view==='detail'?[6,2,7]:[18,5,24]));camera.lookAt(0,0,0);camera.fov=45;}camera.updateProjectionMatrix();camera.updateMatrixWorld();lighting.update(arcus,camera,view);sun.intensity=mode==='overcast'?.35:1.9;}
+ function render(){positionCamera();renderer.toneMapping=T.NoToneMapping;renderer.outputColorSpace=T.LinearSRGBColorSpace;renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.toneMapping=T.AgXToneMapping;renderer.toneMappingExposure=1.035;renderer.outputColorSpace=T.SRGBColorSpace;if(gpu)pipeline.render();else renderer.render(quadScene,quadCamera);}
+ positionCamera();if(gpu)matchForegroundShadows(scene,sun);state.textContent='Preparing matched instrument/canopy captures…';await arcus.prepareReflections(renderer,lighting.lights);render();state.textContent=`${gpu?'WebGPU · ported shaders':'WebGL · original shaders'} · ${view} · ${mode}`;document.documentElement.dataset.state='ready';
+
+ addEventListener('message',async event=>{if(event.origin!==location.origin&&event.origin!=='http://127.0.0.1:4185')return;const message=event.data;if(message?.type==='review-view'){view=message.view;mode=message.mode;render();state.textContent=`${gpu?'WebGPU · ported shaders':'WebGL · original shaders'} · ${view} · ${mode}`;}if(message?.type==='review-measure'){render();let values;if(gpu)values=await renderer.readRenderTargetPixelsAsync(target,0,0,size.width,size.height);else{values=new Uint16Array(size.width*size.height*4);await renderer.readRenderTargetPixelsAsync(target,0,0,size.width,size.height,values);}const decoded=new Float32Array(values.length);for(let y=0;y<size.height;y++)for(let x=0;x<size.width;x++)for(let c=0;c<4;c++){const dst=(y*size.width+x)*4+c,src=((gpu?y:size.height-1-y)*size.width+x)*4+c;decoded[dst]=T.DataUtils.fromHalfFloat(values[src]);}parent.postMessage({view,mode,type:'review-pixels',backend:gpu?'webgpu':'webgl',width:size.width,height:size.height,values:decoded},'http://127.0.0.1:4185',[decoded.buffer]);}});
+ parent.postMessage({type:'review-ready'},'http://127.0.0.1:4185');
+}catch(error){console.error(error);state.textContent=error.stack;document.documentElement.dataset.state='error';}

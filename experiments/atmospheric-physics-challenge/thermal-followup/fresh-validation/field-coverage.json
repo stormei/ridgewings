@@ -1,0 +1,55 @@
+{
+  "candidate": "689a5041b4934694a575d71526b211f2be1b863b",
+  "cases": [
+    {
+      "date": "20210617",
+      "usableForcingWindows": 6,
+      "excluded": [
+        {
+          "endHour": 14.5,
+          "reason": "Incomplete good-quality surface forcing"
+        },
+        {
+          "endHour": 15.0,
+          "reason": "Incomplete good-quality surface forcing"
+        }
+      ],
+      "decision": "inconclusive",
+      "lidarOpened": true,
+      "pairedWindows": 0,
+      "coverage": [
+        {
+          "endHour": 11.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 12.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 12.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 13.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 13.5,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        },
+        {
+          "endHour": 14.0,
+          "validLevels": 15,
+          "liquidCloudReports": 0
+        }
+      ],
+      "reason": "Fewer than four windows with qualifying low liquid cloud and ten lidar heights"
+    }
+  ]
+}

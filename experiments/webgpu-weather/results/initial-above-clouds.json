@@ -1,0 +1,108 @@
+{
+  "createdAt": "2026-12-06T08:18:17.210Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "state": {
+    "height": 3500,
+    "coverage": 0.5,
+    "quality": "medium",
+    "scale": 0.5,
+    "hour": 14,
+    "width": 960,
+    "ground": true,
+    "temporal": false,
+    "motion": false,
+    "yaw": 0,
+    "pitch": 0.08,
+    "fov": 60
+  },
+  "method": {
+    "warmupSeconds": 5,
+    "sampleSeconds": 15,
+    "sequential": true,
+    "scope": "Integrated weather in synthetic scene; shaders/noise/lighting differ. GPU graphics/compute timings have different scopes; do not compare as total GPU cost."
+  },
+  "results": {
+    "gl": {
+      "backend": "gl",
+      "details": "WebGL · Three 185 · current environment · GPU timer available",
+      "resolution": [
+        960,
+        540
+      ],
+      "state": {
+        "height": 3500,
+        "coverage": 0.5,
+        "quality": "medium",
+        "scale": 0.5,
+        "hour": 14,
+        "width": 960,
+        "ground": true,
+        "temporal": false,
+        "motion": false,
+        "yaw": 0,
+        "pitch": 0.08,
+        "fov": 60
+      },
+      "frameIntervals": {
+        "samples": 900,
+        "meanMs": 16.667,
+        "p95Ms": 16.8
+      },
+      "cpuSubmission": {
+        "samples": 900,
+        "meanMs": 0.186,
+        "p95Ms": 0.3
+      },
+      "gpuGraphics": {
+        "samples": 89,
+        "meanMs": 4.157,
+        "p95Ms": 8.301
+      },
+      "gpuCompute": null,
+      "gpuNote": "WebGL disjoint timer query covers the full render callback."
+    },
+    "gpu": {
+      "backend": "gpu",
+      "details": "WebGPU · Three 184 · fork 0.1.3 · timestamps available",
+      "resolution": [
+        960,
+        540
+      ],
+      "state": {
+        "height": 3500,
+        "coverage": 0.5,
+        "quality": "medium",
+        "scale": 0.5,
+        "hour": 14,
+        "width": 960,
+        "ground": true,
+        "temporal": false,
+        "motion": false,
+        "yaw": 0,
+        "pitch": 0.08,
+        "fov": 60
+      },
+      "frameIntervals": {
+        "samples": 900,
+        "meanMs": 16.667,
+        "p95Ms": 17
+      },
+      "cpuSubmission": {
+        "samples": 900,
+        "meanMs": 0.522,
+        "p95Ms": 1.5
+      },
+      "gpuGraphics": {
+        "samples": 89,
+        "meanMs": 11.758,
+        "p95Ms": 23.265
+      },
+      "gpuCompute": {
+        "samples": 89,
+        "meanMs": 1.569,
+        "p95Ms": 3.211
+      },
+      "gpuNote": "Three.js graphics and compute timestamp pools reported separately; not a comparable total GPU measurement."
+    }
+  }
+}

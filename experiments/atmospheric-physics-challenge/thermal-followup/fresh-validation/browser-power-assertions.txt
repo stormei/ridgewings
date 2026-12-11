@@ -1,0 +1,7 @@
+   PreventUserIdleDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   pid 420(coreaudiod): [0x000f90de00019af2] 00:01:23 PreventUserIdleSystemSleep named: "com.apple.audio.BuiltInSpeakerDevice.context.preventuseridlesleep"  
+   pid 26810(AddressBookSourceSync): [0x000f90a90001962d] 00:02:15 PreventUserIdleSystemSleep named: "Address Book Source Sync"  
+   pid 349(powerd): [0x000f8751000192ab] 00:42:08 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 24483(caffeinate): [0x000f884300019322] 00:38:06 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+   pid 24483(caffeinate): [0x000f884300059323] 00:38:06 PreventUserIdleDisplaySleep named: "caffeinate command-line tool"  

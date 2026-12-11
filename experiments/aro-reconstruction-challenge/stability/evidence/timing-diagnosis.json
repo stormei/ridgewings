@@ -1,0 +1,1024 @@
+{
+  "slowPhase2Control": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C01",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.1,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.7,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.4,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.6,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.2,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.8,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.9,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 4.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.6,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 4,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.7,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 4.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 414,
+            "missedRefresh": 271,
+            "stalls": 12,
+            "p95GapMs": 50,
+            "p95CpuMs": 41.005,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 22.9,
+              "missedRefresh": 23.9
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 439,
+            "missedRefresh": 280,
+            "stalls": 0,
+            "p95GapMs": 33.4,
+            "p95CpuMs": 23.7,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 22.2,
+              "missedRefresh": 22.2
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 424,
+            "missedRefresh": 239,
+            "stalls": 1,
+            "p95GapMs": 33.4,
+            "p95CpuMs": 24.47,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 22,
+              "missedRefresh": 22.2
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      }
+    ]
+  },
+  "phase2OriginalRecheck": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C01",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.1,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 5.1,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 654,
+            "missedRefresh": 65,
+            "stalls": 0,
+            "p95GapMs": 33.3,
+            "p95CpuMs": 15.7,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 5.1,
+              "missedRefresh": 15.5
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 542,
+            "missedRefresh": 158,
+            "stalls": 2,
+            "p95GapMs": 33.4,
+            "p95CpuMs": 16.2,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 15.3,
+              "missedRefresh": 15.4
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          }
+        ]
+      }
+    ]
+  },
+  "sentinelControl": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C01",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.1,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.4,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 5.2,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.4,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.1,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.5,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.9,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 7.2,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.6,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      }
+    ]
+  },
+  "scoredControl": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C01",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.3,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.8,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.71,
+            "p95CpuMs": 5.2,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.4,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.11,
+            "p95Draws": 812,
+            "p95Triangles": 2976915,
+            "priorCpuMedianMs": {
+              "onTime": 4.6,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 5.4,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 3.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.705,
+            "p95CpuMs": 4.2,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 3.5,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 4.9,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 3.65,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 6.8,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.6,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.5,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      }
+    ]
+  },
+  "scoredCandidate": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C01",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.2,
+            "p95Draws": 806,
+            "p95Triangles": 3008749,
+            "priorCpuMedianMs": {
+              "onTime": 4.8,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 5.5,
+            "p95Draws": 806,
+            "p95Triangles": 3008749,
+            "priorCpuMedianMs": {
+              "onTime": 5,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.4,
+            "p95Draws": 806,
+            "p95Triangles": 3008749,
+            "priorCpuMedianMs": {
+              "onTime": 4.9,
+              "missedRefresh": null
+            },
+            "lods": "z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.81,
+            "p95Draws": 441,
+            "p95Triangles": 3208928,
+            "priorCpuMedianMs": {
+              "onTime": 4.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 5.6,
+            "p95Draws": 441,
+            "p95Triangles": 3208928,
+            "priorCpuMedianMs": {
+              "onTime": 4.3,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.8,
+            "p95Draws": 441,
+            "p95Triangles": 3208928,
+            "priorCpuMedianMs": {
+              "onTime": 4.4,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 7,
+            "p95Draws": 1086,
+            "p95Triangles": 4747415,
+            "priorCpuMedianMs": {
+              "onTime": 6.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.705,
+            "p95CpuMs": 8.005,
+            "p95Draws": 1086,
+            "p95Triangles": 4747415,
+            "priorCpuMedianMs": {
+              "onTime": 6.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 7.1,
+            "p95Draws": 1086,
+            "p95Triangles": 4747415,
+            "priorCpuMedianMs": {
+              "onTime": 6.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12"
+          }
+        ]
+      }
+    ]
+  },
+  "profileBaseline": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0&aroProfile=1",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C04",
+        "windows": [
+          {
+            "valid": false,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 5.7,
+            "p95Draws": 443,
+            "p95Triangles": 3170649,
+            "priorCpuMedianMs": {
+              "onTime": 4.3,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 43,
+              "median": 11.146,
+              "p95": 13.43
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              5.6,
+              16.7
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 6.02,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 4.3,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 12.857,
+              "p95": 14.088
+            },
+            "phasesP95": [
+              0.1,
+              2.44,
+              0.1,
+              5.5,
+              16.8
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 5.8,
+            "p95Draws": 443,
+            "p95Triangles": 3178566,
+            "priorCpuMedianMs": {
+              "onTime": 4.4,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 12.695,
+              "p95": 14.111
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              5.7,
+              16.8
+            ],
+            "focus": true,
+            "visibility": "visible"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 6.7,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 43,
+              "median": 11.857,
+              "p95": 14.037
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              6.6,
+              16.8
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 7.01,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 11.771,
+              "p95": 14.477
+            },
+            "phasesP95": [
+              0.1,
+              1.11,
+              0.1,
+              6.4,
+              16.7
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.5,
+            "p95Draws": 1092,
+            "p95Triangles": 4715581,
+            "priorCpuMedianMs": {
+              "onTime": 6.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 12.855,
+              "p95": 14.356
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              6.5,
+              16.7
+            ],
+            "focus": true,
+            "visibility": "visible"
+          }
+        ]
+      }
+    ]
+  },
+  "profileCandidate": {
+    "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0&aroProfile=1",
+    "browser": "Chrome/158.0.8127.108",
+    "views": [
+      {
+        "id": "C04",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.71,
+            "p95CpuMs": 5.7,
+            "p95Draws": 441,
+            "p95Triangles": 3208928,
+            "priorCpuMedianMs": {
+              "onTime": 4.3,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 12.571,
+              "p95": 14.806
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              5.6,
+              16.71
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.1,
+            "p95Draws": 441,
+            "p95Triangles": 3208928,
+            "priorCpuMedianMs": {
+              "onTime": 4.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 11.676,
+              "p95": 13.621
+            },
+            "phasesP95": [
+              0.1,
+              2.415,
+              0.1,
+              5.6,
+              16.7
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": false,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 5.7,
+            "p95Draws": 441,
+            "p95Triangles": 3208928,
+            "priorCpuMedianMs": {
+              "onTime": 4.2,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 43,
+              "median": 12.207,
+              "p95": 18.931
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              5.6,
+              16.8
+            ],
+            "focus": true,
+            "visibility": "visible"
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "windows": [
+          {
+            "valid": true,
+            "frames": 719,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.8,
+            "p95CpuMs": 6.7,
+            "p95Draws": 1086,
+            "p95Triangles": 4747415,
+            "priorCpuMedianMs": {
+              "onTime": 6,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 12.62,
+              "p95": 15.084
+            },
+            "phasesP95": [
+              0.1,
+              0.3,
+              0.1,
+              6.3,
+              16.8
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.5,
+            "p95Draws": 1086,
+            "p95Triangles": 4747415,
+            "priorCpuMedianMs": {
+              "onTime": 6.1,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 42,
+              "median": 12.644,
+              "p95": 14.149
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              6.4,
+              16.7
+            ],
+            "focus": true,
+            "visibility": "visible"
+          },
+          {
+            "valid": true,
+            "frames": 720,
+            "missedRefresh": 0,
+            "stalls": 0,
+            "p95GapMs": 16.7,
+            "p95CpuMs": 6.3,
+            "p95Draws": 1086,
+            "p95Triangles": 4747415,
+            "priorCpuMedianMs": {
+              "onTime": 6,
+              "missedRefresh": null
+            },
+            "lods": "z19,z17,z16,z15,z14,z13,z12",
+            "gpuMs": {
+              "supported": true,
+              "samples": 43,
+              "median": 12.517,
+              "p95": 14.021
+            },
+            "phasesP95": [
+              0.1,
+              0.1,
+              0.1,
+              6.3,
+              16.7
+            ],
+            "focus": true,
+            "visibility": "visible"
+          }
+        ]
+      }
+    ]
+  }
+}

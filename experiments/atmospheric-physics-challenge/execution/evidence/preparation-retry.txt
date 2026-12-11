@@ -1,0 +1,1 @@
+The first scoring invocation used an unset path prefix and exited 1 (MODULE_NOT_FOUND /evaluate.mjs). The held-in atmospheric test and lab data had completed successfully. Scoring was re-run with its literal path. No model or fixture changed for this retry.

@@ -1,0 +1,1 @@
+Observational output is byte-for-byte identical to the original.

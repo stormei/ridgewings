@@ -1,0 +1,33 @@
+--- /private/tmp/flightline-aro.SXEg3X/environment-before-c04.js	2026-12-10 13:46:02
++++ /private/tmp/flightline-aro.SXEg3X/environment.js	2026-12-10 13:46:17
+@@ -4,6 +4,7 @@
+ import {createAircraftShadowReceivers} from './aircraft-shadow-receiver.js';
+ import {webglPassProfiler} from './webgl-pass-profiler.js';
+ import {withFrameMatrices} from './scene-frame-matrices.js';
++import {createFixedShadowReuse} from './aro-shadow-reuse.mjs';
+ import {applyBjorliCloudBudget} from './bjorli-cloud-budget.js';
+ import {hasVisibleForeground,renderSceneryPass} from './foreground-composite-policy.js';
+ import {bindForegroundAuthoredTransmission} from './authored-transmission.js';
+@@ -752,6 +753,9 @@
+   }
+ 
+   function update(worldPosition,time,cloudTime=time){sunlight.position.copy(worldPosition).addScaledVector(sunDirection,6000);sunlight.target.position.copy(worldPosition);skyFill.position.copy(worldPosition).addScaledVector(fillDirection,3500);skyFill.target.position.copy(worldPosition);sunDisc.position.copy(worldPosition).addScaledVector(sunDirection,9000);if(!inlandWater){water.position.x=worldPosition.x;water.position.z=worldPosition.z}waterUniforms.uTime.value=time;gameplayWater?.setTime(time);waterSystem?.update(time,renderer);summerWater?.update(renderer,time,windKts);cloudRoot.position.x=worldPosition.x*.08;cloudRoot.position.z=worldPosition.z*.08;overcast.position.x=worldPosition.x;overcast.position.z=worldPosition.z;overcastUniforms.uTime.value=cloudTime;highCloudFallback.position.x=worldPosition.x;highCloudFallback.position.z=worldPosition.z;highCloudUniforms.uTime.value=cloudTime;updateThermalAssistant(time,worldPosition);}
++  const aroShadowOptions=new URLSearchParams(location.search);
++  const aroReuseShadows=aroShadowOptions.has('aroBaseline')&&aroShadowOptions.has('aroReuseShadows')
++    ?createFixedShadowReuse():null;
+   function render(deltaTime){
+     passProfiler.begin();
+     cloudInspectionTick?.();
+@@ -839,7 +843,11 @@
+       renderer.shadowMap.autoUpdate=true;camera.layers.set(1);passProfiler.measure('opaque aircraft + shadows',()=>renderer.render(scene,camera));if(foregroundGlassObjects.length)renderCanopy();
+       foregroundObject.traverse(child=>{if(child.isMesh)child.castShadow=false});
+       camera.layers.mask=layerMask;renderer.shadowMap.autoUpdate=shadowAutoUpdate;renderer.autoClear=autoClear;
+-    }else {renderer.clear(true,true,true);renderer.render(scene,camera);}
++    }else {
++      renderer.clear(true,true,true);
++      if(aroReuseShadows)aroReuseShadows(renderer,scene,camera,()=>renderer.render(scene,camera));
++      else renderer.render(scene,camera);
++    }
+     sunGlare.update(renderer,outputMaterial.uniforms.tScene.value,camera,sunDirection);
+     renderer.setRenderTarget(destination);const finalAutoClear=renderer.autoClear;renderer.autoClear=true;renderer.render(outputScene,outputCamera);renderer.autoClear=finalAutoClear;
+     });

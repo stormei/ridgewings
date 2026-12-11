@@ -1,0 +1,55 @@
+{
+  "scope": "test scene only",
+  "shoreline": {
+    "fieldSize": [
+      2048,
+      2048
+    ],
+    "source": "existing coastline plus adjacent land relief",
+    "kind": "estimated optical depth; not bathymetry",
+    "filter": "world-distance propagation followed by separable smoothing",
+    "shallowBlendDepthM": [
+      8,
+      18
+    ],
+    "bottom": "muted rock/algae, sparse sand; Beer\u2013Lambert path attenuation",
+    "deepBodyColour": "unchanged outside shelf",
+    "extraWaterTextureLookups": 1,
+    "extraRenderPasses": 0,
+    "update": "once at loading"
+  },
+  "sun": {
+    "wideLobeEnergyWeight": 0.18,
+    "wideLobeRoughness": 0.34,
+    "extraRenderPasses": 0,
+    "extraTextureLookups": 0,
+    "offAxisViewDegrees": 20.05,
+    "limit": "directional highlight; not visible equally from all directions"
+  },
+  "validation": {
+    "testsPassed": 34,
+    "build": "passed",
+    "webgpuErrors": 0,
+    "settledObservedFPS": "about 60 in inspected shoreline and glitter views",
+    "timingLimit": "live display-capped samples, no controlled GPU benchmark"
+  },
+  "reflectionDiagnosis": {
+    "offRetains": [
+      "filtered sky/environment reflections",
+      "direct-sun specular"
+    ],
+    "onAdds": "planar scene + cloud capture",
+    "observedIssue": "pale cloud patches dominate and appear pasted onto the surface",
+    "implementationLimits": [
+      "single planar depth layer",
+      "image mip blur rather than angular roughness convolution",
+      "capture replaces environment return where valid, rather than confidence-weighted supplementation"
+    ],
+    "preferredBaseline": "capture off"
+  },
+  "limitations": [
+    "shelf colour/depth not measured",
+    "terrain and photographic shoreline quality are separate limitations",
+    "no global reflection-quality rewrite in this change"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "atlas": [
+    1024,
+    512
+  ],
+  "microTile": [
+    128,
+    128
+  ],
+  "atlasChannels": {
+    "R": "20-ray short-range contact AO, bilateral sides",
+    "G": "authored broad polish roughness",
+    "B": "clearcoat roughness",
+    "A": "original custom vermilion cosmetic pinstripe mask; no broad bump applied"
+  },
+  "aoRadiusM": 0.13,
+  "coveredTexels": 221097,
+  "minAO": 0.27360376715660095,
+  "microHeightM": 2e-06,
+  "textureRepeatM": 0.12,
+  "sourceChanged": false,
+  "bakeSeconds": 12.361278057098389
+}

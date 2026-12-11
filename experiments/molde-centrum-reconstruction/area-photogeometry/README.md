@@ -1,0 +1,53 @@
+# Molde-area photogeometry for the standalone viewer
+
+The 2026 Geovekst source used by the [Molde centre viewer](http://127.0.0.1:4192/centrum-survey/) has indexed coverage over nearly all mapped mainland in the proposed urban Molde window. The wider viewer is feasible in stages. The first proposed extension is **Moldegård–Roseby**, including Molde Mølle, the industrial shore, and the residential slope. It uses the same orbit, Torget-style close view, overhead camera, and optional street overlay as the existing viewer. The approved pilot is available in the [Moldegård–Roseby viewer](http://127.0.0.1:4192/moldegard-survey/).
+
+![Survey coverage showing the centre, proposed Moldegård–Roseby pilot, and the urban-to-airport extent](coverage.png)
+
+| Viewer scope | Window area | Indexed mainland coverage | Full source tiles | Estimated download |
+| --- | ---: | ---: | ---: | ---: |
+| Existing Molde centre | 0.48 km² | 99.988% | 4 | 0.19 GiB |
+| Proposed Moldegård–Roseby pilot | 1.20 km² | 99.989% | 16 | 0.75 GiB |
+| Proposed urban Molde envelope | 10.23 km² | 99.988% | 94 | 4.19 GiB |
+| Urban Molde through Årø | 20.925 km² | 99.253% | 150 | 6.52 GiB |
+
+The pilot bounds in ETRS89 / UTM32 are **E 406300–407500 m, N 6957400–6958400 m**. Target appearance is late summer 2026. Coverage is the intersection of the public COPC tile envelopes and mapped mainland, derived from the repository OpenStreetMap coastline. Water, including the fjord portion of each rectangle, is excluded from the percentage. Tile envelopes do not establish actual point-level completeness or accuracy. The download estimate scales published point counts using measured bytes per point from the four local centre files. The estimate below covered the baseline planning stage. The implementation records actual pilot source bytes. [Coverage calculation and tile list](coverage.json) · [Viewer boundaries](scope.geojson) · [Reproduction script](audit-coverage.py)
+
+## Source and viewer design
+
+Use **Bilde Molde Åndalsnes 2026**, Geovekst project **6648**, captured **26 August 2026** and available under **CC BY 4.0**. The existing centre bundle verifies RGB in four COPC files with horizontal EPSG:25832 and NN2000 elevations. Published density is approximately 51 points/m² with a 0.25 m project grid. Local accuracy and usable ground, roof and vertical surface coverage need point-level checks in the pilot. Romsdal laser 2026 is a separate collection. Kartverket reports 5 points/m² and completed acquisition, but delivery, local coverage and usable rights must be verified before it can supply an independent control. [Geovekst project report](https://hoydedata.no/LaserServices/REST/DownloadPDF.ashx?projectId=6648) · [Kartverket regional status](https://kartverket.no/om-kartverket/fylkeskartkontorene/kartverket-more-og-romsdal/kartlegging-more-og-romsdal)
+
+Reuse the centre method of rasterizing measured RGB and a DSM into a textured 2.5D surface. Preserve project coordinates and mask the fjord with the existing mapped coastline. Build small tiles on a shared grid, with a 0.75 m near mesh and coarser levels at 1.5 m and 3 m. Stream coarse tiles first and release high detail outside the active camera neighbourhood. A single full-resolution mesh over the urban rectangle would contain about 36 million triangles before masking, so camera-distance level of detail matters. Keep tile acquisition and the compiled viewer separate so that raw COPC files are never required by the browser.
+
+The aerial cloud can recover observed rooflines, pavement, tree canopy and terrain shape. The same heightfield method stretches vertical walls and cannot resolve undersides or overhangs. The standalone scope aims at aerial fidelity and the same interactive controls. Where a low angle exposes an important vertical surface, a separate model from suitable licensed photos or independent geometry remains necessary. Published aerial project availability does not grant separate orthophoto or original photography redistribution rights.
+
+## Baseline evidence
+
+The existing 800 × 600 m viewer is the visual and interaction control. The proposed area is outside its survey footprint, so the isolated simulator supplies a separate spatial baseline. Three fixed pilot views capture the present fjord approach, waterfront industrial roofs, and the Roseby slope. Neutral terrain imagery was selected in the harness to expose the existing geometry. The control is useful for feature placement and geometry checks. It does not describe normal-airphoto appearance.
+
+The three scored screenings ran at 1280 × 720, DPR 1, using Headless Chrome 158 and Apple M5 / ANGLE Metal. Frame-gap p95 was **16.70–16.80 ms**, and CPU submission p95 was **4.50–7.10 ms** over one 2.5 s sample per camera. The unscored warm-up recorded the existing WebGL 1282 startup error. All three scored windows reported zero WebGL errors. These simulator timings are descriptive and do not certify the standalone viewer. [Fjord approach](baseline/P01.png) · [Industrial waterfront](baseline/P02.png) · [Roseby slope](baseline/P03.png) · [Cameras and screening](baseline-cameras.json) · [Raw measurements](baseline/capture.json.gz)
+
+## Proposed pilot gates and budget
+
+- **Data:** Resolve all 16 tile entries and verify RGB and the compound CRS. Require at least 98% direct valid colour-and-height samples at 0.25 m over mapped mainland before filling. Up to 1.5 m neighbour fill may close small display holes. Show remaining voids explicitly.
+- **Geometry:** Require shared tile-border vertices to agree within 0.10 m and verify the viewer transform against at least three non-collinear projected anchors within 0.25 m. Use at least 24 distributed independent terrain or roof controls before making an absolute accuracy claim. At eligible controls, propose p95 errors of at most 0.75 m in plan and 1.0 m in height, with documented independent control accuracy adequate for those targets. Record unavailable or occluded façades as unknown.
+- **Viewer:** Preserve orbit, zoom, overhead view and the optional street overlay. Require visible roof, shoreline and road alignment without seams in the three fit views and two fresh alternate cameras. Freeze the alternate waterfront and hillside views and their reference checks before tuning. On Apple M5 at 1280 × 720, DPR 1, use three paired 12 s interaction sequences after a six-second warm-up. Target frame-gap p95 ≤18.5 ms, p99 ≤25 ms, at most one frame over 50 ms per window, and zero WebGL errors in scored windows.
+- **Resources:** At most two builds, two hours of local compute and browser verification, 1.2 GiB of new downloads, and 4 GiB of scratch. Cap the pilot browser assets at 24 MiB and the initial-view payload at 12 MiB. Extrapolate the city asset size and streaming performance from the pilot before opening the larger areas.
+
+The pilot uses a separate standalone route in the disposable preview root. The original centre viewer and the stable simulator remain on their previous entry points.
+
+## Pilot implementation
+
+One survey bundle was baked from all 16 published COPC files, using two already cached centre tiles. The approved rectangle is **1.20 km²**. Source files occupy **747.7 MiB**, including **648.3 MiB** retrieved for the pilot. All files verified as RGB in ETRS89 / UTM32 and NN2000. The 0.25 m grid contained **16,566,571 directly observed land texels out of 16,566,617**, or **99.9997%**. The remaining 46 pixels filled within the 1.5 m limit. The browser receives **51 nonempty 150 m tiles** with 0.75, 1.5 and 3 m displayed geometry. It loads the coarse tiles first and fetches high detail around the current orbit target. The driving-route overlay contains 51 distinct OSM ways available in the existing traffic inventory.
+
+Across **87 adjacent tile pairs**, all **201** border height samples per edge matched. Each rendered detail level interpolates the same 3 m border knots. The OSM overlay had a maximum **0.0071 m** round-trip difference to its projected source lines across 2,968 checks. This measures coordinate registration and quantization. Absolute roof and terrain residuals await an independently surveyed control set. As in the original viewer, the survey surface can stretch vertical walls and trees at low angles. Pilot boundary cuts and acquisition-time shadows remain visible. [Bake measurements](bake-measurements.json) · [Asset and registration checks](asset-validation.json)
+
+The full browser payload is **10.45 MiB**. The coarse payload is **0.85 MiB**, with a conservative **3.47 MiB** upper bound for the coarse and twelve largest detail tiles plus the tile manifest on first view. The install copies the compiled viewer and assets only. Its source COPC files are outside the served root.
+
+## Validation and replay
+
+The three paired 12 s orbit sequences passed their frame-gap and WebGL gates on Apple M5 / ANGLE Metal at 1280 × 720 and DPR 1. Pilot frame-gap p95 was **16.70–16.80 ms**, p99 was **16.80 ms**, and there were zero frames over 50 ms. The existing viewer gave the same range under the same input sequence and hardware. The measured first-view tile and manifest payload was **2.47 MiB**, excluding the shared Three.js modules. At the end of the measured sequences, the pilot rendered roughly **375,000** triangles in the fjord view, **735,000** at the waterfront and **255,000** overhead. [Raw fit benchmark](evidence/fit.json.gz)
+
+After hashing the exact candidate, two committed camera poses were opened. Both rendered all 51 base tiles with zero WebGL errors. No tile cracks were apparent in their aerial views. The reserved waterfront also shows the expected stretches below steep industrial roofs and silos. These are alternate views of the same source survey, so they validate how the viewer draws the tiles. Independent survey controls are still required for an absolute-accuracy claim. [Fjord approach](evidence/pilot-approach.png) · [Waterfront](evidence/pilot-close.png) · [Overhead](evidence/pilot-overhead.png) · [Reserved shore](evidence/shoreReverse.png) · [Reserved slope](evidence/slopeReverse.png) · [Reserved measurements](evidence/reserve.json)
+
+Run `bake-pilot.py <directory-of-16-COPC-files> viewer/bundle` with the established GIS Python environment to rebuild. Install the result with `node install.mjs /private/tmp/molde-centrum.aUPz8R`. Run `check-pilot.py` for border checks and payload verification. On the existing isolated Chrome test instance, run `node benchmark-viewers.mjs fit <output-dir>` for the paired orbit sequences. The [candidate checksums](candidate.sha256) cover the exact approved viewer and assets. The sandboxed installation left the stable simulator and original centre viewer untouched.

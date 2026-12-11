@@ -1,0 +1,91 @@
+{
+  "source": "/Users/eivindstormyr/Documents/ChatGPT/Blender test/arcus-s",
+  "sourceMaster": "source/arcus-s-detailed.blend (read only; not copied or edited)",
+  "pilotAssetsCopied": false,
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 99819,
+      "bytes": 31658644,
+      "sha256": "2c8feb6551d3531b2b1f0a4e57d55b5773d67f79e7ae79c99ba420a3a26d84fe",
+      "sizeM": [
+        20.000001907348633,
+        2.4892042875289917,
+        8.734368324279785
+      ],
+      "frontEye": [
+        0,
+        0.26999999210238457,
+        1.7699998915195465
+      ],
+      "rearEye": [
+        0,
+        0.32999999448657036,
+        0.6699999868869781
+      ]
+    },
+    {
+      "lod": 1,
+      "triangles": 85829,
+      "bytes": 4359012,
+      "sha256": "1456d80567d554d827835334eeb48038c9f9af027d1653911cfa93e3c54b3ef0",
+      "sizeM": [
+        20.000038146972656,
+        2.4885488748550415,
+        8.735295057296753
+      ],
+      "frontEye": [
+        0,
+        0.26999999210238457,
+        1.7699998915195465
+      ],
+      "rearEye": [
+        0,
+        0.32999999448657036,
+        0.6699999868869781
+      ]
+    },
+    {
+      "lod": 2,
+      "triangles": 40651,
+      "bytes": 1520656,
+      "sha256": "bc34c26e57bbea93ba7f43142c5cfdb5dbdca9e17072d65d80da4e80f89c3518",
+      "sizeM": [
+        20.000038146972656,
+        2.485724985599518,
+        8.738212823867798
+      ],
+      "frontEye": [
+        0,
+        0.26999999210238457,
+        1.7699998915195465
+      ],
+      "rearEye": [
+        0,
+        0.32999999448657036,
+        0.6699999868869781
+      ]
+    }
+  ],
+  "helpers": [
+    {
+      "file": "aircraft-controls.mjs",
+      "sha256": "6ded8cf52e300cdcb9783fb5eea29ad51ccef797214f84c801d927a62fe9e5aa",
+      "identicalToSource": true
+    },
+    {
+      "file": "wing-flex.mjs",
+      "sha256": "c802a97529eb4c99fbb71eeeba9ff44982a2b8bb64b606ce872bbe4cdb484017",
+      "identicalToSource": true
+    },
+    {
+      "file": "cockpit-systems.mjs",
+      "sha256": "b489dd0253142322f43b465c52e97820de6a45b4a9e35a896f4abfc4ba4debdb",
+      "identicalToSource": true
+    }
+  ],
+  "physics": "Dedicated original experimental JSBSim model; estimates isolated in arcus-s-config.js",
+  "visualChecks": "Actual Bjorli gameplay: both cockpits, empty seats, canopy, windows, gear, material/decal appearance, LOD0/1/2 and live flight data",
+  "scope": "Geometry-only automated loader uses texture placeholders; embedded images decoded in actual browser",
+  "dimensionNote": "Actual neutral vertex envelope is20.000002m span and8.734368m length at1:1metre scale, matching nominal20m/8.73m. Generic Box3 bounds include extreme morph targets and must not be used for tyre contact placement."
+}

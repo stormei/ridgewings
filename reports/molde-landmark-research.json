@@ -1,0 +1,2609 @@
+{
+  "date": "2026-09-21",
+  "scope": "75 research entries across urban Molde and the nearby Årø/Røbekk corridor: 50 earlier size-ranked candidates plus 25 identity landmarks/components. Not 75 independent sites, not an exhaustive city inventory and not 75 fully verified models.",
+  "method": "Human-visible browser review of Google Maps overhead/tilted imagery and linked building-owner, supplier and architectural photographs. Descriptive colours only; capture dates are unknown unless explicitly stated. No photographic textures or Google geometry were downloaded.",
+  "counts": {
+    "entries": 75,
+    "earlierSurvey": 50,
+    "supplement": 25,
+    "protected": 1,
+    "facadeDescriptionPresent": 64,
+    "roofDescriptionPresent": 70
+  },
+  "limitations": [
+    "Presence of a description is not full verification. Overview, historical and partial evidence must retain those labels.",
+    "Aerial copyright year is not capture date. Google 3D appearance may predate new construction or renovations.",
+    "No calibrated RGB, measured heights or complete elevations claimed. Roof brightness can be caused by sun, not material colour.",
+    "Some entries are wings/components of one complex. Reconcile compound geometry before asset work; do not double-render relation members.",
+    "Publicly viewable photographs are reference links, not texture licences. Author original geometry/materials; no Google meshes or photo textures were imported.",
+    "Existing authored material values are estimates and were not used as evidence of real building colours."
+  ],
+  "buildings": [
+    {
+      "number": 1,
+      "id": "339193542",
+      "name": "Hatleliblokka",
+      "facade": "Long reddish-brown balcony panels and dark recesses divided by a dense pale horizontal/vertical grid; pale end walls.",
+      "roof": "Long grey low-pitched/near-flat roof with central raised strip and three prominent crosswise breaks.",
+      "recognition": "Preserve the exceptionally long slab, regular balcony grid and pale structural divisions; avoid a blank grey wall.",
+      "status": "visual-partial",
+      "unknown": "Rear façade, precise floor dimensions and material finish.",
+      "location": {
+        "lon": 7.16020461627907,
+        "lat": 62.745723232558156
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/339193542",
+        "https://www.google.com/maps/@62.7457232,7.1602046,19z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 2,
+      "id": "182591186",
+      "name": "Brunvoll headquarters",
+      "facade": "Completed-building project photograph shows white/light-grey upper framing, broad blue-grey glazing and a curved glazed central bay.",
+      "roof": "Low/flat rooflines visible in project photo; entire roof covering not established.",
+      "recognition": "Glazed curved centre and pale framed office volumes. Do not copy the old cream industrial hall shown in aerial imagery.",
+      "status": "dated-photo-partial",
+      "capture": "2016 project publication; photograph date unspecified",
+      "unknown": "Current post-renovation ground-floor finish and full roof. Aerial imagery predates the completed office appearance.",
+      "location": {
+        "lon": 7.2528053749999986,
+        "lat": 62.7473124375
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/182591186",
+        "https://www.google.com/maps/@62.7473124,7.2528054,18z/data=!3m1!1e3",
+        "https://byggeprosjekter.bygg.no/2016-more-og-romsdal-prosjekter/brunvoll-hovedkontor-og-kompetansesenter/2425273"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 3,
+      "id": "297520245",
+      "name": "Brunvoll factory",
+      "facade": null,
+      "roof": "Only part of a dark low industrial roof was visible at the southern edge of the headquarters overview; not adequate for full assignment.",
+      "recognition": "Keep workshop massing separate from headquarters. Confirm connected hall boundaries before recolouring.",
+      "status": "insufficient-current-evidence",
+      "unknown": "Current wall panels, door colours, full roof and correspondence of expanded factory volumes.",
+      "location": {
+        "lon": 7.253592446428572,
+        "lat": 62.746061285714276
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/297520245",
+        "https://www.google.com/maps/@62.7460613,7.2535924,18z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 4,
+      "id": "730652403",
+      "name": "Brunvoll pedestrian bridge",
+      "facade": null,
+      "roof": null,
+      "recognition": "Existing bridge is explicitly protected by the user; retain alignment, geometry and materials.",
+      "status": "protected-no-change",
+      "unknown": "Not re-audited for material changes. Existing model is not evidence of real colours.",
+      "location": {
+        "lon": 7.252899964000001,
+        "lat": 62.74676990799999
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/730652403"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Protected asset, not re-audited."
+    },
+    {
+      "number": 5,
+      "id": "74887533",
+      "name": "Aker Stadion",
+      "facade": "Pale outer structure; blue-and-white seating visible within the bowl. Exterior cladding not resolved closely enough to classify material.",
+      "roof": "Continuous medium/dark-grey roof ring with rounded corners surrounding an open green pitch.",
+      "recognition": "Open stadium bowl, rounded roof corners and seating bands; never a solid extruded roof slab.",
+      "status": "visual-partial",
+      "unknown": "Close exterior cladding and exact roof seam spacing.",
+      "location": {
+        "lon": 7.148085098039216,
+        "lat": 62.7333544117647
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/74887533",
+        "https://www.google.com/maps/@62.73345,7.1459,18z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 6,
+      "id": "75059232",
+      "name": "Molde airport terminal",
+      "facade": "Low grey frontage and dark glazed bands visible at overview scale; exact finish unresolved.",
+      "roof": "Long light/medium-grey roof with darker end block and rooftop equipment.",
+      "recognition": "Low elongated terminal, entrance/apron sides and stepped end volume; keep separate from service building.",
+      "status": "visual-overview",
+      "unknown": "Landside façade details and current roof equipment. Check overlap with candidate 183316787.",
+      "location": {
+        "lon": 7.261178876923077,
+        "lat": 62.746576630769226
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/75059232",
+        "https://www.google.com/maps/@62.7461,7.2607,17z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 7,
+      "id": "393295964",
+      "name": "Årø hangar",
+      "facade": "Blue side/edge visible; doors not resolved.",
+      "roof": "Bright white small hangar roof immediately west of the apron service building.",
+      "recognition": "Small pale-roofed hangar with blue edge, not a duplicate of the larger terminal/service hall.",
+      "status": "visual-overview",
+      "unknown": "Confirm exact footprint-to-hangar correspondence and door elevation before implementation.",
+      "location": {
+        "lon": 7.256582079999999,
+        "lat": 62.745739400000005
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/393295964",
+        "https://www.google.com/maps/@62.7461,7.2607,17z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 8,
+      "id": "393295969",
+      "name": "Molde Aero Klubb hangar",
+      "facade": "Dark reddish-brown side fragments; insufficient for full colour assignment.",
+      "roof": "Small dark grey gabled roof south of the white-roofed hangar.",
+      "recognition": "Small independent gabled hangar; preserve scale relative to apron buildings.",
+      "status": "visual-overview",
+      "unknown": "Confirm footprint association, current side panels and door pattern.",
+      "location": {
+        "lon": 7.256374259999999,
+        "lat": 62.7455244
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/393295969",
+        "https://www.google.com/maps/@62.7461,7.2607,17z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 9,
+      "id": "695652396",
+      "name": "Årø control tower",
+      "facade": null,
+      "roof": null,
+      "recognition": "Tower and glazed cab are a distinct asset, not a tall generic office block.",
+      "status": "insufficient-current-evidence",
+      "unknown": "Tower was outside the useful airport review frame; current wall/roof colours need a dedicated reference.",
+      "location": {
+        "lon": 7.266570428571428,
+        "lat": 62.743668500000005
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/695652396"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 10,
+      "id": "976330637",
+      "name": "Molde Mølle silo",
+      "facade": "Tall white/pale tower with narrow stacked windows, strong vertical strips and darker glazed/railed rooftop zone.",
+      "roof": "Stepped flat dark-grey/pale roof with small raised plant room and perimeter railing structure.",
+      "recognition": "Tall slim tower, vertical window rhythm and open-looking roof crown.",
+      "status": "visual-partial",
+      "unknown": "Current use/name, exact detailing and tower-to-office footprint boundary.",
+      "location": {
+        "lon": 7.182345728571429,
+        "lat": 62.736404442857136
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/976330637",
+        "https://www.google.com/maps/@62.7364044,7.1823457,19z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 11,
+      "id": "1355114723",
+      "name": "Molde Mølle offices",
+      "facade": "Lower pale attached volume next to the tower; exact current footprint association needs reconciliation.",
+      "roof": "Adjacent lower roofs include dark flat and pale pitched sections; do not assign both to this footprint without checking.",
+      "recognition": "Maintain the height contrast with the tower and distinguish adjoining roof volumes.",
+      "status": "visual-overview",
+      "unknown": "Footprint/material partition, current name and individual elevations.",
+      "location": {
+        "lon": 7.18256405,
+        "lat": 62.73642708333333
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/1355114723",
+        "https://www.google.com/maps/@62.7364044,7.1823457,19z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 12,
+      "id": "88452659",
+      "name": "Moldebadet",
+      "facade": "Broad dark blue-grey glazed grid on the visible south/front side, pale structural divisions.",
+      "roof": "Low grey flat roof, long glazed rooflight strip and raised service zones.",
+      "recognition": "Large gridded glazed frontage, low block and connection to the Seilet complex.",
+      "status": "visual-partial",
+      "unknown": "Other elevations and present rooftop equipment.",
+      "location": {
+        "lon": 7.144304973913043,
+        "lat": 62.73375695217391
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/88452659",
+        "https://www.google.com/maps/@62.73345,7.1459,18z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 13,
+      "id": "88452674",
+      "name": "Scandic Seilet",
+      "facade": "Large dark blue-grey glass face with fine pale mullion grid and pale angular edge framing.",
+      "roof": "Distinctive wedge/sail profile with grey top planes; not a conventional flat box.",
+      "recognition": "Sail silhouette, sharp waterfront point and continuous glazed grid are the primary cues.",
+      "status": "visual-partial",
+      "unknown": "Exact curvature, mullion spacing and rear elevation finish.",
+      "location": {
+        "lon": 7.1439799611111106,
+        "lat": 62.73323011111111
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/88452674",
+        "https://www.google.com/maps/@62.73345,7.1459,18z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 14,
+      "id": "310662273",
+      "name": "Molde domkirke",
+      "facade": "Pale/white main walls and separate pale bell tower visible in central overview.",
+      "roof": "Clearly red/orange pitched main roof.",
+      "recognition": "Red roof, long church volume and separate tall bell tower; do not give it a generic grey roof.",
+      "status": "visual-overview",
+      "unknown": "Close stone/plaster finish, detailed windows and exact tower roof treatment.",
+      "location": {
+        "lon": 7.160530650000001,
+        "lat": 62.73827848124999
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/310662273",
+        "https://www.google.com/maps/@62.7375,7.1557,17z/data=!3m1!1e3"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 15,
+      "id": "367059855",
+      "name": "Plassen",
+      "facade": "Pale angular outer surfaces with dark glazed cuts visible in central aerial overview.",
+      "roof": "Bright stepped/folded roof terraces; an inhabitable landscape rather than a simple pitched roof.",
+      "recognition": "Model the folding roof/stairs and glazing recesses before adding surface texture.",
+      "status": "visual-overview",
+      "unknown": "Fine façade joints, terrace levels and current finish. Published architecture reference supplements the overview.",
+      "location": {
+        "lon": 7.155194599999999,
+        "lat": 62.736163935
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/367059855",
+        "https://www.google.com/maps/@62.7375,7.1557,17z/data=!3m1!1e3",
+        "https://www.designboom.com/architecture/3xn-cultural-center-plassen/"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 16,
+      "id": "738538809",
+      "name": "Krona / Romsdalsmuseet",
+      "facade": "Silver-grey weathered vertical timber with narrow irregular tall windows and dark recessed openings.",
+      "roof": "Continuous timber-clad jagged/faceted crown profile, now weathered grey rather than fresh golden brown.",
+      "recognition": "Distinct crown silhouette and continuous wall-to-roof timber surface; restrained vertical grain, not a tiled roof.",
+      "status": "dated-photo-partial",
+      "capture": "Supplier article 2024-09-25; photographs include August 2024 imagery",
+      "unknown": "Back elevations and exact joinery. Google overhead view showed construction and must not be used as completed-building evidence.",
+      "location": {
+        "lon": 7.150763063636364,
+        "lat": 62.739597436363624
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/738538809",
+        "https://www.google.com/maps/@62.739879,7.150347,18z/data=!3m1!1e3",
+        "https://talgo.no/nyheter/romsdalsmuseet-krona/"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 17,
+      "id": "231352909",
+      "name": "Molde rådhus",
+      "facade": "Pale grey long horizontal civic volumes visible in overview; detailed finish unresolved.",
+      "roof": "Dark roof planes and garden/terrace areas behind the frontage.",
+      "recognition": "Long civic frontage and roof garden composition; distinguish terraces from ordinary roofing.",
+      "status": "visual-overview",
+      "unknown": "Current concrete finish and roof-garden arrangement; municipal description is historical, not a current measured survey.",
+      "location": {
+        "lon": 7.158903246875001,
+        "lat": 62.73802906249999
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/231352909",
+        "https://www.google.com/maps/@62.7375,7.1557,17z/data=!3m1!1e3",
+        "https://www.molde.kommune.no/~/_f/p2/i8b021e27-3173-4aec-931f-55c7379c9cfe/notat-molde-radhus-beskrivelse-omvisninger-1966.pdf"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 18,
+      "id": "367299792",
+      "name": "Chateauet",
+      "facade": "Cream/pale-yellow walls, pale trim and a bright glazed/veranda zone on the garden-facing side.",
+      "roof": "Dark charcoal complex hipped roof with projecting sections.",
+      "recognition": "Villa roof articulation, pale trim and formal garden orientation.",
+      "status": "visual-partial",
+      "unknown": "Exact paint tone and finer veranda/window detailing.",
+      "location": {
+        "lon": 7.1506889000000005,
+        "lat": 62.73668045000001
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/367299792",
+        "https://www.google.com/maps/@62.73665,7.151,18z/data=!3m1!1e3",
+        "https://www.romsdalsmuseet.no/no/utleie/leie-av-chateauet"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 19,
+      "id": "310996357",
+      "name": "Røbekk kirke",
+      "facade": "White/pale walls, tall narrow dark window groups and projecting gabled entrance/transept volumes.",
+      "roof": "Grey pitched roof with very bright sunlit slopes, darker shaded slopes, polygonal end and tall dark spire.",
+      "recognition": "White church, grey multi-plane roof, tall spire and polygonal eastern end. Sunlit silver is not evidence of a white roof material.",
+      "status": "visual-partial",
+      "unknown": "Roof covering material and fine tower/window details.",
+      "location": {
+        "lon": 7.293936727272726,
+        "lat": 62.7526661818182
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/310996357",
+        "https://www.google.com/maps/@62.7526,7.294051,19z/data=!3m1!1e3"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 20,
+      "id": "741842408",
+      "name": "Nordbyen kirke",
+      "facade": "Low warm pale/red-brown wall fragments visible beneath deep roof; insufficient to identify full wall material.",
+      "roof": "Strong terracotta/red-orange hipped roof with intersecting raised roof section.",
+      "recognition": "Compact low building dominated by the warm hipped roof; not a conventional tall-spired church.",
+      "status": "visual-partial",
+      "unknown": "Close façade material and entrance. Official parish confirms converted school origin, not façade colours.",
+      "location": {
+        "lon": 7.225618,
+        "lat": 62.75505079999999
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/741842408",
+        "https://www.google.com/maps/@62.754911,7.22555,19z/data=!3m1!1e3",
+        "https://molde.kirken.no/Artikkeldetaljer/ArticleId/77/Nordbyen-kirke"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 21,
+      "id": "827762782",
+      "name": "Retiro villa",
+      "facade": "White/pale walls and trims; tan boarded openings visible in the tilted imagery.",
+      "roof": "Dark grey pitched main and secondary wings linked by a lower pale/flat section.",
+      "recognition": "Asymmetric connected villa wings, pale gables and dark roofs within parkland.",
+      "status": "visual-partial",
+      "unknown": "Present restoration state. Boarded openings may be temporary; do not bake temporary deterioration into a timeless landmark without a date choice.",
+      "location": {
+        "lon": 7.216720937500002,
+        "lat": 62.74133774375001
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/827762782",
+        "https://www.google.com/maps/@62.7412842,7.21688,19z/data=!3m1!1e3"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 22,
+      "id": "82972777",
+      "name": "Vardestua",
+      "facade": "Operator history identifies log construction and large panorama windows; façade colour was not resolved in overhead view.",
+      "roof": "Brown/green turf roof in overhead view; operator confirms turf roofing.",
+      "recognition": "Low log lodge with turf roof and wide panorama glazing at the hilltop; small but navigationally distinctive.",
+      "status": "visual-and-operator-partial",
+      "unknown": "Current log stain colour and entrance-side detailing.",
+      "location": {
+        "lon": 7.126942285714286,
+        "lat": 62.74828215
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/82972777",
+        "https://www.google.com/maps/@62.7482182,7.1271679,19z/data=!3m1!1e3",
+        "https://www.vardestua.no/historie"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 23,
+      "id": "683111074",
+      "name": "Kulturhuset",
+      "facade": "Small red-brown lower wall and pale/greenish edge fragments visible; close finish not established.",
+      "roof": "Broad medium-grey shallow roof with small rooftop penetrations.",
+      "recognition": "Simple broad hall roof and lower entrance volume; avoid adding unobserved elaborate roof forms.",
+      "status": "visual-overview",
+      "unknown": "Façade material, paint, openings and current entrance treatment.",
+      "location": {
+        "lon": 7.1516418800000014,
+        "lat": 62.736440599999995
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/683111074",
+        "https://www.google.com/maps/@62.73665,7.151,18z/data=!3m1!1e3"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 24,
+      "id": "976337780",
+      "relatedIds": [
+        "976338454"
+      ],
+      "name": "Molde kunnskapspark complex",
+      "facade": "Ochre/mustard panels and pale horizontal window bands; dark glazing. Long rear block and triangular front complex.",
+      "roof": "Dark/medium-grey flat roofs with pale parapets, stepped terraces and raised plant rooms.",
+      "recognition": "Triangular front footprint, long rear bar, connecting section and strong horizontal bands; model as a multi-volume site.",
+      "status": "visual-partial",
+      "unknown": "Two OSM ways share a starting vertex but have different geometry/building numbers. Reconcile the two footprints before modelling; this catalogue counts the complex once.",
+      "location": {
+        "lon": 7.105304214285715,
+        "lat": 62.736743857142855
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/976337780",
+        "https://www.google.com/maps/@62.73668,7.105285,19z/data=!3m1!1e3"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 25,
+      "id": "401865427",
+      "name": "Hofsethbrygga",
+      "facade": "September 2025 contractor photo: warm beige/tan lower render, cream/off-white horizontal upper siding and olive-green window/door frames.",
+      "roof": "Gabled roof; contractor describes reuse of slate. Full finished roof surface not visible in inspected frontage photograph.",
+      "recognition": "Two-tone plaster/siding, green frames, central tall glazed opening and raised central gable/hoist detail.",
+      "status": "dated-photo-partial",
+      "capture": "2025-09 caption on contractor photograph",
+      "unknown": "Rear/side finished elevations and full roof. Do not use February 2025 boarded-up restoration photographs as the finished appearance.",
+      "location": {
+        "lon": 7.157073,
+        "lat": 62.735388375
+      },
+      "group": "identity-landmark-supplement",
+      "sources": [
+        "https://www.openstreetmap.org/way/401865427",
+        "https://www.angvikgrytnes.no/vi-restaurerer-ikoniske-hofsethbrygga-i-molde-sentrum/"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Research pass dated 2026-09-21; visual coverage and gaps stated per entry."
+    },
+    {
+      "number": 26,
+      "id": "183284347",
+      "name": "Glamox",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 1,
+      "location": {
+        "lat": 62.7387125,
+        "lon": 7.189106
+      },
+      "facade": "Pale grey/cream industrial walls, long dark window strips, pale frames. Elevated walkway visible. Roof surface not established.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-08",
+        "notes": "Pale grey/cream industrial walls, long dark window strips, pale frames. Elevated walkway visible. Roof surface not established.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Pale silver/white and dark charcoal sections; rooflight rows",
+      "roofEvidence": {
+        "description": "Pale silver/white and dark charcoal sections; rooflight rows",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Mixed roof plates, rooflight rows and long dark window strips; separate the industrial wings.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/183284347",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7388717,7.1898293&heading=244",
+        "https://www.google.com/maps/@62.7387125,7.189106,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 27,
+      "id": "647795086",
+      "name": "ASKO Molde",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 2,
+      "location": {
+        "lat": 62.7708555,
+        "lon": 7.288795
+      },
+      "facade": "Roadside warehouse façade: light grey vertical metal ribs, long narrow window band, tall glazed stair bay and white service door. OSM Asko name not independently confirmed by signage; roof not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Roadside warehouse façade: light grey vertical metal ribs, long narrow window band, tall glazed stair bay and white service door. OSM Asko name not independently confirmed by signage; roof not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey with substantial dark solar-panel arrays",
+      "roofEvidence": {
+        "description": "Grey with substantial dark solar-panel arrays",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Large low warehouse, solar-panel fields and narrow window band; keep the glazed stair bay.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/647795086",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7713306,7.2873007&heading=125",
+        "https://www.google.com/maps/@62.7708555,7.288795,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 28,
+      "id": "r13126942",
+      "name": "Roseby",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 3,
+      "location": {
+        "lat": 62.739065,
+        "lon": 7.1792
+      },
+      "facade": "Roseby entrance: pale horizontal cladding, coral/red columns and wall panels, dark glazed entrance, broad projecting canopy. Roof surface not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Roseby entrance: pale horizontal cladding, coral/red columns and wall panels, dark glazed entrance, broad projecting canopy. Roof surface not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Mixed light/medium/dark grey roof plates",
+      "roofEvidence": {
+        "description": "Mixed light/medium/dark grey roof plates",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Coral/red entrance accents, broad canopy and mixed roof plates; not one undifferentiated box.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/relation/13126942",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7394489,7.1793631&heading=191",
+        "https://www.google.com/maps/@62.739065,7.1792,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "not-individually-rendered",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 29,
+      "id": "182591921",
+      "name": "Oskar Sylte",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 4,
+      "location": {
+        "lat": 62.746857,
+        "lon": 7.249872
+      },
+      "facade": "Roadside view shows white/light-grey industrial frontage with repeated dark windows; Oskar Sylte map label nearby. Exact business identity and rear elevations need confirmation.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-08",
+        "notes": "Roadside view shows white/light-grey industrial frontage with repeated dark windows; Oskar Sylte map label nearby. Exact business identity and rear elevations need confirmation.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Bright silver/white; repeated rooflights",
+      "roofEvidence": {
+        "description": "Bright silver/white; repeated rooflights",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Pale industrial frontage and repeated rooflights; preserve the different hall volumes.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/182591921",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7473186,7.2494748&heading=158",
+        "https://www.google.com/maps/@62.746857,7.249872,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 30,
+      "id": "976350862",
+      "name": "Molde Storsenter",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 5,
+      "location": {
+        "lat": 62.737854,
+        "lon": 7.1841675
+      },
+      "facade": "Pale white/silver panels, tall dark-blue glazed entrance strip, horizontal metal louvres, grey entrance canopy. AMFI signage visible; OSM name may be older. Roof not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Pale white/silver panels, tall dark-blue glazed entrance strip, horizontal metal louvres, grey entrance canopy. AMFI signage visible; OSM name may be older. Roof not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey compound roofs",
+      "roofEvidence": {
+        "description": "Dark grey compound roofs",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Dark-blue vertical glazed entrance, louvres and pale panels; resolve AMFI versus older OSM naming.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976350862",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7383237,7.1838001&heading=160",
+        "https://www.google.com/maps/@62.737854,7.1841675,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 31,
+      "id": "976348116",
+      "name": "Unnamed school (OSM 976348116)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 6,
+      "location": {
+        "lat": 62.7445025,
+        "lon": 7.1912564
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": null,
+        "notes": "No Street View imagery at building corner or nearest mapped road; independent photos required.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey and bright white roof sections",
+      "roofEvidence": {
+        "description": "Dark grey and bright white roof sections",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Split bright and dark roof sections; obtain a façade reference before choosing walls.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. No Street View imagery at building corner or nearest mapped road; independent photos required.",
+      "sources": [
+        "https://www.openstreetmap.org/way/976348116",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7447862,7.1910663&heading=163",
+        "https://www.google.com/maps/@62.7445025,7.1912564,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 32,
+      "id": "r13126943",
+      "name": "Unnamed hospital (OSM r13126943)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 7,
+      "location": {
+        "lat": 62.7368835,
+        "lon": 7.1382965
+      },
+      "facade": "Visible wing has pale grey horizontal cladding, white window frames, dark trim and dark corrugated pitched roof. Historical image; full complex and current condition not confirmed.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2019-09",
+        "notes": "Visible wing has pale grey horizontal cladding, white window frames, dark trim and dark corrugated pitched roof. Historical image; full complex and current condition not confirmed.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey flat roofs; plant boxes",
+      "roofEvidence": {
+        "description": "Grey flat roofs; plant boxes",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Stepped hospital wings and rooftop plant; do not apply one historical façade to the whole site.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/relation/13126943",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7370374,7.1375942&heading=116",
+        "https://www.google.com/maps/@62.7368835,7.1382965,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "not-individually-rendered",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 33,
+      "id": "173353997",
+      "name": "Elmobygget",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 8,
+      "location": {
+        "lat": 62.7688119,
+        "lon": 7.2782029
+      },
+      "facade": "Elmobygget sign confirms identity. Silver/white corrugated cladding, muted red vertical/under-window panels, loading bays and long canopy. Roof not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2020-08",
+        "notes": "Elmobygget sign confirms identity. Silver/white corrugated cladding, muted red vertical/under-window panels, loading bays and long canopy. Roof not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey with lighter perimeter sections",
+      "roofEvidence": {
+        "description": "Dark grey with lighter perimeter sections",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Silver cladding, muted red panels and long loading canopy.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/173353997",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7690081,7.277576&heading=124",
+        "https://www.google.com/maps/@62.7688119,7.2782029,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 34,
+      "id": "173360542",
+      "name": "Unnamed warehouse (OSM 173360542)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 9,
+      "location": {
+        "lat": 62.7721585,
+        "lon": 7.2836325
+      },
+      "facade": "31 Skarvegen: large grey metal-clad hall with reddish-brown brick office frontage and narrow horizontal windows. Flat/low roof silhouette; roof covering not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "31 Skarvegen: large grey metal-clad hall with reddish-brown brick office frontage and narrow horizontal windows. Flat/low roof silhouette; roof covering not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey warehouse roofs",
+      "roofEvidence": {
+        "description": "Grey warehouse roofs",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Grey hall versus red-brown brick office frontage; keep those material zones separate.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/173360542",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7720419,7.2839828&heading=306",
+        "https://www.google.com/maps/@62.7721585,7.2836325,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 35,
+      "id": "121271819",
+      "name": "Træffhuset",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 10,
+      "location": {
+        "lat": 62.7411935,
+        "lon": 7.149652
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": "2024-07",
+        "notes": "Nearest-road panorama exists, but elevated site, fence and embankment hide most of Træffhuset. Pale wall fragments insufficient for full colour verification.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Broad grey roof; lower end volume",
+      "roofEvidence": {
+        "description": "Broad grey roof; lower end volume",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Broad sports-hall roof and lower end volume; façade remains poorly observed.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. Nearest-road panorama exists, but elevated site, fence and embankment hide most of Træffhuset. Pale wall fragments insufficient for full colour verification.",
+      "sources": [
+        "https://www.openstreetmap.org/way/121271819",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7408828,7.148838&heading=50",
+        "https://www.google.com/maps/@62.7411935,7.149652,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 36,
+      "id": "172567329",
+      "name": "Molde Storsenter",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 11,
+      "location": {
+        "lat": 62.738144,
+        "lon": 7.1865675
+      },
+      "facade": "3 Sofus Jørgensens veg: white/silver ribbed warehouse façade, dark goods entrance labelled VAREMOTTAK, low box silhouette. Roof surface not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "3 Sofus Jørgensens veg: white/silver ribbed warehouse façade, dark goods entrance labelled VAREMOTTAK, low box silhouette. Roof surface not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Broad dark roof",
+      "roofEvidence": {
+        "description": "Broad dark roof",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "White/silver ribbed service façade and dark loading entrance; retain low proportions.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/172567329",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7382859,7.1874773&heading=251",
+        "https://www.google.com/maps/@62.738144,7.1865675,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 37,
+      "id": "375783901",
+      "name": "Idrettens hus",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 12,
+      "location": {
+        "lat": 62.7401145,
+        "lon": 7.152365
+      },
+      "facade": "61 Moldelivegen: long charcoal horizontal cladding, narrow low window slots, dark shallow roof/eaves and grey posts. Roof finish not established.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "61 Moldelivegen: long charcoal horizontal cladding, narrow low window slots, dark shallow roof/eaves and grey posts. Roof finish not established.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Broad dark roof; lower volumes",
+      "roofEvidence": {
+        "description": "Broad dark roof; lower volumes",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Long charcoal hall, narrow low windows and lower attached volumes.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/375783901",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7404426,7.1521665&heading=165",
+        "https://www.google.com/maps/@62.7401145,7.152365,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 38,
+      "id": "179060257",
+      "name": "Akerhallen",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 13,
+      "location": {
+        "lat": 62.7523125,
+        "lon": 7.2653385
+      },
+      "facade": "Akerhallen: dark grey panelled walls, distinctive yellow window and door frames, broad grey shallow pitched roof, tall hall behind lower frontage.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Akerhallen: dark grey panelled walls, distinctive yellow window and door frames, broad grey shallow pitched roof, tall hall behind lower frontage.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Pale silver shallow-pitched roof",
+      "roofEvidence": {
+        "description": "Pale silver shallow-pitched roof",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Grey hall with distinctive yellow opening frames and pale shallow-pitched roof.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/179060257",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7520106,7.2653395&heading=360",
+        "https://www.google.com/maps/@62.7523125,7.2653385,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 39,
+      "id": "802420811",
+      "name": "Unnamed retail (OSM 802420811)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 14,
+      "location": {
+        "lat": 62.7601505,
+        "lon": 7.2683485
+      },
+      "facade": "Distant Nardo Bil/Volvo frontage visible at right: light grey showroom and tall glazing. Oblique view insufficient for full material confirmation.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Distant Nardo Bil/Volvo frontage visible at right: light grey showroom and tall glazing. Oblique view insufficient for full material confirmation.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": null,
+      "roofEvidence": {
+        "description": null,
+        "status": "outdated-imagery-unverified",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Glazed showroom rather than a solid wall; obtain a current roof reference first.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/802420811",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7603592,7.2676497&heading=123",
+        "https://www.google.com/maps/@62.7601505,7.2683485,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 40,
+      "id": "401863788",
+      "name": "Unnamed commercial (OSM 401863788)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 15,
+      "location": {
+        "lat": 62.7364815,
+        "lon": 7.1812705
+      },
+      "facade": "24 Grandfjæra: pale panelled multi-storey frontage, dark ground-floor glazing, blue-grey full-height glazed bay, dark parapet; KIWI signage. Roof covering not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "24 Grandfjæra: pale panelled multi-storey frontage, dark ground-floor glazing, blue-grey full-height glazed bay, dark parapet; KIWI signage. Roof covering not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey multi-wing roofs; inset strip",
+      "roofEvidence": {
+        "description": "Grey multi-wing roofs; inset strip",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Pale multi-storey frontage, vertical blue-grey glazed bay and dark ground floor.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/401863788",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7369232,7.1810779&heading=169",
+        "https://www.google.com/maps/@62.7364815,7.1812705,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 41,
+      "id": "241256139",
+      "name": "Bergmo ungdomsskole",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 16,
+      "location": {
+        "lat": 62.744017,
+        "lon": 7.2224585
+      },
+      "facade": "Historical Bergmo school view: cream/white panel cladding, dark horizontal trim, grey window frames, stepped low roof volumes. Current condition unverified.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2012-08",
+        "notes": "Historical Bergmo school view: cream/white panel cladding, dark horizontal trim, grey window frames, stepped low roof volumes. Current condition unverified.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey parallel raised strips",
+      "roofEvidence": {
+        "description": "Dark grey parallel raised strips",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Low stepped wings and parallel roof strips; confirm current condition of historical façade.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/241256139",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7443067,7.2223773&heading=173",
+        "https://www.google.com/maps/@62.744017,7.2224585,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 42,
+      "id": "477258059",
+      "name": "Fylkeshuset",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 17,
+      "location": {
+        "lat": 62.734628,
+        "lon": 7.1507945
+      },
+      "facade": "Coarse grey aggregate panels in long horizontal bands, cream columns/end walls, repeated pale framed windows and flat entrance canopy. Roof not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Coarse grey aggregate panels in long horizontal bands, cream columns/end walls, repeated pale framed windows and flat entrance canopy. Roof not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey flat roofs; long pale raised strip",
+      "roofEvidence": {
+        "description": "Grey flat roofs; long pale raised strip",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Horizontal aggregate-panel bands, pale columns and repeated windows.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/477258059",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7347374,7.1507448&heading=168",
+        "https://www.google.com/maps/@62.734628,7.1507945,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 43,
+      "id": "976337539",
+      "name": "Roseby Vest",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 18,
+      "location": {
+        "lat": 62.739642,
+        "lon": 7.1732785
+      },
+      "facade": "Roseby Vest: white upper cladding, charcoal ground-floor panels, glazed frontage and horizontal silver louvres; distinctive angular glazed roof lantern. Main roof covering not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Roseby Vest: white upper cladding, charcoal ground-floor panels, glazed frontage and horizontal silver louvres; distinctive angular glazed roof lantern. Main roof covering not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey roof plates",
+      "roofEvidence": {
+        "description": "Grey roof plates",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Angular glazed lantern, silver louvres and charcoal ground-floor base.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976337539",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7395072,7.1731507&heading=23",
+        "https://www.google.com/maps/@62.739642,7.1732785,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 44,
+      "id": "320343049",
+      "name": "Romsdalskvartalet",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 19,
+      "location": {
+        "lat": 62.7384255,
+        "lon": 7.1667955
+      },
+      "facade": "Romsdalskvartalet sign confirms frontage: white panelled walls, dark grey base, horizontal dark windows and tall glazed stair bay; green/blue vertical accent. Roof not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Romsdalskvartalet sign confirms frontage: white panelled walls, dark grey base, horizontal dark windows and tall glazed stair bay; green/blue vertical accent. Roof not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Stepped/angled grey roofs",
+      "roofEvidence": {
+        "description": "Stepped/angled grey roofs",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Tall glazed stair bay, horizontal windows and green/blue accent.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/320343049",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7386315,7.1669801&heading=202",
+        "https://www.google.com/maps/@62.7384255,7.1667955,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 45,
+      "id": "173353998",
+      "name": "Lønsethagen / dealership complex",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 20,
+      "location": {
+        "lat": 62.767393,
+        "lon": 7.276684
+      },
+      "facade": "OSM Lønsethagen footprint fronts Bertel O. Steen dealership: pale grey metal panels, glazed showroom, repeated workshop doors, blue/red sign bands on lower wing. Name needs update/confirmation.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "OSM Lønsethagen footprint fronts Bertel O. Steen dealership: pale grey metal panels, glazed showroom, repeated workshop doors, blue/red sign bands on lower wing. Name needs update/confirmation.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Stepped grey roofs; raised blocks",
+      "roofEvidence": {
+        "description": "Stepped grey roofs; raised blocks",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Glazed showroom, workshop doors and different lower sign-band zones; verify current name.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/173353998",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7672273,7.2771167&heading=310",
+        "https://www.google.com/maps/@62.767393,7.276684,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 46,
+      "id": "945979333",
+      "name": "XL-Bygg / Dale",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 21,
+      "location": {
+        "lat": 62.745974,
+        "lon": 7.2157595
+      },
+      "facade": "XL-Bygg/Dale frontage at 12 Jupitervegen: cream/yellow walls, red-brown upper trim, exposed concrete lower retaining wall, dark glazed gable and white roller doors. Multiple connected volumes.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "XL-Bygg/Dale frontage at 12 Jupitervegen: cream/yellow walls, red-brown upper trim, exposed concrete lower retaining wall, dark glazed gable and white roller doors. Multiple connected volumes.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Irregular grey roof compound",
+      "roofEvidence": {
+        "description": "Irregular grey roof compound",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Cream/yellow and red-brown trim, roller doors and connected roof volumes.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/945979333",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.745851,7.2168213&heading=284",
+        "https://www.google.com/maps/@62.745974,7.2157595,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 47,
+      "id": "83951046",
+      "name": "Unnamed university (OSM 83951046)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 22,
+      "location": {
+        "lat": 62.736573,
+        "lon": 7.1093155
+      },
+      "facade": "Historical campus view: brown brick two-storey façade, white window frames, flat parapet and silver entrance stair/canopy. Current appearance requires newer reference.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2010-08",
+        "notes": "Historical campus view: brown brick two-storey façade, white window frames, flat parapet and silver entrance stair/canopy. Current appearance requires newer reference.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark northern and light grey southern roof; bright central strip",
+      "roofEvidence": {
+        "description": "Dark northern and light grey southern roof; bright central strip",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Brown-brick campus wing, white frames and contrasting north/south roof plates.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/83951046",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7368726,7.1101177&heading=231",
+        "https://www.google.com/maps/@62.736573,7.1093155,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 48,
+      "id": "393295960",
+      "name": "TB bilpleie-area commercial building",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 23,
+      "location": {
+        "lat": 62.7478925,
+        "lon": 7.2544025
+      },
+      "facade": "Low commercial frontage: white horizontal fascia, charcoal infill and broad grid glazing, white concrete base; flat roof silhouette. Roof surface not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2022-08",
+        "notes": "Low commercial frontage: white horizontal fascia, charcoal infill and broad grid glazing, white concrete base; flat roof silhouette. Roof surface not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Angular/triangular grey roof plan",
+      "roofEvidence": {
+        "description": "Angular/triangular grey roof plan",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Angular plan, white fascia and dark glazed infill; match façade to footprint.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/393295960",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7477508,7.2549567&heading=299",
+        "https://www.google.com/maps/@62.7478925,7.2544025,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 49,
+      "id": "611551598",
+      "name": "Unnamed school (OSM 611551598)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 24,
+      "location": {
+        "lat": 62.740924,
+        "lon": 7.141441
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": null,
+        "notes": "Google reports no Street View imagery at nearest mapped road point.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey stepped/angled wings",
+      "roofEvidence": {
+        "description": "Grey stepped/angled wings",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Stepped school wings and roof outline; façade evidence still missing.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. Google reports no Street View imagery at nearest mapped road point.",
+      "sources": [
+        "https://www.openstreetmap.org/way/611551598",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7411168,7.1415223&heading=191",
+        "https://www.google.com/maps/@62.740924,7.141441,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 50,
+      "id": "173301336",
+      "name": "Molde Havneterminal",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 25,
+      "location": {
+        "lat": 62.736561,
+        "lon": 7.1867557
+      },
+      "facade": "Molde Havneterminal/Moldegaard signs: twin shallow gables, grey-brown ribbed upper cladding, pale grey lower walls and blue loading doors. Roof covering not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Molde Havneterminal/Moldegaard signs: twin shallow gables, grey-brown ribbed upper cladding, pale grey lower walls and blue loading doors. Roof covering not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey twin shallow gables",
+      "roofEvidence": {
+        "description": "Dark grey twin shallow gables",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Twin shallow gables, grey-brown upper cladding and blue loading doors.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/173301336",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7368925,7.1865446&heading=164",
+        "https://www.google.com/maps/@62.736561,7.1867557,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 51,
+      "id": "976338147",
+      "name": "Unnamed civic (OSM 976338147)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 26,
+      "location": {
+        "lat": 62.753398,
+        "lon": 7.237811
+      },
+      "facade": "Råkhaugen complex: red-brown brick, grey shallow pitched roofs, pale window frames; mature trees obscure much of frontage.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Råkhaugen complex: red-brown brick, grey shallow pitched roofs, pale window frames; mature trees obscure much of frontage.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Reddish pitched and grey/pale sections",
+      "roofEvidence": {
+        "description": "Reddish pitched and grey/pale sections",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Red-brown brick and mixed red/pale/grey roof sections; do not recolour every wing red.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976338147",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7535225,7.2373778&heading=122",
+        "https://www.google.com/maps/@62.753398,7.237811,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 52,
+      "id": "976342247",
+      "name": "Unnamed apartments (OSM 976342247)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 27,
+      "location": {
+        "lat": 62.7357385,
+        "lon": 7.097169
+      },
+      "facade": "25 Mekvegen/Skrenten: grey panels, honey-brown horizontal timber strips, white windows, long pale balcony/walkway rails and flat parapet. Roof covering not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "25 Mekvegen/Skrenten: grey panels, honey-brown horizontal timber strips, white windows, long pale balcony/walkway rails and flat parapet. Roof covering not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey/light segmented roofs",
+      "roofEvidence": {
+        "description": "Grey/light segmented roofs",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Grey panels, honey-brown horizontal strips and long pale balcony rails.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976342247",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7357711,7.0971618&heading=174",
+        "https://www.google.com/maps/@62.7357385,7.097169,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 53,
+      "id": "976348871",
+      "name": "Unnamed apartments (OSM 976348871)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 28,
+      "location": {
+        "lat": 62.7371725,
+        "lon": 7.165217
+      },
+      "facade": "6 Strandgata: warm grey rendered base, white upper walls, grey panel bays, dark window frames, projecting pale metal/glass balconies. Close view does not show roof.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "6 Strandgata: warm grey rendered base, white upper walls, grey panel bays, dark window frames, projecting pale metal/glass balconies. Close view does not show roof.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Mixed roof volumes around courtyard",
+      "roofEvidence": {
+        "description": "Mixed roof volumes around courtyard",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Courtyard massing, white upper walls, warm-grey base and projecting balconies.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976348871",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7375572,7.1652986&heading=186",
+        "https://www.google.com/maps/@62.7371725,7.165217,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 54,
+      "id": "241255813",
+      "name": "Astero",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 29,
+      "location": {
+        "lat": 62.747271,
+        "lon": 7.2250055
+      },
+      "facade": "Historical Astero frontage: white square panels, red window frames and red-framed tall glazed stairwell. Two-storey flat-roof silhouette. Current condition unverified.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2012-08",
+        "notes": "Historical Astero frontage: white square panels, red window frames and red-framed tall glazed stairwell. Two-storey flat-roof silhouette. Current condition unverified.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Charcoal and medium-grey roof strips",
+      "roofEvidence": {
+        "description": "Charcoal and medium-grey roof strips",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "White square panels and red-framed windows/stairwell; historical evidence needs recheck.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/241255813",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7472024,7.2238356&heading=83",
+        "https://www.google.com/maps/@62.747271,7.2250055,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 55,
+      "id": "937743168",
+      "name": "Unnamed apartments (OSM 937743168)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 30,
+      "location": {
+        "lat": 62.7512235,
+        "lon": 7.2447525
+      },
+      "facade": "46 Tiril­tungevegen: tall terraced apartment/care complex, white base and walls, ochre/tan upper panels, dark glass balcony rails and glazed vertical bays. Flat parapets; roof surface unseen.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "46 Tiril­tungevegen: tall terraced apartment/care complex, white base and walls, ochre/tan upper panels, dark glass balcony rails and glazed vertical bays. Flat parapets; roof surface unseen.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": null,
+      "roofEvidence": {
+        "description": null,
+        "status": "outdated-imagery-unverified",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Stepped terraces, white walls, ochre upper panels and dark glass balcony rails.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/937743168",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7509708,7.2449261&heading=343",
+        "https://www.google.com/maps/@62.7512235,7.2447525,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 56,
+      "id": "121511532",
+      "name": "Unnamed school (OSM 121511532)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 31,
+      "location": {
+        "lat": 62.7395792,
+        "lon": 7.1440074
+      },
+      "facade": "Low white school wing, continuous pale window frames, dark fascia with red-brown trim and rooflight strip; taller white hall adjoining. Roof surface mostly hidden.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Low white school wing, continuous pale window frames, dark fascia with red-brown trim and rooflight strip; taller white hall adjoining. Roof surface mostly hidden.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey and bright white sections",
+      "roofEvidence": {
+        "description": "Dark grey and bright white sections",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Low white wing with dark fascia/red-brown trim and adjoining taller hall.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/121511532",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7398607,7.1440527&heading=184",
+        "https://www.google.com/maps/@62.7395792,7.1440074,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 57,
+      "id": "183316787",
+      "name": "Unnamed yes (OSM 183316787)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 32,
+      "location": {
+        "lat": 62.7459565,
+        "lon": 7.2579252
+      },
+      "facade": "Avinor airport frontage: charcoal panels with salmon horizontal band, low flat volumes and industrial ducts. Check against existing airport models before creating a separate asset.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Avinor airport frontage: charcoal panels with salmon horizontal band, low flat volumes and industrial ducts. Check against existing airport models before creating a separate asset.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark-grey service/hangar roof",
+      "roofEvidence": {
+        "description": "Dark-grey service/hangar roof",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Charcoal panels with salmon band; reconcile against existing airport service geometry first.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/183316787",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7463667,7.2579473&heading=181",
+        "https://www.google.com/maps/@62.7459565,7.2579252,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 58,
+      "id": "1075327150",
+      "name": "Unnamed school (OSM 1075327150)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 33,
+      "location": {
+        "lat": 62.7549528,
+        "lon": 7.2905011
+      },
+      "facade": "Årølia skole: natural pale timber vertical cladding, stacked flat-roof volumes, dark glazing and bright coloured window surrounds (green, cyan, red). Roof finish unseen.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Årølia skole: natural pale timber vertical cladding, stacked flat-roof volumes, dark glazing and bright coloured window surrounds (green, cyan, red). Roof finish unseen.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": null,
+      "roofEvidence": {
+        "description": null,
+        "status": "outdated-imagery-unverified",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Natural vertical timber, stacked boxes and colourful opening surrounds; do not use stale aerial roof.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/1075327150",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.755159,7.2903122&heading=157",
+        "https://www.google.com/maps/@62.7549528,7.2905011,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 59,
+      "id": "500975391",
+      "name": "Unnamed retail (OSM 500975391)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 34,
+      "location": {
+        "lat": 62.736992,
+        "lon": 7.1838695
+      },
+      "facade": "10 Birger Hatlebakks veg: large cream/white horizontal-panel retail wall, red service door and glazed ends; trees obscure signage. Roof unseen.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "10 Birger Hatlebakks veg: large cream/white horizontal-panel retail wall, red service door and glazed ends; trees obscure signage. Roof unseen.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey compound roofs",
+      "roofEvidence": {
+        "description": "Dark grey compound roofs",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Cream/white retail panel field, glazed ends and red service door.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/500975391",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7372486,7.1837114&heading=164",
+        "https://www.google.com/maps/@62.736992,7.1838695,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 60,
+      "id": "976347661",
+      "name": "Unnamed commercial (OSM 976347661)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 35,
+      "location": {
+        "lat": 62.77183,
+        "lon": 7.2869865
+      },
+      "facade": "17 Årøsetervegen: red-brown brick, blue garage doors, dark entrance hoods and long white-framed glazed roof lantern. Main roof hidden.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "17 Årøsetervegen: red-brown brick, blue garage doors, dark entrance hoods and long white-framed glazed roof lantern. Main roof hidden.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey roof volumes",
+      "roofEvidence": {
+        "description": "Grey roof volumes",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Red-brown brick, blue garage doors and long glazed roof lantern.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976347661",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7716,7.2877098&heading=305",
+        "https://www.google.com/maps/@62.77183,7.2869865,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 61,
+      "id": "182593958",
+      "name": "Molde bakeri",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 36,
+      "location": {
+        "lat": 62.7449615,
+        "lon": 7.246712
+      },
+      "facade": "Molde Bakeri sign: white/light grey panels, dark window strips, deep loading canopy and dark docking bays. Low flat roof silhouette; roof finish not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2022-09",
+        "notes": "Molde Bakeri sign: white/light grey panels, dark window strips, deep loading canopy and dark docking bays. Low flat roof silhouette; roof finish not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Medium grey; pale rooflight row",
+      "roofEvidence": {
+        "description": "Medium grey; pale rooflight row",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Pale panels, dark window strips and deep loading canopy.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/182593958",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7451306,7.2465357&heading=154",
+        "https://www.google.com/maps/@62.7449615,7.246712,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 62,
+      "id": "312602312",
+      "name": "Moldehallen",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 37,
+      "location": {
+        "lat": 62.7387738,
+        "lon": 7.1955332
+      },
+      "facade": "Moldehallen/Panorama Bowling: visible white horizontal cladding and white doors, but scaffolding and blue construction mesh obscure much of building. Do not model temporary wrap as façade.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Moldehallen/Panorama Bowling: visible white horizontal cladding and white doors, but scaffolding and blue construction mesh obscure much of building. Do not model temporary wrap as façade.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Broad grey roof, partly framed",
+      "roofEvidence": {
+        "description": "Broad grey roof, partly framed",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Broad hall and white cladding; ignore temporary scaffolding and blue construction mesh.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/312602312",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7390608,7.1955314&heading=180",
+        "https://www.google.com/maps/@62.7387738,7.1955332,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 63,
+      "id": "824967196",
+      "name": "Unnamed warehouse (OSM 824967196)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 38,
+      "location": {
+        "lat": 62.740224,
+        "lon": 7.192521
+      },
+      "facade": "65 Fannestrandvegen vicinity: low pale grey industrial hall with blue fascia/loading doors; adjacent white office block. Target partly obstructed; confirm exact footprint/frontage association.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-08",
+        "notes": "65 Fannestrandvegen vicinity: low pale grey industrial hall with blue fascia/loading doors; adjacent white office block. Target partly obstructed; confirm exact footprint/frontage association.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Blue-grey pitched hall; footprint association uncertain",
+      "roofEvidence": {
+        "description": "Blue-grey pitched hall; footprint association uncertain",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Blue-grey pitched hall and blue loading fascia only after resolving footprint association.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/824967196",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.739979,7.1925032&heading=2",
+        "https://www.google.com/maps/@62.740224,7.192521,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 64,
+      "id": "976349653",
+      "name": "Unnamed warehouse (OSM 976349653)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 39,
+      "location": {
+        "lat": 62.7693888,
+        "lon": 7.2854056
+      },
+      "facade": "12 Årøsetervegen: grey ribbed metal walls, pale vertical frame strips, narrow white-framed window bands, flat/low roofline and concrete plinth.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "12 Årøsetervegen: grey ribbed metal walls, pale vertical frame strips, narrow white-framed window bands, flat/low roofline and concrete plinth.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Separate grey roof volumes",
+      "roofEvidence": {
+        "description": "Separate grey roof volumes",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Grey ribbed cladding, pale frame strips and narrow window bands.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976349653",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.769709,7.2847024&heading=135",
+        "https://www.google.com/maps/@62.7693888,7.2854056,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 65,
+      "id": "741842409",
+      "name": "Unnamed school (OSM 741842409)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 40,
+      "location": {
+        "lat": 62.7552985,
+        "lon": 7.2230425
+      },
+      "facade": "Nordbyen skole: red-orange brick, pale grey timber sections and posts, white window frames, dark grey profiled pitched roof with raised clerestory.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Nordbyen skole: red-orange brick, pale grey timber sections and posts, white window frames, dark grey profiled pitched roof with raised clerestory.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark charcoal pitched/hipped roofs",
+      "roofEvidence": {
+        "description": "Dark charcoal pitched/hipped roofs",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Red-orange brick, pale timber sections, dark hipped roofs and raised clerestory.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/741842409",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7556604,7.2226658&heading=155",
+        "https://www.google.com/maps/@62.7552985,7.2230425,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 66,
+      "id": "945978282",
+      "name": "Unnamed hospital (OSM 945978282)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 41,
+      "location": {
+        "lat": 62.7434158,
+        "lon": 7.2116162
+      },
+      "facade": "12 Nøisomhedvegen: light grey panels, red ground-floor band and peach accent panels, grey/silver framed windows, stepped flat roofs. Roof covering unseen.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2022-08",
+        "notes": "12 Nøisomhedvegen: light grey panels, red ground-floor band and peach accent panels, grey/silver framed windows, stepped flat roofs. Roof covering unseen.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Light grey comb-shaped roof and darker southern wing",
+      "roofEvidence": {
+        "description": "Light grey comb-shaped roof and darker southern wing",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Comb-shaped roof, light panels and red/peach lower accents.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/945978282",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7436333,7.2112986&heading=146",
+        "https://www.google.com/maps/@62.7434158,7.2116162,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 67,
+      "id": "683175679",
+      "name": "Fuglset retail building",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 42,
+      "location": {
+        "lat": 62.7410856,
+        "lon": 7.1973032
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": "2024-07",
+        "notes": "Road panorama exists, but vegetation hides target façade. A grey profiled roof is partly visible; insufficient for material/colour verification.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Stepped dark flat roofs",
+      "roofEvidence": {
+        "description": "Stepped dark flat roofs",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Stepped roof masses only; trees prevented reliable façade observation.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. Road panorama exists, but vegetation hides target façade. A grey profiled roof is partly visible; insufficient for material/colour verification.",
+      "sources": [
+        "https://www.openstreetmap.org/way/683175679",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7411483,7.1970584&heading=119",
+        "https://www.google.com/maps/@62.7410856,7.1973032,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 68,
+      "id": "976344688",
+      "name": "Unnamed commercial (OSM 976344688)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 43,
+      "location": {
+        "lat": 62.7720578,
+        "lon": 7.2857245
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": "2024-07",
+        "notes": "Nearest-road panorama faces dense vegetation; target façade not identifiable.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey long hall roof",
+      "roofEvidence": {
+        "description": "Grey long hall roof",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Long low hall; façade colours remain unresolved, not verified grey.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. Nearest-road panorama faces dense vegetation; target façade not identifiable.",
+      "sources": [
+        "https://www.openstreetmap.org/way/976344688",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7722436,7.2851275&heading=124",
+        "https://www.google.com/maps/@62.7720578,7.2857245,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 69,
+      "id": "976345520",
+      "name": "Unnamed commercial (OSM 976345520)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 44,
+      "location": {
+        "lat": 62.7469993,
+        "lon": 7.2207225
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": "2024-07",
+        "notes": "Plutovegen panorama available, but target association is ambiguous and obscured; no reliable colour verification.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark-grey stepped/perimeter roof",
+      "roofEvidence": {
+        "description": "Dark-grey stepped/perimeter roof",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Stepped/perimeter roof first; resolve ambiguous street frontage before material assignment.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. Plutovegen panorama available, but target association is ambiguous and obscured; no reliable colour verification.",
+      "sources": [
+        "https://www.openstreetmap.org/way/976345520",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7469108,7.2201566&heading=71",
+        "https://www.google.com/maps/@62.7469993,7.2207225,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 70,
+      "id": "976330680",
+      "name": "Molde Storsenter",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 45,
+      "location": {
+        "lat": 62.737651,
+        "lon": 7.1826825
+      },
+      "facade": "AMFI/Storsenter wing: pale infill panels and windows in strong dark grey structural grid; large pale-column canopy. Roof not visible.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "AMFI/Storsenter wing: pale infill panels and windows in strong dark grey structural grid; large pale-column canopy. Roof not visible.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Dark grey compound roofs",
+      "roofEvidence": {
+        "description": "Dark grey compound roofs",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Strong dark façade grid with pale infill and large pale-column canopy.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976330680",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7377287,7.1831586&heading=250",
+        "https://www.google.com/maps/@62.737651,7.1826825,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 71,
+      "id": "742828107",
+      "name": "Wist Last & Buss",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 46,
+      "location": {
+        "lat": 62.740226,
+        "lon": 7.1954305
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": "2024-07",
+        "notes": "Road panorama exists but trees obscure candidate; distant Moldehallen is visible instead. Target colours unverified.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Broad grey stepped roof",
+      "roofEvidence": {
+        "description": "Broad grey stepped roof",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Broad workshop roof and stepped volumes; façade not established by the obstructed panorama.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. Road panorama exists but trees obscure candidate; distant Moldehallen is visible instead. Target colours unverified.",
+      "sources": [
+        "https://www.openstreetmap.org/way/742828107",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7404633,7.195375&heading=174",
+        "https://www.google.com/maps/@62.740226,7.1954305,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 72,
+      "id": "683177384",
+      "name": "Frydenbø Molde",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 47,
+      "location": {
+        "lat": 62.7394,
+        "lon": 7.194271
+      },
+      "facade": "Frydenbø/Audi showroom: silver-grey horizontal metal siding, broad slanted glazing, silver standing-seam roof edge, metal grid base and large workshop doors.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Frydenbø/Audi showroom: silver-grey horizontal metal siding, broad slanted glazing, silver standing-seam roof edge, metal grid base and large workshop doors.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Pale/medium grey; raised service structure",
+      "roofEvidence": {
+        "description": "Pale/medium grey; raised service structure",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Silver-grey metal, slanted showroom glazing and workshop doors.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/683177384",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7396967,7.194269&heading=180",
+        "https://www.google.com/maps/@62.7394,7.194271,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "authored-simplified",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 73,
+      "id": "938012281",
+      "name": "Unnamed school (OSM 938012281)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 48,
+      "location": {
+        "lat": 62.736943,
+        "lon": 7.101172
+      },
+      "facade": null,
+      "facadeEvidence": {
+        "status": "unverified",
+        "capture": "2024-07",
+        "notes": "21 Britvegen panorama: target largely hidden behind retaining wall, fences and trees. Distant reddish roof not enough to verify full building.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Red/orange roof",
+      "roofEvidence": {
+        "description": "Red/orange roof",
+        "status": "observed-partial",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Red/orange roof is the useful aerial cue; closer façade reference still needed.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. 21 Britvegen panorama: target largely hidden behind retaining wall, fences and trees. Distant reddish roof not enough to verify full building.",
+      "sources": [
+        "https://www.openstreetmap.org/way/938012281",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7362485,7.1013723&heading=352",
+        "https://www.google.com/maps/@62.736943,7.101172,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 74,
+      "id": "976342249",
+      "name": "Unnamed transportation (OSM 976342249)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 49,
+      "location": {
+        "lat": 62.7701273,
+        "lon": 7.283297
+      },
+      "facade": "Grey metal workshop/transport building, low roof, white garage door, deep open canopy with thin pale columns. Rear volumes need confirmation.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Grey metal workshop/transport building, low roof, white garage door, deep open canopy with thin pale columns. Rear volumes need confirmation.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey workshop roof volumes",
+      "roofEvidence": {
+        "description": "Grey workshop roof volumes",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Grey workshop, white door and deep open canopy on thin pale columns.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976342249",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7704198,7.282373&heading=125",
+        "https://www.google.com/maps/@62.7701273,7.283297,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    },
+    {
+      "number": 75,
+      "id": "976346337",
+      "name": "Unnamed apartments (OSM 976346337)",
+      "group": "size-ranked-existing-survey",
+      "priorRank": 50,
+      "location": {
+        "lat": 62.735211,
+        "lon": 7.092935
+      },
+      "facade": "Mekvegen apartment block: white/light-grey panels, warm orange-brown timber bands, long white balcony/walkway rails, flat parapets. Roof unseen.",
+      "facadeEvidence": {
+        "status": "partial",
+        "capture": "2024-07",
+        "notes": "Mekvegen apartment block: white/light-grey panels, warm orange-brown timber bands, long white balcony/walkway rails, flat parapets. Roof unseen.",
+        "source": "molde-streetview-observations.json"
+      },
+      "roof": "Grey/light segmented roof",
+      "roofEvidence": {
+        "description": "Grey/light segmented roof",
+        "status": "observed-overview-only",
+        "source": "molde-aerial-3d-review.md",
+        "reviewDate": "2026-09-21",
+        "captureDate": null
+      },
+      "recognition": "Light panels, warm timber bands and long pale balcony/walkway rails.",
+      "status": "carried-forward-partial-survey",
+      "unknown": "Only the explicitly observed faces/roof sections are supported; other elevations, exact dimensions and calibrated colours remain unknown. ",
+      "sources": [
+        "https://www.openstreetmap.org/way/976346337",
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7354913,7.0926763&heading=157",
+        "https://www.google.com/maps/@62.735211,7.092935,18z/data=!3m1!1e3"
+      ],
+      "evidenceFiles": [
+        "molde-streetview-observations.json",
+        "molde-aerial-3d-review.md",
+        "molde-material-register.json"
+      ],
+      "currentModelType": "generic",
+      "reviewScope": "Imported from earlier documented survey; not newly revisited in this research pass."
+    }
+  ]
+}

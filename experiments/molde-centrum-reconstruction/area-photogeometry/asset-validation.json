@@ -1,0 +1,11 @@
+{
+  "tileBorderPairs": 87,
+  "matchingHeightKnotsPerEdge": 201,
+  "maxBorderGapM": 0.0,
+  "sourceLineRegistrationChecks": 2968,
+  "nonCollinear": true,
+  "maxTraceRoundTripErrorM": 0.00700273637728856,
+  "baseBytes": 893492,
+  "maxInitialBundleBytes": 3628326,
+  "totalBundleBytes": 10960822
+}

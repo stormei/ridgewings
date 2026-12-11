@@ -1,0 +1,57 @@
+{
+  "scope": "test scene, Norwegian summer wind-slope sun model only",
+  "reference": "MSFS clip at 19:06 from existing sun-1906-review.json",
+  "change": "World-anchored, continuously moving facet occupancy modulates the direct sun lobe into smaller bright groups and darker gaps. Broad wind-slope envelope and corrected solar-direction gate retained.",
+  "facetDomainsM": [
+    [
+      2.2,
+      0.65
+    ],
+    [
+      1,
+      1.7
+    ]
+  ],
+  "motion": "two continuous wind-relative drift fields with FFT-driven phase offsets; no per-frame random reseeding",
+  "filtering": {
+    "footprintTransitionInFacetCells": [
+      0.45,
+      2.4
+    ],
+    "unresolvedGain": 1,
+    "note": "Distant/subpixel glitter averages to the smooth light path rather than maintaining aliased white pixels."
+  },
+  "energy": {
+    "floor": 0.025,
+    "gain": 3.9,
+    "expectedGain": 1,
+    "assumption": "two approximately independent symmetric noise signals; statistical rather than per-frame exact energy conservation"
+  },
+  "comparisonControl": "Fine glitter checkbox returns to the smooth lobe without changing lighting, camera, waves or capture settings",
+  "performance": {
+    "extraRenderPasses": 0,
+    "extraFFTDispatches": 0,
+    "extraTextureLookups": 0,
+    "cost": "two analytic value-noise evaluations and derivatives in the direct-sun shader",
+    "settledFPS": {
+      "enabled": 60.0157,
+      "disabled": 59.994,
+      "finalEnabled": 60.0098
+    },
+    "limit": "Short live display-capped checks, not GPU-duration measurements"
+  },
+  "validation": {
+    "testsPassed": 40,
+    "build": "passed",
+    "webgpuErrors": 0,
+    "webglAttempts": 0,
+    "views": [
+      "sun-facing 150 m",
+      "off-axis 150 m"
+    ]
+  },
+  "limitations": [
+    "Procedural facet-group approximation, not a full stochastic microfacet renderer or exact MSFS reconstruction",
+    "Bright distant path remains smoother when its fine facets are unresolved"
+  ]
+}

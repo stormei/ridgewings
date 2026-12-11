@@ -1,0 +1,62 @@
+{
+  "75059232": [
+    {
+      "vertices": 2300,
+      "triangles": 4596,
+      "volumeM3": 26359.4391,
+      "nonmanifoldEdges": 0
+    }
+  ],
+  "393295964": [
+    {
+      "vertices": 474,
+      "triangles": 944,
+      "volumeM3": 7669.8054,
+      "nonmanifoldEdges": 0
+    }
+  ],
+  "393295969": [
+    {
+      "vertices": 294,
+      "triangles": 584,
+      "volumeM3": 2321.865,
+      "nonmanifoldEdges": 0
+    }
+  ],
+  "695652396": [
+    {
+      "vertices": 392,
+      "triangles": 780,
+      "volumeM3": 2011.4688,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "vertices": 84,
+      "triangles": 164,
+      "volumeM3": 198.7084,
+      "nonmanifoldEdges": 0
+    },
+    {
+      "vertices": 100,
+      "triangles": 196,
+      "volumeM3": 332.8664,
+      "nonmanifoldEdges": 0
+    }
+  ],
+  "183316787": [
+    {
+      "vertices": 1814,
+      "triangles": 3624,
+      "volumeM3": 21085.5998,
+      "nonmanifoldEdges": 0
+    }
+  ],
+  "183316786": [
+    {
+      "vertices": 316,
+      "triangles": 628,
+      "volumeM3": 2560.8277,
+      "nonmanifoldEdges": 0
+    }
+  ]
+}

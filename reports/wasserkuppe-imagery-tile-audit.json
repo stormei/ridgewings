@@ -1,0 +1,3625 @@
+{
+  "radiusKm": 120,
+  "overviewZoom": 11,
+  "overviewCount": 330,
+  "nativeScaleChecks": [
+    {
+      "state": "Hessen",
+      "lat": 50.56262540203406,
+      "lon": 9.156798073111426,
+      "tile": [
+        19,
+        275479,
+        176527
+      ]
+    },
+    {
+      "state": "Thüringen",
+      "lat": 50.874034094717466,
+      "lon": 10.79833193660491,
+      "tile": [
+        19,
+        277870,
+        175810
+      ]
+    },
+    {
+      "state": "Nordrhein-Westfalen",
+      "lat": 51.17148227547615,
+      "lon": 8.684947428101896,
+      "tile": [
+        19,
+        274792,
+        175122
+      ]
+    },
+    {
+      "state": "Bayern",
+      "lat": 49.99512462836114,
+      "lon": 10.241335557519108,
+      "tile": [
+        19,
+        277059,
+        177820
+      ]
+    },
+    {
+      "state": "Niedersachsen",
+      "lat": 51.43640747577019,
+      "lon": 9.839381087941266,
+      "tile": [
+        19,
+        276473,
+        174505
+      ]
+    },
+    {
+      "state": "Baden-Württemberg",
+      "lat": 49.605108630970214,
+      "lon": 9.561393497191878,
+      "tile": [
+        19,
+        276068,
+        178700
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 685,
+      "bytes": 88662,
+      "flat": false,
+      "sources": [
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 686,
+      "bytes": 108832,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 687,
+      "bytes": 161876,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 688,
+      "bytes": 161016,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 689,
+      "bytes": 161334,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 690,
+      "bytes": 154537,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 691,
+      "bytes": 152438,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 692,
+      "bytes": 153841,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 693,
+      "bytes": 158158,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1071,
+      "y": 694,
+      "bytes": 145574,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 684,
+      "bytes": 100250,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 685,
+      "bytes": 129672,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 686,
+      "bytes": 156200,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 687,
+      "bytes": 162502,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 688,
+      "bytes": 158988,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 689,
+      "bytes": 165227,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 690,
+      "bytes": 150221,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 691,
+      "bytes": 148785,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 692,
+      "bytes": 149860,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 693,
+      "bytes": 161975,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 694,
+      "bytes": 154914,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1072,
+      "y": 695,
+      "bytes": 163540,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 683,
+      "bytes": 118185,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 684,
+      "bytes": 127863,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 685,
+      "bytes": 161017,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 686,
+      "bytes": 162446,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 687,
+      "bytes": 161463,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 688,
+      "bytes": 160848,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 689,
+      "bytes": 167235,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 690,
+      "bytes": 154380,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 691,
+      "bytes": 146104,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 692,
+      "bytes": 151243,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 693,
+      "bytes": 155493,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 694,
+      "bytes": 151603,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 695,
+      "bytes": 156667,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 696,
+      "bytes": 160937,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1073,
+      "y": 697,
+      "bytes": 170589,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 682,
+      "bytes": 151537,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 683,
+      "bytes": 156718,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 684,
+      "bytes": 153020,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 685,
+      "bytes": 159402,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 686,
+      "bytes": 158887,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 687,
+      "bytes": 166339,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 688,
+      "bytes": 161642,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 689,
+      "bytes": 163204,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 690,
+      "bytes": 148432,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 691,
+      "bytes": 143857,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 692,
+      "bytes": 147429,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 693,
+      "bytes": 151171,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 694,
+      "bytes": 152806,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 695,
+      "bytes": 164056,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 696,
+      "bytes": 166964,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1074,
+      "y": 697,
+      "bytes": 165424,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 681,
+      "bytes": 141311,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 682,
+      "bytes": 156274,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 683,
+      "bytes": 152460,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 684,
+      "bytes": 154393,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 685,
+      "bytes": 160015,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 686,
+      "bytes": 162878,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 687,
+      "bytes": 161199,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 688,
+      "bytes": 165237,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 689,
+      "bytes": 164654,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 690,
+      "bytes": 155237,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 691,
+      "bytes": 154798,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 692,
+      "bytes": 160297,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 693,
+      "bytes": 154938,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 694,
+      "bytes": 154712,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 695,
+      "bytes": 155992,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 696,
+      "bytes": 155880,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 697,
+      "bytes": 158713,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1075,
+      "y": 698,
+      "bytes": 157467,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 681,
+      "bytes": 139126,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 682,
+      "bytes": 156040,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 683,
+      "bytes": 155987,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 684,
+      "bytes": 157881,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 685,
+      "bytes": 164175,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 686,
+      "bytes": 165871,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 687,
+      "bytes": 165424,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 688,
+      "bytes": 162936,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 689,
+      "bytes": 164559,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 690,
+      "bytes": 159905,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 691,
+      "bytes": 161231,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 692,
+      "bytes": 152650,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 693,
+      "bytes": 154492,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 694,
+      "bytes": 159546,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 695,
+      "bytes": 144191,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 696,
+      "bytes": 142331,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 697,
+      "bytes": 138697,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1076,
+      "y": 698,
+      "bytes": 156210,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 680,
+      "bytes": 147011,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Nordrhein-Westfalen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 681,
+      "bytes": 157117,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 682,
+      "bytes": 159026,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 683,
+      "bytes": 159770,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 684,
+      "bytes": 162120,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 685,
+      "bytes": 168958,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 686,
+      "bytes": 166276,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 687,
+      "bytes": 162353,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 688,
+      "bytes": 163657,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 689,
+      "bytes": 164635,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 690,
+      "bytes": 163771,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 691,
+      "bytes": 159857,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 692,
+      "bytes": 149291,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 693,
+      "bytes": 142027,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 694,
+      "bytes": 135151,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 695,
+      "bytes": 125554,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 696,
+      "bytes": 148516,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 697,
+      "bytes": 160660,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 698,
+      "bytes": 169738,
+      "flat": false,
+      "sources": [
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1077,
+      "y": 699,
+      "bytes": 168629,
+      "flat": false,
+      "sources": [
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 680,
+      "bytes": 155456,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 681,
+      "bytes": 157296,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 682,
+      "bytes": 164870,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 683,
+      "bytes": 153939,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 684,
+      "bytes": 157946,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 685,
+      "bytes": 159016,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 686,
+      "bytes": 160104,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 687,
+      "bytes": 160687,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 688,
+      "bytes": 152875,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 689,
+      "bytes": 165375,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 690,
+      "bytes": 157486,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 691,
+      "bytes": 159084,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 692,
+      "bytes": 141889,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 693,
+      "bytes": 134440,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 694,
+      "bytes": 137820,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 695,
+      "bytes": 151350,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 696,
+      "bytes": 165419,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 697,
+      "bytes": 165211,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 698,
+      "bytes": 161630,
+      "flat": false,
+      "sources": [
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1078,
+      "y": 699,
+      "bytes": 171017,
+      "flat": false,
+      "sources": [
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 680,
+      "bytes": 157488,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 681,
+      "bytes": 158449,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 682,
+      "bytes": 161352,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 683,
+      "bytes": 155100,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 684,
+      "bytes": 160022,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 685,
+      "bytes": 164627,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 686,
+      "bytes": 161398,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 687,
+      "bytes": 165181,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 688,
+      "bytes": 160347,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 689,
+      "bytes": 166245,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 690,
+      "bytes": 161892,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 691,
+      "bytes": 145925,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 692,
+      "bytes": 137574,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 693,
+      "bytes": 141684,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 694,
+      "bytes": 152227,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 695,
+      "bytes": 156105,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 696,
+      "bytes": 158250,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 697,
+      "bytes": 165362,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 698,
+      "bytes": 163686,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1079,
+      "y": 699,
+      "bytes": 170635,
+      "flat": false,
+      "sources": [
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 680,
+      "bytes": 161080,
+      "flat": false,
+      "sources": [
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 681,
+      "bytes": 156069,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 682,
+      "bytes": 153133,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 683,
+      "bytes": 157346,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 684,
+      "bytes": 162156,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 685,
+      "bytes": 165051,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 686,
+      "bytes": 156814,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 687,
+      "bytes": 157986,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 688,
+      "bytes": 153671,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 689,
+      "bytes": 164392,
+      "flat": false,
+      "sources": [
+        "Hessen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 690,
+      "bytes": 154716,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 691,
+      "bytes": 144167,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 692,
+      "bytes": 145872,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 693,
+      "bytes": 153800,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 694,
+      "bytes": 154392,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 695,
+      "bytes": 148465,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 696,
+      "bytes": 155044,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 697,
+      "bytes": 151120,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 698,
+      "bytes": 159920,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1080,
+      "y": 699,
+      "bytes": 167525,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 680,
+      "bytes": 154948,
+      "flat": false,
+      "sources": [
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 681,
+      "bytes": 150296,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 682,
+      "bytes": 135156,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 683,
+      "bytes": 145297,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 684,
+      "bytes": 156423,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 685,
+      "bytes": 149918,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 686,
+      "bytes": 138418,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 687,
+      "bytes": 138925,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 688,
+      "bytes": 138338,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 689,
+      "bytes": 143726,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 690,
+      "bytes": 145116,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 691,
+      "bytes": 134671,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 692,
+      "bytes": 142767,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 693,
+      "bytes": 156477,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 694,
+      "bytes": 158760,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 695,
+      "bytes": 152404,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 696,
+      "bytes": 156423,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 697,
+      "bytes": 153726,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 698,
+      "bytes": 159095,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1081,
+      "y": 699,
+      "bytes": 175946,
+      "flat": false,
+      "sources": [
+        "Bayern",
+        "Baden-Württemberg"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 680,
+      "bytes": 159234,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 681,
+      "bytes": 139487,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 682,
+      "bytes": 135570,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 683,
+      "bytes": 128853,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 684,
+      "bytes": 136174,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 685,
+      "bytes": 142113,
+      "flat": false,
+      "sources": [
+        "Hessen",
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 686,
+      "bytes": 135328,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 687,
+      "bytes": 144994,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 688,
+      "bytes": 135076,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 689,
+      "bytes": 133048,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 690,
+      "bytes": 144747,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 691,
+      "bytes": 152309,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 692,
+      "bytes": 148480,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 693,
+      "bytes": 147055,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 694,
+      "bytes": 157867,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 695,
+      "bytes": 154480,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 696,
+      "bytes": 156397,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 697,
+      "bytes": 146860,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 698,
+      "bytes": 149383,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1082,
+      "y": 699,
+      "bytes": 150276,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 680,
+      "bytes": 145430,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 681,
+      "bytes": 133235,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 682,
+      "bytes": 131474,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 683,
+      "bytes": 134111,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 684,
+      "bytes": 128577,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 685,
+      "bytes": 133539,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 686,
+      "bytes": 138394,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 687,
+      "bytes": 141198,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 688,
+      "bytes": 134518,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 689,
+      "bytes": 134066,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 690,
+      "bytes": 136318,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 691,
+      "bytes": 146035,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 692,
+      "bytes": 140738,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 693,
+      "bytes": 157101,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 694,
+      "bytes": 158592,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 695,
+      "bytes": 142297,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 696,
+      "bytes": 150715,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 697,
+      "bytes": 147565,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 698,
+      "bytes": 150218,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1083,
+      "y": 699,
+      "bytes": 147825,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 680,
+      "bytes": 146356,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Niedersachsen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 681,
+      "bytes": 135757,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 682,
+      "bytes": 132854,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 683,
+      "bytes": 129220,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 684,
+      "bytes": 129908,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 685,
+      "bytes": 128612,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 686,
+      "bytes": 136028,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 687,
+      "bytes": 123481,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 688,
+      "bytes": 132009,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 689,
+      "bytes": 129171,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 690,
+      "bytes": 139800,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 691,
+      "bytes": 137864,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 692,
+      "bytes": 143514,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 693,
+      "bytes": 149576,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 694,
+      "bytes": 154129,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 695,
+      "bytes": 146460,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 696,
+      "bytes": 152369,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 697,
+      "bytes": 148278,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 698,
+      "bytes": 150852,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1084,
+      "y": 699,
+      "bytes": 147747,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 681,
+      "bytes": 139629,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 682,
+      "bytes": 132965,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 683,
+      "bytes": 130374,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 684,
+      "bytes": 127650,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 685,
+      "bytes": 123881,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 686,
+      "bytes": 127206,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 687,
+      "bytes": 128408,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 688,
+      "bytes": 129406,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 689,
+      "bytes": 128061,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 690,
+      "bytes": 143312,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 691,
+      "bytes": 153646,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 692,
+      "bytes": 149372,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 693,
+      "bytes": 156462,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 694,
+      "bytes": 151537,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 695,
+      "bytes": 157341,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 696,
+      "bytes": 154604,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 697,
+      "bytes": 155230,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1085,
+      "y": 698,
+      "bytes": 153943,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 682,
+      "bytes": 135925,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 683,
+      "bytes": 130745,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 684,
+      "bytes": 126390,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 685,
+      "bytes": 138608,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 686,
+      "bytes": 131748,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 687,
+      "bytes": 134415,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 688,
+      "bytes": 137442,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 689,
+      "bytes": 139091,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 690,
+      "bytes": 146347,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 691,
+      "bytes": 156241,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 692,
+      "bytes": 160669,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 693,
+      "bytes": 164579,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 694,
+      "bytes": 158974,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 695,
+      "bytes": 150287,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 696,
+      "bytes": 155424,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 697,
+      "bytes": 153657,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1086,
+      "y": 698,
+      "bytes": 160227,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 682,
+      "bytes": 133108,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 683,
+      "bytes": 131813,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 684,
+      "bytes": 129656,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 685,
+      "bytes": 130477,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 686,
+      "bytes": 135003,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 687,
+      "bytes": 142591,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 688,
+      "bytes": 143486,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 689,
+      "bytes": 145176,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 690,
+      "bytes": 149057,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 691,
+      "bytes": 154443,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 692,
+      "bytes": 157869,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 693,
+      "bytes": 156975,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 694,
+      "bytes": 158886,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 695,
+      "bytes": 157419,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 696,
+      "bytes": 152448,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1087,
+      "y": 697,
+      "bytes": 157429,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 683,
+      "bytes": 125590,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 684,
+      "bytes": 127585,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 685,
+      "bytes": 133040,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 686,
+      "bytes": 137313,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 687,
+      "bytes": 139164,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 688,
+      "bytes": 147774,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 689,
+      "bytes": 149833,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 690,
+      "bytes": 160653,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 691,
+      "bytes": 159592,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 692,
+      "bytes": 158406,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 693,
+      "bytes": 155926,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 694,
+      "bytes": 159847,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 695,
+      "bytes": 157566,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1088,
+      "y": 696,
+      "bytes": 156882,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 685,
+      "bytes": 140887,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 686,
+      "bytes": 144340,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 687,
+      "bytes": 146212,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 688,
+      "bytes": 141736,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 689,
+      "bytes": 146112,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 690,
+      "bytes": 145548,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 691,
+      "bytes": 144669,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 692,
+      "bytes": 153633,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 693,
+      "bytes": 157438,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1089,
+      "y": 694,
+      "bytes": 151961,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1090,
+      "y": 687,
+      "bytes": 141037,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1090,
+      "y": 688,
+      "bytes": 145166,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1090,
+      "y": 689,
+      "bytes": 146110,
+      "flat": false,
+      "sources": [
+        "Thüringen"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1090,
+      "y": 690,
+      "bytes": 145529,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1090,
+      "y": 691,
+      "bytes": 161427,
+      "flat": false,
+      "sources": [
+        "Thüringen",
+        "Bayern"
+      ]
+    },
+    {
+      "z": 11,
+      "x": 1090,
+      "y": 692,
+      "bytes": 162185,
+      "flat": false,
+      "sources": [
+        "Bayern"
+      ]
+    },
+    {
+      "z": 19,
+      "x": 275479,
+      "y": 176527,
+      "bytes": 124029,
+      "flat": false,
+      "sources": []
+    },
+    {
+      "z": 19,
+      "x": 277870,
+      "y": 175810,
+      "bytes": 116734,
+      "flat": false,
+      "sources": []
+    },
+    {
+      "z": 19,
+      "x": 274792,
+      "y": 175122,
+      "bytes": 59114,
+      "flat": false,
+      "sources": []
+    },
+    {
+      "z": 19,
+      "x": 277059,
+      "y": 177820,
+      "bytes": 128691,
+      "flat": false,
+      "sources": []
+    },
+    {
+      "z": 19,
+      "x": 276473,
+      "y": 174505,
+      "bytes": 127071,
+      "flat": false,
+      "sources": []
+    },
+    {
+      "z": 19,
+      "x": 276068,
+      "y": 178700,
+      "bytes": 134325,
+      "flat": false,
+      "sources": []
+    }
+  ],
+  "failed": [],
+  "access": "Anonymous public WMS GetMap. No order, account, email or approval.",
+  "limitations": [
+    "Overview grid verifies continuous regional imagery at z11, not every native-resolution pixel.",
+    "State boundaries are approximate; acquisition-date and colour seams remain in source imagery.",
+    "Full native-resolution region is not predownloaded; detail is cached on demand."
+  ],
+  "overviewTransparentPixelsInsideCircle": 171,
+  "overviewTilesWithTransparencyInsideCircle": [
+    {
+      "x": 1078,
+      "y": 698,
+      "pixels": 171
+    }
+  ],
+  "nearWhiteChecks": [
+    {
+      "x": 1080,
+      "y": 682,
+      "pixels": 648
+    },
+    {
+      "x": 1080,
+      "y": 683,
+      "pixels": 200
+    },
+    {
+      "x": 1080,
+      "y": 685,
+      "pixels": 16
+    },
+    {
+      "x": 1080,
+      "y": 686,
+      "pixels": 1032
+    },
+    {
+      "x": 1080,
+      "y": 687,
+      "pixels": 1202
+    },
+    {
+      "x": 1080,
+      "y": 688,
+      "pixels": 1479
+    },
+    {
+      "x": 1081,
+      "y": 683,
+      "pixels": 1153
+    },
+    {
+      "x": 1081,
+      "y": 684,
+      "pixels": 1250
+    },
+    {
+      "x": 1081,
+      "y": 685,
+      "pixels": 1609
+    },
+    {
+      "x": 1081,
+      "y": 686,
+      "pixels": 1089
+    },
+    {
+      "x": 1081,
+      "y": 687,
+      "pixels": 164
+    },
+    {
+      "x": 1081,
+      "y": 688,
+      "pixels": 413
+    },
+    {
+      "x": 1081,
+      "y": 689,
+      "pixels": 875
+    },
+    {
+      "x": 1082,
+      "y": 683,
+      "pixels": 205
+    },
+    {
+      "x": 1082,
+      "y": 684,
+      "pixels": 586
+    },
+    {
+      "x": 1082,
+      "y": 685,
+      "pixels": 320
+    },
+    {
+      "x": 1086,
+      "y": 689,
+      "pixels": 22
+    }
+  ],
+  "overviewFullyMissingPixelsInsideCircle": 0,
+  "overviewPixelsInsideCircle": 19118235,
+  "overviewMissingTiles": [],
+  "joinRepair": {
+    "rawMissingPixelsInsideCircle": 1060,
+    "overviewPixelsInsideCircle": 19118235,
+    "rawMissingPercent": 0.005544444871610795,
+    "method": "Neighbouring RGB photo pixels interpolated into narrow transparent joins, up to four output pixels. Genuine source pixels are unchanged.",
+    "remainingFullyMissingPixelsInsideCircle": 0
+  }
+}

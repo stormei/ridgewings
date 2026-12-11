@@ -1,0 +1,21 @@
+{
+  "frozenUtc": "2026-12-11T16:59:08.378968+00:00",
+  "protocolAndDevelopmentSha256": {
+    "experiments/atmospheric-physics-challenge/thermal-followup/cloud-base-repair/proposed-protocol.md": "24ac70c5cb9c540e21d6126a942e1f394c1648daa1c63bbddc028aa807558c42",
+    "experiments/atmospheric-physics-challenge/thermal-followup/cloud-base-repair/reserved-inputs.json": "68ea52167697a0b5ada13e8652d06d8318e879690f4f3996269e6f13195061e6",
+    "experiments/atmospheric-physics-challenge/thermal-followup/low-cloud-holdout/evaluate.py": "e6cb72aa9c1648e55c0a98c1144483038d3418e94d00c588f5e5ed369895acaa",
+    "experiments/atmospheric-physics-challenge/thermal-followup/low-cloud-holdout/field-model.mjs": "709cf7b7da7215e7bdc1cd3183947ec9f2f664e4ad67c8edba343bdf37c7e175",
+    "experiments/atmospheric-physics-challenge/thermal-followup/low-cloud-holdout/result.json": "d6e81f2d7d070fa3cfacf6abca24601dbb45999115069c4bc997156af6829fec",
+    "experiments/atmospheric-physics-challenge/thermal-followup/fresh-validation/campaign-result.json": "edcb85dea72475fa85ef19d052673c6144fc414e85043af6051d45e5b2693bc2",
+    "/private/tmp/flightline-low-cloud.TYsage/sealed/sealed-20210710-model-input.json": "3c363591a69a2735bbc5fb667033b51a193656cf92f3c16b32a94ac7ad680db0",
+    "/private/tmp/flightline-thermal-fresh.n1w8Hf/sealed-campaign/sealed-20210603-model-input.json": "ecf6da13b48aa8a6789e55b67440e7b94f89ecc0edea33af0c159e4a0bcdc13a"
+  },
+  "reservedInputSha256Verified": 45,
+  "variantEntrainmentPerM": [
+    0.001,
+    0.002,
+    0.003
+  ],
+  "analyticControlEntrainmentPerM": 0,
+  "reservedTargetsDecoded": false
+}

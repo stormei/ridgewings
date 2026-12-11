@@ -1,0 +1,153 @@
+{
+  "reference": "https://www.youtube.com/watch?v=TM8mD6aZIpE",
+  "inspectedSequences": [
+    "5:12\u20135:15 float flying",
+    "15:50\u201315:57 lake surface"
+  ],
+  "scope": "test scene only; artistic approximation, no proprietary implementation claim",
+  "limitations": [
+    "different terrain/weather/lighting from clip",
+    "no floatplane wake/spray or bathymetry added"
+  ],
+  "validation": {
+    "testsPassed": 30,
+    "build": "passed",
+    "runtimeErrors": 0,
+    "webglAttempts": 0,
+    "reference": {
+      "view": "water",
+      "fps": 59.998,
+      "renderCalls": 17,
+      "fftRenderCalls": 2,
+      "reflectionRenderCalls": 6,
+      "cpuFrameSubmissionMs": 5.1393
+    },
+    "video": {
+      "view": "water",
+      "fps": 59.994,
+      "renderCalls": 17,
+      "fftRenderCalls": 2,
+      "reflectionRenderCalls": 6,
+      "cpuFrameSubmissionMs": 5.215
+    },
+    "gpuTimestamps": "unavailable; CPU samples are not GPU time; single settled 1-second windows, not a controlled benchmark"
+  },
+  "refinement": {
+    "changes": [
+      "longer phase blend cells and gentler spatial warp retain propagating crests",
+      "dispersion speed adjusted to wavelength scale; subtle continuous wind-axis drift",
+      "slightly stronger coarse ripple band and reduced directional spread",
+      "bounded continuous reflection offsets replace fade back to flat mirror"
+    ],
+    "comparisonMode": "video-v1 (Video lake \u00b7 previous)",
+    "testSceneOnly": true,
+    "checks": {
+      "tests": 30,
+      "build": "passed",
+      "runtimeErrors": 0,
+      "webglAttempts": 0
+    },
+    "performance": {
+      "method": "Sequential settled one-second live samples, same camera, 7 knots, reflections on. Presentation is capped near 60 FPS. CPU submission is not GPU duration.",
+      "previous": {
+        "fps": 59.9921,
+        "frameCpuMs": 5.1656,
+        "fftCpuMs": 0.1049,
+        "reflectionCpuMs": 2.7852
+      },
+      "refined": {
+        "fps": 59.994,
+        "frameCpuMs": 5.6133,
+        "fftCpuMs": 0.09,
+        "reflectionCpuMs": 3.0033
+      },
+      "both": {
+        "frameRenderCalls": 17,
+        "fftRenderCalls": 2,
+        "reflectionRenderCalls": 6
+      },
+      "additionalTextureSamples": 0,
+      "gpuTiming": "unavailable; no claim of identical GPU time"
+    }
+  },
+  "displacement": {
+    "scope": "Video lake preset only, checkbox reverts to original flat mesh",
+    "method": "three analytic gravity waves beneath existing FFT normals; native vertex displacement",
+    "wavelengthsM": [
+      7,
+      11.3,
+      5.1
+    ],
+    "peakBoundMAt7Knots": 0.074,
+    "peakBoundMAtHighWind": 0.1036,
+    "geometry": {
+      "vertices": 16641,
+      "triangles": 32768,
+      "nearSpacingM": 1,
+      "fadeRadiusM": [
+        24,
+        48
+      ]
+    },
+    "performance": {
+      "displaced": {
+        "fps": 59.998,
+        "cpuFrameMs": 5.1721
+      },
+      "flat": {
+        "fps": 59.994,
+        "cpuFrameMs": 5.1767
+      },
+      "laterDisplacedCpuFrameMs": 5.5328,
+      "renderCallsBoth": 17,
+      "gpuTiming": "unavailable; capped live samples, not a GPU benchmark"
+    },
+    "checks": {
+      "tests": 30,
+      "build": "passed",
+      "runtimeErrors": 0,
+      "webglAttempts": 0
+    },
+    "limitations": [
+      "planar reflection approximation",
+      "no wave breaking, wave self-reflections, buoyancy or wakes"
+    ]
+  },
+  "crestReflections": {
+    "scope": "test scene Video lake only, toggle Wave reflections",
+    "changes": [
+      "mirror displaced surface origin for initial capture UV",
+      "intersect reflected ray with captured view-depth plane",
+      "project sky as a direction at infinity",
+      "coherent crest macro normal with 65% fine-ripple normal contribution"
+    ],
+    "limitations": [
+      "single captured depth layer; no hidden geometry recovery or wave self-reflections",
+      "artistic normal weighting and bounded UV shift"
+    ],
+    "performance": {
+      "method": "Sequential settled one-second live samples, one flight preview, Water level, 7 knots. Extra evaluation tab closed before comparison.",
+      "old": {
+        "fps": 60.0039,
+        "cpuFrameMs": 5.0869
+      },
+      "new": {
+        "fps": 60.0453,
+        "cpuFrameMs": 5.3426
+      },
+      "newEarlierCpuFrameMs": 5.2183,
+      "frameRenderCallsBoth": 17,
+      "reflectionRenderCallsBoth": 6,
+      "fftRenderCallsBoth": 2,
+      "addedTextureLookups": 0,
+      "gpuTimings": "unavailable; capped FPS does not prove identical GPU duration",
+      "excluded": "two concurrent preview samples, approximately 48\u201353 FPS"
+    },
+    "checks": {
+      "existingTests": 30,
+      "build": "passed",
+      "webgpuErrors": 0,
+      "webglAttempts": 0
+    }
+  }
+}

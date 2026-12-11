@@ -1,0 +1,87 @@
+{
+  "projectId": 6648,
+  "indexSha256": "9844e314c0b4501eacd2f6cd5a662b1c8960d0a76b73b77fbfaa874a204ce248",
+  "tileEnvelopeOnly": true,
+  "contextBufferM": 25,
+  "horizontalCrs": "EPSG:25832",
+  "results": [
+    {
+      "osmId": 74887533,
+      "footprintAreaM2": 16793.7,
+      "footprintEnvelopeCoveragePct": 99.989,
+      "contextEnvelopeCoveragePct": 99.988,
+      "indices": [
+        "32-05-485-199-13-10.copc",
+        "32-05-485-199-13-11.copc"
+      ],
+      "footprintBoundsUtm32M": [
+        405272.59,
+        6957182.95,
+        405427.81,
+        6957306.59
+      ]
+    },
+    {
+      "osmId": 88452674,
+      "footprintAreaM2": 2466.1,
+      "footprintEnvelopeCoveragePct": 100.0,
+      "contextEnvelopeCoveragePct": 100.0,
+      "indices": [
+        "32-05-485-199-13-00.copc"
+      ],
+      "footprintBoundsUtm32M": [
+        405106.5,
+        6957180.21,
+        405167.82,
+        6957256.39
+      ]
+    },
+    {
+      "osmId": 230972703,
+      "footprintAreaM2": 79.0,
+      "footprintEnvelopeCoveragePct": 100.0,
+      "contextEnvelopeCoveragePct": 100.0,
+      "indices": [
+        "32-05-485-199-24-00.copc"
+      ],
+      "footprintBoundsUtm32M": [
+        405956.0,
+        6957741.56,
+        405966.78,
+        6957752.27
+      ]
+    },
+    {
+      "osmId": 310662273,
+      "footprintAreaM2": 1346.3,
+      "footprintEnvelopeCoveragePct": 99.959,
+      "contextEnvelopeCoveragePct": 99.977,
+      "indices": [
+        "32-05-485-199-24-10.copc",
+        "32-05-485-199-24-00.copc"
+      ],
+      "footprintBoundsUtm32M": [
+        405961.44,
+        6957757.14,
+        406024.6,
+        6957806.31
+      ]
+    },
+    {
+      "osmId": 339193542,
+      "footprintAreaM2": 3778.0,
+      "footprintEnvelopeCoveragePct": 99.986,
+      "contextEnvelopeCoveragePct": 99.989,
+      "indices": [
+        "32-05-485-199-25-11.copc",
+        "32-05-485-199-25-01.copc"
+      ],
+      "footprintBoundsUtm32M": [
+        405937.41,
+        6958577.52,
+        406092.31,
+        6958612.95
+      ]
+    }
+  ]
+}

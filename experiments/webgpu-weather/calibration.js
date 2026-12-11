@@ -1,0 +1,14 @@
+// A small serialized bridge between the two Three.js versions. Only the lab uses it.
+const encode=value=>value?.isVector2||value?.isVector3||value?.isVector4?value.toArray():['number','boolean','string'].includes(typeof value)?value:undefined;
+const layerKeys=['channel','altitude','height','densityScale','shapeAmount','shapeDetailAmount','weatherExponent','shapeAlteringBias','coverageFilterWidth','shadow'];
+export function captureCalibration(scene,env,renderer,effect,state){
+ const parameters=Object.fromEntries(Object.entries(effect.parameterUniforms).map(([key,node])=>[key,encode(node.value)]).filter(([,value])=>value!==undefined));
+ const properties=Object.fromEntries(['skyLightScale','groundBounceScale','powderScale','powderExponent','scatterAnisotropy1','scatterAnisotropy2','scatterAnisotropyMix'].map(key=>[key,effect[key]]));
+ const march=Object.fromEntries(['maxIterationCount','minStepSize','maxStepSize','maxRayDistance','perspectiveStepScale','minDensity','minExtinction','minTransmittance','multiScatteringOctaves','maxIterationCountToGround','maxIterationCountToSun','minSecondaryStepSize','secondaryStepScale'].map(key=>[key,effect.clouds[key]]));
+ const layers=effect.cloudLayers.map(layer=>({...Object.fromEntries(layerKeys.map(key=>[key,layer[key]])),densityProfile:{...layer.densityProfile}}));
+ const lights=scene.children.filter(object=>object.isLight).map(light=>({type:light.type,color:light.color.toArray(),intensity:light.intensity,groundColor:light.groundColor?.toArray(),position:light.position.toArray(),target:light.target?.position.toArray()}));
+ let sky;scene.traverse(object=>{const u=object.material?.uniforms;if(u?.uHorizon&&u?.uGolden&&u?.sunDirection)sky={horizon:u.uHorizon.value.toArray(),warm:u.uWarmHorizon.value.toArray(),golden:u.uGolden.value};});
+ const channelCoverage=effect.cloudsPass.currentMaterial.uniforms.cloudLayerCoverage?.value;
+ return {revision:3,weather:{quality:state.quality,coverage:state.coverage,hour:state.hour},parameters,properties,march,layers,lights,sky,sun:env.sunDirection.toArray(),exposure:renderer.toneMappingExposure,coverage:channelCoverage?channelCoverage.x:parameters.coverage,features:{shapeDetail:effect.shapeDetail,turbulence:effect.turbulence,lightShafts:effect.lightShafts,haze:effect.haze,accurateSunSkyLight:effect.clouds.accurateSunSkyLight,accuratePhaseFunction:effect.clouds.accuratePhaseFunction},shadow:{...Object.fromEntries(['cascadeCount','maxFar','fade','splitLambda','maxIterationCount','minStepSize','maxStepSize','minTransmittance','opticalDepthTailScale'].map(key=>[key,effect.shadow[key]])),mapSize:effect.shadow.mapSize.toArray()}};
+}
+export function assignUniform(node,value){if(!node||value===undefined)return;if(Array.isArray(value)&&node.value?.fromArray)node.value.fromArray(value);else node.value=value;}

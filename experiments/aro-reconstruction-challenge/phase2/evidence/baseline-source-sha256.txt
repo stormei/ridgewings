@@ -1,0 +1,3 @@
+c388e4bf18ea024bbed1c0db4f1aeeec29399afd03d713a4d3054a766234e2a6  game.js
+37c51efebc850a14a76582132c1e488d934e76279a77d905bc59c5a2f082ed76  gameplay-coast-mask.js
+d794650adbe2040d3091bf8866b1dd1c05b645696114bf45a5f97b3efbefe25a  molde-airport-buildings.js

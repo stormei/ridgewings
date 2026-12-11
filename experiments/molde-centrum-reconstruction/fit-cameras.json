@@ -1,0 +1,105 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "projection": "perspective",
+  "worldOrigin": {
+    "lat": 62.745594,
+    "lon": 7.267617,
+    "elevationM": 3
+  },
+  "views": [
+    {
+      "id": "F01",
+      "label": "Storgata toward the town hall square",
+      "eye": [
+        -5592.658,
+        9,
+        925.514
+      ],
+      "target": [
+        -5558.503,
+        9,
+        906.59
+      ],
+      "fov": 55
+    },
+    {
+      "id": "F02",
+      "label": "Storgata from the east",
+      "eye": [
+        -5415.254,
+        9,
+        870.968
+      ],
+      "target": [
+        -5463.174,
+        9,
+        881.654
+      ],
+      "fov": 53
+    },
+    {
+      "id": "F03",
+      "label": "Rådhusplassen toward Torget",
+      "eye": [
+        -5555.444,
+        20,
+        884.326
+      ],
+      "target": [
+        -5548.307,
+        5,
+        975.608
+      ],
+      "fov": 54
+    },
+    {
+      "id": "F04",
+      "label": "Torget and the quay from the fjord",
+      "eye": [
+        -5538.621,
+        11,
+        1093.608
+      ],
+      "target": [
+        -5560.032,
+        10,
+        950.005
+      ],
+      "fov": 54
+    },
+    {
+      "id": "F05",
+      "label": "Sjøfronten east and the promenade",
+      "eye": [
+        -5347.963,
+        7,
+        1017.91
+      ],
+      "target": [
+        -5351.022,
+        4,
+        935.533
+      ],
+      "fov": 55
+    },
+    {
+      "id": "F06",
+      "label": "Storgata and Sjøfronten low approach",
+      "eye": [
+        -5399.451,
+        122,
+        1307.342
+      ],
+      "target": [
+        -5505.486,
+        12,
+        972.269
+      ],
+      "fov": 51
+    }
+  ]
+}

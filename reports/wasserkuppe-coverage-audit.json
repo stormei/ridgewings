@@ -1,0 +1,54 @@
+{
+  "centre": {
+    "lat": 50.498772,
+    "lon": 9.954028
+  },
+  "radiusKm": 120,
+  "areaKm2": 45238.91646976132,
+  "states": [
+    {
+      "state": "Hessen",
+      "areaKm2": 17169.062386414083,
+      "percent": 37.95197525981918
+    },
+    {
+      "state": "Thüringen",
+      "areaKm2": 11574.021030605394,
+      "percent": 25.58421362355511
+    },
+    {
+      "state": "Nordrhein-Westfalen",
+      "areaKm2": 185.83753607622344,
+      "percent": 0.41079130664069136
+    },
+    {
+      "state": "Bayern",
+      "areaKm2": 13883.205827901204,
+      "percent": 30.6886347226752
+    },
+    {
+      "state": "Niedersachsen",
+      "areaKm2": 904.8604170757943,
+      "percent": 2.0001814536840703
+    },
+    {
+      "state": "Baden-Württemberg",
+      "areaKm2": 1521.9292716885516,
+      "percent": 3.3642036336255803
+    }
+  ],
+  "outsideGermanyKm2": 0.0,
+  "source": "BGR public state boundary service; approximate map-scale geometry",
+  "coverageStatus": "All 330 z11 overview tiles intersecting the 120 km circle and six z19 representative detail checks downloaded anonymously. No fully missing overview pixels remain inside the circle after narrow state-join resampling. Native-resolution coverage is not audited pixel by pixel.",
+  "sample": "Unmodified Hessen DOP20 RGB WMS imagery; see source-data/wasserkuppe/sample-manifest.json",
+  "downloadMethod": "Anonymous public WMS GetMap; automatic local disk cache. No ordering, registration, email or approval.",
+  "imageryAudit": "reports/wasserkuppe-imagery-tile-audit.json",
+  "sourceLicences": {
+    "Hessen": "HVBG unrestricted free reuse",
+    "Bayern": "CC BY 4.0",
+    "Thüringen": "CC BY 4.0 (© GDI-Th)",
+    "Baden-Württemberg": "dl-de/by-2-0",
+    "Niedersachsen": "CC BY 4.0 (LGLN, 2026)",
+    "Nordrhein-Westfalen": "dl-de/zero-2-0"
+  }
+}

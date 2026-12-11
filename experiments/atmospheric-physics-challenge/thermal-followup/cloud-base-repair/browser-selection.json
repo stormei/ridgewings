@@ -1,0 +1,12 @@
+{
+  "browserCandidate": "ada1b8c04beeda939d0ab388eaabcae7905a4546",
+  "entrainmentMInverse": 0.001,
+  "absoluteDevelopmentCloudBaseErrorM": 5.69287109375,
+  "preparedUtc": "2026-12-11T17:06:37.995978+00:00",
+  "availableEligibleRevisions": [
+    "ada1b8c04beeda939d0ab388eaabcae7905a4546",
+    "a65b0b9ee0fabcf5a3b6fbb9909d5619243e86ad"
+  ],
+  "rationale": "Prefer the smallest observed July cloud-base error among variants passing the synthetic, both wind, cloud-base and regression gates. Both shortlisted variants tie on the development wind profile scores.",
+  "reservationsOpened": false
+}

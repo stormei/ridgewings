@@ -1,0 +1,1120 @@
+{
+  "scope": "Molde urban-area candidate bounds: 7.04–7.32 E, 62.728–62.775 N. Ranked by gross mapped footprint, not total floor area or height; courtyards included. Ways and building multipolygons; remaining overlaps require review.",
+  "source": "Geofabrik Vestlandet 2026-09-20 / OpenStreetMap contributors, ODbL 1.0",
+  "excluded": [],
+  "buildings": [
+    {
+      "rank": 1,
+      "id": 183284347,
+      "name": "Glamox",
+      "type": "industrial",
+      "areaM2": 20353,
+      "lat": 62.7387125,
+      "lon": 7.189106,
+      "tags": {
+        "building": "industrial",
+        "building:levels": "3",
+        "name": "Glamox",
+        "ref:bygningsnr": "10082048"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7388717,7.1898293&heading=244",
+      "osm": "https://www.openstreetmap.org/way/183284347",
+      "roadView": {
+        "lat": 62.7388717,
+        "lon": 7.1898293,
+        "heading": 244,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 2,
+      "id": 647795086,
+      "name": "Asko",
+      "type": "warehouse",
+      "areaM2": 13279,
+      "lat": 62.7708555,
+      "lon": 7.288795,
+      "tags": {
+        "building": "warehouse",
+        "name": "Asko",
+        "ref:bygningsnr": "13462305"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7713306,7.2873007&heading=125",
+      "osm": "https://www.openstreetmap.org/way/647795086",
+      "roadView": {
+        "lat": 62.7713306,
+        "lon": 7.2873007,
+        "heading": 125,
+        "road": "Årøsetervegen"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "r13126942",
+      "name": "Roseby",
+      "type": "retail",
+      "areaM2": 12417,
+      "lat": 62.739065,
+      "lon": 7.1792,
+      "tags": {
+        "building": "retail",
+        "name": "Roseby",
+        "opening_hours": "Mo-Fr 10:00-20:00; Sa 10:00-18:00",
+        "ref:bygningsnr": "10093767;10089220",
+        "shop": "mall",
+        "wheelchair": "yes",
+        "wikidata": "Q19386957"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7394489,7.1793631&heading=191",
+      "osm": "https://www.openstreetmap.org/relation/13126942",
+      "roadView": {
+        "lat": 62.7394489,
+        "lon": 7.1793631,
+        "heading": 191,
+        "road": "Lingedalsvegen"
+      }
+    },
+    {
+      "rank": 4,
+      "id": 182591921,
+      "name": "Unnamed industrial (OSM 182591921)",
+      "type": "industrial",
+      "areaM2": 8856,
+      "lat": 62.746857,
+      "lon": 7.249872,
+      "tags": {
+        "building": "industrial",
+        "ref:bygningsnr": "10087260"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7473186,7.2494748&heading=158",
+      "osm": "https://www.openstreetmap.org/way/182591921",
+      "roadView": {
+        "lat": 62.7473186,
+        "lon": 7.2494748,
+        "heading": 158,
+        "road": "Tennstikkvegen"
+      }
+    },
+    {
+      "rank": 5,
+      "id": 976350862,
+      "name": "Molde Storsenter",
+      "type": "retail",
+      "areaM2": 7425,
+      "lat": 62.737854,
+      "lon": 7.1841675,
+      "tags": {
+        "building": "retail",
+        "name": "Molde Storsenter",
+        "opening_hours": "Mo-Fr 10:00-20:00; Sa 10:00-18:00",
+        "ref:bygningsnr": "300065888",
+        "shop": "mall",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7383237,7.1838001&heading=160",
+      "osm": "https://www.openstreetmap.org/way/976350862",
+      "roadView": {
+        "lat": 62.7383237,
+        "lon": 7.1838001,
+        "heading": 160,
+        "road": "Oscar Hanssens veg"
+      }
+    },
+    {
+      "rank": 6,
+      "id": 976348116,
+      "name": "Unnamed school (OSM 976348116)",
+      "type": "school",
+      "areaM2": 5911,
+      "lat": 62.7445025,
+      "lon": 7.1912564,
+      "tags": {
+        "building": "school",
+        "ref:bygningsnr": "300536432"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7447862,7.1910663&heading=163",
+      "osm": "https://www.openstreetmap.org/way/976348116",
+      "roadView": {
+        "lat": 62.7447862,
+        "lon": 7.1910663,
+        "heading": 163,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "r13126943",
+      "name": "Unnamed hospital (OSM r13126943)",
+      "type": "hospital",
+      "areaM2": 5835,
+      "lat": 62.7368835,
+      "lon": 7.1382965,
+      "tags": {
+        "building": "hospital",
+        "building:levels": "6",
+        "ref:bygningsnr": "10086213",
+        "wheelchair": "yes"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7370374,7.1375942&heading=116",
+      "osm": "https://www.openstreetmap.org/relation/13126943",
+      "roadView": {
+        "lat": 62.7370374,
+        "lon": 7.1375942,
+        "heading": 116,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 8,
+      "id": 173353997,
+      "name": "Elmobygget",
+      "type": "commercial",
+      "areaM2": 5562,
+      "lat": 62.7688119,
+      "lon": 7.2782029,
+      "tags": {
+        "building": "commercial",
+        "man_made": "building",
+        "name": "Elmobygget",
+        "ref:bygningsnr": "10084598"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7690081,7.277576&heading=124",
+      "osm": "https://www.openstreetmap.org/way/173353997",
+      "roadView": {
+        "lat": 62.7690081,
+        "lon": 7.277576,
+        "heading": 124,
+        "road": "Gammelseterlia"
+      }
+    },
+    {
+      "rank": 9,
+      "id": 173360542,
+      "name": "Unnamed warehouse (OSM 173360542)",
+      "type": "warehouse",
+      "areaM2": 5476,
+      "lat": 62.7721585,
+      "lon": 7.2836325,
+      "tags": {
+        "building": "warehouse",
+        "man_made": "building",
+        "ref:bygningsnr": "16009733"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7720419,7.2839828&heading=306",
+      "osm": "https://www.openstreetmap.org/way/173360542",
+      "roadView": {
+        "lat": 62.7720419,
+        "lon": 7.2839828,
+        "heading": 306,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 10,
+      "id": 121271819,
+      "name": "Træffhuset",
+      "type": "sports_centre",
+      "areaM2": 5465,
+      "lat": 62.7411935,
+      "lon": 7.149652,
+      "tags": {
+        "building": "sports_centre",
+        "leisure": "sports_centre",
+        "name": "Træffhuset",
+        "owner": "Molde kommune",
+        "ref:anlegg": "52865",
+        "ref:bygningsnr": "21778516",
+        "sport": "multi"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7408828,7.148838&heading=50",
+      "osm": "https://www.openstreetmap.org/way/121271819",
+      "roadView": {
+        "lat": 62.7408828,
+        "lon": 7.148838,
+        "heading": 50,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 11,
+      "id": 172567329,
+      "name": "Molde Storsenter",
+      "type": "retail",
+      "areaM2": 4892,
+      "lat": 62.738144,
+      "lon": 7.1865675,
+      "tags": {
+        "building": "retail",
+        "name": "Molde Storsenter",
+        "ref:bygningsnr": "300065889",
+        "shop": "mall"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7382859,7.1874773&heading=251",
+      "osm": "https://www.openstreetmap.org/way/172567329",
+      "roadView": {
+        "lat": 62.7382859,
+        "lon": 7.1874773,
+        "heading": 251,
+        "road": "Sofus Jørgensens veg"
+      }
+    },
+    {
+      "rank": 12,
+      "id": 375783901,
+      "name": "Idrettens hus Molde",
+      "type": "sports_centre",
+      "areaM2": 4599,
+      "lat": 62.7401145,
+      "lon": 7.152365,
+      "tags": {
+        "building": "sports_centre",
+        "leisure": "sports_centre",
+        "name": "Idrettens hus Molde",
+        "owner": "Molde Eiendom KF",
+        "ref:anlegg": "74589",
+        "ref:bygningsnr": "300741749",
+        "sport": "multi"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7404426,7.1521665&heading=165",
+      "osm": "https://www.openstreetmap.org/way/375783901",
+      "roadView": {
+        "lat": 62.7404426,
+        "lon": 7.1521665,
+        "heading": 165,
+        "road": "Moldelivegen"
+      }
+    },
+    {
+      "rank": 13,
+      "id": 179060257,
+      "name": "Akerhallen",
+      "type": "sports_centre",
+      "areaM2": 4446,
+      "lat": 62.7523125,
+      "lon": 7.2653385,
+      "tags": {
+        "building": "sports_centre",
+        "leisure": "sports_centre",
+        "name": "Akerhallen",
+        "owner": "Molde Fotballklubb",
+        "ref:anlegg": "57560",
+        "ref:bygningsnr": "21778060",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7520106,7.2653395&heading=360",
+      "osm": "https://www.openstreetmap.org/way/179060257",
+      "roadView": {
+        "lat": 62.7520106,
+        "lon": 7.2653395,
+        "heading": 360,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 14,
+      "id": 802420811,
+      "name": "Unnamed retail (OSM 802420811)",
+      "type": "retail",
+      "areaM2": 4213,
+      "lat": 62.7601505,
+      "lon": 7.2683485,
+      "tags": {
+        "building": "retail",
+        "ref:bygningsnr": "300745223"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7603592,7.2676497&heading=123",
+      "osm": "https://www.openstreetmap.org/way/802420811",
+      "roadView": {
+        "lat": 62.7603592,
+        "lon": 7.2676497,
+        "heading": 123,
+        "road": "Hendenvegen"
+      }
+    },
+    {
+      "rank": 15,
+      "id": 401863788,
+      "name": "Unnamed commercial (OSM 401863788)",
+      "type": "commercial",
+      "areaM2": 4132,
+      "lat": 62.7364815,
+      "lon": 7.1812705,
+      "tags": {
+        "building": "commercial",
+        "height": "40",
+        "ref:bygningsnr": "10080061"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7369232,7.1810779&heading=169",
+      "osm": "https://www.openstreetmap.org/way/401863788",
+      "roadView": {
+        "lat": 62.7369232,
+        "lon": 7.1810779,
+        "heading": 169,
+        "road": "Grandfjæra"
+      }
+    },
+    {
+      "rank": 16,
+      "id": 241256139,
+      "name": "Bergmo ungdomsskole",
+      "type": "school",
+      "areaM2": 4129,
+      "lat": 62.744017,
+      "lon": 7.2224585,
+      "tags": {
+        "building": "school",
+        "building:levels": "2",
+        "name": "Bergmo ungdomsskole",
+        "ref:bygningsnr": "21769207"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7443067,7.2223773&heading=173",
+      "osm": "https://www.openstreetmap.org/way/241256139",
+      "roadView": {
+        "lat": 62.7443067,
+        "lon": 7.2223773,
+        "heading": 173,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 17,
+      "id": 477258059,
+      "name": "Fylkeshuset",
+      "type": "office",
+      "areaM2": 3811,
+      "lat": 62.734628,
+      "lon": 7.1507945,
+      "tags": {
+        "building": "office",
+        "name": "Fylkeshuset",
+        "ref:bygningsnr": "13432309"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7347374,7.1507448&heading=168",
+      "osm": "https://www.openstreetmap.org/way/477258059",
+      "roadView": {
+        "lat": 62.7347374,
+        "lon": 7.1507448,
+        "heading": 168,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 18,
+      "id": 976337539,
+      "name": "Roseby Vest",
+      "type": "retail",
+      "areaM2": 3659,
+      "lat": 62.739642,
+      "lon": 7.1732785,
+      "tags": {
+        "building": "retail",
+        "building:levels": "2",
+        "name": "Roseby Vest",
+        "ref:bygningsnr": "21781126",
+        "shop": "mall"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7395072,7.1731507&heading=23",
+      "osm": "https://www.openstreetmap.org/way/976337539",
+      "roadView": {
+        "lat": 62.7395072,
+        "lon": 7.1731507,
+        "heading": 23,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 19,
+      "id": 320343049,
+      "name": "Romsdalskvartalet",
+      "type": "retail",
+      "areaM2": 3608,
+      "lat": 62.7384255,
+      "lon": 7.1667955,
+      "tags": {
+        "building": "retail",
+        "building:levels": "5",
+        "name": "Romsdalskvartalet",
+        "ref:bygningsnr": "300141515"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7386315,7.1669801&heading=202",
+      "osm": "https://www.openstreetmap.org/way/320343049",
+      "roadView": {
+        "lat": 62.7386315,
+        "lon": 7.1669801,
+        "heading": 202,
+        "road": "Øvre veg"
+      }
+    },
+    {
+      "rank": 20,
+      "id": 173353998,
+      "name": "Lønsethagen",
+      "type": "commercial",
+      "areaM2": 3592,
+      "lat": 62.767393,
+      "lon": 7.276684,
+      "tags": {
+        "building": "commercial",
+        "name": "Lønsethagen",
+        "ref:bygningsnr": "10081912"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7672273,7.2771167&heading=310",
+      "osm": "https://www.openstreetmap.org/way/173353998",
+      "roadView": {
+        "lat": 62.7672273,
+        "lon": 7.2771167,
+        "heading": 310,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 21,
+      "id": 945979333,
+      "name": "Unnamed commercial (OSM 945979333)",
+      "type": "commercial",
+      "areaM2": 3522,
+      "lat": 62.745974,
+      "lon": 7.2157595,
+      "tags": {
+        "building": "commercial",
+        "ref:bygningsnr": "13454884"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.745851,7.2168213&heading=284",
+      "osm": "https://www.openstreetmap.org/way/945979333",
+      "roadView": {
+        "lat": 62.745851,
+        "lon": 7.2168213,
+        "heading": 284,
+        "road": "Jupitervegen"
+      }
+    },
+    {
+      "rank": 22,
+      "id": 83951046,
+      "name": "Unnamed university (OSM 83951046)",
+      "type": "university",
+      "areaM2": 3455,
+      "lat": 62.736573,
+      "lon": 7.1093155,
+      "tags": {
+        "building": "university",
+        "ref": "A",
+        "ref:bygningsnr": "10094208"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7368726,7.1101177&heading=231",
+      "osm": "https://www.openstreetmap.org/way/83951046",
+      "roadView": {
+        "lat": 62.7368726,
+        "lon": 7.1101177,
+        "heading": 231,
+        "road": "Anevegen"
+      }
+    },
+    {
+      "rank": 23,
+      "id": 393295960,
+      "name": "Unnamed retail (OSM 393295960)",
+      "type": "retail",
+      "areaM2": 3446,
+      "lat": 62.7478925,
+      "lon": 7.2544025,
+      "tags": {
+        "building": "retail",
+        "ref:bygningsnr": "10100747"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7477508,7.2549567&heading=299",
+      "osm": "https://www.openstreetmap.org/way/393295960",
+      "roadView": {
+        "lat": 62.7477508,
+        "lon": 7.2549567,
+        "heading": 299,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 24,
+      "id": 611551598,
+      "name": "Unnamed school (OSM 611551598)",
+      "type": "school",
+      "areaM2": 3422,
+      "lat": 62.740924,
+      "lon": 7.141441,
+      "tags": {
+        "building": "school",
+        "ref:bygningsnr": "21781223"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7411168,7.1415223&heading=191",
+      "osm": "https://www.openstreetmap.org/way/611551598",
+      "roadView": {
+        "lat": 62.7411168,
+        "lon": 7.1415223,
+        "heading": 191,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 25,
+      "id": 173301336,
+      "name": "Unnamed warehouse (OSM 173301336)",
+      "type": "warehouse",
+      "areaM2": 3369,
+      "lat": 62.736561,
+      "lon": 7.1867557,
+      "tags": {
+        "building": "warehouse",
+        "building:levels": "3",
+        "ref:bygningsnr": "13496617"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7368925,7.1865446&heading=164",
+      "osm": "https://www.openstreetmap.org/way/173301336",
+      "roadView": {
+        "lat": 62.7368925,
+        "lon": 7.1865446,
+        "heading": 164,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 26,
+      "id": 976338147,
+      "name": "Unnamed civic (OSM 976338147)",
+      "type": "civic",
+      "areaM2": 3251,
+      "lat": 62.753398,
+      "lon": 7.237811,
+      "tags": {
+        "building": "civic",
+        "ref:bygningsnr": "21769614"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7535225,7.2373778&heading=122",
+      "osm": "https://www.openstreetmap.org/way/976338147",
+      "roadView": {
+        "lat": 62.7535225,
+        "lon": 7.2373778,
+        "heading": 122,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 27,
+      "id": 976342247,
+      "name": "Unnamed apartments (OSM 976342247)",
+      "type": "apartments",
+      "areaM2": 3231,
+      "lat": 62.7357385,
+      "lon": 7.097169,
+      "tags": {
+        "building": "apartments",
+        "building:levels": "3",
+        "ref:bygningsnr": "15967226"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7357711,7.0971618&heading=174",
+      "osm": "https://www.openstreetmap.org/way/976342247",
+      "roadView": {
+        "lat": 62.7357711,
+        "lon": 7.0971618,
+        "heading": 174,
+        "road": "Mekvegen"
+      }
+    },
+    {
+      "rank": 28,
+      "id": 976348871,
+      "name": "Unnamed apartments (OSM 976348871)",
+      "type": "apartments",
+      "areaM2": 3070,
+      "lat": 62.7371725,
+      "lon": 7.165217,
+      "tags": {
+        "building": "apartments",
+        "building:levels": "7",
+        "ref:bygningsnr": "300593936"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7375572,7.1652986&heading=186",
+      "osm": "https://www.openstreetmap.org/way/976348871",
+      "roadView": {
+        "lat": 62.7375572,
+        "lon": 7.1652986,
+        "heading": 186,
+        "road": "Strandgata"
+      }
+    },
+    {
+      "rank": 29,
+      "id": 241255813,
+      "name": "Unnamed industrial (OSM 241255813)",
+      "type": "industrial",
+      "areaM2": 3018,
+      "lat": 62.747271,
+      "lon": 7.2250055,
+      "tags": {
+        "building": "industrial",
+        "ref:bygningsnr": "10081491"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7472024,7.2238356&heading=83",
+      "osm": "https://www.openstreetmap.org/way/241255813",
+      "roadView": {
+        "lat": 62.7472024,
+        "lon": 7.2238356,
+        "heading": 83,
+        "road": "Marsvegen"
+      }
+    },
+    {
+      "rank": 30,
+      "id": 937743168,
+      "name": "Unnamed apartments (OSM 937743168)",
+      "type": "apartments",
+      "areaM2": 3013,
+      "lat": 62.7512235,
+      "lon": 7.2447525,
+      "tags": {
+        "building": "apartments",
+        "building:levels": "8",
+        "ref:bygningsnr": "300419733"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7509708,7.2449261&heading=343",
+      "osm": "https://www.openstreetmap.org/way/937743168",
+      "roadView": {
+        "lat": 62.7509708,
+        "lon": 7.2449261,
+        "heading": 343,
+        "road": "Tiriltungevegen"
+      }
+    },
+    {
+      "rank": 31,
+      "id": 121511532,
+      "name": "Unnamed school (OSM 121511532)",
+      "type": "school",
+      "areaM2": 2974,
+      "lat": 62.7395792,
+      "lon": 7.1440074,
+      "tags": {
+        "building": "school",
+        "ref:bygningsnr": "13430365"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7398607,7.1440527&heading=184",
+      "osm": "https://www.openstreetmap.org/way/121511532",
+      "roadView": {
+        "lat": 62.7398607,
+        "lon": 7.1440527,
+        "heading": 184,
+        "road": "Moldelivegen"
+      }
+    },
+    {
+      "rank": 32,
+      "id": 183316787,
+      "name": "Unnamed yes (OSM 183316787)",
+      "type": "yes",
+      "areaM2": 2935,
+      "lat": 62.7459565,
+      "lon": 7.2579252,
+      "tags": {
+        "building": "yes",
+        "ref:bygningsnr": "21777676"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7463667,7.2579473&heading=181",
+      "osm": "https://www.openstreetmap.org/way/183316787",
+      "roadView": {
+        "lat": 62.7463667,
+        "lon": 7.2579473,
+        "heading": 181,
+        "road": "Flyplassvegen"
+      }
+    },
+    {
+      "rank": 33,
+      "id": 1075327150,
+      "name": "Unnamed school (OSM 1075327150)",
+      "type": "school",
+      "areaM2": 2847,
+      "lat": 62.7549528,
+      "lon": 7.2905011,
+      "tags": {
+        "building": "school"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.755159,7.2903122&heading=157",
+      "osm": "https://www.openstreetmap.org/way/1075327150",
+      "roadView": {
+        "lat": 62.755159,
+        "lon": 7.2903122,
+        "heading": 157,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 34,
+      "id": 500975391,
+      "name": "Unnamed retail (OSM 500975391)",
+      "type": "retail",
+      "areaM2": 2839,
+      "lat": 62.736992,
+      "lon": 7.1838695,
+      "tags": {
+        "building": "retail",
+        "ref:bygningsnr": "10091330"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7372486,7.1837114&heading=164",
+      "osm": "https://www.openstreetmap.org/way/500975391",
+      "roadView": {
+        "lat": 62.7372486,
+        "lon": 7.1837114,
+        "heading": 164,
+        "road": "Birger Hatlebakks veg"
+      }
+    },
+    {
+      "rank": 35,
+      "id": 976347661,
+      "name": "Unnamed commercial (OSM 976347661)",
+      "type": "commercial",
+      "areaM2": 2835,
+      "lat": 62.77183,
+      "lon": 7.2869865,
+      "tags": {
+        "building": "commercial",
+        "ref:bygningsnr": "10084520"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7716,7.2877098&heading=305",
+      "osm": "https://www.openstreetmap.org/way/976347661",
+      "roadView": {
+        "lat": 62.7716,
+        "lon": 7.2877098,
+        "heading": 305,
+        "road": "Årøsetervegen"
+      }
+    },
+    {
+      "rank": 36,
+      "id": 182593958,
+      "name": "Molde bakeri",
+      "type": "industrial",
+      "areaM2": 2770,
+      "lat": 62.7449615,
+      "lon": 7.246712,
+      "tags": {
+        "building": "industrial",
+        "name": "Molde bakeri",
+        "ref:bygningsnr": "21766674"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7451306,7.2465357&heading=154",
+      "osm": "https://www.openstreetmap.org/way/182593958",
+      "roadView": {
+        "lat": 62.7451306,
+        "lon": 7.2465357,
+        "heading": 154,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 37,
+      "id": 312602312,
+      "name": "Moldehallen",
+      "type": "retail",
+      "areaM2": 2765,
+      "lat": 62.7387738,
+      "lon": 7.1955332,
+      "tags": {
+        "building": "retail",
+        "height": "24 m",
+        "leisure": "sports_centre",
+        "name": "Moldehallen",
+        "owner": "Molde Næringspark Ans",
+        "ref:anlegg": "42114",
+        "ref:bygningsnr": "10092345",
+        "sport": "multi"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7390608,7.1955314&heading=180",
+      "osm": "https://www.openstreetmap.org/way/312602312",
+      "roadView": {
+        "lat": 62.7390608,
+        "lon": 7.1955314,
+        "heading": 180,
+        "road": "Verftsgata"
+      }
+    },
+    {
+      "rank": 38,
+      "id": 824967196,
+      "name": "Unnamed warehouse (OSM 824967196)",
+      "type": "warehouse",
+      "areaM2": 2732,
+      "lat": 62.740224,
+      "lon": 7.192521,
+      "tags": {
+        "building": "warehouse",
+        "ref:bygningsnr": "13449635"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.739979,7.1925032&heading=2",
+      "osm": "https://www.openstreetmap.org/way/824967196",
+      "roadView": {
+        "lat": 62.739979,
+        "lon": 7.1925032,
+        "heading": 2,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 39,
+      "id": 976349653,
+      "name": "Unnamed warehouse (OSM 976349653)",
+      "type": "warehouse",
+      "areaM2": 2588,
+      "lat": 62.7693888,
+      "lon": 7.2854056,
+      "tags": {
+        "building": "warehouse",
+        "ref:bygningsnr": "300404160"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.769709,7.2847024&heading=135",
+      "osm": "https://www.openstreetmap.org/way/976349653",
+      "roadView": {
+        "lat": 62.769709,
+        "lon": 7.2847024,
+        "heading": 135,
+        "road": "Årøsetervegen"
+      }
+    },
+    {
+      "rank": 40,
+      "id": 741842409,
+      "name": "Unnamed school (OSM 741842409)",
+      "type": "school",
+      "areaM2": 2571,
+      "lat": 62.7552985,
+      "lon": 7.2230425,
+      "tags": {
+        "building": "school",
+        "ref:bygningsnr": "10088909"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7556604,7.2226658&heading=155",
+      "osm": "https://www.openstreetmap.org/way/741842409",
+      "roadView": {
+        "lat": 62.7556604,
+        "lon": 7.2226658,
+        "heading": 155,
+        "road": "Rådyrvegen"
+      }
+    },
+    {
+      "rank": 41,
+      "id": 945978282,
+      "name": "Unnamed hospital (OSM 945978282)",
+      "type": "hospital",
+      "areaM2": 2558,
+      "lat": 62.7434158,
+      "lon": 7.2116162,
+      "tags": {
+        "building": "hospital"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7436333,7.2112986&heading=146",
+      "osm": "https://www.openstreetmap.org/way/945978282",
+      "roadView": {
+        "lat": 62.7436333,
+        "lon": 7.2112986,
+        "heading": 146,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 42,
+      "id": 683175679,
+      "name": "Unnamed retail (OSM 683175679)",
+      "type": "retail",
+      "areaM2": 2556,
+      "lat": 62.7410856,
+      "lon": 7.1973032,
+      "tags": {
+        "building": "retail",
+        "ref:bygningsnr": "10078946"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7411483,7.1970584&heading=119",
+      "osm": "https://www.openstreetmap.org/way/683175679",
+      "roadView": {
+        "lat": 62.7411483,
+        "lon": 7.1970584,
+        "heading": 119,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 43,
+      "id": 976344688,
+      "name": "Unnamed commercial (OSM 976344688)",
+      "type": "commercial",
+      "areaM2": 2545,
+      "lat": 62.7720578,
+      "lon": 7.2857245,
+      "tags": {
+        "building": "commercial",
+        "ref:bygningsnr": "13462267"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7722436,7.2851275&heading=124",
+      "osm": "https://www.openstreetmap.org/way/976344688",
+      "roadView": {
+        "lat": 62.7722436,
+        "lon": 7.2851275,
+        "heading": 124,
+        "road": "Skarvegen"
+      }
+    },
+    {
+      "rank": 44,
+      "id": 976345520,
+      "name": "Unnamed commercial (OSM 976345520)",
+      "type": "commercial",
+      "areaM2": 2520,
+      "lat": 62.7469993,
+      "lon": 7.2207225,
+      "tags": {
+        "building": "commercial",
+        "ref:bygningsnr": "13454493"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7469108,7.2201566&heading=71",
+      "osm": "https://www.openstreetmap.org/way/976345520",
+      "roadView": {
+        "lat": 62.7469108,
+        "lon": 7.2201566,
+        "heading": 71,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 45,
+      "id": 976330680,
+      "name": "Molde Storsenter",
+      "type": "retail",
+      "areaM2": 2464,
+      "lat": 62.737651,
+      "lon": 7.1826825,
+      "tags": {
+        "alt_name": "Grandgården",
+        "building": "retail",
+        "name": "Molde Storsenter",
+        "opening_hours": "Mo-Fr 10:00-20:00; Sa 10:00-18:00",
+        "ref:bygningsnr": "10084784",
+        "shop": "mall",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7377287,7.1831586&heading=250",
+      "osm": "https://www.openstreetmap.org/way/976330680",
+      "roadView": {
+        "lat": 62.7377287,
+        "lon": 7.1831586,
+        "heading": 250,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 46,
+      "id": 742828107,
+      "name": "Unnamed commercial (OSM 742828107)",
+      "type": "commercial",
+      "areaM2": 2423,
+      "lat": 62.740226,
+      "lon": 7.1954305,
+      "tags": {
+        "building": "commercial",
+        "ref:bygningsnr": "10090997"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7404633,7.195375&heading=174",
+      "osm": "https://www.openstreetmap.org/way/742828107",
+      "roadView": {
+        "lat": 62.7404633,
+        "lon": 7.195375,
+        "heading": 174,
+        "road": "service"
+      }
+    },
+    {
+      "rank": 47,
+      "id": 683177384,
+      "name": "Unnamed commercial (OSM 683177384)",
+      "type": "commercial",
+      "areaM2": 2412,
+      "lat": 62.7394,
+      "lon": 7.194271,
+      "tags": {
+        "building": "commercial",
+        "ref:bygningsnr": "10089816"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7396967,7.194269&heading=180",
+      "osm": "https://www.openstreetmap.org/way/683177384",
+      "roadView": {
+        "lat": 62.7396967,
+        "lon": 7.194269,
+        "heading": 180,
+        "road": "Fannestrandvegen"
+      }
+    },
+    {
+      "rank": 48,
+      "id": 938012281,
+      "name": "Unnamed school (OSM 938012281)",
+      "type": "school",
+      "areaM2": 2396,
+      "lat": 62.736943,
+      "lon": 7.101172,
+      "tags": {
+        "building": "school",
+        "ref:bygningsnr": "15996471"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7362485,7.1013723&heading=352",
+      "osm": "https://www.openstreetmap.org/way/938012281",
+      "roadView": {
+        "lat": 62.7362485,
+        "lon": 7.1013723,
+        "heading": 352,
+        "road": "Britvegen"
+      }
+    },
+    {
+      "rank": 49,
+      "id": 976342249,
+      "name": "Unnamed transportation (OSM 976342249)",
+      "type": "transportation",
+      "areaM2": 2377,
+      "lat": 62.7701273,
+      "lon": 7.283297,
+      "tags": {
+        "building": "transportation",
+        "ref:bygningsnr": "15966432"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7704198,7.282373&heading=125",
+      "osm": "https://www.openstreetmap.org/way/976342249",
+      "roadView": {
+        "lat": 62.7704198,
+        "lon": 7.282373,
+        "heading": 125,
+        "road": "Skarvegen"
+      }
+    },
+    {
+      "rank": 50,
+      "id": 976346337,
+      "name": "Unnamed apartments (OSM 976346337)",
+      "type": "apartments",
+      "areaM2": 2351,
+      "lat": 62.735211,
+      "lon": 7.092935,
+      "tags": {
+        "building": "apartments",
+        "building:levels": "3",
+        "ref:bygningsnr": "13425493"
+      },
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=62.7354913,7.0926763&heading=157",
+      "osm": "https://www.openstreetmap.org/way/976346337",
+      "roadView": {
+        "lat": 62.7354913,
+        "lon": 7.0926763,
+        "heading": 157,
+        "road": "Mekvegen"
+      }
+    }
+  ]
+}

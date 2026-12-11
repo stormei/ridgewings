@@ -1,0 +1,2933 @@
+{
+  "projects": [
+    {
+      "id": "6576",
+      "name": "Bilde Asker B\u00e6rum del1 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6576/4e023931-f7a0-4470-82fa-fbab595bfba8/vpc/Bilde Asker B\u00e6rum del1 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6585",
+      "name": "Bilde Follo 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6585/6a6c468a-7ebd-4157-bd40-984d11d31a7e/vpc/Bilde Follo 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6637",
+      "name": "Bilde Bykle 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6637/3b6063c7-5cec-4660-a222-ee948455c4f7/vpc/Bilde Bykle 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6574",
+      "name": "Bilde Haugalandet del2 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6574/502cfe38-d907-4d74-88cc-a061fbffbc17/vpc/Bilde Haugalandet del2 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6571",
+      "name": "Bilde Nord-J\u00e6ren Sandnes og Sola 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6571/ac566387-be17-4785-9181-37ca0085510f/vpc/Bilde Nord-J\u00e6ren Sandnes og Sola 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6606",
+      "name": "Bilde Gj\u00f8vik sentrum 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6606/0fee8d53-b80b-4aa2-9bb3-0a397d5ea585/vpc/Bilde Gj\u00f8vik sentrum 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6602",
+      "name": "Bilde Gj\u00f8vikregionen 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6602/e335a3a7-adec-4dda-8a59-e73b89ebcd8e/vpc/Bilde Gj\u00f8vikregionen 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6601",
+      "name": "Bilde Nedre Telemark del5 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6601/24c5d26c-414d-4561-bbe3-17bfdececd00/vpc/Bilde Nedre Telemark del5 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6620",
+      "name": "Bilde \u00d8vre Romerike del2 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6620/1010238b-8944-48e9-a78d-f7d7337dba76/vpc/Bilde \u00d8vre Romerike del2 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6639",
+      "name": "Bilde Agder del1 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6639/1817d642-c073-4a7a-acc7-70c0541de4c1/vpc/Bilde Agder del1 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6615",
+      "name": "Bilde Kristiansand sentrum 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6615/e6bedaef-cda5-4a5c-8e2f-4196d24bc8ce/vpc/Bilde Kristiansand sentrum 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6572",
+      "name": "Bilde Nord-J\u00e6ren 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6572/b3bf5771-882c-44fe-80f0-f8ac71e02131/vpc/Bilde Nord-J\u00e6ren 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6597",
+      "name": "Bilde Nedre Telemark del1 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6597/174dee63-c524-4e03-bae5-a29b09a70837/vpc/Bilde Nedre Telemark del1 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6600",
+      "name": "Bilde Nedre Telemark del4 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6600/53b6e38f-c422-4c3a-ab1e-5860e41b95b8/vpc/Bilde Nedre Telemark del4 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6573",
+      "name": "Bilde Haugalandet del1 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6573/e8210975-a3c3-4e45-802d-8c095840d9d5/vpc/Bilde Haugalandet del1 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6575",
+      "name": "Bilde Haugalandet del3 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6575/aa246359-d29e-45db-9c54-ee6bf00ca06b/vpc/Bilde Haugalandet del3 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6598",
+      "name": "Bilde Nedre Telemark del2 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6598/2081433f-8225-4f63-b96f-0ae4b2bcf477/vpc/Bilde Nedre Telemark del2 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6599",
+      "name": "Bilde Nedre Telemark del3 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6599/7056a0a6-c158-40b3-8e82-1c0b8a248d7e/vpc/Bilde Nedre Telemark del3 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6638",
+      "name": "Bilde Arendal 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6638/a4ae9840-2376-4b51-90a5-bd00cf605db8/vpc/Bilde Arendal 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6619",
+      "name": "Bilde \u00d8vre Romerike del1 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6619/2e186454-a659-4adb-a2ed-8775d4783c6a/vpc/Bilde \u00d8vre Romerike del1 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6577",
+      "name": "Bilde Asker B\u00e6rum del2 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6577/b2e7c9c8-df6a-4046-a194-0abb62743f4c/vpc/Bilde Asker B\u00e6rum del2 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6596",
+      "name": "Bilde Skien 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6596/11ecf30b-da4f-4644-8756-e7d4eecd8cde/vpc/Bilde Skien 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6616",
+      "name": "Bilde Arendal sentrum 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6616/cd84c98d-844b-431f-b2c9-58b2d6eadaba/vpc/Bilde Arendal sentrum 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6621",
+      "name": "Bilde Bergen Vest 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6621/99a3ae0c-5cb4-4534-8a03-f5034337d6be/vpc/Bilde Bergen Vest 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6622",
+      "name": "Bilde \u00d8ygarden Ask\u00f8y 2026",
+      "year": "2026",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6622/c27a77f4-af16-4519-965f-95bf796f7e05/vpc/Bilde \u00d8ygarden Ask\u00f8y 2026.vpc",
+      "error": null
+    },
+    {
+      "id": "6440",
+      "name": "Bilde Nedre Romerike del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6440/b6b4da5b-3b12-418e-ace4-03b28d0d0038/vpc/Bilde Nedre Romerike del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6527",
+      "name": "Bilde Innlandet N\u00d8 del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6527/e72025a2-8ff3-4f34-8c7a-3151a98778c5/vpc/Bilde Innlandet N\u00d8 del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6472",
+      "name": "Bilde Vestfold del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6472/ba22d62d-d99f-4961-9ada-00b0315cb009/vpc/Bilde Vestfold del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6510",
+      "name": "Bilde Vest-Telemark del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6510/42ea89c5-843f-4ff8-b0e9-8c58b9fc99c2/vpc/Bilde Vest-Telemark del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6495",
+      "name": "Bilde Eidfjord 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6495/7cf1a540-eb46-4c2e-b037-fcc15248cf9f/vpc/Bilde Eidfjord 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6539",
+      "name": "Bilde Hardangervidda del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6539/668af60a-d1d6-4aee-8404-3508480f940c/vpc/Bilde Hardangervidda del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6394",
+      "name": "Bilde Ryfylke del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6394/3400a446-58ca-4c9d-b9e1-fb793d321974/vpc/Bilde Ryfylke del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6410",
+      "name": "Bilde Ryfylke del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6410/1c139c61-3c5f-4d8e-acfe-e8c3e18364e0/vpc/Bilde Ryfylke del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6492",
+      "name": "Bilde Mo i Rana 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6492/0b111cb2-caa4-4ed0-a014-7d690ab34866/vpc/Bilde Mo i Rana 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6545",
+      "name": "Bilde Saltfjellet del1 2025",
+      "year": "2025",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6465",
+      "name": "Bilde Tr\u00f8ndelag midt del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6465/b98e2762-d817-4f2e-b50a-be988efb5f8b/vpc/Bilde Tr\u00f8ndelag midt del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6466",
+      "name": "Bilde Tr\u00f8ndelag midt del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6466/4771ebcd-f751-47fc-a869-3510402d6326/vpc/Bilde Tr\u00f8ndelag midt del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6414",
+      "name": "Bilde Sarpsborg Fredrikstad 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6414/384532a9-0069-46df-b4e6-f91c3d19b6f4/vpc/Bilde Sarpsborg Fredrikstad 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6536",
+      "name": "Bilde Innlandet S\u00d8 del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6536/12e9dd6a-7c8d-4f8a-b414-7972d226b8dd/vpc/Bilde Innlandet S\u00d8 del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6534",
+      "name": "Bilde Hallingdal del5 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6534/9293f351-e6df-4cc0-bc24-bd740f3575ac/vpc/Bilde Hallingdal del5 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6520",
+      "name": "Bilde Nordm\u00f8re del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6520/6fa2f77b-8db7-4a36-a44a-66a8da7bcbd2/vpc/Bilde Nordm\u00f8re del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6518",
+      "name": "Bilde Innlandet NV del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6518/6e903267-d1e6-437d-a557-7bd4aa9faf5b/vpc/Bilde Innlandet NV del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6511",
+      "name": "Bilde Vest-Telemark del4 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6511/dd00e49d-e542-4921-9cd4-7395977b803b/vpc/Bilde Vest-Telemark del4 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6393",
+      "name": "Bilde Kristiansand 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6393/b36b35ad-ea2f-4250-8eb2-63520354e6fb/vpc/Bilde Kristiansand 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6525",
+      "name": "Bilde Varanger 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6525/77ccc717-99c4-4e36-95f0-3a796e0236b4/vpc/Bilde Varanger 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6546",
+      "name": "Bilde Saltfjellet del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6546/fdecc434-c17e-46f5-9d89-f6ac0344e0a4/vpc/Bilde Saltfjellet del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6528",
+      "name": "Bilde Innlandet N\u00d8 del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6528/0ec1c767-e73c-466a-a447-a97506724844/vpc/Bilde Innlandet N\u00d8 del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6468",
+      "name": "Bilde Ringerike 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6468/c24cee47-9cf3-4940-9d36-421eec6b0749/vpc/Bilde Ringerike 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6471",
+      "name": "Bilde Vestfold del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6471/b466df6f-7766-41b5-96cf-9671f153446d/vpc/Bilde Vestfold del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6416",
+      "name": "Bilde Fr\u00f8ya 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6416/a5742b45-12de-43aa-99dc-1ea3b6efd8f0/vpc/Bilde Fr\u00f8ya 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6519",
+      "name": "Bilde Nordm\u00f8re del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6519/7c262eb4-1412-4fbd-aeab-98349c018106/vpc/Bilde Nordm\u00f8re del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6521",
+      "name": "Bilde Nordm\u00f8re del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6521/0852e538-eaff-46fd-8314-a337e4e59085/vpc/Bilde Nordm\u00f8re del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6422",
+      "name": "Bilde Agder \u00f8st 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6422/94652981-1689-40ee-861a-eccd12d0f858/vpc/Bilde Agder \u00f8st 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6509",
+      "name": "Bilde Vest-Telemark del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6509/2efc6813-344e-4774-984a-513ff5c69df9/vpc/Bilde Vest-Telemark del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6516",
+      "name": "Bilde Aurland \u00c5rdal 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6516/2fee0408-a599-4584-9704-a81e44bff96c/vpc/Bilde Aurland \u00c5rdal 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6508",
+      "name": "Bilde Vest-Telemark del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6508/424e04be-94c5-483d-a2c2-bfe169fc229e/vpc/Bilde Vest-Telemark del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6524",
+      "name": "Bilde Troms 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6524/e1add54f-f62d-4e42-90c0-b834291fdfcc/vpc/Bilde Troms 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6506",
+      "name": "Bilde S\u00f8r-Troms 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6506/cb8da98d-de83-4eaf-95ac-6ea8ad25fec1/vpc/Bilde S\u00f8r-Troms 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6421",
+      "name": "Bilde Tr\u00f8ndelag s\u00f8r 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6421/9eab2ed8-3f72-4e75-b175-0b69af7e0838/vpc/Bilde Tr\u00f8ndelag s\u00f8r 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6469",
+      "name": "Bilde Hadeland 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6469/428e4f2e-70c1-4d2f-812d-581c1cd563b7/vpc/Bilde Hadeland 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6533",
+      "name": "Bilde Hallingdal del4 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6533/ea3ab3d7-b1d6-4721-a063-482cf76046c5/vpc/Bilde Hallingdal del4 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6538",
+      "name": "Bilde Hardangervidda del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6538/72e23056-625d-4f59-bf7e-de59e92a349e/vpc/Bilde Hardangervidda del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6544",
+      "name": "Bilde M\u00f8re 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6544/fe1f2940-4366-4a36-b81b-caa1141fb2ca/vpc/Bilde M\u00f8re 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6419",
+      "name": "Bilde Nordhordland Gulen del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6419/b36aff58-587c-44b9-a523-1636313ac9cc/vpc/Bilde Nordhordland Gulen del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6418",
+      "name": "Bilde Nordhordland Gulen del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6418/b45753b1-f4fc-4d70-adfc-21d416a89fc4/vpc/Bilde Nordhordland Gulen del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6436",
+      "name": "Bilde Brekstad 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6436/713941e2-f1af-4490-bd36-feb8ad638c51/vpc/Bilde Brekstad 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6423",
+      "name": "Bilde \u00d8stfold 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6423/3a04810f-079c-4c58-9cb9-1c7627b3fc4e/vpc/Bilde \u00d8stfold 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6507",
+      "name": "Bilde Innlandet SV 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6507/0d7c377b-6754-485b-a287-876e58bd14ae/vpc/Bilde Innlandet SV 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6555",
+      "name": "Bilde Hardangervidda del5 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6555/16d0ab15-5890-4979-a60a-c277ff709fba/vpc/Bilde Hardangervidda del5 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6523",
+      "name": "Bilde Rogaland 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6523/15b53327-909f-4df2-92f2-45ebb87c9762/vpc/Bilde Rogaland 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6547",
+      "name": "Bilde Saltfjellet del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6547/105a1c49-ac7e-49f9-a6ad-4408a133d7f7/vpc/Bilde Saltfjellet del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6409",
+      "name": "Bilde Nedre Romerike 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6409/c63ee1a3-c76b-46ab-ba15-26884ab64161/vpc/Bilde Nedre Romerike 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6535",
+      "name": "Bilde Innlandet S\u00d8 del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6535/c21d5709-a4f7-4c18-9ac7-7ad62f2515ee/vpc/Bilde Innlandet S\u00d8 del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6470",
+      "name": "Bilde Vestfold del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6470/a75d807c-aa44-4333-9b5e-8af57c623770/vpc/Bilde Vestfold del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6464",
+      "name": "Bilde Gudbrandsdal del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6464/967f1833-2a80-43b9-b72b-080882e531cc/vpc/Bilde Gudbrandsdal del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6530",
+      "name": "Bilde Hallingdal del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6530/b3ffec11-a7a2-43fc-aabc-09b81fa4404d/vpc/Bilde Hallingdal del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6463",
+      "name": "Bilde Gudbrandsdal del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6463/75c64f6a-3cf1-4c17-9096-71f29faeee81/vpc/Bilde Gudbrandsdal del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6417",
+      "name": "Bilde Nordhordland Gulen del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6417/a6d360c7-54c2-4fc9-9042-51e16d6e71eb/vpc/Bilde Nordhordland Gulen del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6501",
+      "name": "Bilde Troms\u00f8 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6501/65e9f1b5-331c-46c7-b1e7-6209f6e4d11d/vpc/Bilde Troms\u00f8 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6413",
+      "name": "Bilde Sandefjord T\u00f8nsberg 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6413/ddd9f560-0ff4-46e8-a30a-637d7f1a0835/vpc/Bilde Sandefjord T\u00f8nsberg 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6467",
+      "name": "Bilde S\u00f8ndre Buskerud 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6467/2c71f219-228d-462d-a9a5-ccca18ed97bb/vpc/Bilde S\u00f8ndre Buskerud 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6461",
+      "name": "Bilde Kristiansund 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6461/bcc5b582-1855-423c-8afb-266fd685a91d/vpc/Bilde Kristiansund 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6522",
+      "name": "Bilde Nordm\u00f8re del4 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6522/453fefed-becb-40b9-9a42-19f4688ed22c/vpc/Bilde Nordm\u00f8re del4 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6517",
+      "name": "Bilde Innlandet NV del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6517/5e8e4345-3ee0-41bf-ba87-67ee8e516068/vpc/Bilde Innlandet NV del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6531",
+      "name": "Bilde Hallingdal del2 2025",
+      "year": "2025",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6537",
+      "name": "Bilde Hardangervidda del1 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6537/48111f48-4018-40a4-9516-1a5c3fd73be1/vpc/Bilde Hardangervidda del1 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6493",
+      "name": "Bilde Nordland 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol2/6493/c55d9da1-eaad-4a70-bb76-236451c03f60/vpc/Bilde Nordland 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6441",
+      "name": "Bilde Nedre Romerike del2 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6441/8ad11d91-0a69-452a-b29c-306f4d16d308/vpc/Bilde Nedre Romerike del2 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6554",
+      "name": "Bilde Hardangervidda del4 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6554/d6174cb3-3668-4d7b-9565-e6be8fb0f7a6/vpc/Bilde Hardangervidda del4 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6532",
+      "name": "Bilde Hallingdal del3 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6532/1cbdc902-4d9d-4f4b-98c5-6c2e03dc7e9f/vpc/Bilde Hallingdal del3 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6556",
+      "name": "Bilde Hardangervidda del6 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6556/bb3762ff-3864-4eb6-8518-836b31bd0567/vpc/Bilde Hardangervidda del6 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6433",
+      "name": "Bilde Flekkefjord Kvinesdal Lyngdal 2025",
+      "year": "2025",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6433/ce0be257-b278-4258-a136-6d0b21152ed0/vpc/Bilde Flekkefjord Kvinesdal Lyngdal 2025.vpc",
+      "error": null
+    },
+    {
+      "id": "6389",
+      "name": "Bilde Troms del1 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6389/2dcbd0a2-bd0b-43b3-acbe-8117a6a65996/vpc/Bilde Troms del1 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6236",
+      "name": "Bilde \u00d8rland del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6246",
+      "name": "Bilde Follo del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6304",
+      "name": "Bilde Nissedal del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6378",
+      "name": "Bilde Innlandet NV del1 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6378/222832ba-bdc4-491a-8f41-6e52f342626f/vpc/Bilde Innlandet NV del1 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6302",
+      "name": "Bilde Kvitseid 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6358",
+      "name": "Bilde Sunnm\u00f8re nord del1 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6358/bb029aa2-58f8-452c-a487-f6cae5ab024f/vpc/Bilde Sunnm\u00f8re nord del1 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6232",
+      "name": "Bilde Sunnm\u00f8re nord 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6340",
+      "name": "Bilde Indre Agder del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6344",
+      "name": "Bilde Voss del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6234",
+      "name": "Bilde Samnanger Bj\u00f8rnafjorden del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6258",
+      "name": "Bilde Sandnes del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6385",
+      "name": "Bilde Finnmark del1 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6385/2f28e6d3-a696-40c0-b368-1fe9a96da164/vpc/Bilde Finnmark del1 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6272",
+      "name": "Bilde Tr\u00f8ndelag Nord del5 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6248",
+      "name": "Bilde Follo 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6245",
+      "name": "Bilde Asker B\u00e6rum del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6235",
+      "name": "Bilde \u00d8rland del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6343",
+      "name": "Bilde Innlandet SV del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6352",
+      "name": "Bilde Innlandet NV del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6257",
+      "name": "Bilde Gjesdal del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6354",
+      "name": "Bilde Bergen s\u00f8r 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6354/c0092d51-9b7e-4f92-a30e-34e7a145a2fc/vpc/Bilde Bergen s\u00f8r 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6317",
+      "name": "Bilde Midt-Troms 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6269",
+      "name": "Bilde Tr\u00f8ndelag Nord del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6263",
+      "name": "Bilde \u00d8stfold del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6265",
+      "name": "Bilde \u00d8stfold del4 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6243",
+      "name": "Bilde Sandvika 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6332",
+      "name": "Bilde Buskerud del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6250",
+      "name": "Bilde Lindesnes del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6249",
+      "name": "Bilde Lindesnes del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6280",
+      "name": "Bilde Sunnm\u00f8re s\u00f8r del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6252",
+      "name": "Bilde Sandnes del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6349",
+      "name": "Bilde Sogn del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6373",
+      "name": "Bilde Varanger del2 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6373/f66e6946-6138-4d12-a4c2-9a197ea49405/vpc/Bilde Varanger del2 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6328",
+      "name": "Bilde Nordland 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6384",
+      "name": "Bilde \u00d8vre Romerike 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6384/360aed1e-0b28-414e-92ee-cabb46f3a80a/vpc/Bilde \u00d8vre Romerike 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6244",
+      "name": "Bilde Asker B\u00e6rum del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6325",
+      "name": "Bilde Oppdal-Rennebu del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6231",
+      "name": "Bilde Kristiansand 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6341",
+      "name": "Bilde Indre Agder del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6299",
+      "name": "Bilde Etne Kvinnherad del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6392",
+      "name": "Bilde Troms del3 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6392/195a7cea-bbff-4866-b7b5-5678b0ef74db/vpc/Bilde Troms del3 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6264",
+      "name": "Bilde \u00d8stfold del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6329",
+      "name": "Bilde Notodden 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6303",
+      "name": "Bilde Nissedal del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6298",
+      "name": "Bilde Etne Kvinnherad del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6271",
+      "name": "Bilde Tr\u00f8ndelag Nord del4 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6326",
+      "name": "Bilde Oppdal-Rennebu del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6339",
+      "name": "Bilde Indre Agder del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6255",
+      "name": "Bilde Lysebotn 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6292",
+      "name": "Bilde Etne Kvinnherad del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6300",
+      "name": "Bilde Etne Kvinnherad del4 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6254",
+      "name": "Bilde Sandnes del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6355",
+      "name": "Bilde \u00d8st-Finnmark 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6355/ccad20a5-875d-4375-97f4-1e1dd84b9b34/vpc/Bilde \u00d8st-Finnmark 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6387",
+      "name": "Bilde Finnmark del3 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6387/0a781d60-0f68-4bca-905f-fee40ef89f7b/vpc/Bilde Finnmark del3 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6356",
+      "name": "Bilde Tr\u00f8ndelag N\u00d8 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6356/2dbba071-adcc-4b19-a1f4-d9fec4bc9bd4/vpc/Bilde Tr\u00f8ndelag N\u00d8 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6315",
+      "name": "Bilde Kongsvinger 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6270",
+      "name": "Bilde Tr\u00f8ndelag Nord del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6273",
+      "name": "Bilde Tr\u00f8ndelag Nord del6 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6314",
+      "name": "Bilde Elverum 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6305",
+      "name": "Bilde Hedmarken 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6310",
+      "name": "Bilde Hedmark s\u00f8r 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6275",
+      "name": "Bilde \u00d8stfold del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6247",
+      "name": "Bilde Follo del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6334",
+      "name": "Bilde Buskerud del3 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6342",
+      "name": "Bilde Innlandet SV del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6251",
+      "name": "Bilde Vennesla 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6359",
+      "name": "Bilde Sunnm\u00f8re nord del2 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6359/e6651e70-d03e-46c9-a1a6-d57695cae582/vpc/Bilde Sunnm\u00f8re nord del2 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6233",
+      "name": "Bilde Samnanger Bj\u00f8rnafjorden del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6256",
+      "name": "Bilde Gjesdal del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6350",
+      "name": "Bilde Sogn del2 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6350/702ea085-0fe9-491c-87e8-cf811892b793/vpc/Bilde Sogn del2 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6391",
+      "name": "Bilde Varanger del1 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6391/96b3201b-278e-4b02-bf66-5c9af38783bf/vpc/Bilde Varanger del1 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6386",
+      "name": "Bilde Finnmark del2 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6386/83d5d65a-a31f-4fcc-a187-265febd6d084/vpc/Bilde Finnmark del2 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6390",
+      "name": "Bilde Troms del2 2024",
+      "year": "2024",
+      "copcIndex": "https://hoydedata.no/COPC_vol1/6390/db51489c-14e2-4345-99e5-184442c7bc49/vpc/Bilde Troms del2 2024.vpc",
+      "error": null
+    },
+    {
+      "id": "6268",
+      "name": "Bilde Tr\u00f8ndelag Nord del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6274",
+      "name": "Bilde Tr\u00f8ndelag Nord del7 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6324",
+      "name": "Bilde Oppdal-Rennebu del1 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6333",
+      "name": "Bilde Buskerud del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6281",
+      "name": "Bilde Sunnm\u00f8re s\u00f8r del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6345",
+      "name": "Bilde Voss del2 2024",
+      "year": "2024",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6187",
+      "name": "Bilde Karasjok 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6105",
+      "name": "Bilde Sarpsborg Fredrikstad Hvaler 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6580",
+      "name": "Bilde Follo del3 2023",
+      "year": "2023",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6580/41e0bcac-d781-481c-bb84-b39ff0e72779/vpc/Bilde Follo del3 2023.vpc",
+      "error": null
+    },
+    {
+      "id": "6197",
+      "name": "Bilde Valdres del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6198",
+      "name": "Bilde Valdres del3 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6202",
+      "name": "Bilde Buskerud del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6182",
+      "name": "Bilde Juvfonne 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6327",
+      "name": "Bilde Valle-Bygland 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6259",
+      "name": "Bilde Sunnm\u00f8re s\u00f8r del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6206",
+      "name": "Bilde Sogn 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6222",
+      "name": "Bilde Bergen nord del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6153",
+      "name": "Bilde J\u00e6ren GSD5 del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6188",
+      "name": "Bilde Alta 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6176",
+      "name": "Bilde Troms\u00f8 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6169",
+      "name": "Bilde Mer\u00e5ker-Tydal 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6578",
+      "name": "Bilde Follo del1 2023",
+      "year": "2023",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6578/e603ed63-e18a-4d72-9f26-b98a2c2d28f4/vpc/Bilde Follo del1 2023.vpc",
+      "error": null
+    },
+    {
+      "id": "6199",
+      "name": "Bilde Valdres del4 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6181",
+      "name": "Bilde \u00d8st-Telemark del5 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6151",
+      "name": "Bilde Ris\u00f8r-Gjerstad 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6111",
+      "name": "Bilde Arendal GSD7 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6229",
+      "name": "Bilde Sunnfjord del3 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6227",
+      "name": "Bilde Sunnfjord del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6221",
+      "name": "Bilde Bergen nord del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6200",
+      "name": "Bilde Nord-Troms del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6219",
+      "name": "Bilde Troms 2023 Del 2 av 2",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6161",
+      "name": "Bilde Nordland S\u00f8r 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6207",
+      "name": "Bilde Tr\u00f8ndelag N\u00d8 2023 Del 1 av 3",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6208",
+      "name": "Bilde Tr\u00f8ndelag N\u00d8 2023 Del 2 av 3",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6183",
+      "name": "Bilde Hegguraksla 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6152",
+      "name": "Bilde Arendal 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6113",
+      "name": "Bilde Lillesand GSD5 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6223",
+      "name": "Bilde Sunnm\u00f8re s\u00f8r del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6156",
+      "name": "Bilde Viken vest 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6112",
+      "name": "Bilde Porsgrunn 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6180",
+      "name": "Bilde \u00d8st-Telemark del4 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6116",
+      "name": "Bilde Lillesand 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6164",
+      "name": "Bilde Bykle 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6225",
+      "name": "Bilde Sunnm\u00f8re s\u00f8r del3 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6226",
+      "name": "Bilde Sunnm\u00f8re s\u00f8r del4 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6163",
+      "name": "Bilde \u00c5seral 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6581",
+      "name": "Bilde Kinn Bremanger del1 2023",
+      "year": "2023",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6581/efbc35d1-3b0f-4606-8b6f-ed72fe2da93a/vpc/Bilde Kinn Bremanger del1 2023.vpc",
+      "error": null
+    },
+    {
+      "id": "6174",
+      "name": "Bilde J\u00e6ren del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6155",
+      "name": "Bilde J\u00e6ren GSD5 del3 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6186",
+      "name": "Bilde Kautokeino 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6218",
+      "name": "Bilde Troms 2023 Del 1 av 2",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6162",
+      "name": "Bilde Nordland Nord 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6175",
+      "name": "Bilde Sandnessj\u00f8en 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6106",
+      "name": "Bilde Lillehammer sentrum 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6108",
+      "name": "Bilde Sandvika 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6623",
+      "name": "Bilde Follo del2 2023",
+      "year": "2023",
+      "copcIndex": "https://hoydedata.no/COPC_vol4/6623/cfa7273e-b1ef-4c71-b34e-b735637b9062/vpc/Bilde Follo del2 2023.vpc",
+      "error": null
+    },
+    {
+      "id": "6196",
+      "name": "Bilde Valdres del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6178",
+      "name": "Bilde \u00d8st-Telemark del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6228",
+      "name": "Bilde Sunnfjord del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6119",
+      "name": "Bilde \u00c5fjord drone 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6170",
+      "name": "Bilde Lillestr\u00f8m-L\u00f8renskog-Nittedal-S\u00f8rum 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6201",
+      "name": "Bilde Nord-Troms del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6209",
+      "name": "Bilde Tr\u00f8ndelag N\u00d8 2023 Del 3 av 3",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5779",
+      "name": "Bilde S\u00c5TE 2022 del 1",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6158",
+      "name": "Bilde Kyken 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6205",
+      "name": "Bilde Innlandet N\u00d8 2023 Del 2 av 2",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6109",
+      "name": "Bilde Lillehammerregionen 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6203",
+      "name": "Bilde Buskerud del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6184",
+      "name": "Bilde \u00d8st-Telemark del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6097",
+      "name": "Bilde Agder Vest 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6154",
+      "name": "Bilde J\u00e6ren GSD5 del2 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6331",
+      "name": "Bilde Nedre Romerike 2023",
+      "year": "2023",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6331/343e6f0c-caef-411b-b865-1140a22acbd5/vpc/Bilde Nedre Romerike 2023.vpc",
+      "error": null
+    },
+    {
+      "id": "6107",
+      "name": "Bilde \u00d8stfold 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6204",
+      "name": "Bilde Innlandet N\u00d8 2023 Del 1 av 2",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6179",
+      "name": "Bilde \u00d8st-Telemark del3 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6115",
+      "name": "Bilde Lindesnes-Kristiansand 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6230",
+      "name": "Bilde Sunnfjord del4 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6582",
+      "name": "Bilde Kinn Bremanger del2 2023",
+      "year": "2023",
+      "copcIndex": "https://hoydedata.no/COPC_vol3/6582/b73bfa61-7b26-4790-bbbe-4f5e063f4395/vpc/Bilde Kinn Bremanger del2 2023.vpc",
+      "error": null
+    },
+    {
+      "id": "6220",
+      "name": "Bilde Ytre Hordaland 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6173",
+      "name": "Bilde J\u00e6ren del1 2023",
+      "year": "2023",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6001",
+      "name": "Bilde Nordland Nord 2022 Del 3 av 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5719",
+      "name": "Bilde Nordland 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6004",
+      "name": "Bilde Nordland Nord 2022 Del 6 av 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5680",
+      "name": "Bilde \u00d8vre Romerike 2022 del 2",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5943",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 7 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5681",
+      "name": "Bilde Sandvika 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5950",
+      "name": "Bilde Vestfold og Viken S\u00f8r 2022 Del 2 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6148",
+      "name": "Bilde \u00d8stfold del1 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6016",
+      "name": "Bilde Hardanger del2 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6100",
+      "name": "Bilde S\u00f8r-Troms 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5783",
+      "name": "Bilde S\u00c5TE 2022 del 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5785",
+      "name": "Bilde S\u00c5TE 2022 del 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5789",
+      "name": "Bilde Nord-\u00d8sterdal del 4 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5740",
+      "name": "Bilde Gj\u00f8vik sentrum 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5997",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 5 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6047",
+      "name": "Bilde Tr\u00f8ndelag 2022 Del 4 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5787",
+      "name": "Bilde Nord-\u00d8sterdal del 2 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5780",
+      "name": "Bilde S\u00c5TE 2022 del 2",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6023",
+      "name": "Bilde Tr\u00f8ndelag Vest 2022 Del 1 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5750",
+      "name": "Bilde Drangedal Nome 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6093",
+      "name": "Bilde Romsdal del 4 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6002",
+      "name": "Bilde Nordland Nord 2022 Del 4 av 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5736",
+      "name": "Bilde Salten 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5756",
+      "name": "Bilde N\u00e6r\u00f8ysund 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5788",
+      "name": "Bilde Nord-\u00d8sterdal del 3 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5782",
+      "name": "Bilde S\u00c5TE 2022 del 4",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5791",
+      "name": "Bilde Nord-\u00d8sterdal del 6 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5790",
+      "name": "Bilde Nord-\u00d8sterdal del 5 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5679",
+      "name": "Bilde \u00d8vre Romerike 2022 del 1",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5993",
+      "name": "Bilde Gj\u00f8vikregionen del2 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5952",
+      "name": "Bilde Vestfold og Viken S\u00f8r 2022 Del 4 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5735",
+      "name": "Bilde Lier Asker B\u00e6rum 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5634",
+      "name": "Bilde Buskerud 2021 del 3",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5636",
+      "name": "Bilde Buskerud 2021 del 2",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6026",
+      "name": "Bilde Tr\u00f8ndelag Vest 2022 Del 5 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5749",
+      "name": "Bilde \u00c5mli Veg\u00e5rshei 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5995",
+      "name": "Bilde L\u00e6rdal 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6099",
+      "name": "Bilde Bardu 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6003",
+      "name": "Bilde Nordland Nord 2022 Del 5 av 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6048",
+      "name": "Bilde Tr\u00f8ndelag 2022 Del 5 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6022",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 3 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5786",
+      "name": "Bilde Nord-\u00d8sterdal del 1 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5752",
+      "name": "Bilde Grenland-Vestfold 2022 del 1",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5938",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 2 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5753",
+      "name": "Bilde Grenland-Vestfold 2022 del 2",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6024",
+      "name": "Bilde Tr\u00f8ndelag Vest 2022 Del 2 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6005",
+      "name": "Bilde Romsdal del 1 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5748",
+      "name": "Bilde Kristiansand Lindesnes Lyngdal 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5677",
+      "name": "Bilde J\u00e6ren Dalane 2022 del1",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6058",
+      "name": "Bilde Hammerfest sentrum 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6101",
+      "name": "Bilde Kval\u00f8ya Ringvass\u00f8ya 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6149",
+      "name": "Bilde \u00d8stfold del2 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5946",
+      "name": "Bilde Tr\u00f8ndelag 2022 Del 3 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5778",
+      "name": "Bilde Gj\u00f8vikregionen 2022 del 4",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5721",
+      "name": "Bilde T\u00f8nsberg sentrum 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5741",
+      "name": "Bilde Hitra Rindal 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5942",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 6 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5951",
+      "name": "Bilde Vestfold og Viken S\u00f8r 2022 Del 3 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6015",
+      "name": "Bilde Hardanger del1 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6046",
+      "name": "Bilde Nordland Nord 2022 Del 1 av 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5784",
+      "name": "Bilde S\u00c5TE 2022 del 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5792",
+      "name": "Bilde Nord-\u00d8sterdal del 7 - 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5945",
+      "name": "Bilde Tr\u00f8ndelag 2022 Del 2 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5992",
+      "name": "Bilde Gj\u00f8vikregionen del1 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5755",
+      "name": "Bilde Grenland-Vestfold 2022 del 4",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5940",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 4 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6006",
+      "name": "Bilde Romsdal del 2 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6092",
+      "name": "Bilde Romsdal del 3 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6096",
+      "name": "Bilde Stad Gloppen 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5944",
+      "name": "Bilde Tr\u00f8ndelag 2022 Del 1 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5754",
+      "name": "Bilde Grenland-Vestfold 2022 del 3",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5953",
+      "name": "Bilde Vestfold og Viken S\u00f8r 2022 Del 5 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6025",
+      "name": "Bilde Tr\u00f8ndelag Vest 2022 Del 3 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6102",
+      "name": "Bilde Romsdal del 7 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5678",
+      "name": "Bilde J\u00e6ren Dalane 2022 del2",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6014",
+      "name": "Bilde Nordvest Finnmark 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5932",
+      "name": "Bilde Nordland Nord 2022 Del 2 av 6",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5781",
+      "name": "Bilde S\u00c5TE 2022 del 3",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5994",
+      "name": "Bilde Oslo-\u00d8stlandet 2022 Del 1 av 7",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5777",
+      "name": "Bilde Gj\u00f8vikregionen 2022 del 3",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5949",
+      "name": "Bilde Vestfold og Viken S\u00f8r 2022 Del 1 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5720",
+      "name": "Bilde Skien sentrum 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5737",
+      "name": "Bilde Arendal Tvedestrand 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5683",
+      "name": "Bilde Romsdal 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6095",
+      "name": "Bilde Romsdal del 6 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6094",
+      "name": "Bilde Romsdal del 5 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5929",
+      "name": "Bilde Tr\u00f8ndelag Vest 2022 Del 4 av 5",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6017",
+      "name": "Bilde Hardanger del3 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "6018",
+      "name": "Bilde Hardanger del4 2022",
+      "year": "2022",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5619",
+      "name": "Bilde Troms\u00f8 Omegn 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5620",
+      "name": "Bilde Troms Midt 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5629",
+      "name": "Bilde Midtre Gauldal \u00f8st 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5253",
+      "name": "Bilde Asker B\u00e6rum 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5241",
+      "name": "Bilde Follo 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5667",
+      "name": "Bilde Agder og Telemark 2021 Del 7 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5668",
+      "name": "Bilde Agder og Telemark 2021 Del 8 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5621",
+      "name": "Bilde Sunnhordland s\u00f8r 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5438",
+      "name": "Bilde Senja Karls\u00f8y 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5595",
+      "name": "Bilde Nordland S\u00f8r 2021 Del 4 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5623",
+      "name": "Bilde Hedmarken \u00f8st 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5627",
+      "name": "Bilde Nedre Romerike s\u00f8r 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5631",
+      "name": "Bilde Orkland-Skaun 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5251",
+      "name": "Bilde Follo GSD7 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5458",
+      "name": "Bilde Midt-Gudbrandsdal 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5243",
+      "name": "Bilde Froland og \u00c5seral 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5666",
+      "name": "Bilde Agder og Telemark 2021 Del 6 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5182",
+      "name": "Bilde Flekkefjord og Kvinesdal 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5400",
+      "name": "Bilde Vaksdal Modalen 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5411",
+      "name": "Bilde Varanger 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5564",
+      "name": "Bilde Finnmarksvidda 2021 Del 4 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5596",
+      "name": "Bilde Nordland S\u00f8r 2021 Del 5 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5247",
+      "name": "Bilde Elverum sentrum 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5586",
+      "name": "Bilde Tr\u00f8ndelag 2021 Del 1 av 2",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5440",
+      "name": "Bilde Nordm\u00f8re nord 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5635",
+      "name": "Bilde Fyresdal 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5410",
+      "name": "Bilde Kinn og Midtre Sogn 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5409",
+      "name": "Bilde Sandnes 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5587",
+      "name": "Bilde Tr\u00f8ndelag 2021 Del 2 av 2",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5757",
+      "name": "Bilde Tons\u00e5sen 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5443",
+      "name": "Bilde Hadeland Ringerike 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5671",
+      "name": "Bilde Buskerud 2021 del 4",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5672",
+      "name": "Bilde Buskerud 2021 del 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5562",
+      "name": "Bilde Finnmarksvidda 2021 Del 2 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5520",
+      "name": "Bilde Vester\u00e5len 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5249",
+      "name": "Bilde Indre Namdal 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5329",
+      "name": "Bilde Elverum Sol\u00f8r 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5183",
+      "name": "Bilde Fredrikstad og Sarpsborg 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5437",
+      "name": "Bilde Porsgrunn Horten 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5908",
+      "name": "Bilde Bismo 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5676",
+      "name": "Bilde \u00d8ygarden Ask\u00f8y 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5669",
+      "name": "Bilde Kvits\u00f8y Randaberg 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5445",
+      "name": "Bilde Nordland 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5328",
+      "name": "Bilde Inder\u00f8y Steinkjer 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5184",
+      "name": "Bilde \u00d8stfold 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5628",
+      "name": "Bilde Midtre Gauldal vest 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5245",
+      "name": "Bilde Vinje Tokke Notodden 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5664",
+      "name": "Bilde Agder og Telemark 2021 Del 4 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5665",
+      "name": "Bilde Agder og Telemark 2021 Del 5 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5563",
+      "name": "Bilde Finnmarksvidda 2021 Del 3 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5618",
+      "name": "Bilde Troms\u00f8 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5593",
+      "name": "Bilde Nordland S\u00f8r 2021 Del 2 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5594",
+      "name": "Bilde Nordland S\u00f8r 2021 Del 3 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5250",
+      "name": "Bilde Hedmarken tettsteder 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5625",
+      "name": "Bilde Fetsund S\u00f8rumsand 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5626",
+      "name": "Bilde Nedre Romerike nord 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5661",
+      "name": "Bilde Agder og Telemark 2021 Del 1 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5662",
+      "name": "Bilde Agder og Telemark 2021 Del 2 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5622",
+      "name": "Bilde Sunnhordland nord 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5565",
+      "name": "Bilde Finnmarksvidda 2021 Del 5 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5561",
+      "name": "Bilde Finnmarksvidda 2021 Del 1 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5592",
+      "name": "Bilde Nordland S\u00f8r 2021 Del 1 av 5",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5630",
+      "name": "Bilde Melhus 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5624",
+      "name": "Bilde Hedmarken vest 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5673",
+      "name": "Bilde Buskerud 2021 del 6",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5670",
+      "name": "Bilde Buskerud 2021 del 1",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5663",
+      "name": "Bilde Agder og Telemark 2021 Del 3 av 8",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5194",
+      "name": "Bilde Kristiansand Vennesla 2021",
+      "year": "2021",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5539",
+      "name": "Bilde Tr\u00f8ndelag 2020 Del 3 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5544",
+      "name": "Bilde Finnmarksvidda 2020 Del 4 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5542",
+      "name": "Bilde Finnmarksvidda 2020 Del 2 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5556",
+      "name": "Bilde Vester\u00e5len 2020 Del 2 av 2",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5538",
+      "name": "Bilde Tr\u00f8ndelag 2020 Del 2 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5543",
+      "name": "Bilde Finnmarksvidda 2020 Del 3 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5540",
+      "name": "Bilde Tr\u00f8ndelag 2020 Del 4 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5551",
+      "name": "Bilde Vestlandet 2020 Del 2 av 5",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5555",
+      "name": "Bilde Vester\u00e5len 2020 Del 1 av 2",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5552",
+      "name": "Bilde Vestlandet 2020 Del 3 av 5",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5553",
+      "name": "Bilde Vestlandet 2020 Del 4 av 5",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5554",
+      "name": "Bilde Vestlandet 2020 Del 5 av 5",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5541",
+      "name": "Bilde Finnmarksvidda 2020 Del 1 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5537",
+      "name": "Bilde Tr\u00f8ndelag 2020 Del 1 av 4",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5550",
+      "name": "Bilde Vestlandet 2020 Del 1 av 5",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    },
+    {
+      "id": "5511",
+      "name": "Bilde Rogaland 2020",
+      "year": "2020",
+      "copcIndex": null,
+      "error": null
+    }
+  ],
+  "count": 418,
+  "direct": 112,
+  "errors": 0
+}

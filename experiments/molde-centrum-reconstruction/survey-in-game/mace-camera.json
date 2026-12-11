@@ -1,0 +1,45 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "projection": "perspective",
+  "worldOrigin": {
+    "lat": 62.745594,
+    "lon": 7.267617,
+    "elevationM": 3
+  },
+  "views": [
+    {
+      "id": "W00",
+      "label": "Unscored warm-up",
+      "eye": [
+        -5541,
+        9,
+        889
+      ],
+      "target": [
+        -5501,
+        8,
+        902
+      ],
+      "fov": 47
+    },
+    {
+      "id": "M01",
+      "label": "Macé north elevation from the square",
+      "eye": [
+        -5541,
+        9,
+        889
+      ],
+      "target": [
+        -5501,
+        8,
+        902
+      ],
+      "fov": 47
+    }
+  ]
+}

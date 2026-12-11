@@ -1,0 +1,326 @@
+[
+  {
+    "id": 731882346,
+    "kind": "yes",
+    "levels": null,
+    "area": 5,
+    "h": 2.5,
+    "estimated": true,
+    "home": true,
+    "roof": "flat",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2572221,
+        62.7477667
+      ],
+      [
+        7.2572787,
+        62.7477762
+      ],
+      [
+        7.2572673,
+        62.7477903
+      ],
+      [
+        7.2572107,
+        62.7477808
+      ]
+    ],
+    "shelter": true
+  },
+  {
+    "id": 738895867,
+    "kind": "yes",
+    "levels": null,
+    "area": 5,
+    "h": 2.5,
+    "estimated": true,
+    "home": true,
+    "roof": "flat",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2694175,
+        62.7545109
+      ],
+      [
+        7.2694819,
+        62.754516
+      ],
+      [
+        7.2694767,
+        62.7545296
+      ],
+      [
+        7.2694123,
+        62.7545245
+      ]
+    ],
+    "shelter": true
+  },
+  {
+    "id": 741627771,
+    "kind": "yes",
+    "levels": null,
+    "area": 12,
+    "h": 6,
+    "estimated": true,
+    "home": true,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.288565,
+        62.7502858
+      ],
+      [
+        7.2884953,
+        62.7502841
+      ],
+      [
+        7.2884919,
+        62.7503136
+      ],
+      [
+        7.2885615,
+        62.7503153
+      ]
+    ]
+  },
+  {
+    "id": 976342654,
+    "kind": "shed",
+    "levels": null,
+    "area": 11,
+    "h": 3,
+    "estimated": true,
+    "home": false,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2668631,
+        62.7474339
+      ],
+      [
+        7.2669409,
+        62.7474441
+      ],
+      [
+        7.2669259,
+        62.7474681
+      ],
+      [
+        7.2668481,
+        62.7474579
+      ]
+    ]
+  },
+  {
+    "id": 976343251,
+    "kind": "shed",
+    "levels": null,
+    "area": 7,
+    "h": 3,
+    "estimated": true,
+    "home": false,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2456466,
+        62.7537004
+      ],
+      [
+        7.2456882,
+        62.7537098
+      ],
+      [
+        7.2456619,
+        62.7537341
+      ],
+      [
+        7.2456203,
+        62.7537247
+      ]
+    ]
+  },
+  {
+    "id": 976343289,
+    "kind": "shed",
+    "levels": null,
+    "area": 7,
+    "h": 3,
+    "estimated": true,
+    "home": false,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2458745,
+        62.75389
+      ],
+      [
+        7.2458513,
+        62.7539143
+      ],
+      [
+        7.2458117,
+        62.7539063
+      ],
+      [
+        7.2458349,
+        62.753882
+      ]
+    ]
+  },
+  {
+    "id": 976343291,
+    "kind": "shed",
+    "levels": null,
+    "area": 7,
+    "h": 3,
+    "estimated": true,
+    "home": false,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2458745,
+        62.75389
+      ],
+      [
+        7.2459149,
+        62.753898
+      ],
+      [
+        7.2458917,
+        62.7539223
+      ],
+      [
+        7.2458513,
+        62.7539143
+      ]
+    ]
+  },
+  {
+    "id": 976343294,
+    "kind": "shed",
+    "levels": null,
+    "area": 10,
+    "h": 3,
+    "estimated": true,
+    "home": false,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.245792,
+        62.753736
+      ],
+      [
+        7.245826,
+        62.753744
+      ],
+      [
+        7.245793,
+        62.753757
+      ],
+      [
+        7.245776,
+        62.753753
+      ],
+      [
+        7.245772,
+        62.753756
+      ],
+      [
+        7.245728,
+        62.753747
+      ],
+      [
+        7.245751,
+        62.753724
+      ],
+      [
+        7.245794,
+        62.753733
+      ]
+    ]
+  },
+  {
+    "id": 976350269,
+    "kind": "shed",
+    "levels": null,
+    "area": 9,
+    "h": 3,
+    "estimated": true,
+    "home": false,
+    "roof": "gabled",
+    "roofMapped": false,
+    "roofHeight": null,
+    "wallMaterial": null,
+    "roofMaterial": null,
+    "colour": null,
+    "roofColour": null,
+    "p": [
+      [
+        7.2825233,
+        62.752006
+      ],
+      [
+        7.2825107,
+        62.752035
+      ],
+      [
+        7.2824557,
+        62.75203
+      ],
+      [
+        7.2824683,
+        62.752001
+      ]
+    ]
+  }
+]

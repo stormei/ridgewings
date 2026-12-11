@@ -1,0 +1,23 @@
+{
+  "frozenAtUtc": "2026-12-11T15:14:26.026264+00:00",
+  "stable": "8e87adfa0e40ea8f19263be15b5144ededce44d5",
+  "candidate": "689a5041b4934694a575d71526b211f2be1b863b",
+  "reservedLowCloudDate": "20210617",
+  "unqualifiedClearDate": "20210618",
+  "inputSha256": {
+    "20210617_lindenberg_classification.nc": "e3fa1924611d95a3db132598b5da39c2084f0351a9f21f3c6c3c86d7e45d6709",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210617104500.nc": "5e17c50656ea0f79bb42733e86b362b7cd490a0b438807abb6c80f2bd488a671",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210617164500.nc": "6f024fb63318a38f70ecce6516007ce5bdd4097aa97c8da582a5179b649d02f2",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210618104500.nc": "7d02b5baa72821ad202429fcd55482841d13d2a9ff02513f1a24fe04e4a3fdfe",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210618164500.nc": "a24ba2491fb63b0e55a82100987bc76ae0585ca48b34bcbb21badcdc3157a6f7",
+    "forcing/sups_rao_turb00_l2_any_v00_20210617.nc": "2204e4c69040e1da826045a063ac72ae0e0cdb4a7af69f23ce1fa2cb8c731925",
+    "forcing/sups_rao_turb00_l2_any_v00_20210618.nc": "1a54f4ecc45325864253c6336367c7de71f8629706970b86a8f2e4f4856a9e33",
+    "fval_fmi_dlidST00_l2_any_v00_20210617.nc": "3e26b61a93518b4bd4b063fc026baa8ad34d171f1441f714fc0cda5409365893",
+    "fval_fmi_dlidST00_l2_any_v00_20210618.nc": "4428b4cb855b527589700887e0814c2418a90bb35c3b4623f1d59718c8d7039f"
+  },
+  "evaluationSha256": {
+    "observe.py": "7e9942bc9c5f7a4ec1a96224aa3e8c24f20db4aa9eb44c4aca7c72880541c455",
+    "field-model.mjs": "709cf7b7da7215e7bdc1cd3183947ec9f2f664e4ad67c8edba343bdf37c7e175",
+    "field-method.md": "d049898426a7068343e34964ad2cfd25cf71ba8c184ad9f3b89310beeeafcf2b"
+  }
+}

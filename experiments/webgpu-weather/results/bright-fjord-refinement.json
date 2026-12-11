@@ -1,0 +1,46 @@
+{
+  "referenceUrl": "https://www.youtube.com/watch?v=TM8mD6aZIpE&t=1150s",
+  "observedPlaybackS": 1150.007173,
+  "comparison": "Qualitative warm sun path/cool off-axis sky and horizon; different terrain and camera",
+  "scope": "experiments/webgpu-weather only",
+  "look": "video",
+  "changes": {
+    "directSunGain": 1.55,
+    "skyFillGain": 1.26,
+    "environmentGain": 1.06,
+    "coolHorizonTarget": "#7eb8ef",
+    "coolHazeMaxBlend": 0.28,
+    "coolHazeSunDotTaper": [
+      0.92,
+      0.995
+    ],
+    "coolHazeHeightFadeM": 7000
+  },
+  "unchanged": [
+    "Wave spectra",
+    "Wave-driven glitter animation",
+    "Slope variance budget",
+    "Broad sun-path geometry",
+    "Exposure",
+    "Sun angular radius",
+    "Camera solar disc radiance",
+    "Sun-free reflection environments",
+    "WebGL-match profile"
+  ],
+  "verification": {
+    "testsPassed": 45,
+    "build": "passed",
+    "nativeShaderErrors": 0,
+    "webglAttempts": 0,
+    "observedFpsBefore": [
+      41.9874,
+      47
+    ],
+    "observedFpsAfter": [
+      44.991,
+      46.453
+    ],
+    "timingLimit": "Display FPS, not isolated GPU timing"
+  },
+  "additionalCost": "Scalar sky arithmetic; no added passes, texture reads, simulation dispatches or readbacks"
+}

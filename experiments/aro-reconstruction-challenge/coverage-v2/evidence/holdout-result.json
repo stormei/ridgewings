@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "raw": 914,
+    "unverifiedPoint": 462,
+    "previousReserveAndBuffer": 203,
+    "status": 91,
+    "outsideAoi": 46,
+    "knownTargetsAndBuffer": 2,
+    "eligible": 110
+  },
+  "baseline": {
+    "matched": 94,
+    "ambiguous": 0,
+    "unmatched": 16,
+    "coverage": 0.8545454545454545
+  },
+  "candidate": {
+    "matched": 94,
+    "ambiguous": 0,
+    "unmatched": 16,
+    "coverage": 0.8545454545454545
+  },
+  "candidateOnly": 0,
+  "baselineOnly": 0,
+  "thresholds": {
+    "eligibleAtLeast": 30,
+    "pointCoverageAtLeast": 0.99,
+    "newlyMissingAtMost": 0
+  },
+  "passed": false,
+  "holdoutSha256": "be6954f5384c7f6352de10b4b5828234160cbda4d6fc00f7c91d70feab494aef"
+}

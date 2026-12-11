@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Molde centrum · Storgata and Sjøfronten",
+    "metricCrs": "EPSG:25832",
+    "targetEpoch": "late summer 2026",
+    "areaM2": 156990,
+    "outlinePurpose": "Study area including a narrow fjord buffer"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          7.1558,
+          62.73472
+        ],
+        [
+          7.1558,
+          62.73822
+        ],
+        [
+          7.1648,
+          62.73822
+        ],
+        [
+          7.1648,
+          62.73645
+        ],
+        [
+          7.16025,
+          62.73472
+        ],
+        [
+          7.1558,
+          62.73472
+        ]
+      ]
+    ]
+  }
+}

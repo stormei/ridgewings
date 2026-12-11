@@ -1,0 +1,61 @@
+{
+  "route": "http://127.0.0.1:4196/?location=molde&aircraft=as33&aroBaseline=1&aroBasicShadows=1&aroStandardWater=1&shoreblend=0",
+  "browser": {
+    "browserVersion": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "columns": [
+    "frameGapMs",
+    "cpuSubmissionMs",
+    "observedDrawEvents",
+    "observedSubmittedTriangles"
+  ],
+  "sampleWindowMs": 12000,
+  "warmupMs": 5000,
+  "repeats": 3,
+  "views": [],
+  "events": [
+    {
+      "method": "Network.loadingFailed",
+      "url": "http://127.0.0.1:4196/",
+      "errorText": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "url": "http://127.0.0.1:4196/",
+      "errorText": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "url": "http://127.0.0.1:4196/",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "url": "http://127.0.0.1:4196/",
+      "errorText": "net::ERR_CONNECTION_REFUSED"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "url": "http://127.0.0.1:4196/",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "url": "https://fonts.googleapis.com/css2",
+      "errorText": ""
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "method": "Log.entryAdded",
+      "source": "rendering",
+      "level": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    }
+  ]
+}

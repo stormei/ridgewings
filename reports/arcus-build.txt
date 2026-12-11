@@ -1,0 +1,62 @@
+
+> flightline-sim@1.0.0 build
+> vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 273 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/flight-analysis.html                           0.77 kB │ gzip:     0.37 kB
+dist/pa18-preview.html                              2.81 kB │ gzip:     1.29 kB
+dist/assets/ridge-cloud-worker-fydmZpIs.js         12.20 kB
+dist/index.html                                    34.93 kB │ gzip:     9.23 kB
+dist/assets/molde-Dedk9vud.png                     73.97 kB
+dist/assets/compass-DfYHvQPv.png                  120.97 kB
+dist/assets/jsbsim_wasm-KimpCB1w.mjs              122.47 kB
+dist/assets/oppdal-B_dUdPka.png                   135.72 kB
+dist/assets/alti-4220-osGPX-cp.png                323.00 kB
+dist/assets/winter-vario-5stv5-Zdj_FVlK.png       432.54 kB
+dist/assets/asi-4dFNu0VZ.png                      616.62 kB
+dist/assets/jsbsim_wasm-3Y5XN_Zx.wasm           1,588.23 kB │ gzip:   493.01 kB
+dist/assets/flightline-brand-8KmTxTZ0.css           0.77 kB │ gzip:     0.39 kB
+dist/assets/soaring-weather-DH0PuqEG.css            1.35 kB │ gzip:     0.64 kB
+dist/assets/analysis-neywEK2b.css                   2.42 kB │ gzip:     0.96 kB
+dist/assets/game-DUAB60Vb.css                       8.77 kB │ gzip:     2.47 kB
+dist/assets/about-demo-D0Ru-PyH.css                10.43 kB │ gzip:     2.58 kB
+dist/assets/flight-planner-B1ofrH60.css            16.84 kB │ gzip:     3.96 kB
+dist/assets/game-BsdYhq90.css                      24.81 kB │ gzip:     6.31 kB
+dist/assets/flightline-brand-DUzVpjr0.js            0.33 kB │ gzip:     0.24 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js      0.67 kB │ gzip:     0.38 kB
+dist/assets/preload-helper-Czpn1I53.js              1.19 kB │ gzip:     0.67 kB
+dist/assets/rain-B5R7y0r_.js                        1.39 kB │ gzip:     0.85 kB
+dist/assets/showcase-music-D7ThHpSj.js              1.63 kB │ gzip:     0.92 kB
+dist/assets/flight-recording-HI5kNI2e.js            2.46 kB │ gzip:     1.25 kB
+dist/assets/cockpit-static-cube-BEKpZI69.js         2.79 kB │ gzip:     1.43 kB
+dist/assets/swiss-scenery-TEUMutpL.js               3.16 kB │ gzip:     1.54 kB
+dist/assets/WaterTuning-CDy0hjBD.js                 4.46 kB │ gzip:     1.68 kB
+dist/assets/weather-menu-preview-5KsPlbU7.js        4.54 kB │ gzip:     2.31 kB
+dist/assets/aircraft-menu-preview-DB9-tYvz.js       5.16 kB │ gzip:     2.62 kB
+dist/assets/pa18-CgmnNVFB.js                        7.53 kB │ gzip:     3.42 kB
+dist/assets/soaring-condition-data-D6hrzH0L.js      7.78 kB │ gzip:     3.66 kB
+dist/assets/game-BUGJfNX2.js                        8.10 kB │ gzip:     3.30 kB
+dist/assets/Sky-CL59u1SU.js                         8.28 kB │ gzip:     3.14 kB
+dist/assets/OrbitControls-D6nqJk2V.js              19.65 kB │ gzip:     4.37 kB
+dist/assets/canopy-cues-DcU1GRwT.js                24.88 kB │ gzip:     9.40 kB
+dist/assets/soaring-weather-DQCPiTyC.js            25.78 kB │ gzip:    11.00 kB
+dist/assets/analysis-BzkBB5Ds.js                   27.07 kB │ gzip:     9.69 kB
+dist/assets/discus2b-aircraft-DORUTGON.js          33.11 kB │ gzip:    12.66 kB
+dist/assets/flight-planner-k49mLGfc.js             34.18 kB │ gzip:    12.47 kB
+dist/assets/aircraft-exterior-BrfeiJfu.js          54.68 kB │ gzip:    16.66 kB
+dist/assets/about-demo-Dm9l2CzP.js                 99.39 kB │ gzip:    36.79 kB
+dist/assets/environment-DERW9Vgz.js               497.89 kB │ gzip:   132.36 kB
+dist/assets/three.module-BThZa4WQ.js              611.01 kB │ gzip:   155.23 kB
+dist/assets/game-DRekRCOj.js                    3,690.55 kB │ gzip: 1,240.60 kB
+dist/assets/pa18-aircraft-vn6qjumJ.js           3,952.68 kB │ gzip:   699.84 kB
+
+✓ built in 1.46s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

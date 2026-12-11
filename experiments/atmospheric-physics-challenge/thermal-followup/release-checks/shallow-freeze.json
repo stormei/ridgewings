@@ -1,0 +1,16 @@
+{
+  "stable": "8e87adfa0e40ea8f19263be15b5144ededce44d5",
+  "candidate": "bd530b90ae378331c4ec869aa4d0be3509491500",
+  "frozenAtUtc": "2026-12-11T09:25:32.085093+00:00",
+  "evaluationSha256": {
+    "sealed-lidar.sha256": "1e29f506f9c26a9154b339455d9594f5d8090b4156c1c025bd2950eff7409c1d",
+    "sealed-forcing.sha256": "306cca11700a1e963c9f7a57c106fa591c3d0c0875506059eae94c876cd47d41",
+    "sealed-cloudnet.sha256": "c07ab8f1afed50ad5bdae529380247f5c67f5ce089450779e61a1574f6cca63c",
+    "eddy-input.sha256": "adf89154e0e14e7e92389fe46f538ca314aa6b5b9c49865779ae33bb43d571d5",
+    "eddy-archive.sha256": "3f41338ab239154121eb7b8fced6cd6230e5855378964c6e796d4d1e459779e5",
+    "shallow-validation.py": "3f8d6b9c4c67b3687071329404404cb9f0b657eed2e73d7808748fbb3e50e996",
+    "field-model.mjs": "709cf7b7da7215e7bdc1cd3183947ec9f2f664e4ad67c8edba343bdf37c7e175",
+    "shallow-method.md": "32d2fbd613137714ba20849504a347f1fa9832850377df1d92cc8734bb4082f9",
+    "eddy-forcing-metadata.txt": "4d29654f318e97b017e4c3f22b286aa648d95af75d065003f9cbd49625103209"
+  }
+}

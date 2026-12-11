@@ -1,0 +1,384 @@
+{
+  "comparisonRevision": 2,
+  "createdAt": "2026-12-06T08:40:45.517Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "state": {
+    "height": 700,
+    "coverage": 0.5,
+    "quality": "medium",
+    "scale": 0.5,
+    "hour": 14,
+    "width": 960,
+    "ground": true,
+    "temporal": true,
+    "motion": false,
+    "yaw": 0,
+    "pitch": 0.08,
+    "fov": 60,
+    "motionOrigin": 1796546402202
+  },
+  "method": {
+    "warmupSeconds": 5,
+    "sampleSeconds": 15,
+    "sequential": true,
+    "scope": "Integrated weather in synthetic scene; shaders/noise/lighting differ. GPU graphics/compute timings have different scopes; do not compare as total GPU cost."
+  },
+  "results": {
+    "gl": {
+      "configuration": {
+        "revision": 2
+      },
+      "backend": "gl",
+      "details": "WebGL \u00b7 Three 185 \u00b7 current environment \u00b7 GPU timer available",
+      "resolution": [
+        960,
+        540
+      ],
+      "state": {
+        "height": 700,
+        "coverage": 0.5,
+        "quality": "medium",
+        "scale": 0.5,
+        "hour": 14,
+        "width": 960,
+        "ground": true,
+        "temporal": true,
+        "motion": false,
+        "yaw": 0,
+        "pitch": 0.08,
+        "fov": 60,
+        "motionOrigin": 1796546402202
+      },
+      "frameIntervals": {
+        "samples": 900,
+        "meanMs": 16.667,
+        "p95Ms": 17.3
+      },
+      "cpuSubmission": {
+        "samples": 900,
+        "meanMs": 0.866,
+        "p95Ms": 1.4
+      },
+      "gpuGraphics": {
+        "samples": 90,
+        "meanMs": 3.161,
+        "p95Ms": 5.363
+      },
+      "gpuCompute": null,
+      "gpuNote": "WebGL disjoint timer query covers the full render callback."
+    },
+    "gpu": {
+      "configuration": {
+        "revision": 2,
+        "calibration": {
+          "revision": 2,
+          "weather": {
+            "quality": "medium",
+            "coverage": 0.5,
+            "hour": 14
+          },
+          "parameters": {
+            "scatteringCoefficient": 1.0384,
+            "absorptionCoefficient": 0,
+            "coverage": 0.43527528164806206,
+            "localWeatherRepeat": [
+              100,
+              100
+            ],
+            "localWeatherOffset": [
+              0,
+              0
+            ],
+            "shapeRepeat": [
+              0.0003,
+              0.0003,
+              0.0003
+            ],
+            "shapeOffset": [
+              0,
+              0,
+              0
+            ],
+            "shapeDetailRepeat": [
+              0.006,
+              0.006,
+              0.006
+            ],
+            "shapeDetailOffset": [
+              0,
+              0,
+              0
+            ],
+            "turbulenceRepeat": [
+              17,
+              23
+            ],
+            "turbulenceDisplacement": 100
+          },
+          "properties": {
+            "skyLightScale": 0.95,
+            "groundBounceScale": 0.35,
+            "powderScale": 0.8,
+            "powderExponent": 150,
+            "scatterAnisotropy1": 0.7,
+            "scatterAnisotropy2": -0.2,
+            "scatterAnisotropyMix": 0.5
+          },
+          "march": {
+            "maxIterationCount": 330,
+            "minStepSize": 22,
+            "maxStepSize": 95,
+            "maxRayDistance": 25000,
+            "perspectiveStepScale": 1.01,
+            "minDensity": 0.0002,
+            "minExtinction": 0.0002,
+            "minTransmittance": 0.025,
+            "multiScatteringOctaves": 8,
+            "maxIterationCountToGround": 0,
+            "maxIterationCountToSun": 5,
+            "minSecondaryStepSize": 190,
+            "secondaryStepScale": 2
+          },
+          "layers": [
+            {
+              "channel": "r",
+              "altitude": 1375,
+              "height": 453.75000000000006,
+              "densityScale": 0.2,
+              "shapeAmount": 1,
+              "shapeDetailAmount": 1,
+              "weatherExponent": 1,
+              "shapeAlteringBias": 0.35,
+              "coverageFilterWidth": 0.6,
+              "shadow": true,
+              "densityProfile": {
+                "expTerm": 0,
+                "exponent": 0,
+                "linearTerm": 0.75,
+                "constantTerm": 0.25
+              }
+            },
+            {
+              "channel": "g",
+              "altitude": 1375,
+              "height": 825,
+              "densityScale": 0.2,
+              "shapeAmount": 1,
+              "shapeDetailAmount": 1,
+              "weatherExponent": 1,
+              "shapeAlteringBias": 0.35,
+              "coverageFilterWidth": 0.6,
+              "shadow": true,
+              "densityProfile": {
+                "expTerm": 0,
+                "exponent": 0,
+                "linearTerm": 0.75,
+                "constantTerm": 0.25
+              }
+            },
+            {
+              "channel": "b",
+              "altitude": 6500,
+              "height": 500,
+              "densityScale": 0,
+              "shapeAmount": 0.4,
+              "shapeDetailAmount": 0,
+              "weatherExponent": 1,
+              "shapeAlteringBias": 0.35,
+              "coverageFilterWidth": 0.5,
+              "shadow": false,
+              "densityProfile": {
+                "expTerm": 0,
+                "exponent": 0,
+                "linearTerm": 0.75,
+                "constantTerm": 0.25
+              }
+            },
+            {
+              "channel": "b",
+              "altitude": 3500,
+              "height": 0,
+              "densityScale": 0,
+              "shapeAmount": 0.8,
+              "shapeDetailAmount": 0.25,
+              "weatherExponent": 1,
+              "shapeAlteringBias": 0.35,
+              "coverageFilterWidth": 0.55,
+              "shadow": false,
+              "densityProfile": {
+                "expTerm": 0,
+                "exponent": 0,
+                "linearTerm": 0.2,
+                "constantTerm": 0.6
+              }
+            }
+          ],
+          "lights": [
+            {
+              "type": "DirectionalLight",
+              "color": [
+                1,
+                0.9473065367320066,
+                0.8387990117372213
+              ],
+              "intensity": 1.893673873463814,
+              "position": [
+                -732.2462516032898,
+                6073.600505124319,
+                2566.755352257126
+              ],
+              "target": [
+                0,
+                700,
+                0
+              ]
+            },
+            {
+              "type": "HemisphereLight",
+              "color": [
+                0.3637670794260819,
+                0.5851186627300322,
+                0.8062930075346232
+              ],
+              "intensity": 0.780701201183432,
+              "groundColor": [
+                0.07818742179702069,
+                0.09989872823822872,
+                0.057805430183792694
+              ],
+              "position": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "type": "AmbientLight",
+              "color": [
+                0.4232676699760063,
+                0.5209955731953768,
+                0.5775804404214573
+              ],
+              "intensity": 0.05500000000000001,
+              "position": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "type": "DirectionalLight",
+              "color": [
+                0.3277780980458375,
+                0.5711248294565854,
+                0.775822218312646
+              ],
+              "intensity": 0.12,
+              "position": [
+                559.758083116609,
+                3543.715573325893,
+                -1962.129615089026
+              ],
+              "target": [
+                0,
+                700,
+                0
+              ]
+            }
+          ],
+          "sky": {
+            "horizon": [
+              0.3967552307153359,
+              0.5972017883558645,
+              0.76052450467022
+            ],
+            "warm": [
+              0.6653872982754769,
+              0.2541520943200296,
+              0.12213877222015301
+            ],
+            "golden": 0
+          },
+          "sun": [
+            -0.12204104193388164,
+            0.8956000841873865,
+            0.42779255870952104
+          ],
+          "exposure": 1.035,
+          "coverage": 0.3461538461538462,
+          "features": {
+            "shapeDetail": true,
+            "turbulence": false,
+            "lightShafts": false,
+            "haze": false,
+            "accurateSunSkyLight": true,
+            "accuratePhaseFunction": false
+          },
+          "shadow": {
+            "cascadeCount": 2,
+            "maxFar": 30000,
+            "fade": true,
+            "splitLambda": 0.65,
+            "maxIterationCount": 22,
+            "minStepSize": 180,
+            "maxStepSize": 1400,
+            "minTransmittance": 0.18,
+            "opticalDepthTailScale": 0.22,
+            "mapSize": [
+              256,
+              256
+            ]
+          }
+        },
+        "patches": [
+          "local-frame-inverse",
+          "top-left-bayer-jitter",
+          "direct-only-powder"
+        ],
+        "radianceScale": 10
+      },
+      "backend": "gpu",
+      "details": "WebGPU \u00b7 Three 184 \u00b7 matched fork 0.1.3 \u00b7 timestamps available",
+      "resolution": [
+        960,
+        540
+      ],
+      "state": {
+        "height": 700,
+        "coverage": 0.5,
+        "quality": "medium",
+        "scale": 0.5,
+        "hour": 14,
+        "width": 960,
+        "ground": true,
+        "temporal": true,
+        "motion": false,
+        "yaw": 0,
+        "pitch": 0.08,
+        "fov": 60,
+        "motionOrigin": 1796546402202
+      },
+      "frameIntervals": {
+        "samples": 900,
+        "meanMs": 16.667,
+        "p95Ms": 17.5
+      },
+      "cpuSubmission": {
+        "samples": 900,
+        "meanMs": 1.206,
+        "p95Ms": 1.8
+      },
+      "gpuGraphics": {
+        "samples": 90,
+        "meanMs": 8.944,
+        "p95Ms": 14.156
+      },
+      "gpuCompute": {
+        "samples": 90,
+        "meanMs": 0.682,
+        "p95Ms": 1.114
+      },
+      "gpuNote": "Three.js graphics and compute timestamp pools reported separately; not a comparable total GPU measurement."
+    }
+  }
+}

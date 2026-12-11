@@ -1,0 +1,29 @@
+{
+  "standard-weather-and-water": {
+    "view": "C01",
+    "frameAtSample": [
+      16.699999999999818,
+      4.599999904632568,
+      812,
+      2976915
+    ],
+    "captureSha256": "86e15e6756555272b6a5d67b1cf503ac5e404941d24578c1f36f5269b3c2c7fa",
+    "observed": "Terrain fill missing behind buildings in overhead inspection",
+    "phase1Disposition": "Excluded from the reference run"
+  },
+  "shadows-disabled": {
+    "view": "C01",
+    "frameAtSample": [
+      16.699999999999818,
+      4.600000023841858,
+      811,
+      2933887
+    ],
+    "captureSha256": "d19d6589366f9ca770571c8cd0febcea9cac681edc7dfda2dc221213c7f408f8",
+    "observed": "Terrain fill missing behind buildings in overhead inspection",
+    "phase1Disposition": "Excluded from the reference run"
+  },
+  "chromeGpuWarning": "GL_INVALID_OPERATION: glDrawElements: Mismatch between texture format and sampler type (signed/unsigned/float/shadow).",
+  "viteShadowProbeConsoleError": "THREE.WebGLProgram: Shader Error 1282, MeshStandardMaterial, FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+  "chromeGpuWarningOccurrencesInProbeLog": 36
+}

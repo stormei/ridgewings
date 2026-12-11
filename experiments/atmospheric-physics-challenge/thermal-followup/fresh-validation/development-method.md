@@ -1,0 +1,17 @@
+# Isolated development checks
+
+## Prescribed and simulated thermalling with the AS 33
+
+Use the established JSBSim coupling harness and the existing thermal-orbit pilot from the LS8 tests. The AS 33 flight model and game weather adapter are loaded verbatim from each isolated checkout. The controller sends only normalized aircraft controls. Wind enters through the game weather adapter and the native JSBSim wind properties. In the prescribed case the known lift field drifts 2 m/s east in a matching wind. The stable and optimized engine cases use one flat-ground trigger and calm background wind. The guidance has privileged knowledge of the initial trigger and does not estimate position from a variometer.
+
+Run two minutes. Evaluate the last minute after orbit acquisition. Record average bank, calibrated airspeed, commanded and applied wind, altitude change and change in mechanical energy per unit weight, expressed as an equivalent climb rate. The prescribed case verifies the ability to use a known broad updraft. It supplies no direct evidence about realistic core radius or pilot performance. Report descending or off-centre trials as observed. Do not adjust thermal physics to hide a controller limitation.
+
+The original 30° guidance averaged about 169 m from the isolated engine trigger. The additional 45° sensitivity reduces the nominal coordinated turn radius at the same trim speed, as given by `TAS² / (g × tan(bank))`. This is a control sensitivity on the same three fixtures and aircraft model, evaluated separately from the first run.
+
+## Single-column moist plume
+
+Compare the current imported sounding path with a standalone entraining parcel calculation on paired idealized columns. No production equations or weather presets are changed. The idealized columns use an approximately neutral lower lapse and the same inversion, with different water contents. Surface temperature excess and initial vertical speed are prescribed synthetic boundary conditions. The tests check conserved heat and total water, dry versus cloudy behaviour, and sensitivity at 20, 10, and 5 m vertical steps.
+
+Mix the parcel's approximate moist static energy and total water toward the environment at a prescribed entrainment per metre. Diagnose liquid-vapour equilibrium and include liquid loading in buoyancy. Stop ascent when the buoyancy and momentum-dilution integration exhausts initial and acquired kinetic energy. Track first condensate separately from condensate with positive buoyancy. These are steady single-column calculations with simplified pressure and heat capacity, no ice, precipitation, detrainment, overshoot mixing or interaction with adjacent thermals.
+
+The zero-entrainment control checks isolated conservation. The 0.001–0.003 m⁻¹ range in the [published subcloud plume scheme](https://journals.ametsoc.org/view/journals/mwre/131/11/1520-0493_2003_131_2765_ansmfm_2.0.co_2.xml) is used as a sensitivity bracket. The [BOMEX LES intercomparison](https://doi.org/10.1175/1520-0469%282003%2960%3C1201%3AALESIS%3E2.0.CO%3B2) gives the order of magnitude for marine cloud-base entrainment. Neither pins down a land thermal's entrainment rate. Ground-based [Southern Great Plains observations](https://doi.org/10.1175/JAS-D-17-0244.1) motivate distinguishing active from forced cloudy plumes. The model demonstration can identify missing physics and inform the next experiment. It does not validate a simulator cloud or support selecting entrainment from the held-out campaign.

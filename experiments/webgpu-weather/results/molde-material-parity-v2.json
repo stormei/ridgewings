@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-06",
+  "method": "Paired original WebGL vs ported WebGPU Arcus materials, 640x480 linear HDR, same asset/camera/sky probe/light/shadow settings. Includes shared background; average errors do not establish pixel identity. Excludes full weather, screen-space canopy compositor, and scenery.",
+  "changes": "Live cloned sampler binding, geometry/face normals, source Vogel PCF shadows and GGX water sun terms.",
+  "cases": [
+    {
+      "view": "front",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.0007587432085225979,
+      "relativeMeanError": 0.0031178141595631557,
+      "maxAbsoluteLinearError": 0.3369140625,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "rear",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.0008015271969553497,
+      "relativeMeanError": 0.0033851415346383175,
+      "maxAbsoluteLinearError": 0.49462890625,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "rear",
+      "lighting": "overcast",
+      "meanAbsoluteLinearError": 0.0006562597304582596,
+      "relativeMeanError": 0.0028129351944091016,
+      "maxAbsoluteLinearError": 0.423095703125,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "front",
+      "lighting": "overcast",
+      "meanAbsoluteLinearError": 0.0007034014444798232,
+      "relativeMeanError": 0.0029170535358245576,
+      "maxAbsoluteLinearError": 0.28656005859375,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "exterior",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.0001617763087981277,
+      "relativeMeanError": 0.0007286939938491943,
+      "maxAbsoluteLinearError": 0.375,
+      "nonFiniteChannels": 0
+    },
+    {
+      "view": "detail",
+      "lighting": "daylight",
+      "meanAbsoluteLinearError": 0.0005627406109124422,
+      "relativeMeanError": 0.0024639282842329716,
+      "maxAbsoluteLinearError": 0.4140625,
+      "nonFiniteChannels": 0
+    }
+  ]
+}

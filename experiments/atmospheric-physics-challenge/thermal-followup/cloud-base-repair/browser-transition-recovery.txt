@@ -1,0 +1,2 @@
+17:22 UTC: Browser observation resumed the transition into unmeasured step 7. Existing seven captures retained.
+17:36 UTC: Browser observation resumed the transition into unmeasured step 15. Existing 15 captures retained.

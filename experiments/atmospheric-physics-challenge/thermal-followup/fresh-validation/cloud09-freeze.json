@@ -1,0 +1,17 @@
+{
+  "stable": "8e87adfa0e40ea8f19263be15b5144ededce44d5",
+  "candidate": "689a5041b4934694a575d71526b211f2be1b863b",
+  "frozenAtUtc": "2026-12-11T15:16:04.824609+00:00",
+  "reservedLowCloudDate": "20210609",
+  "inputSha256": {
+    "20210609_lindenberg_classification.nc": "d1c798786b3f07e2b804f51461c5bb7c9028be0b03377b54a1858950c88b530d",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210609104500.nc": "90a2eb65dd487834f3368f7090b1b18665d4a32a277e8a2a344b69befcef4820",
+    "forcing/sups_rao_sonde00_l1_any_v00_20210609164500.nc": "92961d01ffc53434062b7bd7af62d06447830b47aefdb28bc8521d0b0821ea04",
+    "forcing/sups_rao_turb00_l2_any_v00_20210609.nc": "c6da37d8a80784a9ae0a674697ede557c91a3a19d13dc37c4e774ccec36d87a8"
+  },
+  "evaluationSha256": {
+    "cloud09.py": "ff753a4600718e4cd36e0f93cb5d2237cb072ed22bd0683abed8593d266f8b56",
+    "field-model.mjs": "709cf7b7da7215e7bdc1cd3183947ec9f2f664e4ad67c8edba343bdf37c7e175",
+    "cloud09-method.md": "8f854809653d2dba6e2c84eb7972373a260ad9f380e638d7d81c277639d40e27"
+  }
+}

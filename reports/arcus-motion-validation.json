@@ -1,0 +1,28 @@
+{
+  "location": "Oppdal",
+  "aircraft": "Arcus S",
+  "mode": "Live browser flight, opt-in perf=1",
+  "checks": {
+    "lodsObserved": [0, 2, 1, 0],
+    "exactlyOneVisibleLod": true,
+    "partialBrakeObserved": 0.48,
+    "bankDegreesObserved": 7.44,
+    "frontWindowAndVentObserved": 1,
+    "liveNeedlesOnReturnToCockpit": 10,
+    "flexBudgetsObservedHz": [15, 8, 15, 30],
+    "consoleErrorsObserved": 0,
+    "targetedTests": 41,
+    "buildPassed": true
+  },
+  "sampledFrameWindows": {
+    "fpsRange": [28.1, 53.7],
+    "frameP95MsRange": [17.3, 50.1],
+    "note": "Sequential 120-frame windows across cockpit, chase, asset loads and zoom changes. Includes world streaming and reflection captures; not a controlled before/after benchmark or GPU-only timing. No performance-gain claim."
+  },
+  "limitations": [
+    "LOD switches remain discrete, without dual-model crossfading.",
+    "Reflection accumulation operates at capture cadence and can lag small environmental changes.",
+    "Near flex can fall back to 15Hz to protect CPU time.",
+    "Audio response is tested analytically and through live control state; no claim of measured Arcus acoustics or a listening-panel evaluation."
+  ]
+}

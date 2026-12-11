@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: fitted airport envelopes retain six IDs, batching and exact authorized footing depth
+ok 1 - fitted airport envelopes retain six IDs, batching and exact authorized footing depth
+  ---
+  duration_ms: 43.512917
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.164458

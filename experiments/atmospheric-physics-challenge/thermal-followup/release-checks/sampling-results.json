@@ -1,0 +1,64 @@
+[
+  {
+    "preset": "fair",
+    "points": 1056,
+    "sampleHash": "aa266bbbd46d42b98377ad7da654b890c87e0b3de5e9e096e78ca0fcb9c331c5",
+    "timings": [
+      {
+        "frozen": 57.67100000000002,
+        "optimized": 56.477292000000006
+      },
+      {
+        "optimized": 43.76491699999997,
+        "frozen": 44.79987500000004
+      },
+      {
+        "frozen": 46.81058300000001,
+        "optimized": 43.96454200000005
+      },
+      {
+        "optimized": 42.05320800000004,
+        "frozen": 51.524125000000026
+      },
+      {
+        "frozen": 58.33125000000007,
+        "optimized": 44.24975000000006
+      }
+    ],
+    "medianFrozenMs": 51.524125000000026,
+    "medianOptimizedMs": 43.96454200000005,
+    "frozenTerrainReads": 60989,
+    "optimizedTerrainReads": 58809
+  },
+  {
+    "preset": "imported",
+    "points": 1056,
+    "sampleHash": "da43d6e69935349c842fd38e8a67359ba75ccea1acd739610fd8de5b7b87aaaa",
+    "timings": [
+      {
+        "frozen": 1503.0027920000002,
+        "optimized": 324.9749579999998
+      },
+      {
+        "optimized": 290.0391669999999,
+        "frozen": 1381.560708
+      },
+      {
+        "frozen": 1375.109708,
+        "optimized": 249.22570799999994
+      },
+      {
+        "optimized": 247.54591600000003,
+        "frozen": 1279.2170420000002
+      },
+      {
+        "frozen": 1291.2115410000006,
+        "optimized": 250.9184580000001
+      }
+    ],
+    "medianFrozenMs": 1375.109708,
+    "medianOptimizedMs": 250.9184580000001,
+    "frozenTerrainReads": 69026,
+    "optimizedTerrainReads": 66846
+  }
+]

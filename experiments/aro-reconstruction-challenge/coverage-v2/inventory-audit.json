@@ -1,0 +1,91 @@
+{
+  "mappedWays": 775,
+  "matched": 766,
+  "missing": [
+    {
+      "id": 731882346,
+      "oldSplit": "fit",
+      "kind": "yes",
+      "use": "public_transport",
+      "generatorAreaM2": 5.1431,
+      "metricAreaM2": 5.16,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 738895867,
+      "oldSplit": "reserved",
+      "kind": "yes",
+      "use": "public_transport",
+      "generatorAreaM2": 5.1192,
+      "metricAreaM2": 5.136,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 741627771,
+      "oldSplit": "reserved",
+      "kind": "yes",
+      "use": null,
+      "generatorAreaM2": 11.6915,
+      "metricAreaM2": 11.7298,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 976342654,
+      "oldSplit": "fit",
+      "kind": "shed",
+      "use": null,
+      "generatorAreaM2": 11.4637,
+      "metricAreaM2": 11.5013,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 976343251,
+      "oldSplit": "reserved",
+      "kind": "shed",
+      "use": null,
+      "generatorAreaM2": 7.1376,
+      "metricAreaM2": 7.1611,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 976343289,
+      "oldSplit": "reserved",
+      "kind": "shed",
+      "use": null,
+      "generatorAreaM2": 6.5123,
+      "metricAreaM2": 6.5337,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 976343291,
+      "oldSplit": "reserved",
+      "kind": "shed",
+      "use": null,
+      "generatorAreaM2": 6.6225,
+      "metricAreaM2": 6.6443,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 976343294,
+      "oldSplit": "reserved",
+      "kind": "shed",
+      "use": null,
+      "generatorAreaM2": 9.9425,
+      "metricAreaM2": 9.9752,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    },
+    {
+      "id": 976350269,
+      "oldSplit": "reserved",
+      "kind": "shed",
+      "use": null,
+      "generatorAreaM2": 9.4069,
+      "metricAreaM2": 9.4377,
+      "excludedBy": "generator minimum area of 12 m\u00b2"
+    }
+  ],
+  "sha256": {
+    "molde-wide-candidates.json": "bc6987d1ad6c4ea9a106eeacd7f3ecd1866c5b9872fbc54ca57558e9a5a7ef2e",
+    "baselineGeometry": "822a86ba2b6ad660fc1427a6224748604232b46b6eb5dfbe8d7a1a791c94e5da"
+  }
+}

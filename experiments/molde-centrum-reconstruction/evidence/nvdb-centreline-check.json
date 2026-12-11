@@ -1,0 +1,28 @@
+{
+  "source": "Statens vegvesen NVDB Vegnett, NLOD, retrieved 2026-12-10",
+  "rawSha256": "ab6393863fb019b3d905f49ba6889afd53255983ae9156e9b90d3413fe2d0bc0",
+  "comparison": "nearest modeled same-class OSM centreline, 3 m spacing",
+  "groups": {
+    "drivable": {
+      "segments": 125,
+      "samples": 988,
+      "medianM": 0.408,
+      "p95M": 3.649,
+      "within2M": 0.8978
+    },
+    "walking/cycling": {
+      "segments": 180,
+      "samples": 1354,
+      "medianM": 0.458,
+      "p95M": 13.387,
+      "within2M": 0.8309
+    },
+    "stairs": {
+      "segments": 5,
+      "samples": 20,
+      "medianM": 1.074,
+      "p95M": 4.06,
+      "within2M": 0.7
+    }
+  }
+}
