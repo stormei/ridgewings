@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avionics Simulation Engineer"
+  short_description: "Build and validate reusable Flightline cockpit instruments"
+  default_prompt: "Use $avionics-simulation-engineer to assess the AS 33 Me navigation display, verify the target version and propose acceptance criteria before implementation."
