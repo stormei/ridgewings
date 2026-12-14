@@ -255,7 +255,7 @@ export function createVesselWake(length,width){
    }`});
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,length,1,length>160?24:1),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(0,.12,-length/2);mesh.renderOrder=3;return mesh;
 }
-export function createShowcaseVessels(scene,{site=origin,extraBoats=0,waterDemo=false,airportTraffic=false,coastalShip=false,coastalShipCount=1,deferInitialVisibility=false}={}){
+export function createShowcaseVessels(scene,{site=origin,extraBoats=0,waterDemo=false,legacyFerry=false,airportTraffic=false,coastalShip=false,coastalShipCount=1,deferInitialVisibility=false}={}){
  const root=new THREE.Group();root.name='Moldefjord ferry and leisure traffic';root.visible=false;scene.add(root);
  const featured={ferry:null};
  let mainFerry=null;
@@ -280,16 +280,24 @@ export function createShowcaseVessels(scene,{site=origin,extraBoats=0,waterDemo=
   const moldeVestnesId=16797483;
   let vestrefjord=null;
   try {
-   const url='/models/watercraft/mf-vestrefjord.glb';
+   const url=legacyFerry ? '/models/watercraft/mf-vestrefjord.glb' : '/models/watercraft/mf-vestrefjord-r6.glb';
    const response=await fetch(url,{signal:abort.signal});
    if(!response.ok)throw Error('HTTP '+response.status);
    const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'/models/watercraft/');
    vestrefjord=gltf.scene;
-   finishVestrefjord(vestrefjord);
-   try{resources.add(await applyFerryOcclusion(vestrefjord,abort.signal));}
-   catch(error){if(!disposed)console.warn('Ferry ambient occlusion:',error);}
-   
-   vestrefjord.add(createFerryDeckCars());
+   if(legacyFerry){
+    finishVestrefjord(vestrefjord);
+    try{resources.add(await applyFerryOcclusion(vestrefjord,abort.signal));}
+    catch(error){if(!disposed)console.warn('Ferry ambient occlusion:',error);}
+   }else{
+    // R6 contains its own PBR materials and packed occlusion. The old
+    // material replacements and volume AO apply only to the legacy mesh.
+    vestrefjord.traverse(child=>{
+     if(child.isMesh)child.castShadow=child.receiveShadow=true;
+    });
+    vestrefjord.position.y=-.46; // route origin +0.50 m, game sea plane +0.04 m
+   }
+   vestrefjord.add(createFerryDeckCars(!legacyFerry));
    track(vestrefjord);
    if(disposed){resources.forEach(r=>r.dispose());return;}
   }catch(error){

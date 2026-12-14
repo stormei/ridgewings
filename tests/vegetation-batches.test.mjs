@@ -1,16 +1,57 @@
-import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
-import {VegetationBatches} from '../src/scenery/vegetation/vegetation-batches.js';import {TREE_SPECIES,createTreeGeometry} from '../src/scenery/vegetation/vegetation-assets.js';
-const setup=()=>{const root=new T.Group(),g=new T.BoxGeometry(2,4,2),m=new T.MeshBasicMaterial();return new VegetationBatches(root,[g],[m],{cellSize:480})};
-test('spatial batches preserve every transform/color through buffer growth',()=>{const b=setup();b.begin();for(let i=0;i<150;i++)b.add(0,new T.Matrix4().makeTranslation(i,0,0),new T.Color(.2,.4,.6));b.finish();const mesh=[...b.cells.values()][0].mesh;assert.equal(mesh.count,150);const mat=new T.Matrix4(),color=new T.Color();for(let i=0;i<150;i++){mesh.getMatrixAt(i,mat);assert.equal(mat.elements[12],i);mesh.getColorAt(i,color);assert.ok(Math.abs(color.g-.4)<1e-6)}b.dispose();assert.equal(b.root.children.length,0)});
-test('distance rejection includes altitude, retains intersecting bounds and recovers on descent',()=>{const b=setup();b.begin();b.add(0,new T.Matrix4().makeTranslation(0,0,0));b.finish();assert.equal(b.updateVisibility(new T.Vector3(0,800,0),0,590),0);assert.equal(b.updateVisibility(new T.Vector3(0,590,0),0,590),1);assert.equal(b.updateVisibility(new T.Vector3(0,50,0),0,590),1);b.dispose()});
-test('empty spatial cells release instances without disposing shared assets',()=>{const b=setup();b.begin();b.add(0,new T.Matrix4());b.add(0,new T.Matrix4().makeTranslation(1000,0,0));b.finish();assert.equal(b.cells.size,2);let disposed=false;b.geometries[0].addEventListener('dispose',()=>disposed=true);b.begin();b.add(0,new T.Matrix4());b.finish();assert.equal(b.cells.size,1);b.dispose();assert.equal(disposed,false)});
-for(const species of TREE_SPECIES)test(`${species} shadow proxy reduces triangles by at least half`,()=>{const full=createTreeGeometry(species),shadow=createTreeGeometry(species,{shadow:true});assert.ok(shadow.index.count<full.index.count*.5);full.dispose();shadow.dispose()});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {createForestBatches} from '../src/scenery/vegetation/forest-batches.js';
+import {STRIDE} from '../src/scenery/vegetation/habitat.js';
 
-test('small image-based forest can submit one batch per silhouette across map cells',()=>{
- const root=new T.Group(),geometry=new T.PlaneGeometry(4.7,4.7),material=new T.MeshBasicMaterial();
- const batches=new VegetationBatches(root,[geometry],[material],{singleBatch:true});
- const m=new T.Matrix4(),color=new T.Color(0xffffff);
- for(let i=0;i<120;i++){m.makeTranslation((i-60)*25,0,(i%7-3)*200);batches.add(0,m,color);}
- batches.finish();assert.equal(batches.cells.size,1);assert.equal([...batches.cells.values()][0].mesh.count,120);
- batches.dispose();geometry.dispose();material.dispose();
+test('paged packed buffers preserve every placement and never overwrite the active bank',()=>{
+  const root=new THREE.Group(),pool=createForestBatches(root,Array.from({length:5},()=>new THREE.MeshBasicMaterial()));
+  const values=new Float32Array(STRIDE),stats={batches:0,treeTriangles:0};
+  pool.a.begin();
+  for(let i=0;i<16680;i++){values[0]=i;pool.a.add(2,values,0);}
+  pool.a.display(true,stats);
+  assert.equal(stats.batches,2);
+  assert.equal(stats.treeTriangles,33360);
+  let x=0;
+  for(const mesh of root.children){
+    assert.ok(mesh.geometry.isInstancedBufferGeometry);
+    assert.ok(mesh.visible&&!mesh.castShadow);
+    for(let j=0;j<mesh.geometry.instanceCount;j++)assert.equal(mesh.geometry.attributes.baseHeight.getX(j),x++);
+  }
+  assert.equal(x,16680);
+  pool.b.begin();
+  for(const [kind,seed] of [[0,.9],[1,.1]]){
+    values[6]=kind;values[5]=seed;pool.b.add(0,values,0);
+  }
+  assert.equal(root.children.filter(c=>c.visible).length,2);
+  pool.a.display(false);pool.b.display(true,stats);
+  const [spruce,pine]=root.children.filter(c=>c.visible);
+  assert.notEqual(spruce.geometry.index.count,pine.geometry.index.count);
+  const bytes=pool.bytes;
+  for(let i=0;i<100;i++){pool.b.begin();pool.b.add(0,values,0);pool.b.display(true,stats);}
+  assert.equal(pool.bytes,bytes);
+  pool.dispose();assert.equal(root.children.length,0);
+});
+
+test('progressive turn draws upload only appended rows and restart at zero on reuse',()=>{
+  const root=new THREE.Group(),pool=createForestBatches(root,Array.from({length:5},()=>new THREE.MeshBasicMaterial()));
+  const values=new Float32Array(STRIDE),stats={batches:0,treeTriangles:0};
+  const bank=pool.turn;
+  bank.begin();
+  bank.add(2,values,0);
+  bank.display(true,stats);
+  const g=root.children[0].geometry,buffer=g.attributes.baseHeight.data;
+  assert.deepEqual(buffer.updateRanges,[{start:0,count:buffer.stride}]);
+  buffer.clearUpdateRanges();
+  bank.add(2,values,0);
+  bank.display(true,stats);
+  assert.equal(g.instanceCount,2);
+  assert.deepEqual(buffer.updateRanges,[{start:buffer.stride,count:buffer.stride}]);
+  bank.display(false);
+  bank.begin();
+  bank.add(2,values,0);
+  bank.display(true,stats);
+  assert.equal(g.instanceCount,1);
+  assert.deepEqual(buffer.updateRanges,[{start:0,count:buffer.stride}]);
+  pool.dispose();
 });

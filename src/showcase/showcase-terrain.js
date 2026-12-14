@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {createLandingTerrainImagery,photoLayout,tilePhotoLayout} from '../scenery/terrain/landing-terrain-imagery.js';
 import {imageryUrl} from '../scenery/swiss-scenery.js';
 import {loadBjorliDtm10,sampleBjorliDtm10} from '../scenery/bjorli/bjorli-dtm10.js';
-import {createShowcaseMesh,sampleTerrarium} from './showcase-mesh.js';
+import {createShowcaseMesh,sampleTerrarium,sampleShowcaseSurface} from './showcase-mesh.js';
 import {piperScenicGeo} from './showcase-piper-route.js';
 import {loadMoldeDtm,sampleMoldeDtm,moldeTileDistance,skalaTileDistance} from '../scenery/molde/molde-terrain-detail.js';
 import {applyShowcaseCloudShadows} from './showcase-cloud-shadows.js';
@@ -68,6 +68,18 @@ export function showcaseHeading(sunDirection,time=0){
  // Frame the valley back toward Bjorli, independently of the lighting direction.
  // A small, slow pan preserves the panorama without chasing the actors.
  return 2.15+.035*Math.sin(time/95);
+}
+
+// Match the shader's UV convention for both north-up OSM and the
+// south-up elevation mask. Reuse its single-channel data without copying.
+export function showcaseWaterMask(mask,bounds){
+ const {data,width,height}=mask.image;
+ return (x,z)=>{
+  const u=(x-bounds.x)/bounds.z,v=(z-bounds.y)/bounds.w;
+  if(u<0||v<0||u>=1||v>=1)return false;
+  const row=Math.floor(v*height);
+  return data[(mask.flipY?row:height-1-row)*width+Math.floor(u*width)]>0;
+ };
 }
 
 // A bounded scenic region, not the game's moving physics/terrain clipmap.
@@ -191,11 +203,7 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
   }))):null;
  if(valleyImagery)void valleyImagery.load();
  const crestSun=romsdalenFilm?new THREE.TextureLoader().load('/terrain/trollveggen/crest-sun.png'):null;
- const crowns=romsdalenFilm?new THREE.TextureLoader().load('/terrain/trollveggen/rauma-crowns.png'):null;
  const valleyPassActive={value:0};
- const crownBounds=new THREE.Vector4((valleyGrid.west-SHOWCASE_SITE.lon)*111320*cos,(SHOWCASE_SITE.lat-valleyGrid.south)*111320,
-  (valleyGrid.east-valleyGrid.west)*111320*cos,(valleyGrid.north-valleyGrid.south)*111320);
- if(crowns){crowns.generateMipmaps=false;crowns.minFilter=THREE.LinearFilter;}
  const rockReady={value:0};
  const cliffRock=trollImagery?new THREE.TextureLoader().load('/terrain/trollveggen/cliff-surface.png',()=>{rockReady.value=1;}):null;
  if(cliffRock){
@@ -206,6 +214,11 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
  }
  if(harbourImagery)void harbourImagery.load();
  const fieldMaterials=[],landingSurfaces=new Map();
+ // Each z11 tile contains at most 16×16 patches. Keep references to the
+ // rendered attributes so vegetation can use the actual triangle heights.
+ const surfaceKey=(x,y,col,row)=>(y*n+x)*256+row*16+col;
+ let waterMask=null;
+
  let nearField=false,runwayTileReady=false;
  function configureFieldMaterial(material){
   material.onBeforeCompile=nearField?airfieldFinish:shader=>finish(shader,material.userData.landingDetail);
@@ -316,14 +329,6 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
    material.onBeforeCompile=shader=>{
     previousFinish(shader);valleyImagery.apply(shader,'valley');
     applyTrollveggenCliffs(shader,cliffRock,rockReady,valleyPassActive,trollTile(x,y));
-    shader.uniforms.raumaCrowns={value:crowns};
-    shader.uniforms.crownBounds={value:crownBounds};
-    shader.vertexShader='uniform sampler2D raumaCrowns;uniform vec4 crownBounds;\n'+shader.vertexShader;
-    shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
-     vec2 crownUv=(position.xz-crownBounds.xy)/vec2(crownBounds.z,-crownBounds.w);
-     vec3 crown=texture2D(raumaCrowns,crownUv).rgb*255.;
-     if(crown.r>0.)objectNormal=normalize(objectNormal-objectNormal.y*vec3(crown.g-128.,0.,crown.b-128.)/40.);
-    `).replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=crown.r/6.;');
    };
    material.customProgramCacheKey=()=>previousKey+'-valley';
   }
@@ -360,9 +365,8 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
     for(let i=0;i<uv.count;i++)uv.setXY(i,(col+uv.getX(i))/divisions,1-(row+1-uv.getY(i))/divisions);
    }
    const mesh=new THREE.Mesh(geometry,material);mesh.receiveShadow=true;group.add(mesh);
-   if(divisions>1||(romsdalenFilm&&x>=1067&&x<=1069&&y>=564&&y<=566)||(landingFinish&&ring<=2)||(isMolde&&skalaTileDistance(west,east,south,north)<700)){
-    landingSurfaces.set([x,y,col,row].join(','),{positions:geometry.attributes.position,segments,splits:geometry.userData.summitSplits});
-   }
+   const landing=divisions>1||(romsdalenFilm&&x>=1067&&x<=1069&&y>=564&&y<=566)||(landingFinish&&ring<=2)||(isMolde&&skalaTileDistance(west,east,south,north)<700);
+   landingSurfaces.set(surfaceKey(x,y,col,row),{landing,material,positions:geometry.attributes.position,segments,splits:geometry.userData.summitSplits});
    if(divisions>1&&col===divisions-1){await new Promise(resolve=>setTimeout(resolve,0));if(disposed)return;}
   }
   if(map&&west<=ACTION_AIRFIELD.lon&&east>=ACTION_AIRFIELD.lon&&south<=ACTION_AIRFIELD.lat&&north>=ACTION_AIRFIELD.lat){
@@ -401,24 +405,47 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
   onProgress({complete,total,failed,detailed,detailTotal});await Promise.all(Array.from({length:4},detailWorker));
  });
  const ready=Promise.all([detailReady,horizonReady]);
- function surfaceHeightAt(x,zSouth){
+ // Four adjacent photographs cover at least half a tile (~4.5 km) in all
+ // directions. Keep the material reference so streamed upgrades take effect
+ // without replanting. The planner uses its own airfield origin and scale.
+ function updateVegetationColour(colour,x,zSouth,offsetX=0,offsetZ=0,scale=1){
+  const tx=Math.floor((SHOWCASE_SITE.lon+x/(111320*cos)+180)/360*n-.5);
+  const ty=Math.floor((1-Math.asinh(Math.tan((SHOWCASE_SITE.lat-zSouth/111320)*Math.PI/180))/Math.PI)*n/2-.5);
+  for(let k=0;k<4;k++){
+   const i=tx+(k&1),j=ty+(k>>1);
+   const map=landingSurfaces.get(surfaceKey(i,j,0,0))?.material.map??null;
+   if(map===colour.mapAt(k))continue;
+   const west=(tileLongitude(i,z)-SHOWCASE_SITE.lon)*111320*cos;
+   const north=(SHOWCASE_SITE.lat-tileLatitude(j,z))*111320;
+   const width=360/n*111320*cos,depth=(tileLatitude(j,z)-tileLatitude(j+1,z))*111320;
+   colour.set(k,map,(west-offsetX)*scale,north-offsetZ,width*scale,depth);
+  }
+ }
+ // Only the neighbourhood around the camera can affect visible trees. A
+ // distant horizon tile finishing shouldn't restart vegetation generation.
+ function vegetationRevision(x,zSouth){
+  const tx=Math.floor((SHOWCASE_SITE.lon+x/(111320*cos)+180)/360*n);
+  const ty=Math.floor((1-Math.asinh(Math.tan((SHOWCASE_SITE.lat-zSouth/111320)*Math.PI/180))/Math.PI)*n/2);
+  let signature=Number(!!waterMask);
+  for(let i=tx-1;i<=tx+1;i++)for(let j=ty-1;j<=ty+1;j++){
+   const last=trollTile(i,j)?15:harbourTile(i,j)?7:0;
+   signature=2*signature+Number(landingSurfaces.has(surfaceKey(i,j,last,last)));
+  }
+  return signature;
+ }
+ function surfaceHeightAt(x,zSouth,allSurfaces=false){
   const lon=SHOWCASE_SITE.lon+x/(111320*cos),lat=SHOWCASE_SITE.lat-zSouth/111320;
   const tx=(lon+180)/360*n,ty=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)*n/2;
   const col=Math.floor(tx),row=Math.floor(ty),divisions=trollTile(col,row)?16:harbourTile(col,row)?8:1;
   const px=(tx-col)*divisions,py=(ty-row)*divisions,subX=Math.floor(px),subY=Math.floor(py);
-  const tile=landingSurfaces.get([col,row,subX,subY].join(','));
-  if(!tile)return null;
-  const {segments,positions}=tile,u=(px-subX)*segments,v=(py-subY)*segments;
-  const i=Math.floor(u),j=Math.floor(v),a=j*(segments+1)+i,c=a+segments+1;
-  const dx=u-i,dz=v-j,at=k=>positions.getY(k);
-  const second=dx+dz>1;
-  const split=tile.splits?.get(2*(j*segments+i)+Number(second));
-  const weights=second?[1-dz,1-dx,dx+dz-1]:[1-dx-dz,dz,dx];
-  const correction=split?split.error*Math.min(...weights.map((w,k)=>w/split.weights[k])):0;
-  return correction+(dx+dz<=1?at(a)+(at(a+1)-at(a))*dx+(at(c)-at(a))*dz:
-   at(c+1)+(at(c)-at(c+1))*(1-dx)+(at(a+1)-at(c+1))*(1-dz));
+  const tile=landingSurfaces.get(surfaceKey(col,row,subX,subY));
+  if(!tile||(!allSurfaces&&!tile.landing))return null;
+  return sampleShowcaseSurface(tile,px-subX,py-subY);
  }
- return {ready,baseReady,surfaceHeightAt,get openingTerrainReady(){return openingTilesPending===0;},get harbourPhotoReady(){return harbourImagery?.readyForPreview??true;},get runwayTileReady(){return runwayTileReady;},get hasTerrain(){return group.children.length>0;},update(seconds,view,valleyPass=false){
+ return {ready,baseReady,surfaceHeightAt,vegetationRevision,updateVegetationColour,
+  vegetationHeightAt:(x,z)=>surfaceHeightAt(x,z,true),
+  isSea:(x,z)=>waterMask?.(x,z)??false,
+  get openingTerrainReady(){return openingTilesPending===0;},get harbourPhotoReady(){return harbourImagery?.readyForPreview??true;},get runwayTileReady(){return runwayTileReady;},get hasTerrain(){return group.children.length>0;},update(seconds,view,valleyPass=false){
   valleyPassActive.value=Number(valleyPass);
   shadeTime.value=seconds;
   if(!patch||!view)return;
@@ -429,6 +456,7 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
   if(active!==nearField){nearField=active;fieldMaterials.forEach(configureFieldMaterial);}
   if(active)void patch.load(x,z);
  },setVisible(visible){group.visible=visible;},excludeWater(mask,bounds){
+  waterMask=showcaseWaterMask(mask,bounds);
   group.traverse(mesh=>{if(!mesh.isMesh)return;
    mesh.material.onBeforeCompile=shader=>{
     finish(shader);
@@ -443,5 +471,5 @@ export function createShowcaseTerrain(scene,renderer,onProgress,{site=SHOWCASE_S
    };
    mesh.material.customProgramCacheKey=()=> 'showcase-terrain-masked-water-v5-'+isMolde;mesh.material.needsUpdate=true;
   });
- },heightAt(x,z){return height(SHOWCASE_SITE.lat-z/111320,SHOWCASE_SITE.lon+x/(111320*cos));},dispose(){disposed=true;abort.abort();crestTexture?.dispose();crestSun?.dispose();crowns?.dispose();cliffRock?.dispose();valleyImagery?.dispose();trollImagery?.dispose();harbourImagery?.dispose();landingImagery?.dispose();patch?.dispose();heightTiles.clear();group.removeFromParent();group.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();});}};
+ },heightAt(x,z){return height(SHOWCASE_SITE.lat-z/111320,SHOWCASE_SITE.lon+x/(111320*cos));},dispose(){disposed=true;abort.abort();crestTexture?.dispose();crestSun?.dispose();cliffRock?.dispose();valleyImagery?.dispose();trollImagery?.dispose();harbourImagery?.dispose();landingImagery?.dispose();patch?.dispose();heightTiles.clear();landingSurfaces.clear();group.removeFromParent();group.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();});}};
 }

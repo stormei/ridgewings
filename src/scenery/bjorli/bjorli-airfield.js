@@ -1,6 +1,5 @@
 import {createBuildingContact} from './bjorli-building-contact.js';
 import {createSceneryRefreshGate} from '../scenery-refresh.js';
-import {createBjorliFieldEdges} from './bjorli-field-edges.js';
 import {createBjorliGroundDetails,createContactTexture} from './bjorli-airfield-details.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -19,7 +18,7 @@ export const BJORLI_PARKED_AIRCRAFT=[
 ];
 export function createBjorliAirfield({scene,sampleHeight,isReady,onReplace,getTerrainRevision=()=>undefined,onGroundRefresh=()=>{}}){
  const root=new THREE.Group();root.name='Bjorli authored club facilities';scene.add(root);
- const loader=new GLTFLoader(),pending=[],errors=[];let disposed=false,apron=null,buildingContact=null,fieldEdges=null,groundRefreshes=0,enabled=true;
+ const loader=new GLTFLoader(),pending=[],errors=[];let disposed=false,apron=null,buildingContact=null,groundRefreshes=0,enabled=true;
  const groundRefresh=createSceneryRefreshGate();
  const status={loaded:0,total:BJORLI_BUILDINGS.length+BJORLI_PARKED_AIRCRAFT.length+1,errors,grounded:false};
  const urls={discus2b:'/models/discus-2b/discus-2b-lod2.glb',eurofox2k:'/models/eurofox-2k/eurofox-parked.glb'};
@@ -61,11 +60,9 @@ export function createBjorliAirfield({scene,sampleHeight,isReady,onReplace,getTe
  root.visible=false;
  function update(viewer,time=performance.now()*.001){
   if(disposed||!isReady())return;
-  if(!apron){buildingContact=createBuildingContact(BJORLI_BUILDINGS,sampleHeight);root.add(buildingContact);apron=createBjorliApron(sampleHeight);root.add(apron);fieldEdges=createBjorliFieldEdges(sampleHeight);root.add(fieldEdges);}
-  if(viewer)fieldEdges.userData.update(viewer);
+  if(!apron){buildingContact=createBuildingContact(BJORLI_BUILDINGS,sampleHeight);root.add(buildingContact);apron=createBjorliApron(sampleHeight);root.add(apron);}
   const refresh=groundRefresh(getTerrainRevision(),status.loaded,time);
   if(refresh){
-   if(refresh.terrainChanged)fieldEdges.userData.refresh();
    onGroundRefresh(++groundRefreshes);buildingContact.userData.refresh();apron.userData.updateGround();equipment.userData.updateGround(sampleHeight);
    for(const item of pending){const h=sampleHeight(item.spec.x,item.spec.z)+(item.aircraft ? .21 : .02);item.model.position.y=h;if(item.contact)item.contact.position.y=sampleHeight(item.spec.x,item.spec.z)+.23;if(item.ground)item.ground.value=h;
     if(!item.replaced&&BJORLI_BUILDINGS.some(b=>b.asset===item.spec.asset)){onReplace?.(item.spec.mapX??item.spec.x,item.spec.mapZ??item.spec.z);item.replaced=true;}}

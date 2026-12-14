@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import {createTreeAtlas,createTreeGeometry} from '../../scenery/vegetation/vegetation-assets.js';
 
 export const ridgeAlong=-2000,ridgeAcross=3500;
 
@@ -29,19 +28,6 @@ export function ridgeFlight(observer,bearing){
  return {start,heading:trackBearing,targetBank};
 }
 
-function tussock(){
- const vertices=[],colors=[];
- for(let i=0;i<32;i++){
-  const angle=i*2.4,r=.24*Math.sqrt(i/32),x=r*Math.cos(angle),z=r*Math.sin(angle);
-  const dx=.024*Math.cos(angle+.9),dz=.024*Math.sin(angle+.9);
-  vertices.push(x-dx,0,z-dz,x+dx,0,z+dz,x*1.6,.19+.22*(1-r/.28),z*1.6);
-  colors.push(.10,.11,.038,.12,.13,.048,.32,.29,.13);
- }
- const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
- g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g;
-}
-
 export function dressLandingRidge(scene,eye,heightAt){
  const group=new THREE.Group();group.name='Bjorli ridge foreground';scene.add(group);
  let seed=20381;
@@ -50,19 +36,18 @@ export function dressLandingRidge(scene,eye,heightAt){
  const rockMap=loader.load('/scenery/voss-ground-sample/rock-color.jpg');
  rockMap.colorSpace=THREE.SRGBColorSpace;
  const rockMaterial=new THREE.MeshStandardMaterial({map:rockMap,normalMap:loader.load('/scenery/voss-ground-sample/rock-normal.jpg'),roughness:.96});
- const leaves=new THREE.MeshStandardMaterial({map:createTreeAtlas(),vertexColors:true,alphaTest:.38,side:THREE.DoubleSide,roughness:1});
- function scatter(geometry,material,count,kind){
+ function scatter(geometry,material,count){
   const mesh=new THREE.InstancedMesh(geometry,material,count);
   for(let i=0;i<count;i++){
    const angle=rand()*Math.PI*2,d=4+Math.pow(rand(),1.45)*145;
    const x=eye.x+Math.cos(angle)*d,z=eye.z+Math.sin(angle)*d;
-   const size=kind==='rock'?.28+Math.pow(rand(),2)*2.9:kind==='birch'?.32+rand()*.64:.8+rand()*1.3;
-   transform.position.set(x,heightAt(x,z)-(kind==='rock'?.18*size:.035),z);
-   transform.rotation.set(kind==='rock'?rand()*.5:0,rand()*Math.PI*2,kind==='rock'?rand()*.4:0);
-   transform.scale.set(size*(.82+rand()*.4),size*(kind==='rock'?.52+rand()*.37:1),size);
+   const size=.28+Math.pow(rand(),2)*2.9;
+   transform.position.set(x,heightAt(x,z)-.18*size,z);
+   transform.rotation.set(rand()*.5,rand()*Math.PI*2,rand()*.4);
+   transform.scale.set(size*(.82+rand()*.4),size*(.52+rand()*.37),size);
    transform.updateMatrix();mesh.setMatrixAt(i,transform.matrix);
   }
-  mesh.receiveShadow=true;mesh.castShadow=kind!=='grass';group.add(mesh);
+  mesh.receiveShadow=true;mesh.castShadow=true;group.add(mesh);
  }
  for(let variant=0;variant<3;variant++){
   const rock=new THREE.IcosahedronGeometry(1,2),p=rock.attributes.position;
@@ -71,9 +56,7 @@ export function dressLandingRidge(scene,eye,heightAt){
    const scale=.9+.13*Math.sin(5*x+3*y+variant)*Math.cos(4*z-variant);
    p.setXYZ(i,x*scale,Math.min(.74,y*scale)+x*.13,z*scale);
   }
-  rock.computeVertexNormals();scatter(rock,rockMaterial,70,'rock');
+  rock.computeVertexNormals();scatter(rock,rockMaterial,70);
  }
- scatter(createTreeGeometry('birch',{detail:1.2,variant:1}),leaves,165,'birch');
- scatter(tussock(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,vertexColors:true,roughness:1}),2600,'grass');
  return group;
 }

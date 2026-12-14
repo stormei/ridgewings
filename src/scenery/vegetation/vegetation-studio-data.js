@@ -1,4 +1,4 @@
-export const VEGETATION_AIRPORTS={molde:'Molde',bjorli:'Bjorli',oppdal:'Oppdal',starmoen:'Starmoen',voss:'Voss / Bømoen',frya:'Frya',vaga:'Vågå'};
+export const VEGETATION_AIRPORTS={molde:'Molde',bjorli:'Bjorli',oppdal:'Oppdal',starmoen:'Starmoen',voss:'Voss / Bømoen',frya:'Frya',vaga:'Vågå',schanis:'Schänis',wasserkuppe:'Wasserkuppe',aubenasson:'Aubenasson',sisteron:'Sisteron',omarama:'Omarama'};
 export const vegetationKey=id=>'ridgewings-vegetation-studio-v1-'+id;
 export function normalizeVegetation(data={}){
  const num=(v,d,a,b)=>Number.isFinite(Number(v))?Math.min(b,Math.max(a,Number(v))):d;

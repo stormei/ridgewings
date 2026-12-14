@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RidgeWings · LX9070 soaring lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6edee;color:#152e3b;font:15px/1.48 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 4%;background:#0f2937;color:white;gap:16px;flex-wrap:wrap}
+header strong{font-size:22px;letter-spacing:-.7px}header span{color:#a9c9d2;margin-left:16px}main{max-width:1500px;margin:22px auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;padding:0 3%}
+aside{padding:18px 21px;background:white;border-radius:12px}h1{font-size:25px;line-height:1.15;margin:6px 0 15px}small{font-size:12px;color:#446273}
+h2{margin:16px 0 8px;border-top:1px solid #dce6e7;padding-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#466473}
+button,select{font:inherit;font-weight:550;cursor:pointer;color:#193847;border:1px solid #b9c9ce;background:#f5f8f9;padding:8px;border-radius:6px}
+button:hover{background:#d2ece9}button[aria-pressed=true]{background:#086c68;color:white;border-color:#086c68}
+nav,.row{display:flex;gap:5px;align-items:center}.row>*{flex:1}.row{margin:8px 0}nav button{padding:7px 12px;font-size:13px}
+label{display:flex;align-items:center;justify-content:space-between;gap:5px}input{accent-color:#087872}input[type=checkbox]{width:17px;height:17px}
+#message{font-size:13px;min-height:40px;color:#42606e}#stage{background:#1b303b;border-radius:12px;overflow:hidden;min-height:640px;position:relative;display:grid;align-items:center}
+#bench{padding:15px;display:grid;justify-items:center;gap:12px;background:radial-gradient(ellipse,#36505a,#122735)}
+#case{background:linear-gradient(128deg,#343b40,#141a1e 35%,#242c31);border-radius:14px;box-shadow:0 15px 28px #07101888,inset 1px 2px 3px #ffffff55,inset -2px -2px 5px #000;max-width:100%;width:min(425px,49vh);padding:6px 14px}
+canvas{width:100%;display:block;background:#111;border:3px solid #0b0e10;box-shadow:0 0 0 1px #525d63}
+.keys{display:flex;justify-content:space-between;align-items:center;gap:3%;height:43px}
+.keys button{background:#343c42;color:#d7dfe2;border:1px solid #171d20;box-shadow:inset 0 2px 2px #ffffff25,0 2px 3px #000a;border-radius:5px;font-size:11px;width:14%;padding:3px}
+.keys button:hover{color:white;outline:2px solid #75d8ce}.keys .dial{background:radial-gradient(#30373b,#1d2428 65%,#4c575e 72%,#101518);border-radius:50%;width:37px;height:37px;font-size:9px}
+#strip{display:flex;justify-content:center;gap:20px;color:#cbdce2;flex-wrap:wrap;font:13px ui-monospace,monospace}
+iframe{width:100%;height:100%;min-height:720px;border:none;background:#162d3c}a{color:#076967}
+footer{margin:0 auto 25px;max-width:1500px;padding:0 3%;color:#49616e;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:1fr}#stage{min-height:0}#case{width:min(390px,100%)}#strip{gap:9px}header span{display:block;margin:0}iframe{min-height:600px}}
+@media(min-width:851px){main{grid-template-columns:minmax(0,1fr) 354px;align-items:start;margin:12px auto}
+aside{max-height:calc(100vh - 107px);overflow:auto;padding:15px 18px;scrollbar-gutter:stable}
+#stage{height:calc(100vh - 107px);min-height:610px}#case{width:min(407px,calc((100vh - 328px)*.6 + 23px));min-width:260px}
+#bench{padding:8px;gap:7px;align-self:center}iframe{min-height:610px}}
+@media(max-width:850px){#bench{position:static!important}}
+#result{font-size:13px!important}label{margin-top:5px}#sensor{font-size:13px;color:#305060}#bench{position:sticky;top:0}#stage{overflow:clip}#result{padding:12px 14px;background:#102b3a;color:#f4fbfe;border-radius:9px;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+#result strong{font-size:19px;color:#89eed5}#result[data-ok=false] strong{color:#ffd293}
+#result div{display:flex;justify-content:space-between;gap:6px}#result small{color:#c9dfe4;display:block;margin-top:6px}
+summary{cursor:pointer;color:#096b69;font-weight:600;margin:14px 0}#mc{width:100%}
+</style>
+<header><div><strong>RidgeWings</strong><span>Avionics / LX9070</span></div><nav><button data-view="bench" aria-pressed="true">Instrument</button><button data-view="viewer">AS 33 Me</button><button data-view="live">Live flight</button></nav></header>
+<main><section id="stage"><div id="bench"><div id="strip"><span>ENLB · BJORLI</span><span id="source">INITIALISING</span></div>
+<div id="case"><div class="keys" id="topKeys"></div><canvas width="480" height="800" aria-label="RidgeWings experimental navigation instrument"></canvas><div class="keys" id="bottomKeys"></div></div>
+<div style="color:#c5dae1;text-align:center;font-size:13px">Scroll a dial or click to turn it. Shift-click reverses.<br>Press a key to reveal its action, then press again.</div></div></section>
+<aside><small>LOCAL EXPERIMENT &nbsp; / &nbsp; NORWAY</small><h1>Bjorli soaring</h1>
+<div role="status" id="message">Loading local terrain…</div>
+<section id="result"></section>
+<label for="mc">MacCready <output id="mcValue">1.0 m/s</output></label>
+<input id="mc" type="range" min="0" max="5" step="0.1" value="1">
+<label>Arrival reserve<select id="reserve"><option>0</option><option selected>100</option><option>200</option><option>300</option></select> m</label>
+<label>Mode<select id="mode"><option>APT</option><option>WPT</option><option>TSK</option><option>STAT</option><option>SETUP</option><option>INFO</option><option>NEAR</option></select></label>
+<div id="aptPages">
+<div class="row"><button data-page="0">Map</button><button data-page="1">Data</button><button data-page="2">Profile</button></div></div>
+<div id="inspection" hidden><button id="recorded">Replay JSBSim circles</button><div id="player" hidden>
+<label for="position">Recorded Me <output id="clock">136 s</output></label>
+<input style="width:100%" id="position" type="range" min="0" max="164" value="136">
+<button id="run">Play ×5</button></div></div>
+<div id="replay"><label>Test glider<select id="airframe"><option value="me">AS 33 Me · 495 kg</option><option value="es">AS 33 Es · 400 kg</option></select></label><label>Replay<select id="scenario"><option value="approach">Final glide</option><option value="flight">JSBSim circles</option><option value="right">Right thermal</option><option value="left">Left thermal</option></select></label>
+<div class="row"><button id="play">Play ×5</button><button id="restart">Restart</button></div><label for="time">Time <output id="elapsed">0 s</output></label>
+<input id="time" style="width:100%" type="range" min="0" max="220" value="90"></div>
+<div id="trial"><label>Wind<select id="wind"><option value="0">Calm</option><option value="-10">10 m/s headwind</option><option value="10">10 m/s tailwind</option></select></label></div>
+<p id="sensor"></p>
+<details id="thermalSettings"><summary>Thermal settings</summary><label>Auto thermal<input id="thermal" type="checkbox" checked></label>
+<label>Switch angle<select id="angle"><option>90</option><option selected>180</option><option>270</option><option>360</option></select></label>
+<label>Thermal width<select id="width"><option>0.5</option><option selected>1</option><option>2</option></select> km</label></details>
+<label>Practice airspace<input id="zone" type="checkbox"></label>
+<small id="warning"></small>
+<details id="taskEditor"><summary>Practice task · CUP</summary>
+<p>Local simulation only. Paste a Bjorli CUP with one task and no options. Start, turn and finish cylinders use 200 m radii. All example points are for practice.</p>
+<textarea id="cup" aria-label="CUP text" rows="8" style="width:100%;font:12px monospace"></textarea>
+<div class="row"><button id="load">Apply</button><button id="save">Save</button><button id="restore">Recall</button></div><small id="cupStatus"></small></details>
+<details id="mapSettings"><summary>Map settings</summary>
+<label>Colour scheme<select id="palette"><option value="low">Low contrast</option><option value="mountains">Mountains</option><option value="flat">Flatland</option></select></label>
+<div class="row"><label>Terrain<input id="terrain" type="checkbox" checked></label><label>Shadows<input id="shadows" type="checkbox" checked></label></div>
+<div class="row"><label>Roads<input id="roads" type="checkbox" checked></label><label>Water<input id="water" type="checkbox" checked></label></div>
+<div class="row"><label>Track<input id="track" type="checkbox" checked></label><label>Trail<input id="path" type="checkbox" checked></label></div>
+<label>Colour offset <output id="offsetRead">0 m</output></label><input id="offset" style="width:100%" type="range" min="-500" max="500" step="50" value="0">
+</details><h2>Navigation</h2>
+<div class="row"><button id="out">−</button><output id="range" style="text-align:center;white-space:nowrap">8 km</output><button id="in">+</button></div>
+<label>Orientation<select id="orientation"><option value="north">North up</option><option value="track">Track up</option><option value="goal">Goal up</option></select></label>
+<label style="margin-top:8px">Zoom to target<input type="checkbox" id="auto" checked></label>
+<p id="session"></p><small>Striped areas lack coverage. Dashes indicate unavailable fields. For simulation only.</small>
+</aside></main>
+<footer>Kilde: <a href="https://dronesoner.no/lisensvilkaar.html">Luftfartstilsynet / dronesoner.no · NLOD 2.0</a> · Partial snapshot 12 Dec 2026 · No activation data · © <a href="https://www.kartverket.no/api-og-data/vilkar-for-bruk">Kartverket</a> · resampled NHM terrain, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL. Original RidgeWings rendering. <a href="https://gliding.lxnav.com/lxdownloads/manuals/">Manuals</a></footer>
+<script type="module" src="./main.mjs"></script></html>

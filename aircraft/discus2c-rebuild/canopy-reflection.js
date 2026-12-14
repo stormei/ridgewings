@@ -77,7 +77,7 @@ export const discusInteriorReflectionGLSL=`
  }
 `;
 
-export function createDiscusCanopyReflection(visual,aircraft,renderer,lights,{include=isDiscusInteriorReflectionMesh,label='Discus full cockpit'}={}){
+export function createDiscusCanopyReflection(visual,aircraft,renderer,lights,{include=isDiscusInteriorReflectionMesh,label='Discus full cockpit',instrumentSampler=null}={}){
  const uniforms={texture:{value:null},previous:{value:null},blend:{value:1},ready:{value:0}};
  const transform={value:new Matrix4()},probe=visual.getPilotEye(new Vector3());
  // The aircraft root defines an unscaled coordinate system shared by all
@@ -87,16 +87,17 @@ export function createDiscusCanopyReflection(visual,aircraft,renderer,lights,{in
  for(const material of receivers){
   const instrument=material.userData.instrumentGlass===true;
   if(!material.userData.discusCanopy&&!instrument)continue;
+  const sampler=instrument&&instrumentSampler;
   const previous=material.onBeforeCompile,key=material.customProgramCacheKey;
   material.onBeforeCompile=function(shader,renderer){
    previous.call(this,shader,renderer);
    Object.assign(shader.uniforms,{uDiscusInterior:uniforms.texture,uDiscusInteriorPrevious:uniforms.previous,
     uDiscusInteriorBlend:uniforms.blend,uDiscusInteriorReady:uniforms.ready,uDiscusInteriorStrength:{value:instrument?1:DISCUS_INTERIOR_REFLECTION_STRENGTH},
     uDiscusViewToInterior:transform,uDiscusInteriorEye:{value:probe}});
-   shader.fragmentShader=discusInteriorReflectionGLSL+'\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   shader.fragmentShader=discusInteriorReflectionGLSL+(sampler?.glsl??'')+'\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
     if(uDiscusInteriorReady>.5){
      vec3 eyeDirection=normalize(vViewPosition);
-     vec4 cockpit=discusInteriorReflection(-vViewPosition,reflect(-eyeDirection,normal),roughnessFactor);
+     vec4 cockpit=${sampler?'sampleInstrumentInterior':'discusInteriorReflection'}(-vViewPosition,reflect(-eyeDirection,normal),roughnessFactor);
      float facing=clamp(dot(normal,eyeDirection),0.,1.);
      vec3 fresnel=F_Schlick(material.specularColorBlended,material.specularF90,facing);
      // Local surfaces occlude sky reflections only where the capture sees an
@@ -106,7 +107,7 @@ export function createDiscusCanopyReflection(visual,aircraft,renderer,lights,{in
     }
     #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey=()=>key.call(material)+':discus-interior-cube-v4-'+instrument;material.needsUpdate=true;
+  material.customProgramCacheKey=()=>key.call(material)+':discus-interior-cube-v4-'+instrument+(sampler?.key??'');material.needsUpdate=true;
   restores.push(()=>{material.onBeforeCompile=previous;material.customProgramCacheKey=key;material.needsUpdate=true;});
  }
  let capture,pending=false,disposed=false,enabled=false;

@@ -25,7 +25,7 @@ export function creditShot(scene,time,duration){
 export const CREDIT_GROUPS=[
  ['Created by','Eivind Stormyr · Stormdata','An independent project from Romsdal, Norway.\nridgewings.com · stormdata.no'],
  ['Aircraft & flight dynamics','FlightGear community · Benedikt Wolf\nJSBSim · @0x62/jsbsim-wasm','LS8 aircraft, flight simulation and WebAssembly integration.'],
- ['World & scenery','Kartverket · Mapzen\nEsri · Maxar · Earthstar Geographics\nGIS User Community · OpenStreetMap contributors','Norwegian terrain, aerial imagery and coastline data.'],
+ ['World & scenery','Kartverket · Mapzen · ESA WorldCover 2021\nEsri · Maxar · Earthstar Geographics\nGIS User Community · © OpenStreetMap contributors','Kilde: NIBIO SR16 (NLOD 1.0), adapted by RidgeWings.'],
  ['Sky & rendering','Takram · Three.js · postprocessing','Atmosphere, volumetric clouds and real-time rendering.'],
  ['Sound & contributors','Freesound contributors · Kenney\nThe flight simulation and graphics communities','Individual creators retain their respective rights.'],
  ['Music','Clear Skies — Scott Buckley\nThe Man from Hyde Park — Amarent','Scott Buckley · www.scottbuckley.com.au\nCC BY 4.0 · creativecommons.org/licenses/by/4.0/\nAmarent · Ambient Mix · closing credits'],
@@ -34,7 +34,7 @@ export const CLOUD_CREDIT_GROUPS=[
  ['Flight dynamics','JSBSim advances the Arcus flight model 120 times a second. The cockpit follows the attitude calculated at each step.','JSBSim · WebAssembly'],
  ['Volumetric cumulus','The renderer samples cloud density along each sightline. Sunlight and scattered skylight give the cloud edges and shaded bases their shape.','Takram · Three.js'],
  ['Total-energy variometer','The variometer combines changes in altitude and airspeed. Pulling up trades speed for height, so the instrument can distinguish that exchange from lift.','Arcus S · live instruments'],
- ['Terrain reconstruction','Kartverket elevation samples shape the valley mesh. Aerial imagery is draped across it to place fields, forests and roads on the slopes.','Bjorli–Lesja · Norwegian terrain'],
+ ['Terrain reconstruction','Kartverket elevation data shapes the valley. RidgeWings adapts forest estimates from SR16 to place spruce, pine and broadleaf stands.','Kilde: NIBIO (NLOD 1.0) · ESA WorldCover 2021 · © OpenStreetMap contributors'],
  ['Gust response','Small changes in vertical wind load the wings. The cockpit view responds to the resulting load factor and roll rate.','Arcus S · cockpit camera'],
  ['Behind the flight','Eivind Stormyr created RidgeWings in Romsdal, Norway.','Stormdata · ridgewings.com'],
  ['Soundtrack','“The Flight” by Orchestronika','Music courtesy of Free To Use · freetouse.com'],

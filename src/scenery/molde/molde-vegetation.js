@@ -19,8 +19,8 @@ export function createMoldeVegetationMap(site,source=data){
  for(const road of source.roads){const p=road.p.map(xy);for(let i=1;i<p.length;i++)add({kind:'road',p:[p[i-1],p[i]],width:road.width},[p[i-1],p[i]],road.width/2+3);}
  const trees=source.trees.map(t=>({...t,x:xy(t.p)[0],z:xy(t.p)[1]}));
  const list=(x,z)=>cells.get(key(x,z))||[];
- function isExcluded(x,z){
-  const lon=site.lon+x/sx,lat=site.lat-z/111320,[w,s,e,n]=source.bounds;if(lon<w||lon>e||lat<s||lat>n)return true;
+ function isExcluded(x,z,cover=0){
+  const lon=site.lon+x/sx,lat=site.lat-z/111320,[w,s,e,n]=source.bounds;if(lon<w||lon>e||lat<s||lat>n)return !cover;
   const h=site.headingDeg*Math.PI/180,along=x*Math.sin(h)-z*Math.cos(h),across=x*Math.cos(h)+z*Math.sin(h);
   if(Math.abs(along)<site.runwayM/2+220&&Math.abs(across)<150)return true;
   return list(x,z).some(a=>a.kind==='road'?distance(x,z,...a.p)<a.width/2+3:a.kind==='exclude'?inside(x,z,a.p):a.kind==='building'&&(inside(x,z,a.p)||a.p.some((p,i)=>distance(x,z,p,a.p[(i+1)%a.p.length])<5)));

@@ -9,11 +9,13 @@ import {bindAS33YawString} from './cockpit-motion.js';
 import {applyAS33MeDiscusFinish} from '../as33-me/discus-finish.js';
 
 import {createAS33PanelControls} from '../as33-me/panel-controls.js';
+import {prepareMaster} from '../as33-me/master-flight.js';
 import {bindElectricPropeller} from '../as33-me/propeller.js';
 
 export const as33Url=new URL('./AS33-18m.glb',import.meta.url).href;
 
-export function prepareAS33({scene:model,animations},{reflection=null,maxAnisotropy=1,discusFinish=false,panelLighting=true,onMacCready,drive}={}){
+export function prepareAS33({scene:model,animations},{reflection=null,maxAnisotropy=1,discusFinish=false,panelLighting=true,onMacCready,drive,commands,visibility}={}){
+ if(model.getObjectByName('R2_Flight_deck'))return prepareMaster({scene:model,animations},{reflection,maxAnisotropy,onMacCready,drive,commands,visibility});
  prepareAS33ExteriorTrim(model);
  bindAS33ExteriorLighting(model,reflection,maxAnisotropy);
  const controls=new AS33Mechanisms(model,animations);
@@ -21,7 +23,7 @@ export function prepareAS33({scene:model,animations},{reflection=null,maxAnisotr
  const shaftTrack=driveAction?.getClip().tracks.find(track=>track.name.includes('propeller_shaft'));
  const shaft=shaftTrack&&model.getObjectByName(shaftTrack.name.split('.')[0]);
  if(driveAction&&!shaft)throw new Error('AS 33 Me propeller shaft binding missing');
- const panel=createAS33Avionics(model,{onMacCready,refinedVario:discusFinish&&Boolean(model.getObjectByName('Electronic_vario_mounting_lip')?.userData.panelRefinement)});
+ const panel=createAS33Avionics(model,{me:!!drive,onMacCready,refinedVario:discusFinish&&Boolean(model.getObjectByName('Electronic_vario_mounting_lip')?.userData.panelRefinement)});
  const panelControls=drive?createAS33PanelControls(model,{drive,navigation:panel.navigation,radioCompass:panel.radioCompass,onElectrical:panel.setFlightBus}):null;
  const finish=discusFinish?applyAS33MeDiscusFinish(model,{reflection,anisotropy:maxAnisotropy,panelLighting}):null;
  configureAS33Shadows(model,true);
@@ -67,7 +69,12 @@ export function prepareAS33({scene:model,animations},{reflection=null,maxAnisotr
    }
   },
   // Build map/thermal data only when the instrument texture is being refreshed.
-  display(now,state){if(now>=nextDisplay){nextDisplay=now+125;panel.setFlightData(typeof state==='function'?state():state);}},
+  display(now,state){
+   if(now<nextDisplay&&!panel.navigation.needsDisplay)return;
+   nextDisplay=now+125;
+   panel.setFlightData(typeof state==='function'?state():state);
+   if(drive)panel.navigation.needsDisplay=false;
+  },
   dispose(){panelControls?.dispose();for(const skeleton of skeletons)skeleton.dispose();yawString.dispose();controls.mixer.stopAllAction();controls.mixer.uncacheRoot(model);model.removeFromParent();for(const group of [textures,materials,geometries])for(const item of group)item.dispose();}
  };
 }

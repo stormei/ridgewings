@@ -1,4 +1,3 @@
-import {createBjorliCanopySurface} from './bjorli-canopy-surface.js';
 import {createBjorliGroundMask} from './bjorli-ground-mask.js';
 import * as THREE from 'three';
 let textures;
@@ -11,5 +10,5 @@ export function bjorliGroundTextures(){
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=8;
   if(name==='color'||name==='gravel'||name==='grass')texture.colorSpace=THREE.SRGBColorSpace;
   return [name,{value:texture}];
- }));textures.mask={value:createBjorliGroundMask()};textures.canopy={value:createBjorliCanopySurface()};textures.ready=ready;return textures;
+ }));textures.mask={value:createBjorliGroundMask()};textures.ready=ready;return textures;
 }

@@ -64,6 +64,15 @@ export function prepareAS33ExteriorTrim(model) {
   const finishes = new Map();
   model.traverse(mesh => {
     if (!mesh.isMesh) return;
+    // Only the electric aircraft has the fin optic. Pulse its emitters once per second.
+    if (mesh.material?.name === 'Me skin | ACL diode') {
+      mesh.material.emissive.setRGB(1, 0.052, 0.006);
+      mesh.material.color.setRGB(0.25, 0.047, 0.012);
+      mesh.onBeforeRender = () => {
+        mesh.material.emissiveIntensity = performance.now() % 1000 < 115 ? 6 : 0.035;
+      };
+      return;
+    }
     const name = mesh.name;
     let finish;
     if (name === 'Main_brake_rotor') {
@@ -104,7 +113,7 @@ export function prepareAS33ExteriorTrim(model) {
     }
     if (/^(Main|Tail)_rim_fastener/.test(name)) finish = [name.startsWith('Main') ? 'main socket' : 'tail socket', 0x969b9f, 0.78, 0.36];
     else if (/^(Port|Starboard)_airbrake_lid_outline/.test(name)) finish = ['airbrake lip', 0x8d8980, 0.08, 0.53];
-    else if (/^(Port|Starboard)_airbrake_blade/.test(name)) finish = ['airbrake blade', 0x545557, 0.32, 0.43];
+    else if (/^(Port|Starboard)_airbrake_blade/.test(name) && !mesh.material.name.startsWith('Me skin | airbrake')) finish = ['airbrake blade', 0x545557, 0.32, 0.43];
     else if (/^Canopy_vent_slide_guide/.test(name)) finish = ['vent guides', 0xa5a9a7, 0.67, 0.35];
     else if (name === 'Canopy_vent_finger_grip') finish = ['vent pull', 0x586066, 0.2, 0.32];
     else if (name === 'Canopy_vent_pane_perimeter') finish = ['polished acrylic edge', 0x96a4a5, 0, 0.17];
@@ -217,6 +226,21 @@ export function bindAS33ExteriorLighting(model, reflection, maxAnisotropy, redra
     if (!mesh.isMesh) return;
     for (const material of [].concat(mesh.material)) {
       if (finished.has(material)) continue;
+      // The static inspection view draws on demand. Wake it only at flash transitions.
+      if (redraw && material.name === 'Me skin | ACL diode' && typeof window !== 'undefined') {
+        let timer;
+        const schedule = () => {
+          const phase = performance.now() % 1000;
+          timer = window.setTimeout(() => {
+            redraw();
+            schedule();
+          }, Math.ceil((phase < 115 ? 115 : 1000) - phase));
+        };
+        schedule();
+        material.addEventListener('dispose', () => window.clearTimeout(timer));
+        finished.add(material);
+        continue;
+      }
       if (material.name === 'Aircraft tyre tread' || material.name === 'Aircraft tyre sidewall') {
         // Rubber on the running surface picks up a broader, lighter contact band.
         const tread = material.name === 'Aircraft tyre tread';

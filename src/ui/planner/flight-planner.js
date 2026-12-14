@@ -1,3 +1,4 @@
+import {VEGETATION_AIRPORTS} from '../../scenery/vegetation/vegetation-studio-data.js';
 import {createAirfieldDropoff} from '../../scenery/airfield-dropoff.js';
 import {developerInterface,displayLabels} from '../simulator-presentation.js';
 import './flight-planner.css';
@@ -103,7 +104,7 @@ export function createFlightPlanner(params){
  addEventListener('focus',refreshWaterList);
  addEventListener('storage',event=>{if(event.key?.startsWith('ridgewings-water-'))refreshWaterList();});
  const waterEditorLink=document.createElement('a');waterEditorLink.href='/?location=molde&aircraft=arcus&watereditor=1';waterEditorLink.textContent='Open Molde water studio';waterEditorLink.className='planner-info';if(developer)panel('terrain').append(waterEditorLink);
- const vegetationEditorLink=document.createElement('a');vegetationEditorLink.textContent='Open vegetation studio · Norwegian airfields';vegetationEditorLink.className='planner-info';vegetationEditorLink.href='/?location=molde&aircraft=arcus&vegetationeditor=1';vegetationEditorLink.onclick=()=>{const id=['molde','bjorli','oppdal','starmoen','voss','frya','vaga'].includes(state.location)?state.location:'molde';vegetationEditorLink.href='/?location='+id+'&aircraft=arcus&vegetationeditor=1';};if(developer)panel('terrain').append(vegetationEditorLink);
+ const vegetationEditorLink=document.createElement('a');vegetationEditorLink.textContent='Open vegetation studio';vegetationEditorLink.className='planner-info';vegetationEditorLink.href='/?location=molde&aircraft=arcus&vegetationeditor=1';vegetationEditorLink.onclick=()=>{const id=VEGETATION_AIRPORTS[state.location]?state.location:'molde';vegetationEditorLink.href='/?location='+id+'&aircraft=arcus&vegetationeditor=1';};if(developer)panel('terrain').append(vegetationEditorLink);
  const aroOption=document.createElement('label');
  aroOption.className='planner-info';
  const aroBuildings=document.createElement('input');

@@ -19,6 +19,7 @@ import {harbourOrigin} from './landing-andalsnes.js';
 import {createMoldeLandmarks} from '../../scenery/molde/molde-landmarks.js';
 import {createMoldeBridge} from '../../scenery/molde/molde-bridge.js';
 import {createShowcaseTerrain,SHOWCASE_SITE,showcasePath,showcaseMotionTime,showcaseHeading} from '../../showcase/showcase-terrain.js';
+import {createShowcaseVegetation} from '../../showcase/showcase-vegetation.js';
 import {createShowcaseBalloons,showcaseCameraTime} from '../../showcase/showcase-balloons.js';
 import {createShowcaseGliders} from '../../showcase/showcase-gliders.js';
 import balloonCredits from '../../../public/models/balloons/ATTRIBUTION.md?raw';
@@ -78,7 +79,7 @@ export function createAboutDemo(host,onExit,startedMusic=null){
   ['Graphics technology','Three.js · three.js contributors\npostprocessing · Raoul van Rüschen'],
   ['Flight dynamics','JSBSim\n@0x62/jsbsim-wasm'],
   ['Aircraft artists','LS8 · Benedikt Wolf (D-ECHO)\nWith the FlightGear community'],
-  ['The world below','Terrain · Kartverket / Mapzen\nImagery · Esri, Maxar, Earthstar Geographics\nGIS User Community\nCoastline · OpenStreetMap contributors'],
+  ['The world below','Terrain · Kartverket / Mapzen\nImagery · Esri, Maxar, Earthstar Geographics\nGIS User Community\nLand cover · © ESA WorldCover project 2021\nKilde: NIBIO SR16 (NLOD 1.0), adapted by RidgeWings\nCoastline and land use · © OpenStreetMap contributors (ODbL)'],
   ['Sound','Engine recordings · stereostereo\nRadio recordings · deleted_user_2906614\nFreesound contributors'],
   ['With thanks','The flight simulation and graphics communities\nAnd everyone who shares their work'],
   ['RidgeWings','Your turn.']
@@ -126,7 +127,7 @@ export function createAboutDemo(host,onExit,startedMusic=null){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const balloonNotice=document.createElement('details'),balloonSummary=document.createElement('summary'),balloonText=document.createElement('pre');balloonSummary.textContent='Balloon models · CC0';balloonText.textContent=balloonCredits;balloonNotice.append(balloonSummary,balloonText);notices.lastElementChild.append(balloonNotice);
  let landingFrameShown=false;
- let valleyRiver,urbanLayer,urbanBuildings,harbourTrain,renderer,environment,terrain,moldeTerrain,fjord,fjordWaterSystem,vessels,moldeScenery,moldeLandmarks,moldeBridge,balloons,gliders,director,actionAirfield,frame=0,disposed=false,ready=false,paused=reduced&&!startedMusic?.onMenu,elapsed=0,last=0,aircraftReady=false;
+ let vegetation,valleyRiver,urbanLayer,urbanBuildings,harbourTrain,renderer,environment,terrain,moldeTerrain,fjord,fjordWaterSystem,vessels,moldeScenery,moldeLandmarks,moldeBridge,balloons,gliders,director,actionAirfield,frame=0,disposed=false,ready=false,paused=reduced&&!startedMusic?.onMenu,elapsed=0,last=0,aircraftReady=false;
  const fade=document.createElement('div');fade.className='about-shot-fade';host.append(fade);
  const nextShot=document.createElement('button');nextShot.textContent='Next scene';host.querySelector('header > div').append(nextShot);
  const setupButton=document.createElement('button');setupButton.className='about-flight-setup';setupButton.textContent='Flight setup ›';setupButton.onclick=onExit;host.append(setupButton);
@@ -231,7 +232,7 @@ export function createAboutDemo(host,onExit,startedMusic=null){
  let terrainProgress={complete:0,total:49,failed:0},skyReady=false,cloudAvailable=false;
  const stage=host.querySelector('.about-sky'),status=host.querySelector('.about-status'),pause=host.querySelector('[data-pause]');
  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xb7bccb,1.7/65000);
- function updateStatus(){ready=skyReady&&terrainProgress.complete>=9&&aircraftReady;const p=terrainProgress;status.textContent=`BJORLI / ROMSDALEN · Terrain: © Kartverket / Mapzen · Imagery: Esri, Maxar, Earthstar Geographics & GIS User Community · ${!aircraftReady?'Preparing launch aircraft…':p.complete<p.total?`Scenery ${p.complete}/${p.total}`:p.detailed<p.detailTotal?`High detail ${p.detailed}/${p.detailTotal}`:p.failed?'Some scenery unavailable':'LIVE'}${skyReady&&!cloudAvailable?' · Fallback clouds':''}`;}
+ function updateStatus(){ready=skyReady&&terrainProgress.complete>=9&&aircraftReady;const p=terrainProgress;status.textContent=`BJORLI / ROMSDALEN · © Kartverket / Mapzen · Esri, Maxar, Earthstar Geographics & GIS User Community · © ESA WorldCover 2021 · © OpenStreetMap contributors (ODbL) · ${!aircraftReady?'Preparing launch aircraft…':p.complete<p.total?`Scenery ${p.complete}/${p.total}`:p.detailed<p.detailTotal?`High detail ${p.detailed}/${p.detailTotal}`:p.failed?'Some scenery unavailable':'LIVE'}${skyReady&&!cloudAvailable?' · Fallback clouds':''}`;}
  const camera=new THREE.PerspectiveCamera(50,1,1,500000),target=new THREE.Vector3(),sunView=new THREE.Vector3(-1,.1,-.3);
  // Keep the ridge dressing in its surveyed runway-relative location.
  const valleyHeading=ACTION_AIRFIELD.heading+Math.PI;
@@ -265,6 +266,7 @@ export function createAboutDemo(host,onExit,startedMusic=null){
  host.tabIndex=-1;host.focus();
  let fjordReady=false;
   function prepareMolde(){
+  vegetation.prepareMolde();
   moldeTerrain=createShowcaseTerrain(scene,renderer,()=>{},{site:MOLDE_SHOWCASE_SITE,radius:4,detailLimit:4});moldeTerrain.setVisible(false);
   fjord=createShowcaseFjord(scene,(x,z)=>moldeTerrain.heightAt(x,z),moldeTerrain.baseReady,(mask,bounds)=>moldeTerrain.excludeWater(mask,bounds),environment.renderWaterClouds,{mainCamera:camera,gameplayShading:true,getWeather:environment.getAircraftWeather});
   fjord.setWind(7,260);
@@ -457,11 +459,11 @@ export function createAboutDemo(host,onExit,startedMusic=null){
   if(chapter.index===4&&thermalData){const a=thermalData[0],d=thermalData[1];if(a&&d)thermalReadout.textContent=`RISING AIR ${a.up.toFixed(1)} m/s · ARCUS ${a.vario.toFixed(1)} m/s · AS33 ${d.vario.toFixed(1)} m/s`;}
 
   const region=urbanFlyby?'ÅNDALSNES / ROMSDAL':inMolde?'MOLDE / MOLDEFJORD':'BJORLI / ROMSDALEN';
-  if(!inMolde)status.textContent=status.textContent.replace(' · Coastline: © OpenStreetMap contributors (ODbL)','');
-  if(inMolde&&!status.textContent.includes('OpenStreetMap'))status.textContent+=' · Coastline: © OpenStreetMap contributors (ODbL)';
   if(!status.textContent.startsWith(region))status.textContent=status.textContent.replace(/^(BJORLI \/ ROMSDALEN|MOLDE \/ MOLDEFJORD|ÅNDALSNES \/ ROMSDAL)/,region);
   if(!inMolde&&chapter.index!==7)terrain?.update(motionTime,camera.position,valleyPass);
-  camera.updateMatrixWorld();titles(chapter);
+  camera.updateMatrixWorld();
+  vegetation?.update(inMolde?moldeTerrain:chapter.index===7?null:terrain,motionTime,inMolde);
+  titles(chapter);
  }
  const cloudBudget=createCloudBudget(landing?{initial:.8,ceiling:1}:undefined);
  function loop(now){
@@ -520,6 +522,7 @@ export function createAboutDemo(host,onExit,startedMusic=null){
   if(landing)environment.setShowcaseCloudResolution(.8);
   environment.setWindSpeed(landing?14:7);environment.setWindDirection(260);
   environment.water.visible=false;environment.setSoaringAssist(0);environment.setCloudRendering('volumetric');environment.setCloudQuality('cinematic');environment.setCloudCover(.30);environment.setCloudLayer(2650,1100);environment.setHighCloudLayer(.015,8500);environment.setCloudRealism(.96);environment.setVisibility(65);environment.setTimeOfDay(21);
+  vegetation=createShowcaseVegetation({scene,renderer,camera,sunDirection:environment.sunDirection,landing});
   terrain=createShowcaseTerrain(scene,renderer,progress=>{terrainProgress=progress;updateStatus();},{landingFinish:landing,actionAirfield:landing||action,urbanFlyby:home&&!reversePreview,romsdalenFilm:film,...(reversePreview?{site:trollRim,radius:2,detailLimit:0}:null)});
   if(film){
    valleyRiver=createRivers({scene,rivers:mappedRaumaReaches(valleyBanks,SHOWCASE_SITE),
@@ -552,7 +555,7 @@ export function createAboutDemo(host,onExit,startedMusic=null){
   environment.ready.then(ok=>{if(disposed)return;skyReady=true;cloudAvailable=!!ok;updateStatus();host.classList.add('about-ready');});
   frame=requestAnimationFrame(loop);
  }catch(error){status.textContent='Sky showcase could not start. You can still read the notices or return to setup.';console.error('About sky demo',error);}
- function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();valleyRiver?.dispose();showcaseRain?.dispose();harbourTrain?.dispose();urbanBuildings?.dispose();urbanLayer?.removeFromParent();gliders?.dispose();landingAirfield?.dispose();balloons?.dispose();moldeLandmarks?.dispose();moldeBridge?.dispose();moldeScenery?.removeFromParent();terrain?.dispose();window.removeEventListener('pagehide',dispose);const release=()=>{environment?.dispose();disposeSceneResources(scene);renderer?.dispose();renderer?.forceContextLoss();};if(environment)environment.ready.then(release,release);else release();host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer.disconnect();vegetation?.dispose();valleyRiver?.dispose();showcaseRain?.dispose();harbourTrain?.dispose();urbanBuildings?.dispose();urbanLayer?.removeFromParent();gliders?.dispose();landingAirfield?.dispose();balloons?.dispose();moldeLandmarks?.dispose();moldeBridge?.dispose();moldeScenery?.removeFromParent();terrain?.dispose();window.removeEventListener('pagehide',dispose);const release=()=>{environment?.dispose();disposeSceneResources(scene);renderer?.dispose();renderer?.forceContextLoss();};if(environment)environment.ready.then(release,release);else release();host.replaceChildren();}
  const close=()=>{clearTimeout(controlsTimer);host.removeEventListener('keydown',key);host.removeEventListener('pointermove',revealControls);host.removeEventListener('pointerdown',revealControls);host.removeEventListener('keydown',revealControls);filmAudio?.dispose();music.dispose();director?.dispose();fjordWaterSystem?.dispose();fjord?.dispose();vessels?.dispose();moldeTerrain?.dispose();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',close);dispose();};
  const visibility=()=>{if(document.hidden)filmAudio?.silence();last=performance.now();music.update(0,document.hidden||paused||!notices.hidden||!ready||landingHoldUntil!==null);};
  document.addEventListener('visibilitychange',visibility);

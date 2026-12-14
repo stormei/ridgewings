@@ -312,7 +312,7 @@ try{
   if(index===0){await loadAS33MePanelRefinement(model,loader,new URL('./AS33-Me-reference-quality.glb',import.meta.url).href);await loadAS33MeInteriorRefinement(model,loader);model.userData.as33ReferenceQuality=true;model.userData.as33QualityRevision=2;}
   else{const patch=await loadAS33MeQualityRefinement(model,loader);interiorCount=patch.interior.replaced.length+patch.cockpitFit.replaced.length;$('#after').dataset.refinedParts=String(interiorCount);$('#after').dataset.interiorAdded=String(patch.interior.added.length+patch.cockpitFit.added.length);}
   prepareAS33ExteriorTrim(model);bindAS33ExteriorLighting(model,scenes[index].environment,8);
-  const avionics=createAS33Avionics(model,{refinedVario:true});
+  const avionics=createAS33Avionics(model,{me:true,refinedVario:true});
   applyAS33MeDiscusFinish(model,{reflection:scenes[index].environment,anisotropy:8});
   configureAS33Shadows(model);
   avionics.setFlightData({...demoFlight,electricDrive:demoDrive});

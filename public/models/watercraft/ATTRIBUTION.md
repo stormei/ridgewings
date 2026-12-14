@@ -31,3 +31,5 @@ No real-time harbour occupancy is represented.
 ## MF Vestrefjord
 
 Original photo-referenced exterior model created in Blender for the Molde–Vestnes crossing. The simulator asset uses metric scale, Y up, +Z along the hull and Y=0 at the painted waterline.
+
+The R6 variant is derived from the project’s photo-referenced Blender master. Its two embedded textures include baked ambient occlusion. Cars are generated separately at runtime.

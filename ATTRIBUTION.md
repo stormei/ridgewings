@@ -108,8 +108,9 @@ Bjorli standing club members reuse the existing CC0 MakeHuman source and texture
 
 Real Bjorli reference photographs were viewed on the club's `https://www.lesjafsk.no/308-2/` and `https://www.lesjafsk.no/flyplassen/` pages. They informed the packing mat, equipment racks, ceiling lining, grass palette and surface wear; their image pixels were not incorporated into new textures. The existing in-simulator map imagery was used to align the apron, roofs and original generated `SKYDIVE BJORLI` pavement lettering.
 
-### Bjorli terrain and conifers
-CC0 scanned material and branch maps from Poly Haven: [Forest Ground 01](https://polyhaven.com/a/forrest_ground_01), [Fir Tree 01](https://polyhaven.com/a/fir_tree_01), and [Pine Tree 01](https://polyhaven.com/a/pine_tree_01). Local 1K maps in `public/textures/terrain/bjorli/`. Fir and pine foliage use cropped branches with their matching opacity masks; tree geometry remains original. The map imagery continues to determine larger terrain colours and mapped exclusions.
+### Bjorli terrain and vegetation
+
+[Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) by Poly Haven is CC0. Local 1K ground maps in `public/textures/terrain/bjorli/` supply soil detail. The leaf sprays, stems, crown geometry and multi-angle atlas are original procedural work generated with `scripts/bake-vegetation.mjs`. No third-party tree mesh or branch scan is used.
 
 Bjorli's bare-ground material also uses [Gravel Floor 02](https://polyhaven.com/a/gravel_floor_02), CC0, photographed by Dimitrios Savva and processed by Jenelle van Heerden. The local map-derived mask is rasterised from the project's OpenStreetMap land-cover, road and building data. The pavement albedo was visually compared with the club's [daylight apron photo](https://usercontent.one/wp/www.lesjafsk.no/wp-content/uploads/2022/03/SA905816-1030x686.jpg); the photo is a reference and is not used as a texture.
 
@@ -286,3 +287,27 @@ The isolated Flightline preview resamples the continuous Molde centre–Roseby s
 ### Molde waterfront ground texture
 
 The isolated Molde waterfront ground preview uses RGB observations from Geovekst project 6648 under CC BY 4.0. Its coastline and roof exclusion masks use OpenStreetMap contributors’ data under ODbL 1.0. The image is reprojected, resampled and feathered before it is applied to Flightline’s existing terrain. [Ground texture preview](experiments/molde-centrum-reconstruction/area-photogeometry/ground-preview/README.md)
+
+### RidgeWings AS 33 Me navigation computer
+
+Kilde: Luftfartstilsynet / dronesoner.no. [NLOD 2.0 and terms](https://dronesoner.no/lisensvilkaar.html). The partial snapshot in `src/flight/instruments/lx/9070/sectors.mjs` uses the [CTR/TIZ](https://dronesoner.no/data/luftrom_ctr_tiz.geojson), [RMZ/TMZ](https://dronesoner.no/data/luftrom_rmz_tmz.geojson), [danger](https://dronesoner.no/data/obs_fareomrader.geojson) and [restriction](https://dronesoner.no/data/forbud_restriksjoner.geojson) layers retrieved 12 December 2026. Selected polygon records, retained rings, names, classes and available limits, removed other properties and projected at runtime. Original URLs and hashes accompany the data. No activation information or endorsement. Simulator use only.
+
+Bjorli map rendering derives from the existing [Kartverket](https://www.kartverket.no/api-og-data/vilkar-for-bruk) NHM heights under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) road and water data under ODbL. Heights are resampled and shaded. Symbols and interface are original simulator artwork. LXNAV firmware and map archives are not included.
+
+### AS 33 Me · D-KLME v1.0
+
+The flight variant uses the project's approved AS 33 Me master, cockpit artwork and dial scales. The visual references include the project's cockpit video stills and [Nordic Gliding's AS 33 Me flight photographs](https://nordicgliding.com/test-as-33-me-dreamglider/). Exterior control motion and electric drive simulation come from Flightline. The live navigation display uses the existing RidgeWings LX9070 and scenery sources credited above. See the [model and controls notes](docs/as33me-v1.md).
+
+### RidgeWings vegetation land cover
+
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+
+Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O. (2022). [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221). Retrieved 13 December 2026 via the [AWS Open Data Registry](https://registry.opendata.aws/esa-worldcover-vito/). [ESA data terms](https://esa-worldcover.org/en/data-access) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [scenery extracts](public/vegetation/worldcover/) crop, join and losslessly repack native Map classification pixels around the airfields and along the cinematic route. [Processing and validation](docs/worldcover.md).
+
+### Norwegian forest estimates
+
+Kilde: NIBIO. [Skogressurskart SR16R](https://www.nibio.no/tema/skog/kart-over-skogressurser/skogressurskart-sr16), available under the [Norwegian Licence for Open Government Data 1.0](https://data.norge.no/nlod/en/1.0). RidgeWings cropped and combined GeoTIFF windows, interpreted harvest records, quantized estimates and packed the resulting 16 m cells. Individual trees, shapes and species mixtures are procedural interpretations. [Source archives and hashes](public/vegetation/sr16/sources.json) · [Processing and limitations](docs/sr16.md).
+
+### Vegetation exclusions around airfields and Åndalsnes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [derived OSM database](public/vegetation/osm/README.md) is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The 11–12 December 2026 OSM snapshots were retrieved on 13 December via [Dresel Systems' regional Overpass service](https://ovp.dresel.systems/), using Geofabrik extracts. Selected map features are projected into each site's local coordinates, buffered, rasterized and packed into binary masks. The [data notes](docs/worldcover.md#openstreetmap-exclusions) describe the processing, validation and scope.

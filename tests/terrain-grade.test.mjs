@@ -6,7 +6,8 @@ test('terrain procedural detail fades below pixel resolution and preserves shado
  const source=readFileSync(new URL('../src/app/game.js',import.meta.url),'utf8');
  assert.match(source,/dFdx\(vTerrainWorldPosition\)/);
  assert.match(source,/fineNoise\*=groundFineFilter/);
- assert.match(source,/vegetationGreenMask\*groundFineFilter/);
+ const detail=readFileSync(new URL('../src/scenery/terrain/terrain-surface-detail.js',import.meta.url),'utf8');
+ assert.match(detail,/coverMask\*coverFade\*coverFilter/);
  assert.match(source,/gl_FragColor.rgb\*=terrainContrast/);
  assert.doesNotMatch(source,/gl_FragColor.rgb-vec3\(\.18\)/);
 });

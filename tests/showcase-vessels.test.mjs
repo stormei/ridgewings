@@ -64,9 +64,9 @@ test('24 leisure paths stay on water with no island crossings',()=>{
  for(const [a,b] of paths)for(let t=0;t<=1;t+=.01){const lat=a.lat+(b.lat-a.lat)*t,lon=a.lon+(b.lon-a.lon)*t,x=Math.floor((lon-6.87)/.66*size),y=Math.floor((62.81-lat)/.26*size);assert.equal(pixels[y*(size+1)+1+x],255);}
 });
 
-test('Moldefjord demo loads the shaded ferry and advances its wake clock',async t=>{
+test('Moldefjord demo loads the legacy shaded ferry and advances its wake clock',async t=>{
  t.mock.method(globalThis,'fetch',async path=>new Response(readFileSync(new URL('../public'+path,import.meta.url))));
- const scene=new Scene(),traffic=createShowcaseVessels(scene,{waterDemo:true});
+ const scene=new Scene(),traffic=createShowcaseVessels(scene,{waterDemo:true,legacyFerry:true});
  try{
   await traffic.ready;
   assert.ok(traffic.featured.ferry);
@@ -85,5 +85,71 @@ test('Moldefjord demo loads the shaded ferry and advances its wake clock',async 
   traffic.update(10,true);traffic.update(12,true);
   assert.equal(wake.material.uniforms.time.value,12);
   assert.ok(wake.visible&&wake.geometry.attributes.position.array.every(Number.isFinite));
+ }finally{traffic.dispose();}
+});
+
+test('R6 preserves glTF PBR maps, uses four lanes and skips legacy AO',async t=>{
+ const requests=[];
+ const nativeFetch=globalThis.fetch;
+ t.mock.method(globalThis,'fetch',async path=>{
+  if(String(path).startsWith("blob:"))return nativeFetch(path);
+  requests.push(path);
+  return new Response(readFileSync(new URL('../public'+path,import.meta.url)));
+ });
+ // Node has no browser image decoder. Validate the embedded PNGs at the
+ // ImageBitmap boundary and leave all Three.js material construction intact.
+ const oldSelf=globalThis.self,oldBitmap=globalThis.createImageBitmap;
+ globalThis.self=globalThis;
+ globalThis.createImageBitmap=async blob=>{
+  const bytes=Buffer.from(await blob.arrayBuffer());
+  assert.equal(bytes.readUInt32BE(0),0x89504e47);
+  assert.equal(bytes.readUInt32BE(16),2048);
+  assert.equal(bytes.readUInt32BE(20),2048);
+  return {width:2048,height:2048,close(){}};
+ };
+ t.after(()=>{
+  if(oldSelf===undefined)delete globalThis.self;else globalThis.self=oldSelf;
+  if(oldBitmap===undefined)delete globalThis.createImageBitmap;else globalThis.createImageBitmap=oldBitmap;
+ });
+ const scene=new Scene(),traffic=createShowcaseVessels(scene,{waterDemo:true});
+ try{
+  await traffic.ready;
+  assert.ok(requests.some(url=>url.endsWith('mf-vestrefjord-r6.glb')));
+  assert.ok(!requests.some(url=>url.endsWith('.ao.gz')));
+  const hull=[],cars=[],maps=new Set();
+  let total=0;
+  scene.traverse(o=>{
+   if(!o.isMesh)return;
+   if(o.isInstancedMesh)cars.push(o);
+   else if(o.material.name.startsWith('Vestrefjord •'))hull.push(o);
+   else return;
+   total+=(o.geometry.index??o.geometry.attributes.position).count/3*(o.isInstancedMesh?o.count:1);
+  });
+  assert.equal(hull.length,3);
+  for(const o of hull){
+   const m=o.material;
+   assert.ok(m.map&&m.aoMap&&m.roughnessMap&&m.metalnessMap);
+   assert.equal(m.map.colorSpace,'srgb');
+   assert.equal(m.aoMap,m.roughnessMap);
+   assert.equal(m.aoMap,m.metalnessMap);
+   maps.add(m.map);maps.add(m.aoMap);
+   assert.ok(o.geometry.attributes.uv);
+   assert.ok(!m.customProgramCacheKey().endsWith('-volume-ao'));
+   assert.ok(o.castShadow&&o.receiveShadow);
+  }
+  assert.equal(maps.size,2);
+  assert.equal(cars.length,5);
+  for(const o of cars)assert.equal(o.count,50);
+  const lanes=new Set();
+  for(let i=0;i<50;i++){
+   const a=cars[0].instanceMatrix.array;
+   lanes.add(Math.round(a[16*i+12]/1.51));
+   assert.ok(Math.abs(a[16*i+13]-3.81)<.001);
+  }
+  assert.equal(lanes.size,4);
+  assert.ok(total<100000);
+  assert.ok(scene.getObjectByName('Waterline shadow'));
+  traffic.update(10,true);traffic.update(12,true);
+  assert.ok(traffic.featured.ferry);
  }finally{traffic.dispose();}
 });

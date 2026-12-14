@@ -20,15 +20,18 @@ function shell(stations){
  const flat=g.toNonIndexed();flat.computeVertexNormals();g.dispose();return flat;
 }
 
-export function createFerryDeckCars(){
+export function createFerryDeckCars(fourLane=false){
  const root=new THREE.Group();root.name='Vestrefjord vehicle deck · 50 cars';
  const paint=[0x828789,0xe8e7e2,0x24272a,0xa02a30];
  const poses=[],colors=[],dummy=new THREE.Object3D();
- for(let lane=0;lane<3;lane++){
-  const count=lane===1?16:17;
+ for(let lane=0;lane<(fourLane?4:3);lane++){
+  const count=fourLane ? (lane===0||lane===3?13:12) : (lane===1?16:17);
   for(let row=0;row<count;row++){
    const i=poses.length;
-   dummy.position.set((lane-1)*3.3+.09*Math.sin(i*17.1),2.40,(row-(count-1)/2)*5.18+.13*Math.sin(i*5.1));
+   // The new vessel has a raised deck and centre barriers on both approaches.
+   const x=fourLane ? (lane-1.5)*3.02 : (lane-1)*3.3;
+   const z=fourLane ? (row<4 ? -40.5+row*5.55 : row>=count-4 ? 40.5-(count-1-row)*5.55 : (row-(count-1)/2)*5.5) : (row-(count-1)/2)*5.18;
+   dummy.position.set(x+.09*Math.sin(i*17.1),fourLane?3.81:2.40,z+.13*Math.sin(i*5.1));
    dummy.rotation.y=.014*Math.sin(i*3.7);
    dummy.scale.set(.97+.045*Math.cos(i*2.7),1+.09*Math.sin(i*2.2),.98+.065*Math.sin(i*1.8));
    dummy.updateMatrix();poses.push(dummy.matrix.clone());colors.push(new THREE.Color(paint[(row*3+lane+Math.floor(row/3))%4]));
