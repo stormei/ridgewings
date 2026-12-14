@@ -1,33 +1,15 @@
-# Vegetation studio — first version
+# Vegetation studio
 
-Open `/?location=molde&aircraft=ls8&vegetationeditor=1`, or use the Scenery
-menu link. The airport selector includes all seven Norwegian destinations.
+Open [the Molde editor](http://127.0.0.1:4173/?location=molde&aircraft=ls8&vegetationeditor=1) or choose it in the Scenery menu. The selector includes all 12 departures. The [Bjorli evaluation viewer](http://127.0.0.1:4173/vegetation.html?view=100) is a separate tool for inspecting the automatic forest and its rendering settings.
 
-Choose New area, then drag with the Paint tool. Brush radius controls each
-stamp; overlapping stamps form one selected area without stacking density.
-Select areas on the ground or in the list. Erase affects only the selected
-area. Each stroke is one undo action. Spruce, pine, birch, mixed woodland and
-scrub have separate selections. Existing circular saves remain supported.
-Select its species
-mix, radius, density, height variation and random seed. Exclusion circles veto
-trees in other studio areas. Undo/redo covers edits. Orbit, pan, zoom and top
-view use the same streamed scenery as gameplay.
+Choose **New area** and drag with **Paint**. Radius controls each circular brush stamp. Overlapping stamps in a single area share the density. Select an area on the ground or in the list. Erase affects the selection and each stroke is one undo action. Set the mix, radius, density, seed and height variation. The editor supports spruce, pine, birch, mixed woodland, scrub and exclusions. Existing single-circle saves remain readable.
 
-Saving is per-airport browser localStorage. Tick **Use saved areas in gameplay**
-and save to enable that location's layer. Export JSON for backup; imports reject
-other-airport files. No existing presets or scenery data are overwritten.
+Storage is per airport in browser localStorage. Select **Use saved areas in gameplay** and save to enable the layer on that departure. Export JSON for backup. Import checks the airport. There is no server sync. Cinematics use the automatic forest and geographic masks independently of these local edits.
 
-The shared editor/game layer caps candidates at 2,500. Opaque, merged low-poly
-trees are instanced by species in 480 m cells, with frustum culling and an
-approximately 1.8 km distance cutoff. No per-tree shadows or alpha foliage.
-Grounding refreshes only on terrain revision or edits, at up to 100 samples
-and a 2 ms sampling budget per frame. Unchanged instance buffers stay untouched.
-Water/runway are excluded;
-roads and buildings require manual exclusion circles. Existing procedural trees
-are hidden in the studio, but remain governed by existing settings in gameplay.
+The studio shows just the authored candidates. In flight they join the automatic forest in the [shared renderer](vegetation-engine.md). An exclusion vetoes both sources when the saved layer is enabled. The editor generates at most 2,500 candidates across its areas, before terrain and map checks. Explicit positions override the procedural density test. Runway, water, slope, treeline, mapped structures, roads and unsuitable land classes can still exclude them. Some land classes have 10 m nominal resolution and local map coverage varies. A painted area can therefore have fewer trees than its density suggests.
 
-Limitations: simple low-poly trees, circular brush stamps (no polygon tool), no map-derived road or
-building exclusions, no cross-browser/server saves, no reusable named style
-library or showcase integration yet. This is a placement/performance foundation,
-not a photorealistic forest renderer. Ground contact can update after terrain
-streaming; verify slopes near the chosen viewing distance.
+Use the orbit, zoom, pan and top views to inspect the terrain after streaming settles. Changes to placement and terrain revisions trigger regeneration or regrounding. The renderer shares mesh variants, lighting, shadows and LOD transitions with the simulator.
+
+```sh
+node --test tests/vegetation-studio.test.mjs tests/vegetation-studio-layer.test.mjs
+```

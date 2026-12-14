@@ -1,16 +1,35 @@
-import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createStudioVegetation} from '../src/scenery/vegetation/vegetation-studio-layer.js';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {createVegetation} from '../src/scenery/vegetation/vegetation.js';
 import {normalizeVegetation} from '../src/scenery/vegetation/vegetation-studio-data.js';
-test('thousands of instances settle without repeated grounding or duplicate species draws',()=>{
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera();let revision=0,samples=0;
- const layer=createStudioVegetation({scene,camera,sampleHeight:()=>{samples++;return 20;},isExcluded:()=>false,terrainRevision:()=>revision});
- layer.setData(normalizeVegetation({areas:[{radius:1000,density:250}]}));
- for(let i=0;i<200;i++)layer.update();
- assert.equal(layer.count,2500);assert.equal(samples,2500);
- assert.equal(layer.root.children.reduce((n,m)=>n+m.count,0),2500);
- assert.ok(layer.root.children.every(m=>m.frustumCulled&&!m.castShadow&&m.geometry.attributes.position.count<150));
- for(let i=0;i<60;i++)layer.update();assert.equal(samples,2500);
- revision++;for(let i=0;i<200;i++)layer.update();assert.equal(samples,5000);
- camera.position.set(100000,0,0);layer.update();assert.ok(layer.root.children.every(m=>!m.visible));
- layer.dispose();assert.equal(scene.children.length,0);
+
+test('studio data flows through the flight renderer, honours hard vetoes and stays idle after settling',()=>{
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(65,1,.1,16000);
+  camera.position.set(0,110,200);camera.lookAt(0,30,0);
+  let samples=0;
+  const forest=createVegetation({scene,camera,location:{lat:62,elevationM:583},studioOnly:true,
+    worldCover:()=>10,sampleHeight:()=>{samples++;return 20;},isExcluded:x=>x<0});
+  function settle(){
+    for(let i=0;i<200&&(!i||forest.stats.pending);i++)forest.update();
+    assert.ok(!forest.stats.pending);
+  }
+  forest.setData(normalizeVegetation({areas:[{radius:200,density:250}]}));
+  settle();
+  assert.equal(forest.count,2500);
+  assert.ok(forest.stats.visible>300&&forest.stats.visible<1500);
+  assert.ok(forest.stats.mappedRejected>900);
+  const before=samples;
+  for(let i=0;i<60;i++)forest.update();
+  assert.equal(samples,before);
+  for(const m of forest.root.children.filter(c=>c.visible)){
+    const base=m.geometry.attributes.baseHeight;
+    for(let i=0;i<m.geometry.instanceCount;i++){
+      assert.ok(base.getX(i)>=0);assert.equal(base.getY(i),20);
+    }
+  }
+  forest.setData(normalizeVegetation({areas:[]}));
+  settle();assert.equal(forest.stats.submitted,0);
+  assert.ok(!forest.root.children.some(m=>m.visible));
+  forest.dispose();assert.equal(scene.children.length,0);
 });

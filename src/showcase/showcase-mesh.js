@@ -71,6 +71,24 @@ export function createShowcaseMesh({segments,edges,point,skirtDepth=120,refine=n
  geometry.computeBoundingSphere();return geometry;
 }
 
+// Ground actors and trees on the rendered cell diagonal. Camera requests
+// arrive as fractional patch coordinates, without altitude approximations
+// from the coarser Terrarium raster or additional GPU readbacks.
+export function sampleShowcaseSurface({segments,positions,splits},u,v){
+ const px=u*segments,py=v*segments;
+ const i=Math.min(segments-1,Math.floor(px)),j=Math.min(segments-1,Math.floor(py));
+ const a=j*(segments+1)+i,c=a+segments+1;
+ const dx=px-i,dz=py-j,second=dx+dz>1;
+ const split=splits?.get(2*(j*segments+i)+Number(second));
+ let correction=0;
+ if(split){
+  const weights=second?[1-dz,1-dx,dx+dz-1]:[1-dx-dz,dz,dx];
+  correction=split.error*Math.min(...weights.map((w,k)=>w/split.weights[k]));
+ }
+ const y=positions.getY(second?c+1:a),b=positions.getY(a+1),d=positions.getY(c);
+ return correction+(second?y+(d-y)*(1-dx)+(b-y)*(1-dz):y+(b-y)*dx+(d-y)*dz);
+}
+
 // Terrarium pixels are cell centres, not shared border vertices. Interpolate
 // across tile boundaries in the global pixel grid, including all four corners.
 export function sampleTerrarium(tiles,tx,ty){

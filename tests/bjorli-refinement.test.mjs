@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createTreeGeometry} from '../src/scenery/vegetation/vegetation-assets.js';
-import {bjorliFieldPoint,isBjorliFieldVerge} from '../src/scenery/bjorli/bjorli-field-edges.js';
+import {plantGeometry} from '../src/scenery/vegetation/species.js';
+import {createHabitat,STRIDE} from '../src/scenery/vegetation/habitat.js';
 
 for(let pose=0;pose<3;pose++)test(`textured club member ${pose} is standing at human scale`,async()=>{
  const bytes=await fs.readFile(new URL(`../public/models/bjorli/club-member-${pose}.glb`,import.meta.url)),length=bytes.readUInt32LE(12),json=JSON.parse(bytes.subarray(20,20+length));
@@ -15,11 +15,18 @@ for(let pose=0;pose<3;pose++)test(`textured club member ${pose} is standing at h
  const data=Buffer.concat([header,text,bin]);const gltf=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
  const box=new THREE.Box3().setFromObject(gltf.scene),size=box.getSize(new THREE.Vector3());assert.ok(Math.abs(box.min.y)<.01);assert.ok(Math.abs(size.y-1.78)<.01);assert.ok(size.x<1,'arms are posed, not in a T pose');
 });
-test('field verges exclude the runway and club pavement',()=>{
- const runway=bjorliFieldPoint(0,0),shoulder=bjorliFieldPoint(0,30);assert.equal(isBjorliFieldVerge(runway.x,runway.z),false);assert.equal(isBjorliFieldVerge(shoulder.x,shoulder.z),true);assert.equal(isBjorliFieldVerge(230.8,233.1),false);
+test('ground cover excludes the entire mapped strip and club pavement even on grassland',()=>{
+ const {plant}=createHabitat({location:{icao:'ENLB',lat:62.235,elevationM:583},worldCover:()=>30,sampleHeight:()=>0,settings:{}});
+ const row=new Float32Array(STRIDE),heading=BJORLI_RUNWAY.headingDeg*Math.PI/180;
+ for(let along=-425;along<=425;along+=5)for(const across of [-6,0,6]){
+  const x=BJORLI_RUNWAY.centerX+along*Math.sin(heading)+across*Math.cos(heading);
+  const z=BJORLI_RUNWAY.centerZ-along*Math.cos(heading)+across*Math.sin(heading);
+  assert.equal(plant(row,0,x,z,42,0,true),1);
+ }
+ assert.equal(plant(row,0,230.8,233.1,42,0,true),1);
 });
 test('detailed Bjorli foliage remains finite and bounded',()=>{
- for(const species of ['spruce','pine','birch']){const g=createTreeGeometry(species,{detail:2.8});assert.ok(g.attributes.position.count<5000);assert.ok(g.boundingBox.max.y<5);assert.ok(g.boundingBox.min.y>-.1);g.dispose();}
+ for(let i=0;i<5;i++){const g=plantGeometry(i);assert.ok(g.attributes.position.count<5000);assert.ok(g.boundingBox.max.y<1.2);assert.ok(g.boundingBox.min.y>-.1);g.dispose();}
 });
 import {BJORLI_RUNWAY} from '../src/scenery/bjorli/bjorli-airfield-layout.js';
 import {flightStartConfig} from '../src/flight/flight-start.js';

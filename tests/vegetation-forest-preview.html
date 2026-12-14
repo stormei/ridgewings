@@ -1,19 +1,5 @@
-<!doctype html><meta charset="utf-8"><title>Instanced forest and LOD inspection</title>
-<style>body{margin:0}#ui{position:absolute;top:12px;left:12px;background:#fffD;padding:12px;font:14px system-ui}button{padding:8px}</style>
-<div id="ui">Synthetic terrain · production forest renderer<br><button id="low">Low flight</button><button id="high">Soaring altitude</button><button id="compare">Compare submissions</button><span id="stats"></span><pre id="comparison"></pre></div>
-<script type="module">
-import * as T from 'three';import {createVegetation} from '../src/scenery/vegetation/vegetation.js';
-const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);renderer.toneMapping=T.AgXToneMapping;
-const scene=new T.Scene();scene.background=new T.Color(0xb0c9d5);scene.fog=new T.Fog(0xb0c9d5,800,2800);const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,1,4000);scene.add(new T.HemisphereLight(0xf3f7ff,0x6d7252,2.3));const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(-3,7,5);scene.add(sun);
-const ground=new T.Mesh(new T.PlaneGeometry(6000,6000),new T.MeshStandardMaterial({color:0x747f5b}));ground.rotation.x=-Math.PI/2;scene.add(ground);
-let count={near:0,mid:0},builds=0;const start=performance.now();const forest=createVegetation({scene,renderer,camera,location:{headingDeg:0,runwayM:0,elevationM:583},sampleHeight:()=>0,sampleColor:(x,z)=>{const c=Math.sin(x*.038)*Math.cos(z*.029)*.1;return[.19+c,.32+c,.14+c]},sampleLandClass:()=>1,isWater:()=>false,isReady:()=>true,onCounts:c=>{count=c;builds++}});
-const startup=performance.now()-start;
-function draw(high){camera.position.set(0,high?1000:65,350);camera.lookAt(0,0,-420)}
-function frame(){forest.update(camera.position);renderer.render(scene,camera);document.querySelector('#stats').textContent=`${count.near} near / ${count.mid} distant · ${renderer.info.render.calls} draws · ${renderer.info.render.triangles.toLocaleString()} triangles · ${startup.toFixed(0)} ms asset bake · ${builds} completed builds · ${(forest.root.userData.buildSliceMs??0).toFixed(2)} ms last build slice`;requestAnimationFrame(frame)}
-document.querySelector('#compare').onclick=()=>{
- forest.update(camera.position);renderer.render(scene,camera);const optimized={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};const saved=[];
- forest.root.traverse(mesh=>{if(!mesh.isInstancedMesh)return;saved.push([mesh,mesh.visible,mesh.frustumCulled]);mesh.visible=true;mesh.frustumCulled=false});renderer.render(scene,camera);const unculled={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
- for(const[mesh,visible,culled]of saved){mesh.visible=visible;mesh.frustumCulled=culled}renderer.render(scene,camera);document.querySelector('#comparison').textContent=JSON.stringify({optimized,withoutCulling:unculled,note:'Same instances and camera; submitted geometry, not GPU milliseconds'},null,2);
-};
-document.querySelector('#low').onclick=()=>draw(false);document.querySelector('#high').onclick=()=>draw(true);draw(false);frame();
-</script>
+<!doctype html>
+<meta charset="utf-8">
+<title>RidgeWings vegetation</title>
+<meta http-equiv="refresh" content="0;url=/vegetation.html?view=100">
+<a href="/vegetation.html?view=100">Open Bjorli forest inspection</a>

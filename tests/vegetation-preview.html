@@ -1,18 +1,5 @@
-<!doctype html><meta charset="utf-8"><title>Tree asset inspection</title>
-<style>body{margin:0;background:#a4c3d2;font:14px system-ui}#ui{position:absolute;left:16px;top:12px;background:#ffffffdb;padding:12px;border-radius:8px}button{margin:4px;padding:6px}</style>
-<div id="ui">Gran · furu · bjørk — foran: 3D, bak: bakt avstandsmodell<br><button id="front">Forfra</button><button id="above">Ovenfra</button><button id="side">Fra siden</button><span id="stats"></span></div>
-<script type="module">
-import * as T from 'three';
-import {createTreeAtlas,createTreeGeometry,createTreeMaterial,bakeTreeImpostor,createImpostorMaterial,TREE_SPECIES} from '../src/scenery/vegetation/vegetation-assets.js';
-const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
-renderer.toneMapping=T.AgXToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene();scene.background=new T.Color('#adc6d0');const camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.1,200);camera.position.set(9,7,23);camera.lookAt(0,2,0);
-scene.add(new T.HemisphereLight(0xf3f7ff,0x6d7252,2.3));const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(-3,7,5);sun.castShadow=true;sun.shadow.camera.left=-15;sun.shadow.camera.right=15;sun.shadow.camera.top=15;sun.shadow.camera.bottom=-15;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;scene.add(sun);
-const ground=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:0x7c8869,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const atlas=createTreeAtlas(),material=createTreeMaterial(atlas),matrix=new T.Matrix4();
-TREE_SPECIES.forEach((s,i)=>{const geometry=createTreeGeometry(s),target=bakeTreeImpostor(renderer,geometry,material),near=new T.InstancedMesh(geometry,material,1);matrix.makeTranslation(-5+i*4.2,0,2);near.setMatrixAt(0,matrix);near.castShadow=true;scene.add(near);
-const far=new T.InstancedMesh(new T.PlaneGeometry(4.7,4.7),createImpostorMaterial(target.texture),1);matrix.makeTranslation(-5+i*4.2,0,-4);far.setMatrixAt(0,matrix);scene.add(far)});
-function draw(){renderer.render(scene,camera);document.querySelector('#stats').textContent=`${renderer.info.render.calls} draws · ${renderer.info.render.triangles} triangles`}
-for(const [id,p] of [['front',[0,4,24]],['above',[0,23,3]],['side',[22,6,1]]])document.getElementById(id).onclick=()=>{camera.position.set(...p);camera.lookAt(0,2,-1);draw()};
-draw();
-</script>
+<!doctype html>
+<meta charset="utf-8">
+<title>RidgeWings vegetation</title>
+<meta http-equiv="refresh" content="0;url=/vegetation.html?view=interior">
+<a href="/vegetation.html?view=interior">Open Bjorli forest inspection</a>

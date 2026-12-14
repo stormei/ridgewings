@@ -1,184 +1,500 @@
-import {BJORLI_VEGETATION_BUDGET} from '../bjorli/bjorli-vegetation-budget.js';
 import * as THREE from 'three';
-import {VegetationBatches} from './vegetation-batches.js';
+import {createHabitat,TILE,SAMPLES,STRIDE} from './habitat.js';
+import {vegetationCandidates} from './vegetation-studio-data.js';
+import {loadWorldCover} from './worldcover.js';
+import {loadSR16,sr16TilesAt} from './sr16.js';
+import {forestMaterials,loadPlantMaps} from './foliage.js';
+import {crownRelief} from './forest-relief.js';
+import {createForestBatches} from './forest-batches.js';
+import {detailMask,MID_LIMIT} from './forest-detail.js';
 import {advanceVegetationWork} from './vegetation-work.js';
-import {BJORLI_VEGETATION_EXCLUSIONS} from '../bjorli/bjorli-vegetation-exclusions.js';
-import {TREE_SPECIES,createTreeAtlas,createTreeGeometry,createTreeGroveGeometry,createTreeMaterial,bakeTreeImpostor,createImpostorMaterial} from './vegetation-assets.js';
+export {createVegetationExclusionIndex,isMappedVegetationExclusion} from './habitat.js';
 
-const TILE_SIZE=240;
-const MID_RADIUS=1650;
-const NEAR_FADE_START=180,NEAR_FADE_END=280;
-const NEAR_BUILD_RADIUS=430;
-const CANDIDATES_PER_TILE=160;
-const MAX_NEAR_PER_SPECIES=1800;
-const MAX_MID=6000;
-const EXCLUSION_CELL_SIZE=300;
-
-const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-const smoothstep=(edge0,edge1,value)=>{const x=clamp((value-edge0)/(edge1-edge0),0,1);return x*x*(3-2*x)};
-function hash32(value){value=Math.imul(value^(value>>>16),0x45d9f3b);value=Math.imul(value^(value>>>16),0x45d9f3b);return (value^(value>>>16))>>>0}
-function randomFor(tileX,tileZ,index,channel=0){return hash32(Math.imul(tileX,73856093)^Math.imul(tileZ,19349663)^Math.imul(index+1,83492791)^Math.imul(channel+11,2654435761))/4294967296}
-function standNoise(x,z,cellSize,seed=0){const gx=x/cellSize,gz=z/cellSize,x0=Math.floor(gx),z0=Math.floor(gz),sx=(gx-x0)**2*(3-2*(gx-x0)),sz=(gz-z0)**2*(3-2*(gz-z0)),sample=(ix,iz)=>hash32(Math.imul(ix,73856093)^Math.imul(iz,19349663)^seed)/4294967296,a=sample(x0,z0)*(1-sx)+sample(x0+1,z0)*sx,b=sample(x0,z0+1)*(1-sx)+sample(x0+1,z0+1)*sx;return a*(1-sz)+b*sz}
-function pointInRing(x,z,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
-function distanceToSegmentSquared(x,z,x0,z0,x1,z1){const dx=x1-x0,dz=z1-z0,length=dx*dx+dz*dz;if(!length)return(x-x0)**2+(z-z0)**2;const t=clamp(((x-x0)*dx+(z-z0)*dz)/length,0,1),px=x0+t*dx,pz=z0+t*dz;return(x-px)**2+(z-pz)**2}
-export function createVegetationExclusionIndex(data){
- const cells=new Map(),key=(x,z)=>`${x},${z}`;
- function add(item,minX,minZ,maxX,maxZ){for(let z=Math.floor(minZ/EXCLUSION_CELL_SIZE);z<=Math.floor(maxZ/EXCLUSION_CELL_SIZE);z++)for(let x=Math.floor(minX/EXCLUSION_CELL_SIZE);x<=Math.floor(maxX/EXCLUSION_CELL_SIZE);x++){const cellKey=key(x,z),cell=cells.get(cellKey);if(cell)cell.push(item);else cells.set(cellKey,[item])}}
- for(const ring of data.polygons){const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]);add({type:0,ring},Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs))}
- for(const [x,z,radius] of data.buildings)add({type:1,x,z,radius},x-radius,z-radius,x+radius,z+radius);
- for(const [x0,z0,x1,z1,radius] of data.segments)add({type:2,x0,z0,x1,z1,radius},Math.min(x0,x1)-radius,Math.min(z0,z1)-radius,Math.max(x0,x1)+radius,Math.max(z0,z1)+radius);
- const [minX,minZ,maxX,maxZ]=data.coverage;
- return(x,z)=>{
-  // Outside the downloaded mask coverage, omit generated trees rather than
-  // risk placing them on unmapped farms or settlements.
-  if(x<minX||x>maxX||z<minZ||z>maxZ)return true;
-  const candidates=cells.get(key(Math.floor(x/EXCLUSION_CELL_SIZE),Math.floor(z/EXCLUSION_CELL_SIZE)));if(!candidates)return false;
-  for(const item of candidates){if(item.type===0&&pointInRing(x,z,item.ring))return true;if(item.type===1&&(x-item.x)**2+(z-item.z)**2<=item.radius**2)return true;if(item.type===2&&distanceToSegmentSquared(x,z,item.x0,item.z0,item.x1,item.z1)<=item.radius**2)return true}
-  return false;
- };
+export const QUALITY={
+  low:{budget:40000,density:.34,detail:.57,range:5100,halfDensity:1620},
+  medium:{budget:100000,density:.63,detail:.77,range:7600,halfDensity:1820},
+  high:{budget:250000,density:1,detail:1,range:10000,halfDensity:2260},
+  ultra:{budget:410000,density:1.36,detail:1.22,range:10000,halfDensity:2730}
+};
+const defaults={quality:'high',adaptive:false,density:1,height:1,species:'auto',variation:1,shadows:1,lodScale:1,debug:false,onlyLod:-1};
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+function retention(density,d,halfDensity){
+  const r=d/halfDensity;
+  return density/(1+r*r*r);
 }
-export const isMappedVegetationExclusion=createVegetationExclusionIndex(BJORLI_VEGETATION_EXCLUSIONS);
-export function addDitheredDistanceFade(material,nearStart,nearEnd,farStart,farEnd,key,projectionScale={value:600}){
- const compile=material.onBeforeCompile.bind(material),programKey=material.customProgramCacheKey();
- material.onBeforeCompile=shader=>{
-  compile(shader);shader.uniforms.uTreeProjectionScale=projectionScale;
-  // All vertices of an instance share its centre: calculate LOD once per
-  // vertex, not once for every transparent pixel of its bounding rectangle.
-  shader.vertexShader='uniform float uTreeProjectionScale;\nvarying float vTreeFade;\n'+shader.vertexShader;
-  shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`
-   vec3 vegetationCentre=(modelMatrix*instanceMatrix*vec4(0.,2.15,0.,1.)).xyz;
-   float vegetationDistance=distance(cameraPosition,vegetationCentre);
-   float treeHeight=4.3*length((modelMatrix*instanceMatrix)[1].xyz);
-   float treeDepth=max(1.0,-(viewMatrix*vec4(vegetationCentre,1.0)).z);
-   float vTreePixels=treeHeight*uTreeProjectionScale/treeDepth;
-   vTreeFade=smoothstep(${nearStart.toFixed(1)},${nearEnd.toFixed(1)},vegetationDistance)*(1.0-smoothstep(${farStart.toFixed(1)},${farEnd.toFixed(1)},vegetationDistance))*smoothstep(6.0,16.0,vTreePixels);
-   #include <project_vertex>`);
-  shader.fragmentShader='varying float vTreeFade;\n'+shader.fragmentShader;
-  shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
-   float vegetationFade=vTreeFade;
-   if(vegetationFade<.001)discard;
-   // Fully present trees need no dither hash or per-pixel distance math.
-   if(vegetationFade<.999){
-    float vegetationDither=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453);
-    if(vegetationDither>vegetationFade)discard;
-   }`);
-  if(key.startsWith('mid-'))shader.fragmentShader=shader.fragmentShader.replace('if(vegetationDither>vegetationFade)','if(1.0-vegetationDither>vegetationFade)');
- };
- material.customProgramCacheKey=()=>`vegetation-vertex-fade-v3-${key}-${programKey}`;return material;
+const tileId=(x,z)=>x+z*65536;
+const CONTACT_RANGE=850;
+// Keep the same ranked positions in every direction out to the local hills.
+// Only the camera sector gets the long tail of the regional forest.
+function cacheRadius(preset){
+  return Math.min(3328,Math.sqrt(preset.budget)*6.4);
 }
-
-export function createVegetation({scene,renderer,camera,location,sampleHeight,sampleColor,sampleLandClass=()=>0,foliageImages=null,speciesAt=null,treesNear=()=>[],isExcluded=()=>false,isWater,isReady,onCounts}){
- const root=new THREE.Group();root.name='VEGETATION';scene.add(root);
- const auditEnabled=new URLSearchParams(globalThis.location.search).get('vegetationAudit')==='1';
- const lightweight=location.icao==='ENLB',budget=lightweight?BJORLI_VEGETATION_BUDGET:null;
- const variants=budget?.variants??1,species=TREE_SPECIES.flatMap(name=>Array(variants).fill(name));
- const midRadius=budget?.radius??MID_RADIUS,maxMid=budget?.maxCards??MAX_MID,farStart=budget?.fadeStart??950,farEnd=budget?.fadeEnd??1350;
- const treeAtlas=createTreeAtlas(foliageImages),bakeMaterial=createTreeMaterial(treeAtlas);
- const treeProjectionScale={value:600};
- treeAtlas.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const treeGeometries=species.map((name,index)=>lightweight?createTreeGroveGeometry(name,{variant:index%variants}):createTreeGeometry(name)),impostors=treeGeometries.map(g=>bakeTreeImpostor(renderer,g,bakeMaterial,{size:budget?.atlasCellSize??256,neutral:lightweight}));
- bakeMaterial.dispose();
- const treeMaterial=addDitheredDistanceFade(createTreeMaterial(treeAtlas),0,1,NEAR_FADE_START,NEAR_FADE_END,'near',treeProjectionScale);
- if(foliageImages){treeMaterial.color.set(0xcbd7a9);treeMaterial.emissiveIntensity=.22;}
- const billboardGeometry=new THREE.PlaneGeometry(4.7,4.7);
- const midMaterials=species.map((name,index)=>addDitheredDistanceFade(createImpostorMaterial(impostors[index].texture,{size:budget?.atlasCellSize??256}),lightweight?0:NEAR_FADE_START,lightweight?1:NEAR_FADE_END,farStart,farEnd,`mid-${name}`,treeProjectionScale));
- // Double-buffer instance data. Never edit the forest currently being drawn.
- function makeBatches(){const group=new THREE.Group();root.add(group);return {group,
-  near:new VegetationBatches(group,treeGeometries,species.map(()=>treeMaterial),{name:'VEGETATION_NEAR',cellSize:240}),
-  mid:new VegetationBatches(group,species.map(()=>billboardGeometry),midMaterials,{name:'VEGETATION_DISTANT',cellSize:960,padding:25,singleBatch:lightweight})}}
- let active=makeBatches(),staging=makeBatches();staging.group.visible=false;
- const auditGeometry=auditEnabled?new THREE.BufferGeometry():null,auditMaterial=auditEnabled?new THREE.PointsMaterial({size:7,sizeAttenuation:true,vertexColors:true,depthTest:false,transparent:true,opacity:.9}):null,auditPoints=auditEnabled?new THREE.Points(auditGeometry,auditMaterial):null;if(auditPoints){auditPoints.name='VEGETATION_AUDIT';auditPoints.renderOrder=100;root.add(auditPoints)}
- const auditLegend=auditEnabled?document.createElement('div'):null;if(auditLegend){auditLegend.textContent='VEGETATION AUDIT  •  GREEN placed  •  RED mapped exclusion  •  AMBER imagery rejection';Object.assign(auditLegend.style,{position:'fixed',left:'50%',top:'18px',transform:'translateX(-50%)',zIndex:'1000',padding:'9px 14px',borderRadius:'8px',background:'rgba(5,22,29,.86)',color:'#f4f7f5',font:'12px monospace',letterSpacing:'.04em',pointerEvents:'none'});document.body.append(auditLegend)}
- const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),quaternion=new THREE.Quaternion(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),axis=new THREE.Vector3();
- // Geometry/texture albedo is already species-colored; instance colors only
- // provide a gentle per-tree variation instead of multiplying foliage black.
- const speciesColors=[new THREE.Color(0xd5e1cd),new THREE.Color(0xdce5d2),new THREE.Color(0xe4ead8)],midColors=[new THREE.Color(0xc8d5c1),new THREE.Color(0xd1dbc8),new THREE.Color(0xdce3d0)];
- let anchorX=Infinity,anchorZ=Infinity,invalid=true,disposed=false,build=null;
- function invalidate(){invalid=true}
- function forestSuitability(x,z,height,slope){
-  if(location.icao!=='ENML'&&Math.abs(x*Math.cos(location.headingDeg*Math.PI/180)+z*Math.sin(location.headingDeg*Math.PI/180))<42&&Math.abs(x*Math.sin(location.headingDeg*Math.PI/180)-z*Math.cos(location.headingDeg*Math.PI/180))<location.runwayM*.62)return 0;
-  const samples=[sampleColor(x,z),sampleColor(x-22,z),sampleColor(x+22,z),sampleColor(x,z-22),sampleColor(x,z+22)];if(samples.some(sample=>!sample))return 0;
-  const rgb=samples[0],[r,g,b]=rgb,brightness=(r+g+b)/3,green=g-(r+b)*.5;
-  let variance=0;for(const color of samples){const luma=(color[0]+color[1]+color[2])/3;variance+=Math.abs(luma-brightness)}variance/=samples.length;
-  const greenScore=smoothstep(.008,.082,green),forestTexture=smoothstep(.012,.055,variance),darkForest=1-smoothstep(.46,.66,brightness),notWater=smoothstep(.018,.075,g-b),notSnow=1-smoothstep(.67,.87,brightness);
-  const elevationM=height+location.elevationM,treeline=location.treelineM??1080,altitude=1-smoothstep(treeline-180,treeline+45,elevationM),slopeScore=1-smoothstep(.58,.82,slope);
-  // Broad and medium coherent noise produces real-looking forest stands and
-  // irregular clearings. The previous sine pattern was too even and could be
-  // read as a repeating stippled carpet from soaring altitude.
-  const broadStand=standNoise(x,z,720,0x41c64e6d),localStand=standNoise(x,z,230,0x1b873593),forestPatch=smoothstep(.24,.68,broadStand*.62+localStand*.38);
-  const mappedClass=sampleLandClass(x,z);if(mappedClass===4||mappedClass===5||mappedClass===6)return 0;
-  const bareOrBuilt=(brightness>.57&&green<.04)||(brightness>.31&&forestTexture<.12),snowOrWater=notSnow<.34||notWater<.25;
-  // Broad OSM forest polygons may contain fields, quarries, clearcuts and
-  // buildings. Mapping can boost a plausible forest pixel, never override a
-  // strong visual veto from the current high-resolution aerial image.
-  const imageryScore=greenScore*forestTexture*darkForest*notWater*notSnow;
-  if(location.icao==='ENML'&&mappedClass===7)return clamp(greenScore*notWater*notSnow*.24*altitude*slopeScore,0,.24);
-  if(mappedClass===1&&(bareOrBuilt||snowOrWater||imageryScore<.12))return 0;
-  const forestEvidence=clamp((darkForest*.45+forestTexture*.4+greenScore*.15)*notWater*notSnow,0,1),coverWeight=mappedClass===1?.48+.46*forestEvidence:mappedClass===2?.24:mappedClass===3?.08:0;
-  return clamp(Math.max(imageryScore,coverWeight)*altitude*slopeScore*(.34+.66*forestPatch),0,1);
- }
- function* rebuild(centerX,centerZ){
-  if(disposed||!isReady())return;
-  invalid=false;
-  const nearBatches=staging.near,midBatches=staging.mid;
-  nearBatches.begin();midBatches.begin();
-  const counts=species.map(()=>0),auditPositions=[],auditColors=[];let midCount=0,mappedRejected=0,classifierRejected=0;
-  const audit=(x,y,z,color)=>{if(!auditEnabled)return;auditPositions.push(x,y+7,z);auditColors.push(...color)};
-  const tileX=Math.floor(centerX/TILE_SIZE),tileZ=Math.floor(centerZ/TILE_SIZE),tileRadius=Math.ceil(midRadius/TILE_SIZE);
-  function* candidates(){
-   // Mapped individual trees get first access to the bounded instance budget.
-   for(const tree of treesNear(centerX,centerZ,midRadius))yield [Math.floor(tree.x/TILE_SIZE),Math.floor(tree.z/TILE_SIZE),tree.id,tree.x,tree.z,true];
-   const cells=[];
-   for(let tz=tileZ-tileRadius;tz<=tileZ+tileRadius;tz++)for(let tx=tileX-tileRadius;tx<=tileX+tileRadius;tx++)cells.push({tx,tz,d:(tx-tileX)**2+(tz-tileZ)**2});
-   // A dense forest must spend its bounded instance budget around the viewer
-   // before filling distant map cells.
-   cells.sort((a,b)=>a.d-b.d);
-   if(lightweight){
-    // Reserve 15% of the same card budget for the outer woodland. Filling
-    // every near cell first previously left a conspicuous bare forest ring.
-    const outerLimit=Math.floor(maxMid*.15),outerCandidates=36;
-    outer:for(const {tx,tz,d} of cells){if(d<9)continue;
-     for(let k=0;k<outerCandidates;k++){
-      if(midCount>=outerLimit)break outer;
-      const i=(budget?.candidatesPerTile??CANDIDATES_PER_TILE)+k;
-      yield [tx,tz,i,(tx+randomFor(tx,tz,i,0))*TILE_SIZE,(tz+randomFor(tx,tz,i,1))*TILE_SIZE,false];
-     }
+const empty=()=>({generated:0,submitted:0,visible:0,groundCover:0,shadowInstances:0,tiles:0,turnInstances:0,
+  lod:[0,0,0,0],batches:0,treeTriangles:0,mappedRejected:0,classifierRejected:0});
+// Extend only the leading sides during a turn. The exact planes still
+// measure in-view counts. The larger planning cone feeds the next pack.
+function viewpoint(camera,motion,planning=false){
+  camera.updateMatrixWorld();
+  const matrix=new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+  const planes=new THREE.Frustum().setFromProjectionMatrix(matrix).planes;
+  const padded=planes.map((plane,i)=>{
+    if(i>=4)return plane;
+    const rate=Math.max(0,-plane.normal.dot(motion.turn))+motion.roll;
+    const lead=Math.min(planning ? 1.12 : .94,rate*(planning?66:49));
+    const p=plane.clone();
+    p.normal.addScaledVector(motion.forward,lead).normalize();
+    p.constant=-p.normal.dot(camera.position);
+    return p;
+  });
+  return {position:camera.position.clone(),rotation:camera.quaternion.clone(),planes,padded,
+    aspect:camera.aspect,fov:camera.projectionMatrix.elements[5]};
+}
+function inside(planes,x,y,z,pad) {
+  for(let i=0;i<6;i++){
+    const {normal:n,constant:c}=planes[i];
+    if(x*n.x+y*n.y+z*n.z+c < -pad)return false;
+  }
+  return true;
+}
+function shifted(a,camera,metres,cosine) {
+  return !a||a.aspect!==camera.aspect||camera.position.distanceToSquared(a.position)>metres*metres||
+    Math.abs(a.rotation.dot(camera.quaternion))<Math.sqrt((1+cosine)*.5)||Math.abs(camera.projectionMatrix.elements[5]-a.fov)>.025;
+}
+// Start filling a leading edge a few frames before it crosses the guard
+// band. Ordinary flight never needs the supplementary pages.
+const corner=new THREE.Vector3();
+function exposed(view,camera,motion){
+  const e=camera.projectionMatrix.elements;
+  for(let x=-1;x<=1;x+=2)for(let y=-1;y<=1;y+=2){
+    corner.set((x+e[8])/e[0],(y+e[9])/e[5],-1).normalize().applyQuaternion(camera.quaternion);
+    for(let i=0;i<4;i++){
+      const n=view.padded[i].normal;
+      const lead=Math.min(.42,6*(Math.max(0,-n.dot(motion.turn))+motion.roll));
+      if(n.dot(corner)<lead-.095)return true;
     }
-   }
-   for(const {tx,tz} of cells)for(let i=0;i<(budget?.candidatesPerTile??CANDIDATES_PER_TILE);i++)yield [tx,tz,i,(tx+randomFor(tx,tz,i,0))*TILE_SIZE,(tz+randomFor(tx,tz,i,1))*TILE_SIZE,false];
   }
-  for(const [tx,tz,i,x,z,mappedTree] of candidates()){
-   if(midCount>=maxMid&&!auditEnabled)break;
-   yield; // Includes rejected candidates, so empty terrain is budgeted too.
-   const dx=x-centerX,dz=z-centerZ,distance=Math.hypot(dx,dz);if(distance>midRadius)continue;
-   const height=sampleHeight(x,z);if(height===null||!Number.isFinite(height)||isWater(x,z,height))continue;
-   if(isExcluded(x,z,distance)){mappedRejected++;if(randomFor(tx,tz,i,9)<.28)audit(x,height,z,[1,.12,.05]);continue}
-   const sample=18,hx0=sampleHeight(x-sample,z),hx1=sampleHeight(x+sample,z),hz0=sampleHeight(x,z-sample),hz1=sampleHeight(x,z+sample);
-   if(![hx0,hx1,hz0,hz1].every(Number.isFinite))continue;
-   const slope=Math.hypot((hx1-hx0)/(sample*2),(hz1-hz0)/(sample*2)),suitability=forestSuitability(x,z,height,slope);
-   if(!mappedTree&&randomFor(tx,tz,i,2)>=suitability*.94){classifierRejected++;if(randomFor(tx,tz,i,9)<.035)audit(x,height,z,[1,.65,.05]);continue}
-   const elevationM=height+location.elevationM,altitudeFactor=1-smoothstep((location.treelineM??1080)-260,(location.treelineM??1080)+20,elevationM),speciesRoll=standNoise(x,z,420,0x27d4eb2d)*.72+randomFor(tx,tz,i,3)*.28,speciesIndex=speciesAt?speciesAt(x,z,speciesRoll):elevationM>900?(speciesRoll<.58?2:1):(speciesRoll<.46?0:speciesRoll<.76?1:2),standHeight=.78+standNoise(x,z,310,0x165667b1)*.46,edgeHeight=mappedTree?1:.64+.36*smoothstep(.08,.55,suitability),baseHeight=edgeHeight*(speciesIndex===2?9:12)*(0.76+randomFor(tx,tz,i,4)*.48)*standHeight*(.66+.34*altitudeFactor),widthScale=.88+randomFor(tx,tz,i,5)*.58,rotation=randomFor(tx,tz,i,6)*Math.PI*2,standShade=.86+standNoise(x,z,520,0x6d2b79f5)*.22;
-   position.set(x,height-.15,z);quaternion.setFromAxisAngle(up,rotation);scale.set(baseHeight*.25*widthScale*(lightweight?1.8:1),baseHeight*.25,baseHeight*.25*widthScale*(lightweight?1.8:1));matrix.compose(position,quaternion,scale);
-   const treeIndex=speciesIndex*variants+Math.min(variants-1,Math.floor(randomFor(tx,tz,i,12)*variants));
-   if(midCount<maxMid){midBatches.add(treeIndex,matrix,midColors[speciesIndex].clone().multiplyScalar(standShade*(.94+randomFor(tx,tz,i,7)*.1)));midCount++}
-   audit(x,height,z,[.12,1,.18]);
-   if(!lightweight&&distance<=NEAR_BUILD_RADIUS&&counts[speciesIndex]<MAX_NEAR_PER_SPECIES){counts[speciesIndex]++;nearBatches.add(treeIndex,matrix,speciesColors[speciesIndex].clone().multiplyScalar(standShade*(.94+randomFor(tx,tz,i,8)*.12)))}
+  return false;
+}
+
+function covered(view,x,y,z,height){
+  const dx=x-view.position.x,dy=y-view.position.y,dz=z-view.position.z;
+  return inside(view.padded,x,y,z,view.reserve+6+height+.115*Math.sqrt(dx*dx+dy*dy+dz*dz));
+}
+
+// Bound all possible crown centres in a tile, including height adjustments.
+// Stale bounds are ignored during the terrain contact pass.
+function boundTile(tile){
+  const a=tile.data;
+  let min=Infinity,max=-Infinity,height=0;
+  for(let i=0;i<a.length;i+=STRIDE){
+    min=Math.min(min,a[i+1]);max=Math.max(max,a[i+1]);height=Math.max(height,a[i+3]);
   }
-  yield* nearBatches.finishIncremental();yield* midBatches.finishIncremental();
-  if(auditGeometry){auditGeometry.setAttribute('position',new THREE.Float32BufferAttribute(auditPositions,3));auditGeometry.setAttribute('color',new THREE.Float32BufferAttribute(auditColors,3));auditGeometry.computeBoundingSphere()}
-  active.group.visible=false;staging.group.visible=true;[active,staging]=[staging,active];
-  anchorX=centerX;anchorZ=centerZ;onCounts?.({near:counts.reduce((sum,count)=>sum+count,0),mid:midCount,mappedRejected,classifierRejected,mode:lightweight?'image-based-groves':'mesh-and-cards',treeTriangles:lightweight?midCount*2:null,batches:midBatches.cells.size});
- }
- function setEnabled(enabled){root.visible=Boolean(enabled);if(auditLegend)auditLegend.hidden=!root.visible}
- function update(worldPosition){if(disposed||!root.visible||!isReady())return;
-  treeProjectionScale.value=renderer.domElement.height*.5*camera.projectionMatrix.elements[5];
-  if(!build&&(invalid||Math.hypot(worldPosition.x-anchorX,worldPosition.z-anchorZ)>TILE_SIZE*.5))build=rebuild(worldPosition.x,worldPosition.z);
-  if(build){const work=advanceVegetationWork(build,location.icao==='ENLB'?{budgetMs:1.25,maxSteps:2048}:{});root.userData.buildSliceMs=work.elapsedMs;if(work.done)build=null}
-  // Camera distance, including altitude, matches the fragment LOD fades.
-  // Bounds are conservative, so no visible crown disappears at a cell edge.
-  active.near.updateVisibility(camera.position,0,NEAR_FADE_END,!lightweight);
-  active.mid.updateVisibility(camera.position,lightweight?0:NEAR_FADE_START,farEnd);
- }
- function dispose(){disposed=true;build?.return();build=null;for(const batches of [active,staging]){batches.near.dispose();batches.mid.dispose()}scene.remove(root);for(const geometry of treeGeometries)geometry.dispose();treeMaterial.dispose();treeAtlas.dispose();billboardGeometry.dispose();midMaterials.forEach(m=>m.dispose());impostors.forEach(t=>t.dispose());auditGeometry?.dispose();auditMaterial?.dispose();auditLegend?.remove()}
- return{root,update,invalidate,dispose,setEnabled};
+  tile.minY=min;tile.maxY=max;tile.maxHeight=height;
+}
+
+export function createVegetation(options){
+  const {scene,renderer,camera,location,sampleHeight,isReady=()=>true,terrainRevision=()=>0,onCounts,studioOnly=false}=options;
+  const settings={...defaults,...options.settings};
+  const root=new THREE.Group();root.name='RidgeWings forest';scene.add(root);
+  const {uniforms:u,materials}=forestMaterials(options);
+  if(renderer)u.branchMap.value=options.reliefMap??crownRelief();
+  const batches=createForestBatches(root,materials);
+  let front=batches.a,back=batches.b;
+  const stats={...empty(),pending:true,bytes:0,workMs:0,mode:'instanced-forest'};
+  const controller=new AbortController(),signal=controller.signal;
+  const cache=new Map();
+  let cover=options.worldCover,mapsReady=!renderer,atlasBytes=0;
+  let inventory=options.sr16;
+  let inventoryReady=!!inventory||studioOnly||!sr16TilesAt(location).length;
+  stats.sr16=inventory?.tiles?.map(t=>t.id)??[];
+  let generation=null,packing=null,plan=[],planView,packedView,lastPack=0,dirty=true,revision,revisionTime=0,epoch=0;
+  let published,turn;
+  let habitat,author=[],exclusions=[],explicit=null,adaptive=1,targetQuality=1,frameStart=0,frameCount=0;
+  const motion={forward:camera.getWorldDirection(new THREE.Vector3()),turn:new THREE.Vector3(),roll:0};
+  const previousUp=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+  const delta=new THREE.Vector3(),up=new THREE.Vector3();
+  let lastFrame=0;
+  let resident=0,serial=0,version=0,lastReport=0;
+  function invalidate(){
+    clearTurn();
+    epoch++;generation=null;packing=null;planView=null;habitat=null;explicit=null;dirty=true;
+  }
+  function setData(data){
+    author=vegetationCandidates(data);
+    exclusions=data.areas.filter(area=>area.type==='exclude');
+    invalidate();
+  }
+  if(options.studioData)setData(options.studioData);
+  const ready=Promise.all([
+    cover?null:loadWorldCover(location,{signal}).then(value=>{if(!signal.aborted)cover=value;}),
+    inventoryReady?null:loadSR16(location,{signal}).then(value=>{
+      if(signal.aborted)return;
+      inventory=value;
+      stats.sr16=value.tiles.map(t=>t.id);
+      inventoryReady=true;
+    }),
+    !renderer?null:loadPlantMaps(signal).then(([crowns,sprays])=>{
+      if(signal.aborted){crowns.dispose();sprays.dispose();return;}
+      u.crownMap.value=crowns;u.sprayMap.value=sprays;mapsReady=true;
+      atlasBytes=Math.ceil((crowns.image.data.byteLength+sprays.image.data.byteLength)*4/3);
+    })
+  ]).catch(error=>{if(!signal.aborted)console.error('Vegetation resources unavailable',error);});
+  function setSettings(values){
+    clearTurn();
+    const regenerate=values.species!==undefined&&settings.species!==values.species;
+    Object.assign(settings,values);
+    if(regenerate)invalidate();
+    else{planView=null;packing=null;dirty=true;}
+  }
+  function setEnabled(value){
+    clearTurn();
+    root.visible=!!value;
+    if(!value)Object.assign(stats,empty(),{pending:false});
+    else {packedView=null;dirty=true;}
+  }
+  function* stream(view,preset,density,halfDensity){
+    const {x,y,z}=view.position,queue=[],run=++serial;
+    const surround=cacheRadius(preset);
+    const tx=Math.floor(x/TILE),tz=Math.floor(z/TILE),radius=Math.ceil(preset.range/TILE)+1;
+    if(!habitat)habitat=createHabitat({...options,settings,worldCover:cover,sr16:inventory,exclusions});
+    if(!explicit){
+      const authorSurface=revision;
+      const trees=author.concat(studioOnly?[]:options.treesNear?.(x,z,13500)??[]);
+      const data=new Float32Array(trees.length*STRIDE);
+      let used=0;
+      for(let i=0;i<trees.length;i++){
+        if(!(i%32))yield;
+        const t=trees[i];
+        if(!habitat.plant(data,used,t.x,t.z,Math.round(t.x*58+t.z*71),0,false,t))used+=STRIDE;
+      }
+      explicit={data:data.slice(0,used),revision:authorSurface,mappedRejected:trees.length-used/STRIDE,classifierRejected:0};
+    }
+    if(!studioOnly&&density>0){
+      // Cache around the pilot, even behind the wings. Keep a single tile
+      // and deterministic sample order when it turns into the main view.
+      for(let j=tz-radius;j<=tz+radius;j++){
+        yield;
+        for(let i=tx-radius;i<=tx+radius;i++){
+          const cx=(i+.5)*TILE,cz=(j+.5)*TILE,flat=Math.hypot(cx-x,cz-z);
+          if(flat>preset.range+190)continue;
+          if(flat>surround&&!inside(view.padded,cx,0,cz,460+.14*flat+Math.min(1750,flat*.34)))continue;
+          const id=tileId(i,j),old=cache.get(id);
+          const h=old?.epoch===epoch&&old.revision===revision?old.altitude:sampleHeight(cx,cz);
+          if(!Number.isFinite(h))continue;
+          const d=Math.hypot(flat,h-y);
+          if(d>preset.range+270)continue;
+          const rear=!inside(view.padded,cx,h,cz,315+.22*d);
+          if(rear&&d>surround)continue;
+          const target=clamp(Math.ceil(retention(density,Math.max(0,d-290),halfDensity)*SAMPLES/32)*32,32,SAMPLES);
+          // Terrain revisions can arrive faster than a pass over the hills.
+          // Fill approaching stands before revisiting distant, full ones.
+          const refresh=old?.epoch===epoch&&old.revision!==revision&&old.samples>=target&&
+            old.data.length>0&&Math.abs(old.altitude-h)<=1.5&&flat>CONTACT_RANGE+TILE;
+          const priority=d+(rear?1800:refresh?2400:0);
+          queue.push({tx:i,tz:j,id,d,target,altitude:h,rear,priority});
+        }
+      }
+      view.onGround=y-(sampleHeight(x,z)??-Infinity)<152;
+      if(view.onGround){
+        const a=Math.floor(x/64),b=Math.floor(z/64);
+        for(let i=a-3;i<=a+3;i++)for(let j=b-3;j<=b+3;j++){
+          const d=Math.hypot((i+.5)*64-x,(j+.5)*64-z);
+          if(d<179)queue.push({tx:i,tz:j,id:'g'+tileId(i,j),d:d+100,target:Math.ceil(SAMPLES*Math.min(1,density)),ground:true});
+        }
+      }
+    }
+    queue.sort((a,b)=>a.d-b.d);
+    plan=queue;dirty=true;
+    for(const item of queue){
+      const prior=cache.get(item.id);
+      if(prior)prior.run=run;
+    }
+    // Evict old camera sectors first. No cache growth along a cross-country leg.
+    for(const [key,tile] of cache)if(tile.run<run-1||tile.run!==run&&resident>preset.budget*STRIDE*8){
+      cache.delete(key);resident-=tile.data.byteLength;
+    }
+    // Give the uncovered foreground first access to the time slice. Fill
+    // the off-axis cache before spending time on the most distant ridges.
+    const work=queue.slice().sort((a,b)=>(a.priority??a.d)-(b.priority??b.d));
+    let count=0,rearCount=0;
+    for(const item of work){
+      if(item.rear?rearCount>=preset.budget*1.15:count>=preset.budget*2.65)continue;
+      const prior=cache.get(item.id);
+      const surface=revision;
+      let tile=prior?.epoch===epoch?prior:null;
+      // A rear tile can wait for a terrain refresh until it enters the
+      // planning cone. Never resample the entire ring on every clipmap swap.
+      if(item.rear&&tile?.samples>=item.target&&Math.abs(tile.altitude-item.altitude)<=1.5){
+        rearCount+=tile.data.length/STRIDE;
+        continue;
+      }
+      if(tile&&tile.revision!==surface){
+        // Newly loaded or materially different terrain can change habitat,
+        // including water, slope and previously empty ground.
+        if(!tile.data.length||Math.abs(tile.altitude-item.altitude)>1.5)tile=null;
+      }
+      tile??={...item,epoch,run,samples:0,mappedRejected:0,classifierRejected:0,
+        arrival:prior?.epoch===epoch?prior.arrival:undefined};
+      const changed=tile.revision!==surface||tile.samples<item.target;
+      if(tile.samples&&tile.revision!==revision){
+        const a=tile.data;
+        for(let i=0;i<a.length;i+=STRIDE){
+          if((i&1023)===0)yield;
+          const h=sampleHeight(a[i],a[i+2]);
+          if(Number.isFinite(h)&&Math.abs(h-a[i+1])>.005){
+            a[i+1]=h;
+            const hx=sampleHeight(a[i]+6,a[i+2]),hz=sampleHeight(a[i],a[i+2]+6);
+            if(Number.isFinite(hx)&&Number.isFinite(hz)){a[i+8]=(hx-h)/6;a[i+9]=(hz-h)/6;}
+          }
+        }
+        dirty=true;
+      }
+      if(tile.samples<item.target){
+        const previous=prior?.data?.byteLength||0;
+        yield* habitat.generate(tile,item.target,item.ground);
+        resident+=tile.data.byteLength-previous;
+        cache.set(item.id,tile);
+        if(!item.rear)dirty=true;
+      }
+      if(changed&&tile.data.length){
+        boundTile(tile);
+        // A hidden tile may finish its dissolve off camera. Waiting until
+        // it reaches the draw list would expose a bare sector during a pan.
+        if(tile.arrival===undefined&&!inside(view.planes,(tile.tx+.5)*TILE,item.altitude,(tile.tz+.5)*TILE,240)&&!item.ground)
+          tile.arrival=u.streamClock.value;
+      }
+      tile.revision=surface;tile.altitude=item.altitude;
+      if(item.rear)rearCount+=tile.data.length/STRIDE;
+      else count+=tile.data.length/STRIDE;
+      if((item.id&31)===0)yield;
+    }
+    // A tile can be seen up close and later far away. Retire unused prefixes
+    // after the move rather than holding the near density across the whole map.
+    for(const item of queue){
+      const tile=cache.get(item.id);
+      if(!tile||tile.samples<=item.target*3)continue;
+      let end=0;
+      while(end<tile.data.length&&tile.data[end+11]*SAMPLES<item.target)end+=STRIDE;
+      resident-=tile.data.byteLength-end*4;tile.data=tile.data.slice(0,end);tile.samples=item.target;
+    }
+    dirty=true;
+  }
+  function* compact(view,preset,density,scale,projection,halfDensity,extra=null){
+    const target=extra?batches.turn:back;
+    target.begin();
+    const entering=[];
+    const packSurface=revision;
+    const next=extra?.counts??empty(),eye=view.position,budget=preset.budget,only=settings.onlyLod;
+    const queue=plan,submitLimit=Math.floor(budget*1.85)-(extra?published.submitted:0);
+    const reserve=view.reserve;
+    const midLimit=scale*1.22*MID_LIMIT+reserve;
+    const pad=reserve+6;
+    for(let k=-1;k<queue.length;k++){
+      if(extra&&k>=0&&queue[k].d>cacheRadius(preset))break;
+      const tile=k===-1?explicit:cache.get(queue[k].id);
+      if(!tile||k>=0&&tile.epoch!==epoch)continue;
+      // Keep the old stand until its replacement has finished. A newly
+      // loaded terrain ring can change a tile centre by several metres.
+      // Dropping it here would cut a rectangular hole into the hillside.
+      const regrade=k>=0&&tile.revision!==revision&&Math.abs(tile.altitude-queue[k].altitude)>1.5;
+      const data=tile.data;
+      next.generated+=data.length/STRIDE;
+      next.mappedRejected+=tile.mappedRejected;next.classifierRejected+=tile.classifierRejected;
+      if(k>=0)next.tiles++;
+      if(!data.length||next.visible>=budget||next.submitted>=submitLimit)continue;
+      let full=false,maxRank=1,overlap=extra;
+      const span=tile.ground?64:TILE;
+      const x=(tile.tx+.5)*span,z=(tile.tz+.5)*span;
+      // Outside the contact pass a stand awaiting a minor height refresh
+      // still uses its cached positions, so its bounds remain valid too.
+      if(k>=0&&(tile.revision===revision||!regrade&&
+          (x-eye.x)**2+(z-eye.z)**2>(CONTACT_RANGE+span)**2)){
+        const height=tile.maxHeight*settings.height;
+        const y=(tile.minY+tile.maxY+height*.5)*.5;
+        const radius=Math.sqrt(span*span*.5+(y-tile.minY)**2);
+        const dx=x-eye.x,dy=y-eye.y,dz=z-eye.z;
+        const d=Math.sqrt(dx*dx+dy*dy+dz*dz);
+        if(d-radius>(tile.ground?77+reserve:preset.range))continue;
+        full=inside(view.planes,x,y,z,-radius);
+        if(!full&&!inside(view.padded,x,y,z,radius+pad+height+.115*(d+radius)))continue;
+        if(extra){
+          if(inside(packedView.padded,x,y,z,packedView.reserve+6-radius))continue;
+          const eyeOffset=packedView.position.distanceTo(eye);
+          overlap=inside(packedView.padded,x,y,z,radius+packedView.reserve+6+height+.115*(d+radius+eyeOffset));
+        }
+        maxRank=retention(density,Math.max(0,d-radius-55),halfDensity);
+      }
+      // The first visible bank starts a tile's clock. Extending its
+      // deterministic prefix or updating terrain must not restart that clock.
+      const arrival=k<0?0:tile.arrival??-1;
+      if(extra&&arrival<0)continue;
+      if(arrival<0)entering.push(tile);
+      for(let i=0;i<data.length;i+=STRIDE){
+        if((i&2047)===0)yield;
+        // Generated positions are in increasing, camera-independent rank.
+        if(data[i+11]>maxRank)break;
+        const x=data[i],h=data[i+3]*settings.height,z=data[i+2],kind=data[i+6];
+        const dx=x-eye.x,dz=z-eye.z,flat2=dx*dx+dz*dz;
+        let baseY=data[i+1];
+        if(tile.revision!==revision&&(regrade||flat2<CONTACT_RANGE*CONTACT_RANGE)){
+          const current=sampleHeight(x,z);
+          if(!Number.isFinite(current))continue;
+          baseY=current;
+        }
+        const y=baseY+h*.5,dy=y-eye.y,d=Math.sqrt(flat2+dy*dy);
+        const ground=kind>=6;
+        if(d>preset.range||ground&&d>77+reserve||data[i+11]>retention(density,Math.max(0,d-55),halfDensity))continue;
+        if(!full&&!inside(view.padded,x,y,z,pad+h+d*.115))continue;
+        // The turn buffer is the strict complement of the front frustum.
+        // Each stem, its detail overlap and its shadow belong to one set.
+        if(overlap&&covered(packedView,x,y,z,h))continue;
+        if(ground){
+          if(only<1){target.add(0,data,i,baseY,arrival);next.groundCover++;}
+          continue;
+        }
+        if(d>midLimit){
+          const level=d<3000?2:3;
+          if(only>=0&&only!==level)continue;
+          target.add(level,data,i,baseY,arrival);next.lod[level]++;next.submitted++;
+        }else{
+          const multiplier=scale*clamp(Math.sqrt(h*projection/9800),.62,1.22);
+          const mask=detailMask(d,multiplier,data[i+5],reserve);
+          if(only>=0&&!(mask&(1<<only)))continue;
+          for(let l=0;l<3;l++)if(mask&(1<<l)&&(only<0||only===l)){
+            target.add(l,data,i,baseY,arrival);next.lod[l]++;next.submitted++;
+          }
+        }
+        if((full||inside(view.planes,x,y,z,h*.74))&&data[i+11]<retention(density,d,halfDensity))next.visible++;
+        if(d<1355&&settings.shadows>0&&only<0){
+          target.add(4,data,i,baseY,arrival);next.shadowInstances++;
+        }
+        if(next.visible>=budget||next.submitted>=submitLimit)break;
+      }
+    }
+    if(extra)return;
+    clearTurn();
+    if(packSurface!==revision)back.refreshContact(camera.position,sampleHeight,CONTACT_RANGE);
+    u.bankStart.value=u.streamClock.value;
+    for(const tile of entering)tile.arrival=u.bankStart.value;
+    front.display(false);back.display(true,next);[front,back]=[back,front];
+    Object.assign(stats,next,{near:next.lod[0],mid:next.lod[1]+next.lod[2]+next.lod[3]});
+    published=next;packedView=view;version++;
+  }
+  function clearTurn(){
+    if(!turn)return;
+    batches.turn.display(false);
+    turn=null;Object.assign(stats,published);
+  }
+  function fillTurn(preset,density,scale,projection,halfDensity,ms){
+    if(!packedView||studioOnly||!exposed(packedView,camera,motion)){
+      clearTurn();return;
+    }
+    if(!turn||shifted(turn.view,camera,24,.86)){
+      const view=viewpoint(camera,motion);
+      view.reserve=packedView.reserve;
+      turn={view,counts:empty()};
+      turn.iterator=compact(view,preset,density,scale,projection,halfDensity,turn);
+    }
+    if(!turn.iterator)return;
+    if(advanceVegetationWork(turn.iterator,{budgetMs:ms,maxSteps:1400}).done)turn.iterator=null;
+    const counts=turn.counts;
+    counts.batches=counts.treeTriangles=0;
+    batches.turn.display(true,counts);
+    for(const key of ['submitted','treeTriangles','batches','groundCover','shadowInstances'])
+      stats[key]=published[key]+counts[key];
+    stats.lod=counts.lod.map((n,i)=>n+published.lod[i]);
+    stats.near=stats.lod[0];stats.mid=stats.submitted-stats.near;
+    stats.turnInstances=counts.submitted;
+  }
+  function update(){
+    if(signal.aborted||!root.visible||!mapsReady||!inventoryReady||!cover||!isReady())return;
+    const now=performance.now();
+    u.streamClock.value=now*.001;
+    const dt=clamp((now-lastFrame)*.001,0,.08);
+    lastFrame=now;
+    delta.copy(motion.forward);
+    camera.getWorldDirection(motion.forward);
+    delta.sub(motion.forward).negate();
+    motion.turn.lerp(delta,.34);
+    up.set(0,1,0).applyQuaternion(camera.quaternion);
+    motion.roll+=.34*(Math.abs(delta.crossVectors(up,previousUp).dot(motion.forward))-motion.roll);
+    previousUp.copy(up);
+    const current=terrainRevision();
+    if(current!==revision){
+      if(revision!==undefined){
+        front.refreshContact(camera.position,sampleHeight,CONTACT_RANGE);
+        if(turn)batches.turn.refreshContact(camera.position,sampleHeight,CONTACT_RANGE);
+        revisionTime=now+180;
+      }
+      revision=current;
+    }
+    if(revisionTime&&now>=revisionTime){
+      revisionTime=0;
+      // Recheck contact in near-first order. Preserve cached stands on tiles
+      // whose actual triangular surface did not move across the revision.
+      planView=null;explicit=null;
+    }
+    if(settings.adaptive&&frameCount++>=120){
+      const fps=120000/(now-frameStart);
+      if(frameStart){
+        targetQuality=clamp(targetQuality+(fps<29?-.12:fps>54?.045:0),.55,1);
+      }
+      frameStart=now;frameCount=0;
+    }
+    // Ease performance changes. Keep the previous overlap until the next
+    // bank is ready instead of changing every tree's detail in a single frame.
+    adaptive+=clamp(targetQuality-adaptive,-dt*.065,dt*.035);
+    const preset=QUALITY[settings.quality]??QUALITY.high,factor=settings.adaptive?adaptive:1;
+    const density=settings.density*preset.density*factor;
+    // Reserve more frame time for the full flight and cinematic compositors.
+    const halfDensity=settings.adaptive?Math.min(1510,preset.halfDensity):preset.halfDensity;
+    u.halfDensity.value=halfDensity;
+    const scale=clamp(settings.lodScale*preset.detail*factor,.25,1.72);
+    const projection=(renderer?.domElement.height??900)*camera.projectionMatrix.elements[5]*.5;
+    u.projection.value=projection;u.rangeEnd.value=preset.range;u.growth.value=settings.height;u.shadowPower.value=settings.shadows;
+    u.variation.value=settings.variation;u.debugLod.value=Number(settings.debug);u.lodScale.value=scale;u.density.value=density;
+    const onGround=planView?.onGround;
+    const turning=motion.turn.length()+motion.roll;
+    if(shifted(planView,camera,onGround?38:90,.978)||Math.abs(planView.factor-factor)>.038||
+       turning>.006&&planView.turning<.003){
+      planView=viewpoint(camera,motion,true);
+      planView.turning=turning;planView.factor=factor;
+      generation=stream(planView,preset,density,halfDensity);
+    }
+    // Reserve a roughly constant amount of work per second during a look
+    // around, even when the scene is running at 30 instead of 60 Hz.
+    const steer=clamp((turning-.0025)*115,0,1);
+    const budget=options.workMs??(settings.adaptive?1.65+steer*clamp(dt*90,1.25,2.35):3.6+steer*.6);
+    // During a turn prioritise handing the next view to the GPU. Planning
+    // or packing alone can use all remaining time in the slice.
+    const busy=turning>.0025;
+    const due=shifted(packedView,camera,onGround?11:20,busy ? .9976 : .996)||
+      Math.abs(packedView.factor-factor)>.015;
+    const share=(packing||due)&&packedView ? (busy?.30:.5) : .86;
+    // During straight flight, finish an overdue pack before advancing the
+    // queue. In a sustained turn always reserve time for incoming terrain.
+    const urgent=!busy&&packing&&packedView&&shifted(packedView,camera,onGround?17:26,.975);
+    if(generation&&!urgent&&advanceVegetationWork(generation,{budgetMs:budget*share,maxSteps:700}).done)generation=null;
+    if(!packing&&((dirty&&(!generation||now-lastPack>190))||due)){
+      const view=viewpoint(camera,motion);
+      view.factor=factor;view.reserve=(onGround?30:36)+(settings.adaptive?8:0);
+      packing=compact(view,preset,density,scale,projection,halfDensity);
+      dirty=false;lastPack=now;
+    }
+    if(packing&&advanceVegetationWork(packing,{budgetMs:Math.max(.14,budget-(performance.now()-now)),maxSteps:5500}).done)packing=null;
+    if(turn||due)fillTurn(preset,density,scale,projection,halfDensity,options.workMs??clamp(dt*155,1.5,5));
+    stats.pending=!!(generation||packing||dirty||turn?.iterator);
+    stats.workMs=performance.now()-now;
+    stats.bytes=resident+batches.bytes+atlasBytes+(cover.byteLength||0)+(inventory?.byteLength||0)+(explicit?.data.byteLength||0);
+    root.userData.buildSliceMs=stats.workMs;
+    if(lastReport!==version){lastReport=version;onCounts?.(stats);}
+  }
+  function dispose(){
+    controller.abort();scene.remove(root);generation=packing=turn=null;cache.clear();plan=[];
+    batches.dispose();materials.forEach(m=>m.dispose());
+    u.crownMap.value?.dispose();u.sprayMap.value?.dispose();
+    if(!options.reliefMap)u.branchMap.value?.dispose();
+    cover=inventory=explicit=habitat=null;
+  }
+  return {root,ready,update,invalidate,dispose,setEnabled,setSettings,setData,stats,get count(){return author.length;}};
 }

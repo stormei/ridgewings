@@ -7,3 +7,6 @@ laspy>=2.6
 lazrs>=0.8
 pyproj>=3.6
 shapely>=2.0
+
+# NIBIO SR16R forest inventory windows
+rasterio>=1.4

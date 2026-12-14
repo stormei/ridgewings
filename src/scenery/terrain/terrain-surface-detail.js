@@ -1,9 +1,18 @@
 // World-space, derivative-filtered microdetail layered over georeferenced
 // imagery. These are procedural material layers, not invented aerial data.
-export function addTerrainSurfaceDetail(shader,{aerialVegetation=false,scannedGround=null}={}){
+export function addTerrainSurfaceDetail(shader,{aerialVegetation=false,scannedGround=null,forestRelief=null}={}){
+ // Molde already needs ten coast samplers. With the other terrain inputs
+ // this reaches WebGL2's 16-unit limit. Keep the filtered procedural
+ // normal relief below, and avoid adding a seventeenth texture to that pass.
+ const useCrownTexture=forestRelief&&!shader.uniforms?.coastMask;
+ if(useCrownTexture){
+  shader.uniforms.forestRelief={value:forestRelief.map};
+  shader.uniforms.forestSun={value:forestRelief.sun};
+  shader.fragmentShader='uniform sampler2D forestRelief;uniform vec3 forestSun;\n'+shader.fragmentShader;
+ }
  if(scannedGround){
-  shader.uniforms.bjorliGrassColor=scannedGround.grass;shader.uniforms.bjorliCanopySurface=scannedGround.canopy;shader.uniforms.bjorliGroundMask=scannedGround.mask;shader.uniforms.bjorliGravelColor=scannedGround.gravel;shader.uniforms.bjorliGroundColor=scannedGround.color;shader.uniforms.bjorliGroundNormal=scannedGround.normal;shader.uniforms.bjorliGroundArm=scannedGround.arm;
-  shader.fragmentShader='uniform sampler2D bjorliGrassColor;uniform sampler2D bjorliCanopySurface;uniform sampler2D bjorliGroundMask;uniform sampler2D bjorliGravelColor;uniform sampler2D bjorliGroundColor;uniform sampler2D bjorliGroundNormal;uniform sampler2D bjorliGroundArm;\n'+shader.fragmentShader;
+  shader.uniforms.bjorliGrassColor=scannedGround.grass;shader.uniforms.bjorliGroundMask=scannedGround.mask;shader.uniforms.bjorliGravelColor=scannedGround.gravel;shader.uniforms.bjorliGroundColor=scannedGround.color;shader.uniforms.bjorliGroundNormal=scannedGround.normal;shader.uniforms.bjorliGroundArm=scannedGround.arm;
+  shader.fragmentShader='uniform sampler2D bjorliGrassColor;uniform sampler2D bjorliGroundMask;uniform sampler2D bjorliGravelColor;uniform sampler2D bjorliGroundColor;uniform sampler2D bjorliGroundNormal;uniform sampler2D bjorliGroundArm;\n'+shader.fragmentShader;
  }
  shader.vertexShader='varying vec3 vGroundNormal;\n'+shader.vertexShader;
  shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGroundNormal=normalize(mat3(modelMatrix)*normal);');
@@ -31,9 +40,6 @@ export function addTerrainSurfaceDetail(shader,{aerialVegetation=false,scannedGr
   float mappedClear=landMask.a;
   float fieldRows=landMask.b-maskCoverage*(128./255.);
   diffuseColor.rgb*=1.+fieldRows*.16*(1.-terrainPhotoOnly)*(1.-smoothstep(550.,1400.,detailDistance));
-  vec4 canopySurface=vec4(.5,.5,1.,1.);
-  float canopyBlend=mappedForest*(1.-mappedClear)*(1.-terrainPhotoOnly)*smoothstep(90.,180.,detailDistance)*(1.-smoothstep(1500.,2300.,detailDistance));
-  if(canopyBlend>.001)canopySurface=texture2D(bjorliCanopySurface,vTerrainWorldPosition.xz/96.);
   float seasonMask=lowland*localRange*(1.-smoothstep(750.,1800.,detailDistance))*(1.-rockMask)*(1.-terrainPhotoOnly)*(1.-mappedClear);
   float groundMacro=groundNoise(vTerrainWorldPosition.xz*.065)*.6+groundNoise(vTerrainWorldPosition.xz*.014)*.4;
   float photoLuma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
@@ -42,7 +48,6 @@ export function addTerrainSurfaceDetail(shader,{aerialVegetation=false,scannedGr
   diffuseColor.rgb=mix(diffuseColor.rgb,woodlandGround,mappedForest*seasonMask*.78);
   diffuseColor.rgb=mix(diffuseColor.rgb,meadowGround,mappedMeadow*seasonMask*.5);
   `:''}
-  ${scannedGround?'diffuseColor.rgb*=mix(1.,canopySurface.a,canopyBlend*.65);':''}
   float grassMask=(1.-rockMask)*smoothstep(-.015,.075,diffuseColor.g-(diffuseColor.r+diffuseColor.b)*.5);
   float groundHeight=0.;
   if(detailFade>.001){
@@ -103,15 +108,20 @@ export function addTerrainSurfaceDetail(shader,{aerialVegetation=false,scannedGr
   // Aerial-scale surface relief, attached to the terrain itself. The colour
   // classifier is deliberately conservative, not a mapped tree inventory.
   float greenExcess=diffuseColor.g-max(diffuseColor.r,diffuseColor.b);
-  float coverMask=smoothstep(.008,.065,greenExcess)*(1.-rockMask);
-  float coverFade=1.-smoothstep(800.,3000.,detailDistance);
-  float coverFilter=1.-smoothstep(2.,8.,detailFootprint);
-  float coverLarge=groundNoise(vTerrainWorldPosition.xz*.055);
-  float coverSmall=groundNoise(vTerrainWorldPosition.xz*.23+vec2(17.3,83.1));
+  float coverMask=smoothstep(.006,.052,greenExcess)*(1.-rockMask)*(1.-smoothstep(.13,.31,diffuseColor.g));
+  float coverFade=smoothstep(1400.,4400.,detailDistance)*(1.-smoothstep(15000.,26000.,detailDistance));
+  float coverFilter=1.-smoothstep(5.,24.,detailFootprint);
+  ${useCrownTexture?`
+  vec3 stand=texture2D(forestRelief,vTerrainWorldPosition.xz/624.).rgb;
+  float standLight=dot(stand.rg-.5,forestSun.xz)*1.2+(stand.b-.38)*.63;
+  diffuseColor.rgb*=1.+standLight*coverMask*smoothstep(650.,2700.,detailDistance)*coverFilter;
+  `:''}
+  float coverLarge=groundNoise(vTerrainWorldPosition.xz*.029);
+  float coverSmall=groundNoise(vTerrainWorldPosition.xz*.073+vec2(17.3,83.1));
   float coverRelief=(coverLarge-.5)*.65+(coverSmall-.5)*.35;
   // Differentiate the smooth relief, never the photograph's building edges.
-  groundHeight+=coverRelief*.8*coverFade*coverFilter;
-  diffuseColor.rgb*=1.+coverRelief*.22*coverMask*coverFade*coverFilter;
+  groundHeight+=coverRelief*3.2*coverFade*coverFilter*coverMask;
+  diffuseColor.rgb*=1.+(coverRelief*.52-.12)*coverMask*coverFade*coverFilter;
   `:''}
  `);
  shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -120,14 +130,12 @@ export function addTerrainSurfaceDetail(shader,{aerialVegetation=false,scannedGr
   vec3 groundR1=cross(groundDy,normal),groundR2=cross(normal,groundDx);
   float groundDet=dot(groundDx,groundR1);
   vec3 groundGradient=sign(groundDet)*(dFdx(groundHeight)*groundR1+dFdy(groundHeight)*groundR2);
-  ${aerialVegetation?'groundGradient*=mix(.08,1.,coverMask);':''}
+  ${aerialVegetation?'groundGradient*=mix(1.,max(.08,coverMask),coverFade);':''}
   ${scannedGround?`
   // Tangent basis from the world projection, transformed into view space.
   vec3 scanT=normalize((viewMatrix*vec4(1.,0.,0.,0.)).xyz);
   vec3 scanB=normalize((viewMatrix*vec4(0.,0.,1.,0.)).xyz);
   normal=normalize(normal+(scanT*scanNormal.x+scanB*scanNormal.y)*scanMask*.3);
-  vec2 crownNormal=canopySurface.xy*2.-1.;
-  normal=normalize(normal+(scanT*crownNormal.x+scanB*crownNormal.y)*canopyBlend*.42);
   `:''}
   normal=normalize(abs(groundDet)*normal-groundGradient+normal*1e-8);
  `);
