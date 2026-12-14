@@ -1,3 +1,4 @@
+import {bindEncoderPick} from '../../src/flight/instruments/lx/9070/encoder-pick.mjs';
 import {PropertyBinding,Quaternion,Vector3} from 'three';
 import {createLXHardwareBindings,bindLXInteraction} from '../../src/flight/instruments/lx/hardware.js';
 const aliases=(base,count)=>Array.from({length:count},(_,i)=>{const name=base+(i?'.'+String(i).padStart(3,'0'):'');return [name,PropertyBinding.sanitizeNodeName(name)];});
@@ -6,7 +7,15 @@ export const AS33_LX9070_BINDINGS=createLXHardwareBindings({
 });
 export function bindAS33LXInteraction(canvas,{model,navigation},{camera,active,onScreen,onFeedback,onActuate}={}){
  const motion=createAS33LXMotion(model,()=>onFeedback?.('LX9070 control'));
- const dispose=bindLXInteraction(canvas,{model,camera,bindings:AS33_LX9070_BINDINGS,instrument:navigation,active,onScreen,onFeedback,onActuate:(control,gesture,direction)=>{motion.actuate(control,gesture,direction);onActuate?.(control,gesture,direction);},ignore:o=>{
+ // The exported aliases enumerate each row from pilot right to left.
+ const bindings=navigation.mouseDials?AS33_LX9070_BINDINGS.map((item,i)=>{
+  if(item.screen)return item;
+  if(i<4)return {...item,mouseStep:true,rotate:['mode','volume','page','zoom'][i],label:['Mode','Volume','Page','Zoom'][i]};
+  const key=[4,3,2,1,8,7,6,5][i-4];
+  return {...item,mouseStep:true,canHold:key===4,label:'Key '+key+(key===4?' / Power':''),click:'key'+key};
+ }):AS33_LX9070_BINDINGS;
+ const releasePick=navigation.mouseDials?bindEncoderPick(model,bindings):null;
+ const dispose=bindLXInteraction(canvas,{model,camera,bindings,instrument:navigation,active,onScreen,onFeedback,onActuate:(control,gesture,direction)=>{motion.actuate(control,gesture,direction);onActuate?.(control,gesture,direction);},ignore:o=>{
   // Procedural wool uses shader-deformed geometry; its CPU triangles are not
   // cockpit hit surfaces and must not cover the instrument in the raycaster.
   for(let parent=o;parent;parent=parent.parent)if(parent.name==='WOOL_THREAD_3D')return true;
@@ -14,7 +23,7 @@ export function bindAS33LXInteraction(canvas,{model,navigation},{camera,active,o
   if(name==='LX9070 bonded cover glass')return false;
   return Boolean(o.userData.as33Glass||o.userData.instrumentGlass||/cover glass/i.test(name)||/cast acrylic/i.test(o.material?.name??''));
  }});
- return()=>{dispose();motion.dispose();};
+ return()=>{dispose();releasePick?.();motion.dispose();};
 }
 
 // The exported meshes have baked coordinates, so turn around each mesh's own

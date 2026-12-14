@@ -286,3 +286,13 @@ The isolated Flightline preview resamples the continuous Molde centre–Roseby s
 ### Molde waterfront ground texture
 
 The isolated Molde waterfront ground preview uses RGB observations from Geovekst project 6648 under CC BY 4.0. Its coastline and roof exclusion masks use OpenStreetMap contributors’ data under ODbL 1.0. The image is reprojected, resampled and feathered before it is applied to Flightline’s existing terrain. [Ground texture preview](experiments/molde-centrum-reconstruction/area-photogeometry/ground-preview/README.md)
+
+### RidgeWings AS 33 Me navigation computer
+
+Kilde: Luftfartstilsynet / dronesoner.no. [NLOD 2.0 and terms](https://dronesoner.no/lisensvilkaar.html). The partial snapshot in `src/flight/instruments/lx/9070/sectors.mjs` uses the [CTR/TIZ](https://dronesoner.no/data/luftrom_ctr_tiz.geojson), [RMZ/TMZ](https://dronesoner.no/data/luftrom_rmz_tmz.geojson), [danger](https://dronesoner.no/data/obs_fareomrader.geojson) and [restriction](https://dronesoner.no/data/forbud_restriksjoner.geojson) layers retrieved 12 December 2026. Selected polygon records, retained rings, names, classes and available limits, removed other properties and projected at runtime. Original URLs and hashes accompany the data. No activation information or endorsement. Simulator use only.
+
+Bjorli map rendering derives from the existing [Kartverket](https://www.kartverket.no/api-og-data/vilkar-for-bruk) NHM heights under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) road and water data under ODbL. Heights are resampled and shaded. Symbols and interface are original simulator artwork. LXNAV firmware and map archives are not included.
+
+### AS 33 Me · D-KLME v1.0
+
+The flight variant uses the project's approved AS 33 Me master, cockpit artwork and dial scales. The visual references include the project's cockpit video stills and [Nordic Gliding's AS 33 Me flight photographs](https://nordicgliding.com/test-as-33-me-dreamglider/). Exterior control motion and electric drive simulation come from Flightline. The live navigation display uses the existing RidgeWings LX9070 and scenery sources credited above. See the [model and controls notes](docs/as33me-v1.md).

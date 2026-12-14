@@ -1,188 +1,24 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AS 33 Me · Full glider inspection</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AS 33 Me · Flightline</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#c4cfd5;color:#18282f;font:15px system-ui,sans-serif}canvas{display:block;width:100vw;height:100dvh;touch-action:none}header{position:fixed;left:3vw;top:3vh;pointer-events:none;background:#f6f8f9e8;padding:10px;border-radius:8px}h1{margin:0;font-size:22px}p{margin:.35em 0}footer{position:fixed;bottom:3vh;left:50%;transform:translateX(-50%);background:#f6f8f9f2;padding:10px;border-radius:8px;display:flex;gap:10px;align-items:center;max-width:96vw}button{background:white;border:1px solid #89979c;border-radius:4px;padding:7px 11px;cursor:pointer;white-space:nowrap}input{width:min(26vw,300px);accent-color:#325b69}output{font-variant-numeric:tabular-nums;white-space:nowrap}
-nav.inspection{position:fixed;right:3vw;top:20vh;display:grid;gap:6px;padding:8px;background:#f6f8f9e8;border-radius:8px}header{max-width:90vw}footer{flex-wrap:wrap;justify-content:center}button[aria-pressed=true]{background:#c9dfd9}
+*{box-sizing:border-box}body{margin:0;color:#edf6fc;background:#90aabb;font:13px/1.4 system-ui,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+nav,#tray,#status{position:fixed;background:#10222be8;border:1px solid #fff2;border-radius:10px;padding:7px;box-shadow:0 2px 18px #18293921}
+nav{display:flex;gap:6px;align-items:center;left:12px;top:12px;max-width:calc(100% - 24px);flex-wrap:wrap}
+b{padding:0 8px;letter-spacing:.03em}select,button,a{font:inherit;color:inherit;background:#2c434e;border:1px solid #fff2;border-radius:6px;padding:6px 9px;text-decoration:none;cursor:pointer}
+a{background:#9be8d8;color:#112e34;font-weight:600}button:hover,select:hover{background:#41616e}
+#tray{left:12px;top:78px;width:250px;max-height:calc(100% - 90px);overflow:auto;padding:14px}label{display:block;margin-bottom:9px}input{width:100%;accent-color:#98e2d9;display:block}small{display:block;color:#cddae4;margin:8px 0}output{float:right;font-variant-numeric:tabular-nums}
+#status{left:50%;bottom:12px;transform:translateX(-50%);padding:7px 14px;pointer-events:none;text-align:center}
+.clean nav,.clean #tray,.clean #status,.embedded a,.embedded nav b,.embedded #status{display:none}
+.embedded nav{top:auto;bottom:8px;left:8px}.embedded #tray{top:10px;max-height:calc(100% - 80px)}
+@media(max-width:610px){nav b{display:none}nav{gap:3px}button,select,a{padding:5px;font-size:12px}#status{width:90%}}
 </style>
-<canvas aria-label="Orbit the AS 33 Me electric drive"></canvas>
-<header><h1>AS 33 Me · Full glider inspection</h1><p>Drag to orbit · Scroll to zoom · Right drag to pan</p><p id="stage" role="status">Loading aircraft…</p><a href="./reference-review.html" style="pointer-events:auto">Open Got Friends comparison ↗</a></header>
-<div id="cover-note" hidden style="position:fixed;left:30px;top:145px;background:#eef3f2e8;padding:8px;border-radius:6px;font:13px system-ui;z-index:3">Cover surface inspection · canopy glazing hidden</div>
-<nav class="inspection" aria-label="Cockpit inspection" hidden><button id="canopy" aria-pressed="false">Open canopy</button><button data-detail="pedals">Rudder pedals</button><button data-detail="floor">Floor / sidewalls</button><button data-detail="floorjoin">Panel / floor join</button><button data-detail="closedcover">Closed canopy cover</button><button data-detail="coverprofile">Cover profile</button><button data-detail="forwardcover">Forward cover</button><button data-detail="motorcontrols">Motor controls</button><button data-detail="dashboardwidth">Dashboard width</button><button data-detail="fittingsopen">Frame open / seat</button><button data-detail="fittings">Canopy fitting audit</button><button data-detail="walljoin">Dashboard / wall fit</button><button data-detail="rimreturn">Rim returns</button><button data-detail="rimjoin">Rim / cover join</button><button data-detail="dashboardrim">Dashboard rim</button><button data-detail="sill">Canopy edge</button><button data-detail="leftwall">Left sidewall</button><button data-detail="rightwall">Right sidewall</button><button data-detail="rearwall">Rear panels</button><button data-detail="seat">Seat / stick base</button><button data-detail="overview">Cockpit overview</button></nav>
-<footer hidden><button id="play">Pause</button><input aria-label="Animation time" type="range" min="0" max="30" step=".01" value="0"><output>0:00</output><button id="view">Full aircraft</button></footer>
-<script type="module">
-import * as THREE from 'three';
-import {bindAS33LXInteraction} from '../as33/lx9070-controls.js';
-import {bindAS33RadioInteraction} from '../as33/radio-compass.js';
-import {createAS33Avionics,sampleInspectionFlight} from '../as33/avionics.js';
-import {createLXControlPanel} from '../../src/flight/instruments/lx/control-panel.js';
-import {loadAS33MePanelRefinement,loadAS33MeRadioRefinement,loadAS33MeQualityRefinement} from './panel-refinement.js';
-import {applyAS33MeDiscusFinish} from './discus-finish.js';
-import {configureAS33Shadows} from '../as33/shadows.js';
-import {bindAS33ExteriorLighting,prepareAS33ExteriorTrim} from '../as33/exterior-finish.js';
-import {bindElectricPropeller} from './propeller.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createAS33PhotographicEnvironment,configureAS33InspectionKey} from './inspection-lighting.js';
-import {createAS33ContactLighting} from './contact-lighting.js';
-import {inspectionNavigation} from './inspection-data.js';
-const canvas=document.querySelector('canvas'),stage=document.querySelector('#stage');
-const slider=document.querySelector('input'),play=document.querySelector('#play'),view=document.querySelector('#view');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xc4cfd5);
-const inspectionProbe=await createAS33PhotographicEnvironment(renderer);
-scene.environment=inspectionProbe.texture;
-addEventListener('pagehide',()=>inspectionProbe.dispose(),{once:true});
-const sun=new THREE.DirectionalLight(0xfff4de,2.4);
-sun.position.set(2,5,-4);scene.add(sun);
-const camera=new THREE.PerspectiveCamera(37,1,.015,100);
-const contactLighting=createAS33ContactLighting(renderer,scene,camera);
-addEventListener('pagehide',()=>contactLighting.dispose(),{once:true});
-const orbit=new OrbitControls(camera,canvas);
-let wide=false;
-let inspectionModel=null;
-function frame(){
- for(const button of document.querySelectorAll('[data-detail]'))button.setAttribute('aria-pressed','false');
- document.querySelector('#cover-note').hidden=true;
- inspectionModel?.traverse(o=>{if(o.userData.coverBaseVisible!==undefined)o.visible=o.userData.coverBaseVisible;});
- camera.fov=37;camera.updateProjectionMatrix();
- orbit.target.set(0,wide?.6:1.25,wide?-2.8:-2.67);
- camera.position.copy(orbit.target).add(wide?new THREE.Vector3(9,5,14):new THREE.Vector3(1.75,.85,2.08));
- orbit.update();
-}
-view.onclick=()=>{wide=!wide;view.textContent=wide?'Powerplant':'Full aircraft';frame();};
-frame();
-function resize(){renderer.setSize(innerWidth,innerHeight,false);contactLighting.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
-resize();addEventListener('resize',resize);
-try{
- const {scene:model,animations}=await new GLTFLoader().loadAsync(new URL('./AS33-Me-electric.glb',import.meta.url).href);
- inspectionModel=model;
- if(!new URLSearchParams(location.search).has('panelbaseline')){const patchLoader=new GLTFLoader();await loadAS33MePanelRefinement(model,patchLoader);await loadAS33MeRadioRefinement(model,patchLoader);}
- if(!new URLSearchParams(location.search).has('qualitybaseline')&&!new URLSearchParams(location.search).has('panelbaseline'))await loadAS33MeQualityRefinement(model,new GLTFLoader());
- prepareAS33ExteriorTrim(model);
- bindAS33ExteriorLighting(model,null,renderer.capabilities.getMaxAnisotropy());
- const avionics=createAS33Avionics(model,{refinedVario:true}),navigationPanel=createLXControlPanel(avionics.navigation);
- navigationPanel.element.style.bottom='90px';
- const disposeLXInput=bindAS33LXInteraction(canvas,{model,navigation:avionics.navigation},{camera,onScreen:()=>navigationPanel.open()});
- const disposeRadioInput=bindAS33RadioInteraction(canvas,{model,radioCompass:avionics.radioCompass},{camera});
- addEventListener('pagehide',()=>{disposeLXInput();disposeRadioInput();navigationPanel.dispose();},{once:true});
- applyAS33MeDiscusFinish(model,{reflection:scene.environment,anisotropy:renderer.capabilities.getMaxAnisotropy()});
- configureAS33Shadows(model);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.target.position.set(0,.6,-1);scene.add(sun.target);configureAS33InspectionKey(sun,{detail:false});
- scene.add(model);
- const cockpitButton=document.createElement('button');cockpitButton.textContent='Cockpit / LX9070';document.querySelector('footer').append(cockpitButton);
- function cockpit(){
-  for(const button of document.querySelectorAll('[data-detail]'))button.setAttribute('aria-pressed','false');
-  document.querySelector('#cover-note').hidden=true;
-  model.traverse(o=>{if(o.userData.coverBaseVisible!==undefined)o.visible=o.userData.coverBaseVisible;});
-  wide=false;camera.fov=37;camera.updateProjectionMatrix();orbit.target.set(0,.65,-.99);camera.position.set(.02,.78,-1.50);orbit.update();
-  navigationPanel.close();
- }
- cockpitButton.onclick=cockpit;
- if(location.hash==='#navigation')cockpit();
-
- const mixer=new THREE.AnimationMixer(model),clip=animations[0],action=mixer.clipAction(clip);
- action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
- const shaftTrack=clip.tracks.find(track=>track.name.includes('propeller_shaft'));
- const shaft=model.getObjectByName(shaftTrack.name.split('.')[0]);
- mixer.setTime(0);
- const indexed=shaft.quaternion.clone(),exposure=bindElectricPropeller(shaft);
- const canopyClip=animations.find(clip=>clip.name==='Canopy');
- if(!canopyClip)throw new Error('Native canopy animation missing');
- const canopyMixer=new THREE.AnimationMixer(model),canopyAction=canopyMixer.clipAction(canopyClip);
- canopyAction.setLoop(THREE.LoopOnce,1);canopyAction.clampWhenFinished=true;canopyAction.play();canopyAction.paused=true;
- let canopyOpen=false;
- const canopyButton=document.querySelector('#canopy');
- function poseCanopy(){canopyAction.time=canopyOpen?canopyClip.duration:0;canopyMixer.update(0);}
- function setCanopy(open){canopyOpen=open;canopyButton.textContent=open?'Close canopy':'Open canopy';canopyButton.setAttribute('aria-pressed',String(open));poseCanopy();}
- canopyButton.onclick=()=>setCanopy(!canopyOpen);
- const detailViews={
-  fittingsopen:{target:[0,.9,-1.0],eye:[1.0,1.35,-1.85],fov:48,open:true},
-  fittings:{target:[.25,.58,-1.06],eye:[.04,.77,-1.30],fov:45,open:false},
-  walljoin:{target:[.245,.55,-.965],eye:[.12,.66,-1.23],fov:48,open:false},
-  rimreturn:{target:[.185,.574,-.985],eye:[.33,.65,-1.16],fov:38,open:false},
-  coverprofile:{target:[0,.65,-.70],eye:[.95,.76,-.70],fov:42,open:false},
-  rimjoin:{target:[.15,.70,-.965],eye:[.36,.83,-1.10],fov:38,open:false},
-  motorcontrols:{target:[0,.502,-1.006],eye:[.12,.598,-1.29],fov:34,open:false},
-  dashboardwidth:{target:[0,.64,-.99],eye:[0,.75,-1.55],fov:42,open:false},
-  closedcover:{target:[0,.69,-.70],eye:[.78,1.28,-.43],fov:44,open:false},
-  forwardcover:{target:[0,.69,-.70],eye:[.78,1.28,-.43],fov:44,open:false},
-  dashboardrim:{target:[0,.645,-.98],eye:[.14,.79,-1.43],fov:44,open:false},
-  sill:{target:[0,.55,-1.22],eye:[.85,.66,-1.10],fov:40},
-  floorjoin:{target:[.23,.37,-1.16],eye:[.02,.78,-.99],fov:46},
-  leftwall:{target:[.274,.477,-1.30],eye:[-.13,.83,-1.30],fov:52},
-  rightwall:{target:[-.274,.477,-1.30],eye:[.13,.83,-1.30],fov:52},
-  rearwall:{target:[0,.64,-1.78],eye:[.62,1.05,-1.48],fov:49},
-  seat:{target:[0,.435,-1.35],eye:[.015,1.05,-1.70],fov:45},
-  pedals:{target:[0,.405,-.80],eye:[.18,.82,-1.20],fov:49},
-  floor:{target:[0,.39,-1.05],eye:[.20,.97,-1.37],fov:54},
-  overview:{target:[0,.49,-1.36],eye:[.58,1.15,-1.07],fov:48}
- };
- function detail(name){
-  const p=detailViews[name];document.querySelector('#cover-note').hidden=!['forwardcover','coverprofile'].includes(name);setCanopy(p.open??true);toggle(false);t=0;sample();wide=false;view.textContent='Full aircraft';
-  model.traverse(o=>{if(o.isMesh&&o.userData.as33Glass){o.userData.coverBaseVisible??=o.visible;o.visible=o.userData.coverBaseVisible&&!['forwardcover','coverprofile'].includes(name);}});
-  camera.fov=p.fov;camera.updateProjectionMatrix();orbit.target.fromArray(p.target);camera.position.fromArray(p.eye);orbit.update();navigationPanel.close();
-  configureAS33InspectionKey(sun,{detail:true,interior:true});
-  for(const button of document.querySelectorAll('[data-detail]'))button.setAttribute('aria-pressed',String(button.dataset.detail===name));
- }
- for(const button of document.querySelectorAll('[data-detail]'))button.onclick=()=>detail(button.dataset.detail);
- document.querySelector('nav.inspection').hidden=false;
- let t=0,playing=location.hash!=='#navigation',last=performance.now();
- play.textContent=playing?'Pause':'Play';
- function sample(){
-  action.paused=false;mixer.setTime(t);poseCanopy();slider.value=t;
-  // One second each for acceleration and braking, three at rated speed.
-  const u=THREE.MathUtils.clamp(t-12,0,5);
-  const rpm=3000*Math.min(u,1,5-u);
-  const turns=u<1?25*u*u:u<=4?50*(u-.5):200-25*(5-u)**2;
-  shaft.quaternion.copy(indexed);shaft.rotateZ(-2*Math.PI*turns);exposure.update(rpm);
-  document.querySelector('output').value='0:'+String(Math.floor(t)).padStart(2,'0');
-  stage.textContent=t<2?'Opening bay doors':t<12?'Extending mast':t<17?Math.round(rpm)+' rpm':t<18?'Propeller indexed':t<27.67?'Retracting mast':t<30?'Closing bay doors':'Stowed';
- }
- function toggle(value){playing=value;play.textContent=value?'Pause':'Play';last=performance.now();}
- play.onclick=()=>toggle(!playing);
- slider.oninput=()=>{toggle(false);t=Number(slider.value);sample();};
- function showDoorProfile(){
-  if(location.hash!=='#door-profile')return;
-  wide=false;
-  view.textContent='Full aircraft';
-  orbit.target.set(0,.92,-2.05);
-  const distance=Math.max(4.3,6.7/camera.aspect);
-  camera.position.copy(orbit.target).addScaledVector(new THREE.Vector3(1,.23,-.38).normalize(),distance);
-  orbit.update();
-  t=12;
-  toggle(false);
-  sample();
- }
- addEventListener('hashchange',showDoorProfile);
- showDoorProfile();
- document.querySelector('footer').hidden=false;
- canvas.dataset.ready='true';
- if(location.hash==='#cover')detail('closedcover');
- if(location.hash==='#profile')detail('coverprofile');
- if(location.hash==='#dashboard')detail('dashboardwidth');
- if(location.hash==='#rim')detail('dashboardrim');
- if(location.hash==='#join')detail('rimjoin');
- if(location.hash==='#fittingsopen')detail('fittingsopen');
- if(location.hash==='#fittings')detail('fittings');
- if(location.hash==='#walljoin')detail('walljoin');
- if(location.hash==='#return')detail('rimreturn');
- if(location.hash==='#motor-controls')detail('motorcontrols');
- if(location.hash==='#pedals')detail('pedals');
- if(location.hash==='#floor')detail('floor');
- if(location.hash==='#seat')detail('seat');
- if(location.hash==='#cockpit')detail('overview');
- renderer.setAnimationLoop(now=>{
-  if(playing)t=(t+Math.max(0,now-last)/1000)%clip.duration;
-  last=now;sample();
-  const flight=sampleInspectionFlight(t);
-  avionics.setFlightData({...flight,headingDeg:45+t*8,x:300,z:-400,...inspectionNavigation});
-  navigationPanel.update(true);contactLighting.render();
- });
-}catch(error){stage.textContent='The aircraft could not be loaded.';console.error(error);}
-</script>
+<canvas id="scene"></canvas>
+<nav><b>AS 33 Me · 1.0</b><select aria-label="Inspection view" id="view"></select><button id="latch">Canopy</button><button id="test">Test inputs</button><button id="reset">Reset</button><a href="/?location=bjorli&amp;aircraft=as33me" target="_top">Fly at Bjorli ↗</a></nav>
+<div id="tray" hidden><small>Simulated readings for inspection</small></div>
+<div id="status" role="status">Loading D-KLME…</div>
+<script type="module" src="./master-view.js"></script>
 </html>

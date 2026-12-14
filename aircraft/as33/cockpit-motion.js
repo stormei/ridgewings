@@ -6,9 +6,9 @@ import {createYawStringVisual} from '../../src/flight/yaw-string-visual.js';
 // Mount the simulated wool in the original strand's frame. The height field is
 // sampled once from the acrylic. Its slope varies along and across the crown.
 export function bindAS33YawString(model){
- const yarn=model.getObjectByName('Canopy_yaw_string');
- const shell=model.getObjectByName('Canopy_•_faired_acrylic');
- const glass=shell.children.find(o=>o.isMesh)||shell;
+ const yarn=model.getObjectByName('Canopy_yaw_string')??model.getObjectByName('Canopy_yaw_string002');
+ const shell=model.getObjectByName('Canopy_•_faired_acrylic')??model.getObjectByName('Canopy_•_faired_acrylic002');
+ const glass=shell.isMesh?shell:shell.children.find(o=>o.isMesh);
  yarn.updateWorldMatrix(true,false);glass.updateWorldMatrix(true,false);
  const proxy=new Mesh(glass.geometry,new MeshBasicMaterial({side:DoubleSide}));
  proxy.matrixWorld.copy(yarn.matrixWorld).invert().multiply(glass.matrixWorld);

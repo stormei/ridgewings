@@ -16,9 +16,10 @@ export function lxControlResolver(bindings){
 }
 export function bindLXInteraction(canvas,{model,camera,bindings,instrument,onScreen=()=>{},onFeedback=()=>{},active,ignore,onActuate=()=>{}}){
  const resolve=lxControlResolver(bindings);
- return bindCockpitInteraction(canvas,{model,camera,resolve,active,ignore,execute(control,gesture,direction){
+ return bindCockpitInteraction(canvas,{model,camera,resolve,active,ignore,consumeDoubleClick:instrument.mouseDials,execute(control,gesture,direction){
   if(control.screen){onScreen();return;}
-  const command=control[gesture==='rotate'?'rotate':'click'];
+  if(control.mouseStep&&control.rotate&&gesture==='click')gesture='rotate';
+  const command=gesture==='hold'?'powerHold':control[gesture==='rotate'?'rotate':'click'];
   // Encoder push is separate from rotation; no invented menu action.
   const accepted=command?instrument.action(command,direction*(gesture==='rotate'?control.direction:1)):instrument.powered!==false;
   if(accepted){onActuate(control,gesture,direction);onFeedback(control.label);}

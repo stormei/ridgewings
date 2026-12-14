@@ -1,4 +1,5 @@
 import {Vector3} from 'three';
+import {lensSampler} from './master-glass.js';
 import {applyAS33MeQualityUpholstery,applyAS33MeQualitySurfaceResponse,applyAS33MeInteriorSurfaceResponse} from './quality-finish.js';
 import {createDiscusCanopyGlass,createDiscusInstrumentGlass,createDiscusDisplayBacklight} from '../discus2c-rebuild/cockpit-optics.js';
 import {filterImportedDiscusMaps} from '../discus2c-rebuild/cockpit-materials.js';
@@ -58,9 +59,13 @@ export function applyAS33MeDiscusFinish(model,{reflection=null,anisotropy=4,pane
 }
 
 export function createAS33MeDiscusReflection(visual,aircraft,renderer,lights){
- const adapter={model:visual.model,glass:visual.glass,getPilotEye:(out=new Vector3())=>out.copy(visual.eye).sub(visual.model.position)};
+ const adapter={model:visual.model,glass:visual.glass,getPilotEye:(out=new Vector3())=>
+  // Move the capture inside the free volume above the grip. This leaves the
+  // seat, headrest, sill and coaming in view for both eyes and the lenses.
+  visual.master?out.set(0,.735,-1.35):out.copy(visual.eye).sub(visual.model.position)};
  return createDiscusCanopyReflection(adapter,aircraft,renderer,lights,{
-  include:mesh=>mesh.isMesh&&mesh.userData.as33MeReflectionSurface&&!mesh.material.transparent&&!mesh.material.transmission,
+  include:mesh=>mesh.isMesh&&(mesh.userData.as33MeReflectionSurface||visual.master&&/^(Inner frame|Canopy catch|Canopy surround|Vent \| polished)/.test(mesh.userData.name??''))&&!mesh.material.transparent&&!mesh.material.transmission,
+  instrumentSampler:visual.master?lensSampler:null,
   label:'AS33 Me full cockpit'
  });
 }

@@ -2,6 +2,8 @@ import {CanvasTexture, MathUtils, SRGBColorSpace, Vector3} from 'three';
 
 import {createAS33RadioCompass} from './radio-compass.js';
 import {drawAS33Vario} from '../as33-me/vario-artwork.js';
+import {mePolar} from '../../src/flight/instruments/lx/9070/me-polar.mjs';
+import {LX9070} from '../../src/flight/instruments/lx/9070/device.js';
 import {LXNavigation} from '../../src/flight/instruments/lx/navigation.js';
 
 const dialAxis=new Vector3(0,-.1265,.9919).normalize();
@@ -36,7 +38,7 @@ function displaySurface(mesh,slot,x,y,w,h,quality=1){
  return {ctx,texture};
 }
 
-export function createAS33Avionics(model,{refinedVario=false,onMacCready}={}){
+export function createAS33Avionics(model,{me=false,refinedVario=false,onMacCready}={}){
  const node=name=>model.getObjectByName(name.replaceAll(' ','_'));
  const asi=node('Winter ASI hand'),vario=node('Mechanical vario hand');
  const asiRest=asi.quaternion.clone(),varioRest=vario.quaternion.clone();
@@ -60,8 +62,10 @@ export function createAS33Avionics(model,{refinedVario=false,onMacCready}={}){
   motor={texture,ctx:canvas.getContext('2d')};
  }
  const radioCompass=createAS33RadioCompass(model);
- let flightBus=true,lastFrame=null;
- const map=new LXNavigation({profile:'lx9070',onMacCready});
+ let varioKey=null;
+ let flightBus=true,lastFrame=null,lastDisplay=null;
+ if(me){nav.ctx.canvas.width=480;nav.ctx.canvas.height=800}
+ const map=me?new LX9070({polar:mePolar,mass:495,onMacCready}):new LXNavigation({profile:'lx9070',onMacCready});
  function setFlightData(frame){
   lastFrame=frame;
   const {iasKph,altitudeM,varioMps,nettoMps,mechanicalMps=varioMps,electricDrive,...navigation}=frame;
@@ -70,9 +74,18 @@ export function createAS33Avionics(model,{refinedVario=false,onMacCready}={}){
   asi.quaternion.copy(asiRest);asi.rotateOnAxis(dialAxis,MathUtils.degToRad(airspeedAngle(iasKph)-55));
   vario.quaternion.copy(varioRest);vario.rotateOnAxis(dialAxis,MathUtils.degToRad(-90+27.5*MathUtils.clamp(mechanicalMps,-5,5)+46));
   const signed=v=>(v>=0?'+':'')+v.toFixed(1);
-  map.update({speedKts:iasKph/1.852,altitudeM,varioMps,...navigation},performance.now());
-  map.draw(nav.ctx,528,816);
-  nav.texture.needsUpdate=true;
+  if(!me||!navigation.sampled||!map.frame.tick)map.update({nettoMps,speedKts:iasKph/1.852,altitudeM,varioMps,...navigation},performance.now());
+  // Skip redundant LCD uploads while a static inspection pose is held.
+  // Active simulator samples always publish. Include transient editor state.
+  const key=me&&!navigation.sampled&&map.stage==='run'
+   ?JSON.stringify([map.config.version,map.soaring?.active,map.configEdit,map.byDistance,map.snapshot(),map.edit,map.toast,map.frame.mapGeography?.places?.length],(k,v)=>k==='tick'?undefined:v):null;
+  if(key===null||key!==lastDisplay){
+   map.draw(nav.ctx,nav.ctx.canvas.width,nav.ctx.canvas.height);
+   nav.texture.needsUpdate=true;lastDisplay=key;
+  }
+  const keyV=me&&refinedVario?[flightBus,varioMps,nettoMps,altitudeM].join('|'):null;
+  if(keyV===null||keyV!==varioKey){
+  varioKey=keyV;
   if(!flightBus){electronic.ctx.fillStyle='#080b0d';electronic.ctx.fillRect(0,0,electronic.texture.image.width,electronic.texture.image.height);}
   else if(refinedVario)drawAS33Vario(electronic.ctx,1024,1024,{varioMps,nettoMps,altitudeM});
   else{
@@ -84,6 +97,7 @@ export function createAS33Avionics(model,{refinedVario=false,onMacCready}={}){
   }
   }
   electronic.texture.needsUpdate=true;
+  }
   if(motor&&electricDrive){
    const {ctx,texture}=motor;
    const d=electricDrive;
@@ -114,7 +128,7 @@ export function createAS33Avionics(model,{refinedVario=false,onMacCready}={}){
   flightBus=powered;map.powered=powered;
   if(lastFrame)setFlightData(lastFrame);
  }
- return {setFlightData,setFlightBus,navigation:map,radioCompass,reset(){lastFrame=null;flightBus=true;map.reset();radioCompass?.reset();}};
+ return {setFlightData,setFlightBus,navigation:map,radioCompass,reset(){lastFrame=null;lastDisplay=null;flightBus=true;map.reset();radioCompass?.reset();}};
 }
 
 // A deterministic, looping flight sample. Vertical speed is the derivative of altitude.

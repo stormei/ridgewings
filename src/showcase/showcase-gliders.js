@@ -63,7 +63,7 @@ export function createShowcaseGliders(scene,{origin,heading,heightAt,renderer,en
   return {visual,finish,systems,crew};
  }
  async function loadAS33(loader){
-  const glider=await loader.loadAsync(new URL('../../aircraft/as33-me/AS33-Me-electric.glb',import.meta.url).href);
+  const glider=await loader.loadAsync(new URL('../../aircraft/as33-me/AS33-Me-electric-v1.glb',import.meta.url).href);
   const source=prepareAS33(glider,{reflection:quality.reflection,maxAnisotropy:anisotropy});
   for(const pane of source.glass){
    pane.material=createExteriorCanopyMaterial(quality.reflection,{color:environment.canopyTransmissionTexture,depth:environment.canopyTransmissionDepth,size:environment.canopyTransmissionSize});
@@ -379,7 +379,12 @@ export function createShowcaseGliders(scene,{origin,heading,heightAt,renderer,en
     if(string&&animationDt>0)string.update(p.mesh.userData.towAirflow?{...p.mesh.userData.towAirflow,dt:animationDt}:yawStringAirflow(get,animationDt));
     p.visual.update(values,animationDt);
     if(p.as33){
-     p.mesh.userData.instruments={iasKph:p.flight.get('velocities/vc-kts')*1.852,altitudeM:p.mesh.position.y,varioMps:p.state?.vy??0};
+     p.mesh.userData.instruments={iasKph:get('velocities/vc-kts')*1.852,altitudeM:p.mesh.position.y,varioMps:p.state?.vy??0};
+     if(p.mesh.visible)p.visual.display(performance.now(),{
+      ...p.mesh.userData.instruments,electricDrive:p.flight.electricDrive,
+      headingDeg:THREE.MathUtils.radToDeg(get('attitude/psi-rad')),x:p.mesh.position.x,z:p.mesh.position.z,
+      macCready:1,airborne:true,fix:3
+     });
     }
     if(animationDt>0){
      const load=p.mesh.userData.loadFactor;
